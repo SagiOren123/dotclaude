@@ -31,10 +31,12 @@ cd repos && git clone <url>
 
 ## Custom items
 
-User-authored skills and rules live in `custom/` and are installed by the `catalog` skill:
+User-authored skills and rules live in `custom/` and are installed by the `catalog` skill.
+Catalog-only entries (content lives in `config/rules/custom/` or `config/skills/custom/`) are noted separately.
 
-| Item | Type | Installed at |
-|---|---|---|
-| `catalog` | skill | `~/.claude/skills/catalog/` |
-| `obsidian-session-log.md` | rule | `~/.claude/rules/obsidian-session-log.md` |
-| `skill-catalog-ref.md` | rule | `~/.claude/rules/skill-catalog-ref.md` |
+| Item | Type | Source | Installed at |
+|---|---|---|---|
+| `catalog` | skill | `custom/skills/catalog/` | `~/.claude/skills/catalog/` |
+| `obsidian-session-log.md` | rule | `custom/rules/obsidian-session-log.md` | `~/.claude/rules/obsidian-session-log.md` |
+| `skill-catalog-ref.md` | rule | `custom/rules/skill-catalog-ref.md` | `~/.claude/rules/skill-catalog-ref.md` |
+| `biome-hooks.md` | rule | `config/rules/custom/biome-hooks.md` | `~/.claude/rules/biome-hooks.md` |
