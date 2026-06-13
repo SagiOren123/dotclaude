@@ -5,3 +5,5 @@ User-authored skills that live in `custom/skills/` at the workspace root. These 
 | Skill | Description | Source | Path |
 |---|---|---|---|
 | catalog | Manages sync of `~/.claude/skills/` and `~/.claude/rules/` against the top-picks tracker — diff, install, remove, audit | custom | `custom/skills/catalog/` |
+| save-session | Write a session summary + full conversation log to the Obsidian vault | custom | `custom/skills/save-session/` |
+| biome-hooks | Set up Biome as the single format+lint tool for JS/TS projects and wire PostToolUse hooks | custom | `custom/skills/biome-hooks/` |
