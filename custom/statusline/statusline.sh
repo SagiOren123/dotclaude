@@ -59,7 +59,7 @@ if [ -n "$FIVE_PCT" ] || [ -n "$WEEK_PCT" ]; then
         [ "$FIVE_INT" -ge 75 ] && FIVE_C=$YELLOW
         [ "$FIVE_INT" -ge 90 ] && FIVE_C=$BOLD_RED
         RATE_S="${RATE_S} ${FIVE_C}5h:${FIVE_INT}%"
-        [ -n "$FIVE_RESET" ] && RATE_S="${RATE_S} (resets $(fmt_reset "$FIVE_RESET"))"
+        [ -n "$FIVE_RESET" ] && RATE_S="${RATE_S} ⏱$(fmt_reset "$FIVE_RESET")"
         RATE_S="${RATE_S}${Z}"
     fi
     if [ -n "$WEEK_PCT" ]; then
@@ -68,7 +68,7 @@ if [ -n "$FIVE_PCT" ] || [ -n "$WEEK_PCT" ]; then
         [ "$WEEK_INT" -ge 75 ] && WEEK_C=$YELLOW
         [ "$WEEK_INT" -ge 90 ] && WEEK_C=$BOLD_RED
         RATE_S="${RATE_S} ${WEEK_C}7d:${WEEK_INT}%"
-        [ -n "$WEEK_RESET" ] && RATE_S="${RATE_S} (resets $(fmt_reset "$WEEK_RESET"))"
+        [ -n "$WEEK_RESET" ] && RATE_S="${RATE_S} ⏱$(fmt_reset "$WEEK_RESET")"
         RATE_S="${RATE_S}${Z}"
     fi
 fi
