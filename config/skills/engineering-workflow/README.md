@@ -8,8 +8,8 @@ Skills for code review, architecture, debugging, onboarding, and issue managemen
 | improve-codebase-architecture | Find deepening opportunities — consolidate modules, improve testability, refactor toward domain language | skills | `repos/skills/skills/engineering/improve-codebase-architecture/` |
 | grill-with-docs | Challenge your plan against the existing domain model, sharpen terminology, update ADRs inline | skills | `repos/skills/skills/engineering/grill-with-docs/` |
 | triage | Triage issues through a state machine driven by triage roles | skills | `repos/skills/skills/engineering/triage/` |
-| zoom-out | Give broader context and higher-level perspective on unfamiliar code | skills | `repos/skills/skills/engineering/zoom-out/` |
-| review | Review changes along two axes: Standards and Spec — runs both in parallel sub-agents | skills | `repos/skills/skills/in-progress/review/` |
+| zoom-out | Give broader context and higher-level perspective on unfamiliar code | skills | *(removed upstream — local copy frozen, no longer synced)* |
+| review | Review changes along two axes: Standards and Spec — runs both in parallel sub-agents (upstream renamed to code-review) | skills | `repos/skills/skills/engineering/code-review/` |
 | architecture-decision-records | Create and maintain ADRs with standard format and decision tracking | ECC | `repos/everything-claude-code/skills/architecture-decision-records/` |
 | codebase-onboarding | Structured onboarding to an unfamiliar codebase — map architecture, conventions, key flows | ECC | `repos/everything-claude-code/skills/codebase-onboarding/` |
 | code-tour | Generate an interactive code tour for a repository | ECC | `repos/everything-claude-code/skills/code-tour/` |
