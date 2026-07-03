@@ -27,6 +27,14 @@ if git -C "$DIR" rev-parse --git-dir > /dev/null 2>&1; then
     GIT_S=" | ${GREEN}${BRANCH}${Z}"
     [ "$STAGED" -gt 0 ] && GIT_S="$GIT_S ${GREEN}+${STAGED}${Z}"
     [ "$MODIFIED" -gt 0 ] && GIT_S="$GIT_S ${YELLOW}~${MODIFIED}${Z}"
+
+    AHEAD_BEHIND=$(git -C "$DIR" rev-list --left-right --count '@{upstream}...HEAD' 2>/dev/null)
+    if [ -n "$AHEAD_BEHIND" ]; then
+        BEHIND=$(echo "$AHEAD_BEHIND" | cut -f1)
+        AHEAD=$(echo "$AHEAD_BEHIND" | cut -f2)
+        [ "$AHEAD" -gt 0 ] && GIT_S="$GIT_S ${CYAN}↑${AHEAD}${Z}"
+        [ "$BEHIND" -gt 0 ] && GIT_S="$GIT_S ${BOLD_RED}↓${BEHIND}${Z}"
+    fi
 fi
 
 # Rate limits — only shown when available (claude.ai subscribers)
