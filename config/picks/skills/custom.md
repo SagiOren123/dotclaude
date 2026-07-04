@@ -1,6 +1,6 @@
-# Custom Skills (all 6)
+# Custom Skills (all 7)
 
-User-created skills not sourced from any external repo. Category total is only 6, so all of them are tracked here rather than a top-10 subset.
+User-created skills not sourced from any external repo. Category total is only 7, so all of them are tracked here rather than a top-10 subset.
 
 | # | Skill | Why | Source | Path | Status |
 |---|---|---|---|---|---|
@@ -10,3 +10,4 @@ User-created skills not sourced from any external repo. Category total is only 6
 | 4 | obsidian-syntax | OFM syntax reference for writing/auditing vault notes — wikilinks, embeds, callouts, tags, tables, Mermaid, math | custom | `custom/skills/obsidian/obsidian-syntax/` | active |
 | 5 | obsidian-vault | Search, create, and manage notes in the Obsidian vault with wikilinks and index notes | custom | `custom/skills/obsidian/obsidian-vault/` | active |
 | 6 | obsidian-todo | Create and edit todo notes in the Obsidian vault using the Templates/Todo.md schema | custom | `custom/skills/obsidian/obsidian-todo/` | active |
+| 7 | sharpening-wording | Sharpens vague wording into precise, information-dense phrasing for tech/dev writing, CLAUDE.md rules, and agent prompts, on-demand only | custom | `custom/skills/sharpening-wording/` | active |

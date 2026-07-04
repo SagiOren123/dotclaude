@@ -10,3 +10,4 @@ User-authored skills that live in `custom/skills/` at the workspace root. These 
 | obsidian-syntax | Write and audit Obsidian Flavored Markdown syntax — wikilinks, embeds, callouts, tags, tables, Mermaid, math | custom | `custom/skills/obsidian/obsidian-syntax/` |
 | obsidian-vault | Search, create, and manage notes in the Obsidian vault with wikilinks and index notes | custom | `custom/skills/obsidian/obsidian-vault/` |
 | obsidian-todo | Create and edit todo notes in the Obsidian vault using the Templates/Todo.md schema — unique gapped priority, done-timestamps, `updated` upkeep | custom | `custom/skills/obsidian/obsidian-todo/` |
+| sharpening-wording | Sharpens vague wording into precise, information-dense phrasing for tech/dev writing, CLAUDE.md rules, and agent prompts — on-demand only | custom | `custom/skills/sharpening-wording/` |

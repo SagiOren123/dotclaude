@@ -34,6 +34,7 @@ Skills and rules are tracked in `config/picks/` with a Status column (`active` /
 | Item | Type | Source |
 |---|---|---|
 | `catalog` | skill | `custom/skills/catalog/` |
+| `sharpening-wording` | skill | `custom/skills/sharpening-wording/` |
 | `obsidian-session-log.md` | rule | `custom/rules/obsidian-session-log.md` |
 | `skill-catalog-ref.md` | rule | `custom/rules/skill-catalog-ref.md` |
 | `biome-hooks.md` | rule | `config/rules/custom/biome-hooks.md` |

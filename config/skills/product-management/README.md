@@ -14,3 +14,4 @@ Skills for PM workflows — strategy, discovery, execution, GTM, and analytics.
 | pm-toolkit | Resume review, NDA drafting, privacy policy generation, grammar/flow checking | pm-skills | `repos/pm-skills/pm-toolkit/` |
 | to-prd | Turn conversation context into a PRD and publish it to the issue tracker | skills | `repos/skills/skills/engineering/to-prd/` |
 | to-issues | Break a plan or PRD into independently-grabbable issues using tracer-bullet slices | skills | `repos/skills/skills/engineering/to-issues/` |
+| plan-prd | Interactive 4-phase gated PRD interview (Frame/Ground/Decide/Generate); writes "TBD" instead of inventing requirements | everything-claude-code | `repos/everything-claude-code/commands/plan-prd.md` |
