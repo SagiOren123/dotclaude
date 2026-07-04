@@ -24,6 +24,7 @@ Personal Claude Code configuration catalog — skills, rules, and curated top pi
 - [Productivity](picks/skills/productivity.md)
 - [Engineering Workflow](picks/skills/engineering-workflow.md)
 - [Custom](picks/skills/custom.md)
+- [Matt Pocock (cross-cutting)](picks/skills/matt-pocock.md)
 
 ### Rules top picks
 - [Universal](picks/rules/universal.md)

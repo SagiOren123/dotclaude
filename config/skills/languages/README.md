@@ -2,6 +2,8 @@
 
 Language-specific patterns, idioms, testing, and framework skills.
 
+_`swiftui-patterns` and `dart-flutter-patterns` are cross-listed in [frontend/](../frontend/README.md) — same skill, intentionally in both categories._
+
 ## Python
 
 | Skill | Description | Source | Path |
@@ -12,6 +14,8 @@ Language-specific patterns, idioms, testing, and framework skills.
 | django-patterns | Django patterns — ORM, views, serializers, signals, and migrations | ECC | `repos/everything-claude-code/skills/django-patterns/` |
 | django-tdd | Django TDD workflow — model tests, view tests, API tests | ECC | `repos/everything-claude-code/skills/django-tdd/` |
 | django-verification | Django verification patterns — health checks, integration verification | ECC | `repos/everything-claude-code/skills/django-verification/` |
+| django-celery | Django + Celery async task patterns — configuration, task design, beat scheduling, retries | ECC | `repos/everything-claude-code/skills/django-celery/` |
+| generating-python-installer | Commercial-grade Python installer packaging for Windows — Nuitka compilation, Inno Setup | ECC | `repos/everything-claude-code/skills/generating-python-installer/` |
 
 ## Go
 
@@ -57,6 +61,15 @@ Language-specific patterns, idioms, testing, and framework skills.
 | springboot-tdd | Spring Boot TDD — MockMvc, DataJpaTest, TestContainers | ECC | `repos/everything-claude-code/skills/springboot-tdd/` |
 | springboot-verification | Spring Boot verification — health endpoints, integration checks | ECC | `repos/everything-claude-code/skills/springboot-verification/` |
 
+## Java / Quarkus
+
+| Skill | Description | Source | Path |
+|---|---|---|---|
+| quarkus-patterns | Quarkus 3.x LTS architecture patterns — Camel messaging, RESTful APIs, CDI, Panache | ECC | `repos/everything-claude-code/skills/quarkus-patterns/` |
+| quarkus-security | Quarkus Security — authentication, JWT/OIDC, RBAC, input validation, secrets management | ECC | `repos/everything-claude-code/skills/quarkus-security/` |
+| quarkus-tdd | TDD for Quarkus 3.x LTS — JUnit 5, Mockito, REST Assured, Camel testing, JaCoCo | ECC | `repos/everything-claude-code/skills/quarkus-tdd/` |
+| quarkus-verification | Verification loop for Quarkus — build, static analysis, coverage, security scans, native compilation | ECC | `repos/everything-claude-code/skills/quarkus-verification/` |
+
 ## PHP / Laravel
 
 | Skill | Description | Source | Path |
@@ -88,3 +101,9 @@ Language-specific patterns, idioms, testing, and framework skills.
 |---|---|---|---|
 | perl-patterns | Perl patterns — references, OOP, regex, CPAN module usage | ECC | `repos/everything-claude-code/skills/perl-patterns/` |
 | perl-testing | Perl testing with Test::More and Test::Deep | ECC | `repos/everything-claude-code/skills/perl-testing/` |
+
+## F#
+
+| Skill | Description | Source | Path |
+|---|---|---|---|
+| fsharp-testing | F# testing with xUnit, FsUnit, Unquote, and FsCheck property-based testing | ECC | `repos/everything-claude-code/skills/fsharp-testing/` |

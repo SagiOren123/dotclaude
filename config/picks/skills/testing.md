@@ -1,4 +1,4 @@
-# Top 5: Testing
+# Top 10: Testing
 
 | # | Skill | Why | Source | Path | Status |
 |---|---|---|---|---|---|
@@ -7,3 +7,8 @@
 | 3 | ai-regression-testing | Regression patterns specific to AI-assisted development — catches cases where the same model writes and reviews code | ECC | `repos/everything-claude-code/skills/ai-regression-testing/` | active |
 | 4 | browser-qa | Browser automation for visual regression and accessibility audits — complements E2E with quality checks | ECC | `repos/everything-claude-code/skills/browser-qa/` | active |
 | 5 | verification-loop | Run-check-retry loop pattern — useful for non-deterministic systems and async operations | ECC | `repos/everything-claude-code/skills/verification-loop/` | active |
+| 6 | benchmark | Micro-benchmarks, load tests, and profiling workflows — the baseline performance-testing skill | ECC | `repos/everything-claude-code/skills/benchmark/` | active |
+| 7 | gan-style-harness | Generator/evaluator harness for iterative quality improvement — good for anything scored, not just code | ECC | `repos/everything-claude-code/skills/gan-style-harness/` | active |
+| 8 | tdd | Matt Pocock's TDD skill — integration tests with issue-tracker integration, a different angle from tdd-workflow | skills | `repos/skills/skills/engineering/tdd/` | active |
+| 9 | migrate-to-shoehorn | Migrates test files from `as` type assertions to @total-typescript/shoehorn — a real recurring TS test-hygiene fix | skills | `repos/skills/skills/misc/migrate-to-shoehorn/` | active |
+| 10 | benchmark-optimization-loop | Recursive optimization via variant trials and repeated measured tests — pairs well with `benchmark` | ECC | `repos/everything-claude-code/skills/benchmark-optimization-loop/` | active |

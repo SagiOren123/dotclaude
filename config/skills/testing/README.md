@@ -2,6 +2,8 @@
 
 Skills for TDD, end-to-end testing, benchmarking, and AI regression testing.
 
+_`eval-harness` is cross-listed in [ai-agents/](../ai-agents/README.md) — same skill, intentionally in both categories._
+
 | Skill | Description | Source | Path |
 |---|---|---|---|
 | tdd-workflow | Test-driven development with red-green-refactor loop enforcing 80%+ coverage | ECC | `repos/everything-claude-code/skills/tdd-workflow/` |
@@ -14,3 +16,6 @@ Skills for TDD, end-to-end testing, benchmarking, and AI regression testing.
 | eval-harness | Evaluation harness for agent task completion and quality scoring | ECC | `repos/everything-claude-code/skills/eval-harness/` |
 | gan-style-harness | GAN-style generator/evaluator harness for iterative quality improvement | ECC | `repos/everything-claude-code/skills/gan-style-harness/` |
 | healthcare-eval-harness | Evaluation harness specialized for clinical decision support and healthcare AI | ECC | `repos/everything-claude-code/skills/healthcare-eval-harness/` |
+| benchmark-optimization-loop | Make something faster via variant trials, recursive optimization, and repeated measured tests | ECC | `repos/everything-claude-code/skills/benchmark-optimization-loop/` |
+| windows-desktop-e2e | E2E testing for Windows native desktop apps (WPF, WinForms, Win32/MFC, Qt) via pywinauto | ECC | `repos/everything-claude-code/skills/windows-desktop-e2e/` |
+| migrate-to-shoehorn | Migrate test files from `as` type assertions to @total-typescript/shoehorn | skills | `repos/skills/skills/misc/migrate-to-shoehorn/` |

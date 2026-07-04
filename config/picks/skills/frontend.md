@@ -1,4 +1,4 @@
-# Top 5: Frontend
+# Top 10: Frontend
 
 | # | Skill | Why | Source | Path | Status |
 |---|---|---|---|---|---|
@@ -7,3 +7,8 @@
 | 3 | impeccable | 23-command design skill — covers layout, color, motion, typography with opinionated taste. Prevents generic template output | impeccable | `repos/impeccable/skill/SKILL.md` | active |
 | 4 | design-system | How to build and maintain a design system — tokens, components, documentation. Worth it for any long-lived UI project | ECC | `repos/everything-claude-code/skills/design-system/` | active |
 | 5 | liquid-glass-design | Modern Apple-inspired depth/blur design patterns — useful for native-feeling interfaces and premium aesthetics | ECC | `repos/everything-claude-code/skills/liquid-glass-design/` | active |
+| 6 | react-patterns | React 18/19 hooks discipline, server/client boundaries, Suspense, and data fetching decision trees | ECC | `repos/everything-claude-code/skills/react-patterns/` | active |
+| 7 | react-performance | 70+ prioritized performance rules for React/Next.js — waterfalls, bundle size, re-renders | ECC | `repos/everything-claude-code/skills/react-performance/` | active |
+| 8 | motion-foundations | Motion tokens, spring presets, and accessibility-safe animation rules — the base every other motion skill depends on | ECC | `repos/everything-claude-code/skills/motion-foundations/` | active |
+| 9 | taste-skill | Opinionated aesthetic decision layer — stops output from defaulting to generic template look | taste-skill | `repos/taste-skill/skills/taste-skill/` | active |
+| 10 | ui-ux-pro-max-skill | Deep UI/UX skill covering interaction design, usability heuristics, and design critique | ui-ux-pro-max | `repos/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/` | active |

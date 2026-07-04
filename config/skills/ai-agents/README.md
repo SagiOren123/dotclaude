@@ -2,6 +2,8 @@
 
 Skills for building, evaluating, and operating AI agent systems.
 
+_`eval-harness` is cross-listed in [testing/](../testing/README.md) — same skill, intentionally in both categories._
+
 | Skill | Description | Source | Path |
 |---|---|---|---|
 | agentic-engineering | Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing | ECC | `repos/everything-claude-code/skills/agentic-engineering/` |
@@ -29,3 +31,26 @@ Skills for building, evaluating, and operating AI agent systems.
 | token-budget-advisor | Advise on token usage and context budget management | ECC | `repos/everything-claude-code/skills/token-budget-advisor/` |
 | context-budget | Manage and track context window budget across long sessions | ECC | `repos/everything-claude-code/skills/context-budget/` |
 | continuous-learning-v2 | Continuous learning patterns for agents that improve over time | ECC | `repos/everything-claude-code/skills/continuous-learning-v2/` |
+| agent-architecture-audit | Full-stack diagnostic for the 12-layer agent stack — wrapper regression, memory pollution, tool discipline | ECC | `repos/everything-claude-code/skills/agent-architecture-audit/` |
+| agentic-os | Build persistent multi-agent operating systems on Claude Code — kernel architecture, file-based memory | ECC | `repos/everything-claude-code/skills/agentic-os/` |
+| agent-self-evaluation | Self-rate task output on 5 axes — accuracy, completeness, clarity, actionability, conciseness | ECC | `repos/everything-claude-code/skills/agent-self-evaluation/` |
+| claude-devfleet | Orchestrate multi-agent coding tasks — plan, dispatch parallel agents in isolated worktrees, monitor | ECC | `repos/everything-claude-code/skills/claude-devfleet/` |
+| cost-tracking | Track and report Claude Code token usage, spending, and budgets from the local cost-tracker log | ECC | `repos/everything-claude-code/skills/cost-tracking/` |
+| dynamic-workflow-mode | Design task-local harnesses, eval gates, and reusable skill extraction for adaptive agent harnesses | ECC | `repos/everything-claude-code/skills/dynamic-workflow-mode/` |
+| mle-workflow | Production ML engineering workflow — data contracts, reproducible training, evaluation, rollback | ECC | `repos/everything-claude-code/skills/mle-workflow/` |
+| parallel-execution-optimizer | Get a task done faster via parallel work, concurrent agents, batched tool calls, isolated worktrees | ECC | `repos/everything-claude-code/skills/parallel-execution-optimizer/` |
+| recursive-decision-ledger | Repeated rollouts, high-dimensional search, stochastic optimization with a visible evidence trail | ECC | `repos/everything-claude-code/skills/recursive-decision-ledger/` |
+| regex-vs-llm-structured-text | Decision framework for choosing between regex and LLM when parsing structured text | ECC | `repos/everything-claude-code/skills/regex-vs-llm-structured-text/` |
+| team-agent-orchestration | Team-based orchestration for agent squads — work items, ownership, agent Kanban, merge gates | ECC | `repos/everything-claude-code/skills/team-agent-orchestration/` |
+| team-builder | Interactive agent picker for composing and dispatching parallel teams | ECC | `repos/everything-claude-code/skills/team-builder/` |
+| autopilot | Full autonomous execution from idea to working code | oh-my-claudecode | `repos/oh-my-claudecode/skills/autopilot/` |
+| autoresearch | Stateful single-mission improvement loop with strict evaluator contract and decision logs | oh-my-claudecode | `repos/oh-my-claudecode/skills/autoresearch/` |
+| ralph | Self-referential loop until task completion with configurable verification reviewer | oh-my-claudecode | `repos/oh-my-claudecode/skills/ralph/` |
+| ralplan | Consensus planning entrypoint that auto-gates vague ralph/autopilot/team requests | oh-my-claudecode | `repos/oh-my-claudecode/skills/ralplan/` |
+| self-improve | Autonomous evolutionary code improvement engine with tournament selection | oh-my-claudecode | `repos/oh-my-claudecode/skills/self-improve/` |
+| team | N coordinated agents on a shared task list using Claude Code implicit agent teams | oh-my-claudecode | `repos/oh-my-claudecode/skills/team/` |
+| sciomc | Orchestrate parallel scientist agents for comprehensive analysis with AUTO mode | oh-my-claudecode | `repos/oh-my-claudecode/skills/sciomc/` |
+| learner | Extract a learned skill from the current conversation | oh-my-claudecode | `repos/oh-my-claudecode/skills/learner/` |
+| writer-memory | Agentic memory system for writers — track characters, relationships, scenes, and themes | oh-my-claudecode | `repos/oh-my-claudecode/skills/writer-memory/` |
+| ultragoal | Durable multi-goal workflow that persists plan/ledger artifacts and hands off to /goal | oh-my-claudecode | `repos/oh-my-claudecode/skills/ultragoal/` |
+| ultrawork | Parallel execution engine for high-throughput task completion | oh-my-claudecode | `repos/oh-my-claudecode/skills/ultrawork/` |

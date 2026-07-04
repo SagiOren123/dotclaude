@@ -2,6 +2,8 @@
 
 Skills for git workflow, containers, CI/CD, deployment, and infrastructure operations.
 
+_`deployment-patterns` is cross-listed in [backend/](../backend/README.md) — same skill, intentionally in both categories._
+
 | Skill | Description | Source | Path |
 |---|---|---|---|
 | git-workflow | Git workflow patterns — branching strategy, commit conventions, rebase vs merge | ECC | `repos/everything-claude-code/skills/git-workflow/` |
@@ -15,3 +17,9 @@ Skills for git workflow, containers, CI/CD, deployment, and infrastructure opera
 | automation-audit-ops | Audit and improve automation pipelines for reliability and efficiency | ECC | `repos/everything-claude-code/skills/automation-audit-ops/` |
 | canary-watch | Monitor canary deployments — watch metrics, detect regressions, auto-rollback | ECC | `repos/everything-claude-code/skills/canary-watch/` |
 | repo-scan | Scan repositories for secrets, dead code, stale branches, and hygiene issues | ECC | `repos/everything-claude-code/skills/repo-scan/` |
+| config-gc | Garbage collection for ~/.claude — scan for redundant, stale, orphaned skills/hooks/MCP servers | ECC | `repos/everything-claude-code/skills/config-gc/` |
+| delivery-gate | Stop hook that blocks Claude from finishing until quality checks and learning-capture habits pass | ECC | `repos/everything-claude-code/skills/delivery-gate/` |
+| flox-environments | Reproducible cross-platform dev environments with Flox, a declarative Nix-based environment manager | ECC | `repos/everything-claude-code/skills/flox-environments/` |
+| kubernetes-patterns | Kubernetes workload patterns — resource management, RBAC, probes, autoscaling, kubectl debugging | ECC | `repos/everything-claude-code/skills/kubernetes-patterns/` |
+| production-audit | Local-evidence production readiness audit for shipped apps and pre-launch reviews | ECC | `repos/everything-claude-code/skills/production-audit/` |
+| setup-pre-commit | Set up Husky pre-commit hooks with lint-staged, type checking, and tests | skills | `repos/skills/skills/misc/setup-pre-commit/` |
