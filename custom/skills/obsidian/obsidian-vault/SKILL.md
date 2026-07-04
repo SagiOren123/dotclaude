@@ -9,7 +9,9 @@ description: Search, create, and manage notes in the Obsidian vault with wikilin
 
 `/home/sagi/gitClones/codex/`
 
-Contains: `Bookmarks/`, `manuals/`, plus flat notes at root level.
+Folder layout is documented in the vault's own `README.md` — read it fresh each time rather
+than assuming the layout is stable; the vault gets reorganized periodically, and the README
+is the source of truth.
 
 ## Naming conventions
 
