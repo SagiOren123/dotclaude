@@ -13,7 +13,8 @@ BOLD_YELLOW='\033[1;33m'; BOLD_RED='\033[1;31m'; Z='\033[0m'
 
 CTX_C=$BOLD_YELLOW; [ "$PCT" -ge 90 ] && CTX_C=$BOLD_RED
 
-MINS=$((DUR_MS / 60000)); SECS=$(((DUR_MS % 60000) / 1000))
+HOURS=$((DUR_MS / 3600000)); MINS=$(((DUR_MS % 3600000) / 60000)); SECS=$(((DUR_MS % 60000) / 1000))
+DUR_S="${MINS}m ${SECS}s"; [ "$HOURS" -gt 0 ] && DUR_S="${HOURS}h ${DUR_S}"
 TIME=$(date +%H:%M:%S)
 
 # PS1-derived prompt: [\u@\h \W]
@@ -53,9 +54,9 @@ fmt_reset() {
     elif [ "$diff" -lt 3600 ]; then
         echo "$((diff / 60))m"
     elif [ "$diff" -lt 86400 ]; then
-        echo "$((diff / 3600))h$(( (diff % 3600) / 60 ))m"
+        echo "$((diff / 3600))h $(( (diff % 3600) / 60 ))m"
     else
-        echo "$((diff / 86400))d$(( (diff % 86400) / 3600 ))h"
+        echo "$((diff / 86400))d $(( (diff % 86400) / 3600 ))h"
     fi
 }
 
@@ -81,4 +82,4 @@ if [ -n "$FIVE_PCT" ] || [ -n "$WEEK_PCT" ]; then
     fi
 fi
 
-printf '%b\n' "${CYAN}${PS1_PART}${Z} | ${CYAN}${MODEL}${Z}${GIT_S} | ${CTX_C}ctx:${USED}/${TOTAL} (${PCT}%)${Z}${RATE_S} | ${BLUE}${MINS}m ${SECS}s${Z} | ${TIME}"
+printf '%b\n' "${CYAN}${PS1_PART}${Z} | ${CYAN}${MODEL}${Z}${GIT_S} | ${CTX_C}ctx:${USED}/${TOTAL} (${PCT}%)${Z}${RATE_S} | ${BLUE}${DUR_S}${Z} | ${TIME}"
