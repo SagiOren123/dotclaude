@@ -12,3 +12,5 @@
 | 8 | lfg | Full hands-off engineering pipeline from planning through a green PR — the most complete orchestration skill here | compound-engineering | `repos/compound-engineering-plugin/skills/lfg/` | disabled |
 | 9 | ce-code-review | Structured code review for bugs, regressions, tests, and standards — a second lens before every PR | compound-engineering | `repos/compound-engineering-plugin/skills/ce-code-review/` | disabled |
 | 10 | orch-add-feature | Orchestrates a brand-new feature end to end — research, plan, TDD, review, gated commit | ECC | `repos/everything-claude-code/skills/orch-add-feature/` | disabled |
+| 11 | refactoring-pass | Small-step, behavior-preserving refactor discipline distilled from Fowler's Refactoring — no equivalent existed in the catalog before | agent-rules-books (adapted) | `custom/skills/refactoring-pass/` | enabled |
+| 12 | legacy-code-changes | Control-before-design discipline for touching untested/legacy code, distilled from Feathers' Working Effectively with Legacy Code — seams, characterization tests, sprout/wrap methods | agent-rules-books (adapted) | `custom/skills/legacy-code-changes/` | enabled |

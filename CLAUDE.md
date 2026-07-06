@@ -36,6 +36,8 @@ Skills and rules are tracked in `config/skills/*.md` and `config/rules/*.md` wit
 |---|---|---|
 | `catalog` | skill | `custom/skills/catalog/` |
 | `sharpening-wording` | skill | `custom/skills/sharpening-wording/` |
+| `refactoring-pass` | skill (adapted from `agent-rules-books`) | `custom/skills/refactoring-pass/` |
+| `legacy-code-changes` | skill (adapted from `agent-rules-books`) | `custom/skills/legacy-code-changes/` |
 | `obsidian-session-log.md` | rule | `custom/rules/obsidian-session-log.md` |
 | `skill-catalog-ref.md` | rule | `custom/rules/skill-catalog-ref.md` |
 | `biome-hooks.md` | rule (disabled, superseded by `biome-hooks` skill) | `custom/rules/deprecated/biome-hooks.md` |

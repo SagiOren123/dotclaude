@@ -5,25 +5,13 @@ description: Search, create, and manage notes in the Obsidian vault with wikilin
 
 # Obsidian Vault
 
-## Vault location
+See [VAULT.md](VAULT.md) for vault location and folder layout — shared by all obsidian skills.
 
-`/home/sagi/gitClones/codex/`
-
-Folder layout is documented in the vault's own `README.md` — read it fresh each time rather
-than assuming the layout is stable; the vault gets reorganized periodically, and the README
-is the source of truth.
-
-## Naming conventions
+## Naming and linking conventions
 
 - **Title case** for all note names
-- Use `[[wikilinks]]` for linking between notes
-- Index notes aggregate related topics (e.g., `Skills Index.md`)
-
-## Linking
-
-- Use Obsidian `[[wikilinks]]` syntax: `[[Note Title]]`
-- Notes link to dependencies/related notes at the bottom
-- Index notes are just lists of `[[wikilinks]]`
+- Use `[[wikilinks]]` for linking between notes; notes link to dependencies/related notes at the bottom
+- Index notes aggregate related topics (e.g., `Skills Index.md`) and are just lists of `[[wikilinks]]`
 
 ## Workflows
 

@@ -5,7 +5,7 @@ description: Write a session summary + full conversation log to the Obsidian vau
 
 Write a session entry to the Obsidian vault at `~/gitClones/codex/Claude/Sessions/YYYY-MM-DD.md`.
 
-See the vault's own `README.md` for the full vault layout.
+See [../obsidian-vault/VAULT.md](../obsidian-vault/VAULT.md) for vault location and layout conventions.
 
 ## Steps
 

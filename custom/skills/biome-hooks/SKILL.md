@@ -3,7 +3,7 @@ name: biome-hooks
 description: Set up Biome as the single format+lint tool for a JS/TS project and wire PostToolUse hooks. Use when starting a new JS/TS/React project, migrating away from Prettier+ESLint, or configuring format-on-save hooks. Biome replaces both Prettier and ESLint — do NOT wire separate hooks for those tools when Biome is in use.
 ---
 
-Biome is the single tool for formatting and linting JS/TS/JSX/TSX. It replaces both Prettier and ESLint. When this skill is active, do not wire separate Prettier or ESLint hooks.
+Biome is the single tool for formatting and linting JS/TS/JSX/TSX.
 
 ## Project setup
 

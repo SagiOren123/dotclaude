@@ -5,7 +5,7 @@ description: Create and edit todo notes in the Obsidian vault (~/gitClones/codex
 
 # Obsidian Todo
 
-Todo notes live in `Todos/` and follow the schema in `Templates/Todo.md` — read that file each time rather than assuming its fields, since it's the single source of truth and may change. Timestamp format comes from `.obsidian/templates.json` (`dateFormat`/`timeFormat`) — read it rather than hardcoding, so the skill stays in sync if the user changes it. For the rest of the vault's folder layout (if a todo needs to link to or reference notes outside `Todos/`), see the vault's own `README.md`.
+Todo notes live in `Todos/` and follow the schema in `Templates/Todo.md` — read that file each time rather than assuming its fields, since it's the single source of truth and may change. Timestamp format comes from `.obsidian/templates.json` (`dateFormat`/`timeFormat`) — read it rather than hardcoding, so the skill stays in sync if the user changes it. For the rest of the vault's folder layout (if a todo needs to link to or reference notes outside `Todos/`), see [../obsidian-vault/VAULT.md](../obsidian-vault/VAULT.md).
 
 ## Create a new todo note
 

@@ -141,10 +141,7 @@ Rules:   enabled=16  disabled=12
 
 ## Rules Sync
 
-Top picks for rules map to directories in `~/.claude/rules/ecc/`.
-
-**Languages to keep** (in top picks): `typescript`, `python`, `golang`, `rust`, `kotlin`
-**Languages to remove** (not in top picks): `cpp`, `csharp`, `dart`, `java`, `perl`, `php`, `swift`
+Top picks for rules map to directories in `~/.claude/rules/ecc/`. Read `config/rules/languages.md` for the current keep/remove list — it's the source of truth and changes as picks change, so don't hardcode it here.
 
 To remove an unlisted language rule dir:
 ```bash
@@ -161,6 +158,6 @@ cp ~/gitClones/dotclaude/repos/oh-my-claudecode/templates/rules/karpathy-guideli
 ## Safety Rules
 
 - Never remove `~/.claude/rules/ecc/common/` — universal rules, always keep
-- `obsidian-session-log.md` and `skill-catalog-ref.md` are currently `disabled` in `config/rules/custom.md` and removed from `~/.claude/rules/` — if either is set back to `enabled`, reinstall it and add it back to this list as a "never remove" entry
+- The Status column in `config/rules/*.md` is the source of truth for what should be installed — don't hardcode exceptions here, re-read the tracker
 - Always confirm before bulk removal
 - Sources are never deleted — only `~/.claude/` copies are modified
