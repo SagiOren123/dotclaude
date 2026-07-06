@@ -1,38 +1,38 @@
 # config
 
-Personal Claude Code configuration catalog — skills, rules, and curated top picks.
+Personal Claude Code configuration catalog — curated top picks for skills and rules, tracked with a Status column against what's actually installed in `~/.claude/`.
 
-| Section | Description | Path |
-|---|---|---|
-| Skills catalog | Full index of all available skills by category | [skills/](skills/INDEX.md) |
-| Rules catalog | Full index of all available rules by category | [rules/INDEX.md](rules/INDEX.md) |
-| Top picks | Curated top-5 tracker per category (skills + rules) | [picks/](picks/) |
+| Section | Path |
+|---|---|
+| Skills picks | [skills/INDEX.md](skills/INDEX.md) |
+| Rules picks | [rules/INDEX.md](rules/INDEX.md) |
 
 ## Quick Links
 
 ### Skills top picks
-- [AI Agents](picks/skills/ai-agents.md)
-- [Frontend](picks/skills/frontend.md)
-- [Backend](picks/skills/backend.md)
-- [Testing](picks/skills/testing.md)
-- [Security](picks/skills/security.md)
-- [DevOps](picks/skills/devops.md)
-- [Languages](picks/skills/languages.md)
-- [Content & Writing](picks/skills/content-writing.md)
-- [Product Management](picks/skills/product-management.md)
-- [CLI Tools](picks/skills/cli-tools.md)
-- [Productivity](picks/skills/productivity.md)
-- [Engineering Workflow](picks/skills/engineering-workflow.md)
-- [Custom](picks/skills/custom.md)
-- [Matt Pocock (cross-cutting)](picks/skills/matt-pocock.md)
+- [AI Agents](skills/ai-agents.md)
+- [Frontend](skills/frontend.md)
+- [Backend](skills/backend.md)
+- [Testing](skills/testing.md)
+- [Security](skills/security.md)
+- [DevOps](skills/devops.md)
+- [Languages](skills/languages.md)
+- [Content & Writing](skills/content-writing.md)
+- [Product Management](skills/product-management.md)
+- [CLI Tools](skills/cli-tools.md)
+- [Productivity](skills/productivity.md)
+- [Engineering Workflow](skills/engineering-workflow.md)
+- [Custom](skills/custom.md)
+- [Matt Pocock (cross-cutting)](skills/matt-pocock.md)
+- [Agent Orchestration & Self-Improvement (cross-cutting)](skills/agent-orchestration.md)
 
 ### Rules top picks
-- [Universal](picks/rules/universal.md)
-- [Languages](picks/rules/languages.md)
-- [Web](picks/rules/web.md)
-- [Tooling](picks/rules/tooling.md)
-- [Domain-Specific](picks/rules/domain-specific.md)
-- [Custom](picks/rules/custom.md)
+- [Universal](rules/universal.md)
+- [Languages](rules/languages.md)
+- [Web](rules/web.md)
+- [Tooling](rules/tooling.md)
+- [Domain-Specific](rules/domain-specific.md)
+- [Custom](rules/custom.md)
 
 ## Catalog Management
 

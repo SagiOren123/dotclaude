@@ -1,0 +1,24 @@
+# dotclaude
+
+Personal Claude Code workspace: a curated catalog of skills, rules, and custom configuration, plus dated research into how that configuration should evolve.
+
+## Language
+
+**Skill Chaining / Orchestration**:
+Composing multiple discrete skills or subagents into a pipeline where one step's output feeds the next, replacing a sequence of manual invocations with one.
+_Avoid_: Automation (too broad — covers triggered automation too, see below), multi-agent (describes the mechanism, not the outcome)
+
+**Triggered/Background Automation**:
+Hooks, cron jobs, or `/loop`-style tasks that fire on an external event and run with no human kicking off each step. Distinct from Skill Chaining/Orchestration: it can be a single skill run unattended, with no pipeline of steps.
+_Avoid_: Automation (ambiguous alone — always qualify as "triggered" or specify the mechanism)
+
+**Self-Improvement**:
+The agent system (skills, rules, memory, or config) changing its own future behavior based on past experience, so a later session benefits without the human re-specifying anything. Requires a persistent artifact written back for a future session to read — not just adapting within the current session.
+_Avoid_: Learning (too informal), Memory (describes the storage, not the behavior change)
+
+**Top Picks / Catalog**:
+The curated tracker (`config/skills/*.md`, `config/rules/*.md` — one file per category) of the best skills/rules per category, each with a `Status` (`enabled` / `disabled`) describing whether it's currently installed in `~/.claude/`. Rejection rationale for a `disabled` entry, if any, lives in that row's "Why" column — there's no separate status for "never tried" vs. "evaluated and declined." There is no separate full-catalog layer anymore — "catalog" and "top picks" refer to the same tracker files. Every known upstream skill/rule regardless of curation is only reachable via the "Workspace Source Projects" tables in `config/skills/INDEX.md` / `config/rules/INDEX.md`, not as a maintained listing.
+
+**Cross-cutting tracker**:
+A picks file (e.g. `config/skills/matt-pocock.md`) that pulls candidates from multiple categories around a shared theme, rather than being scoped to one category.
+_Avoid_: Category (a cross-cutting tracker is explicitly not a category)
