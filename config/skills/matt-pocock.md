@@ -27,7 +27,7 @@ the real skill lives at `productivity/grilling`, tracked below.
 | 14 | writing-fragments | in-progress | `repos/skills/skills/in-progress/writing-fragments/` | enabled |
 | 15 | claude-handoff | in-progress | `repos/skills/skills/in-progress/claude-handoff/` | enabled |
 | 16 | loop-me | in-progress | `repos/skills/skills/in-progress/loop-me/` | enabled |
-| 17 | wayfinder | in-progress | `repos/skills/skills/in-progress/wayfinder/` | enabled |
+| 17 | wayfinder | engineering | `repos/skills/skills/engineering/wayfinder/` *(promoted from in-progress)* | enabled |
 | 18 | wizard | in-progress | `repos/skills/skills/in-progress/wizard/` | enabled |
 | 19 | migrate-to-shoehorn | misc | `repos/skills/skills/misc/migrate-to-shoehorn/` | enabled |
 | 20 | scaffold-exercises | misc | `repos/skills/skills/misc/scaffold-exercises/` | enabled |
