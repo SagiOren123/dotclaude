@@ -23,7 +23,6 @@ Personal Claude Code configuration catalog — curated top picks for skills and 
 - [Productivity](skills/productivity.md)
 - [Engineering Workflow](skills/engineering-workflow.md)
 - [Custom](skills/custom.md)
-- [Matt Pocock (cross-cutting)](skills/matt-pocock.md)
 - [Agent Orchestration & Self-Improvement (cross-cutting)](skills/agent-orchestration.md)
 
 ### Rules top picks

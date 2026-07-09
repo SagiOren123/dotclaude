@@ -4,10 +4,12 @@ Top picks per category — the source of truth for what's worth installing and w
 
 ## Status Values
 
+The Status column records desired install state, which `/catalog sync` enforces against `~/.claude/`.
+
 | Status | Meaning |
 |---|---|
-| `enabled` | Installed and in regular use |
-| `disabled` | Not currently installed — whether never evaluated, evaluated and declined (rejection reasoning, if any, is in that row's "Why" column), or intentionally turned off |
+| `installed` | Should be present in `~/.claude/rules/` (sync installs it) |
+| `not-installed` | Should not be installed (sync leaves it out) |
 
 | Category | File |
 |---|---|

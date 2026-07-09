@@ -4,10 +4,12 @@ Top picks per category — the source of truth for what's worth loading and what
 
 ## Status Values
 
+The Status column records desired install state, which `/catalog sync` enforces against `~/.claude/`.
+
 | Status | Meaning |
 |---|---|
-| `enabled` | Installed and in regular use |
-| `disabled` | Not currently installed — whether never evaluated, evaluated and declined (rejection reasoning, if any, is in that row's "Why" column), or intentionally turned off |
+| `installed` | Should be present in `~/.claude/skills/` (sync installs it) |
+| `not-installed` | Should not be installed (sync leaves it out) |
 
 | Category | File |
 |---|---|
@@ -24,7 +26,6 @@ Top picks per category — the source of truth for what's worth loading and what
 | Productivity | [productivity.md](productivity.md) |
 | Engineering Workflow | [engineering-workflow.md](engineering-workflow.md) |
 | Custom | [custom.md](custom.md) |
-| Matt Pocock | [matt-pocock.md](matt-pocock.md) |
 | Agent Orchestration & Self-Improvement | [agent-orchestration.md](agent-orchestration.md) |
 
 ## Workspace Source Projects

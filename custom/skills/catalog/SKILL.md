@@ -67,7 +67,7 @@ Steps:
 1. Look up `<skill-name>` in the top picks tracker to find its source path
 2. Verify the source dir exists
 3. `cp -r <source-path> ~/.claude/skills/<skill-name>/`
-4. Update the Status column in the relevant `config/skills/<category>.md` from `disabled` → `enabled`
+4. Update the Status column in the relevant `config/skills/<category>.md` from `not-installed` → `installed`
 
 If source path is ambiguous, check these in order:
 1. `repos/everything-claude-code/skills/<name>/` (SKILL.md present?)
@@ -78,12 +78,13 @@ If source path is ambiguous, check these in order:
 
 ### `/catalog install-all`
 
-Install all top-pick skills with status `disabled`.
+Install all top-pick skills whose desired status is `installed` but that are missing from `~/.claude/skills/`.
 
 Steps:
-1. Read all `config/skills/*.md` tracker files, collect every row where Status = `disabled`
-2. For each: resolve source path, copy to `~/.claude/skills/`, update status to `enabled`
-3. Print summary: installed / skipped (source not found) / failed
+1. Read all `config/skills/*.md` tracker files, collect every row where Status = `installed`
+2. For each not already present: resolve source path, copy to `~/.claude/skills/`
+3. Rows sourced from `custom/skills/*` (including vendored skills like `zoom-out`, `caveman`) copy from the in-repo path, not an external repo
+4. Print summary: installed / skipped (already present or source not found) / failed
 
 ---
 
@@ -100,12 +101,12 @@ Steps:
 
 ### `/catalog remove-unlisted`
 
-Remove all skills from `~/.claude/skills/` that do not appear in any top picks tracker.
+Remove skills from `~/.claude/skills/` whose desired state is not to be installed — i.e. those absent from every tracker, OR present in a tracker with Status = `not-installed`.
 
 Steps:
-1. Build list of all top-pick skill names from `config/skills/*.md` tracker files
+1. Build the set of skill names with Status = `installed` from `config/skills/*.md`
 2. List all dirs in `~/.claude/skills/`
-3. For each installed skill not in top picks: confirm with user, then remove
+3. For each dir on disk NOT in that set (unlisted, or tracked as `not-installed`): confirm with user, then remove
 4. Print final removed list
 
 ---
@@ -123,18 +124,32 @@ Update the Status column for a skill in its tracker file.
 Steps:
 1. Find which `config/skills/<category>.md` contains the skill
 2. Replace the current status value in that row with the new one
-3. Valid values: `enabled`, `disabled`
+3. Valid values: `installed`, `not-installed`
 
 ---
 
 ### `/catalog audit`
 
-Show a summary of what's enabled vs disabled across all categories.
+Show a summary of installed vs not-installed across all categories, plus a drift
+check of the custom trackers against the filesystem.
+
+Steps:
+1. Count `installed`/`not-installed` rows across all `config/skills/*.md` and `config/rules/*.md`.
+2. Drift check (custom items only):
+   - List skill dirs on disk under `custom/skills/` (including `custom/skills/obsidian/*`)
+     and compare against the rows in `config/skills/custom.md`.
+   - List rule files under `custom/rules/` and `custom/rules/deprecated/` and compare
+     against `config/rules/custom.md`.
+   - Flag **on disk but not tracked** and **tracked but path missing** for each.
 
 Output format:
 ```
-Skills:  enabled=102  disabled=71
-Rules:   enabled=16  disabled=12
+Skills:  installed=110  not-installed=63
+Rules:   installed=16   not-installed=12
+
+Custom drift:
+  on disk, not tracked:   (none)
+  tracked, path missing:  (none)
 ```
 
 ---

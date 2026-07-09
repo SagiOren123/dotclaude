@@ -21,24 +21,24 @@ All `repos/*` entries are gitignored except `repos/other-skills` (locally create
 
 ## Catalog
 
-Skills and rules are tracked in `config/skills/*.md` and `config/rules/*.md` with a Status column (`enabled` / `disabled`). Use the `catalog` skill to sync `~/.claude/` against these picks:
+Skills and rules are tracked in `config/skills/*.md` and `config/rules/*.md` with a Status column (`installed` / `not-installed`) recording the desired state that sync enforces. Use the `catalog` skill to sync `~/.claude/` against these picks:
 
 ```
 /catalog diff        — compare installed vs top picks
 /catalog sync        — remove unlisted, install all top picks
-/catalog audit       — show enabled/disabled counts
+/catalog audit       — show installed/not-installed counts
 /catalog install X   — install a single skill or rule
 ```
 
 ## Custom items
 
+Authored skills and rules live in `custom/` and are the canonical source for catalog installs. The maintained inventories (the source of truth — keep these current, don't duplicate the lists here):
+
+- Skills → [`config/skills/custom.md`](config/skills/custom.md)
+- Rules → [`config/rules/custom.md`](config/rules/custom.md)
+
+Not tracked in the catalog:
+
 | Item | Type | Source |
 |---|---|---|
-| `catalog` | skill | `custom/skills/catalog/` |
-| `sharpening-wording` | skill | `custom/skills/sharpening-wording/` |
-| `refactoring-pass` | skill (adapted from `agent-rules-books`) | `custom/skills/refactoring-pass/` |
-| `legacy-code-changes` | skill (adapted from `agent-rules-books`) | `custom/skills/legacy-code-changes/` |
-| `obsidian-session-log.md` | rule | `custom/rules/obsidian-session-log.md` |
-| `skill-catalog-ref.md` | rule | `custom/rules/skill-catalog-ref.md` |
-| `biome-hooks.md` | rule (disabled, superseded by `biome-hooks` skill) | `custom/rules/deprecated/biome-hooks.md` |
 | `statusline.sh` | script | `custom/statusline/statusline.sh` — symlinked from `~/.claude/statusline.sh` |

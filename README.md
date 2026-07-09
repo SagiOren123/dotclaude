@@ -12,10 +12,10 @@ Personal Claude Code workspace — skills, rules, and catalog management.
 
 ## Catalog
 
-Skills and rules are tracked in `config/skills/*.md` and `config/rules/*.md` with a Status column (`enabled` / `disabled`). The `catalog` skill syncs `~/.claude/` against these picks.
+Skills and rules are tracked in `config/skills/*.md` and `config/rules/*.md` with a Status column (`installed` / `not-installed`) recording the desired state that sync enforces. The `catalog` skill syncs `~/.claude/` against these picks.
 
 ```
-/catalog audit       — show enabled/disabled counts
+/catalog audit       — show installed/not-installed counts
 /catalog diff        — compare installed vs top picks
 /catalog sync        — remove unlisted, install all top picks
 /catalog install X   — install a single skill
@@ -31,11 +31,4 @@ cd repos && git clone <url>
 
 ## Custom items
 
-User-authored skills and rules live in `custom/` and are installed by the `catalog` skill.
-
-| Item | Type | Source | Installed at |
-|---|---|---|---|
-| `catalog` | skill | `custom/skills/catalog/` | `~/.claude/skills/catalog/` |
-| `obsidian-session-log.md` | rule | `custom/rules/obsidian-session-log.md` | `~/.claude/rules/obsidian-session-log.md` |
-| `skill-catalog-ref.md` | rule | `custom/rules/skill-catalog-ref.md` | `~/.claude/rules/skill-catalog-ref.md` |
-| `biome-hooks.md` | rule (disabled, superseded by `biome-hooks` skill) | `custom/rules/deprecated/biome-hooks.md` | — |
+User-authored skills and rules live in `custom/` and are installed by the `catalog` skill. The maintained inventories are [`config/skills/custom.md`](config/skills/custom.md) and [`config/rules/custom.md`](config/rules/custom.md).
