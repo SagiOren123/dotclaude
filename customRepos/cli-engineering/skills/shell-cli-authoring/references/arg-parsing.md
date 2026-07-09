@@ -1,6 +1,6 @@
 # Argument Parsing
 
-The full standards text is in `cli-standards-reference/references/gnu.md` and `posix.md`. This is the decision and the code.
+The full standards text is in `shell-cli-reference/references/gnu.md` and `posix.md`. This is the decision and the code.
 
 ## The conflict you must resolve first
 
@@ -96,7 +96,7 @@ Reset `OPTIND=1` at the top if you parse arguments inside a function that may be
 - **`-` means stdin or stdout** wherever a file is accepted. Guideline 13.
 - **Operands are inputs.** Outputs go to `-o`/`--output`. GNU: "file names given as ordinary arguments [should] be input files only."
 - **Never accept a secret as a flag value.** It appears in `ps` and in shell history. Take a `--password-file`, or read stdin.
-- **Check the GNU option table** before inventing a long-option name. 352 canonical names live in `cli-standards-reference/references/gnu-option-table.md`.
+- **Check the GNU option table** before inventing a long-option name. 352 canonical names live in `shell-cli-reference/references/gnu-option-table.md`.
 - **`-v` is verbose, not version.** clig.dev calls `-v` ambiguous; use `-V` for version.
 - **`--quiet` must also accept `--silent`.** GNU states this explicitly.
 

@@ -5,7 +5,7 @@ description: Review, audit, check, or fix an existing shell script. Produces a f
 
 # Shell Script Review
 
-Produces a findings report, ordered by consequence. The rules are in `../../CLAUDE.md`; the authority is in `../cli-standards-reference/`; how to *write* a conforming script is in `../shell-cli-authoring/`.
+Produces a findings report, ordered by consequence. The rules are in `../../CLAUDE.md`; the authority is in `../shell-cli-reference/`; how to *write* a conforming script is in `../shell-cli-authoring/`.
 
 ## NEVER execute an unreviewed script
 

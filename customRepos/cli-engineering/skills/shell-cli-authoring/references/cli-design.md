@@ -1,6 +1,6 @@
 # CLI Design
 
-Behavior, not syntax. The full clig.dev text is in `cli-standards-reference/references/clig.md`.
+Behavior, not syntax. The full clig.dev text is in `shell-cli-reference/references/clig.md`.
 
 ## The stream contract
 
@@ -34,7 +34,7 @@ Operands are inputs. Outputs go to `-o`/`--output`. GNU is explicit about this, 
 
 ## Every flag has a long form
 
-Single-letter flags are a tiny shared namespace. Spend them only on options the user types often. Everything else gets a long name, checked against the 352 canonical GNU names in `cli-standards-reference/references/gnu-option-table.md`.
+Single-letter flags are a tiny shared namespace. Spend them only on options the user types often. Everything else gets a long name, checked against the 352 canonical GNU names in `shell-cli-reference/references/gnu-option-table.md`.
 
 ## Defaults, and the escape hatch
 

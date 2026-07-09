@@ -81,7 +81,7 @@ Lead with an example. Say what the tool does **not** do. Do not paste `--help` o
 | `references/man-page.md` | scdoc syntax, section-by-section requirements, installing |
 | `references/readme.md` | README structure, the three layers, sync checking |
 
-The canonical section list and numbering are in `../cli-standards-reference/references/man-pages.md`, transcribed from the locally installed `man 7 man-pages`.
+The canonical section list and numbering are in `../shell-cli-reference/references/man-pages.md`, transcribed from the locally installed `man 7 man-pages`.
 
 ## Installing
 

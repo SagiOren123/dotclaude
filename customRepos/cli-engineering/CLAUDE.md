@@ -52,7 +52,7 @@ Rules above are terse on purpose. The authority and the exact wording behind eac
 | Need | Skill |
 |---|---|
 | Write a script or CLI tool | `skills/shell-cli-authoring/` |
-| Look up the exact standard | `skills/cli-standards-reference/` |
+| Look up the exact standard | `skills/shell-cli-reference/` |
 | Review or fix an existing script | `skills/shell-script-review/` |
 | Man page, README, usage docs | `skills/shell-cli-docs/` |
 | Tests (bats / shellspec) | `skills/shell-testing/` |
