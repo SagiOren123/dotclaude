@@ -1,4 +1,4 @@
 repos/*
 !repos/other-skills
 
-.cusrsor
+.cursor/hooks/state/

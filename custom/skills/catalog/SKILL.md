@@ -27,8 +27,11 @@ There is no separate full-catalog layer anymore — `config/skills/` and `config
 | Matt Pocock skills | `~/gitClones/dotclaude/repos/skills/skills/<category>/<name>/` |
 | CLI-Anything skills | `~/gitClones/dotclaude/repos/CLI-Anything/skills/<name>/` |
 | PM skills | `~/gitClones/dotclaude/repos/pm-skills/<name>/` |
+| cli-engineering skills | `~/gitClones/dotclaude/customRepos/cli-engineering/skills/<name>/` |
 | ECC rules (lang) | `~/gitClones/dotclaude/repos/everything-claude-code/rules/<lang>/` |
 | OMC template rules | `~/gitClones/dotclaude/repos/oh-my-claudecode/templates/rules/<name>.md` |
+
+`customRepos/` holds locally authored, self-contained *packages* (multi-skill, with their own rules and tooling), as distinct from `custom/skills/` which holds individual skills. Install a package's skills individually; the package's own `CLAUDE.md` is not installed into `~/.claude/rules/`.
 
 ---
 
@@ -70,9 +73,11 @@ Steps:
 4. Update the Status column in the relevant `config/skills/<category>.md` from `not-installed` → `installed`
 
 If source path is ambiguous, check these in order:
-1. `repos/everything-claude-code/skills/<name>/` (SKILL.md present?)
-2. `repos/skills/skills/<any-category>/<name>/` (SKILL.md present?)
-3. `repos/CLI-Anything/skills/<name>/` (SKILL.md present?)
+1. `custom/skills/<name>/` and `custom/skills/*/<name>/` (SKILL.md present?)
+2. `customRepos/*/skills/<name>/` (SKILL.md present?)
+3. `repos/everything-claude-code/skills/<name>/` (SKILL.md present?)
+4. `repos/skills/skills/<any-category>/<name>/` (SKILL.md present?)
+5. `repos/CLI-Anything/skills/<name>/` (SKILL.md present?)
 
 ---
 
@@ -83,7 +88,7 @@ Install all top-pick skills whose desired status is `installed` but that are mis
 Steps:
 1. Read all `config/skills/*.md` tracker files, collect every row where Status = `installed`
 2. For each not already present: resolve source path, copy to `~/.claude/skills/`
-3. Rows sourced from `custom/skills/*` (including vendored skills like `zoom-out`, `caveman`) copy from the in-repo path, not an external repo
+3. Rows sourced from `custom/skills/*` (including vendored skills like `zoom-out`, `caveman`) copy from the in-repo path, not an external repo. The same applies to `customRepos/*/skills/*` — e.g. every row in `config/skills/shell-scripting.md`
 4. Print summary: installed / skipped (already present or source not found) / failed
 
 ---

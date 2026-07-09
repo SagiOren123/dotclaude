@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+readonly EX_USAGE=64
+usage() { printf 'Usage: script [-h] NAME\n'; }
+main() {
+    while [[ $# -gt 0 ]]; do case "$1" in
+        -h | --help)
+            usage
+            exit 0
+            ;;
+        --)
+            shift
+            break
+            ;;
+        -*)
+            usage >&2
+            printf 'unknown option: %s\n' "$1" >&2
+            exit "$EX_USAGE"
+            ;;
+        *) break ;;
+    esac done
+    [[ $# -ge 1 ]] || {
+        usage >&2
+        exit "$EX_USAGE"
+    }
+    printf '%s\n' "$1"
+}
+main "$@"

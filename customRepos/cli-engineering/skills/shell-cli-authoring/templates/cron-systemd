@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+#
+# NAME - a script safe to run unattended from cron or a systemd timer
+#
+# Unattended scripts have constraints an interactive script does not:
+#   - stdin is not a TTY, so nothing may prompt
+#   - two runs may overlap, so a lock is mandatory
+#   - stderr is the log: journald and cron capture it, so write messages there
+#   - no color, ever: the "output is not a TTY" rule already handles this
+#   - PATH is minimal under cron; do not assume your login PATH
+#
+# systemd unit:
+#   [Service]
+#   Type=oneshot
+#   ExecStart=/usr/local/bin/NAME
+#   # journald captures stderr automatically
+#
+# crontab (2>&1 so cron mails failures; the lock prevents pile-ups):
+#   */5 * * * * /usr/local/bin/NAME 2>&1
+
+set -euo pipefail
+
+readonly PROGNAME='NAME'
+readonly VERSION='0.1.0'
+readonly CLI_LIB="${CLI_LIB:-$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib}"
+
+# cron gives you almost no PATH. Be explicit about what you need.
+PATH="/usr/local/bin:/usr/bin:/bin"
+export PATH
+
+# shellcheck source=lib/sysexits.sh
+. "$CLI_LIB/sysexits.sh"
+# shellcheck source=lib/color.sh
+. "$CLI_LIB/color.sh"
+# shellcheck source=lib/log.sh
+. "$CLI_LIB/log.sh"
+# shellcheck source=lib/require.sh
+. "$CLI_LIB/require.sh"
+# shellcheck source=lib/cleanup.sh
+. "$CLI_LIB/cleanup.sh"
+
+# XDG runtime dir when present, /tmp otherwise. Never a fixed path in /var/run.
+readonly LOCK_DIR="${XDG_RUNTIME_DIR:-/tmp}/$PROGNAME.lock"
+
+usage() {
+    cat <<EOF
+Usage: ${CLI_INVOKED_AS} [OPTION]...
+
+Run the periodic task. Intended for cron or a systemd timer.
+
+Options:
+  -v, --verbose   log each step
+  -h, --help      display this help and exit
+  -V, --version   output version information and exit
+
+Exit status:
+  0     success
+  $EX_TEMPFAIL    another instance is already running
+EOF
+}
+
+main() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -v | --verbose)
+                CLI_VERBOSE=1
+                shift
+                ;;
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -*) die "$EX_USAGE" "unknown option: $1" ;;
+            *) break ;;
+        esac
+    done
+
+    color_init 2 # no-op under cron: stderr is not a TTY
+    cleanup_init
+
+    # Overlapping runs are the classic cron bug. Exit quietly-ish rather than
+    # piling up: EX_TEMPFAIL tells the caller this is transient, not broken.
+    require_lock "$LOCK_DIR"
+
+    require_commands date
+
+    log_debug 'starting'
+    # ... the actual work ...
+    log_info "completed at $(date -Iseconds)"
+}
+
+main "$@"

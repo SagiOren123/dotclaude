@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+#
+# NAME - one-line description
+#
+# The full-featured template: lib/ helpers, getopts long-option parsing,
+# cleanup traps, --dry-run, --force, --no-color, --quiet, --plain.
+#
+# Copy this next to lib/, or set CLI_LIB to wherever lib/ lives.
+
+set -euo pipefail
+
+readonly PROGNAME='NAME'
+readonly VERSION='0.1.0'
+
+# Resolve lib/ relative to this script, following symlinks.
+_self="${BASH_SOURCE[0]}"
+while [[ -L $_self ]]; do
+    _dir=$(cd -P "$(dirname "$_self")" && pwd)
+    _self=$(readlink "$_self")
+    [[ $_self != /* ]] && _self="$_dir/$_self"
+done
+SCRIPT_DIR=$(cd -P "$(dirname "$_self")" && pwd)
+readonly SCRIPT_DIR
+readonly CLI_LIB="${CLI_LIB:-$SCRIPT_DIR/lib}"
+
+# shellcheck source=lib/sysexits.sh
+. "$CLI_LIB/sysexits.sh"
+# shellcheck source=lib/color.sh
+. "$CLI_LIB/color.sh"
+# shellcheck source=lib/log.sh
+. "$CLI_LIB/log.sh"
+# shellcheck source=lib/require.sh
+. "$CLI_LIB/require.sh"
+# shellcheck source=lib/prompt.sh
+. "$CLI_LIB/prompt.sh"
+# shellcheck source=lib/cleanup.sh
+. "$CLI_LIB/cleanup.sh"
+# shellcheck source=lib/table.sh
+. "$CLI_LIB/table.sh"
+
+CLI_DRY_RUN=0
+OUTPUT=''
+ARGS_CONSUMED=0
+
+usage() {
+    cat <<EOF
+Usage: $CLI_INVOKED_AS [OPTION]... TARGET
+
+One-line description of what this does.
+
+Options:
+  -o, --output FILE   write output to FILE instead of stdout
+  -n, --dry-run       show what would be done, without doing it
+  -f, --force         do not prompt before destructive actions
+  -q, --quiet         suppress informational messages
+      --plain         machine-readable output, one record per line
+      --no-color      disable color even on a terminal
+      --no-input      never prompt; fail instead
+  -v, --verbose       explain what is being done
+  -h, --help          display this help and exit
+  -V, --version       output version information and exit
+
+Exit status:
+  0    success
+  $EX_USAGE   usage error
+  $EX_UNAVAILABLE   a required command is missing
+
+Examples:
+  $CLI_INVOKED_AS --dry-run target
+  $CLI_INVOKED_AS -o out.txt target
+EOF
+}
+
+version() {
+    printf '%s %s\n' "$PROGNAME" "$VERSION"
+}
+
+parse_args() {
+    OPTIND=1
+    while getopts ':o:nfqvhV-:' opt; do
+        case "$opt" in
+            -)
+                case "$OPTARG" in
+                    output=*) OUTPUT="${OPTARG#*=}" ;;
+                    output)
+                        [[ $OPTIND -le $# ]] || die "$EX_USAGE" 'option --output requires an argument'
+                        OUTPUT="${!OPTIND}"
+                        OPTIND=$((OPTIND + 1))
+                        ;;
+                    dry-run) CLI_DRY_RUN=1 ;;
+                    force) CLI_ASSUME_YES=1 ;;
+                    quiet) CLI_QUIET=1 ;;
+                    plain) CLI_PLAIN=1 ;;
+                    no-color) CLI_NO_COLOR=1 ;;
+                    no-input) CLI_NO_INPUT=1 ;;
+                    verbose) CLI_VERBOSE=1 ;;
+                    help)
+                        usage
+                        exit 0
+                        ;;
+                    version)
+                        version
+                        exit 0
+                        ;;
+                    # Without this branch every unknown long option is silently
+                    # ignored: getopts reports them via OPTARG, never via \?
+                    *) die "$EX_USAGE" "unknown option: --$OPTARG" ;;
+                esac
+                ;;
+            o) OUTPUT="$OPTARG" ;;
+            n) CLI_DRY_RUN=1 ;;
+            f) CLI_ASSUME_YES=1 ;;
+            q) CLI_QUIET=1 ;;
+            v) CLI_VERBOSE=1 ;;
+            h)
+                usage
+                exit 0
+                ;;
+            V)
+                version
+                exit 0
+                ;;
+            \?) die "$EX_USAGE" "unknown option: -$OPTARG" ;;
+            :) die "$EX_USAGE" "option -$OPTARG requires an argument" ;;
+        esac
+    done
+    ARGS_CONSUMED=$((OPTIND - 1))
+}
+
+main() {
+    parse_args "$@"
+    shift "$ARGS_CONSUMED"
+
+    color_init 2 # messages go to stderr, so key color off fd 2
+    cleanup_init # traps EXIT, INT, TERM
+
+    if [[ $# -lt 1 ]]; then
+        usage >&2
+        die "$EX_USAGE" 'missing TARGET'
+    fi
+    local target=$1
+
+    require_command mktemp
+
+    local workdir
+    make_tempdir workdir # removed automatically on exit
+    log_debug "workdir=$workdir target=$target"
+
+    if [[ $CLI_DRY_RUN == 1 ]]; then
+        log_info "would process: $target"
+        return 0
+    fi
+
+    if ! ask_yes_no "Process $target?" yes; then
+        log_info 'aborted by user'
+        return 0
+    fi
+
+    log_info "processing $target"
+
+    # Data goes to stdout, or to --output when given. print_table aligns for a
+    # terminal and passes raw tab-separated records through under --plain or a pipe.
+    if [[ -n $OUTPUT ]]; then
+        printf 'TARGET\tSTATUS\n%s\t%s\n' "$target" ok | print_table >"$OUTPUT"
+    else
+        printf 'TARGET\tSTATUS\n%s\t%s\n' "$target" ok | print_table
+    fi
+}
+
+main "$@"

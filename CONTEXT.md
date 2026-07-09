@@ -19,6 +19,10 @@ _Avoid_: Learning (too informal), Memory (describes the storage, not the behavio
 **Top Picks / Catalog**:
 The curated tracker (`config/skills/*.md`, `config/rules/*.md` — one file per category) of the best skills/rules per category, each with a `Status` (`installed` / `not-installed`) recording the desired install state that `/catalog sync` enforces against `~/.claude/`. `installed` = sync should keep it present; `not-installed` = sync should leave it out. Any rationale for a pick lives in that row's "Why" column. There is no separate full-catalog layer anymore — "catalog" and "top picks" refer to the same tracker files. Every known upstream skill/rule regardless of curation is only reachable via the "Workspace Source Projects" tables in `config/skills/INDEX.md` / `config/rules/INDEX.md`, not as a maintained listing.
 
+**Custom Package** (`customRepos/`):
+A locally authored, self-contained unit that ships several skills together with its own always-on `CLAUDE.md` and its own `tooling/` (hooks, pre-commit). Distinct from `custom/skills/`, which holds individual skills with no rules or tooling of their own, and from `repos/`, which holds *external* clones (gitignored). A package is git-tracked in this repo; its skills are catalog-installed individually, while its `CLAUDE.md` stays in the package and is never installed to `~/.claude/rules/`.
+_Avoid_: Repo (implies an external clone with a remote), Skill (a package contains several)
+
 **Cross-cutting tracker**:
 A picks file (e.g. `config/skills/agent-orchestration.md`) that pulls candidates from multiple categories around a shared theme, rather than being scoped to one category. Note: a tracker scoped by *source repo* (as the former `matt-pocock.md` was) is NOT cross-cutting — those were folded into their functional categories, keeping `source` on each row.
 _Avoid_: Category (a cross-cutting tracker is explicitly not a category)

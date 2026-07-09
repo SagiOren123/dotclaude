@@ -9,6 +9,7 @@ Personal Claude Code workspace — skills, rules, and catalog management.
 | `repos/` | External Claude Code skill/plugin repos (gitignored except `other-skills`) |
 | `config/` | Personal catalog: curated top-picks tracker for skills and rules, with a Status column |
 | `custom/` | User-authored custom skills and rules — canonical source for installs |
+| `customRepos/` | Locally authored self-contained packages (skills + own rules + tooling), git-tracked |
 
 ## Catalog
 

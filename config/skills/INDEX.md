@@ -23,6 +23,7 @@ The Status column records desired install state, which `/catalog sync` enforces 
 | Content & Writing | [content-writing.md](content-writing.md) |
 | Product Management | [product-management.md](product-management.md) |
 | CLI Tools | [cli-tools.md](cli-tools.md) |
+| Shell Scripting | [shell-scripting.md](shell-scripting.md) |
 | Productivity | [productivity.md](productivity.md) |
 | Engineering Workflow | [engineering-workflow.md](engineering-workflow.md) |
 | Custom | [custom.md](custom.md) |
@@ -47,5 +48,6 @@ Where candidates for these picks are sourced from, if you want to browse beyond 
 | best-practices | `repos/best-practices/` | Engineering kernel |
 | other-skills | `repos/other-skills/` | Karpathy guidelines |
 | custom | `custom/skills/` | User-authored custom skills |
+| cli-engineering | `customRepos/cli-engineering/skills/` | 5 shell/CLI skills — authoring, review, docs, testing, standards reference |
 
 Note: `repos/firecrawl/` is *not* a skill source in this clone — it's the core Firecrawl product monorepo with empty placeholder stub dirs (`firecrawl-cli-skills/`, `firecrawl-skills/`) pointing at separate, uncloned sibling repos. Any `firecrawl:*` skills in use come from an installed plugin elsewhere, unrelated to this checkout.

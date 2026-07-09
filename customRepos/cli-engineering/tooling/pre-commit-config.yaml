@@ -1,0 +1,43 @@
+# Sample .pre-commit-config.yaml for a shell repository.
+#
+# Not installed. Copy to the repo root as `.pre-commit-config.yaml`, then:
+#     pre-commit install
+#
+# `types_or: [shell]` matches by content, not extension, so it catches
+# extensionless executables — which is what this package's rule requires.
+
+repos:
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: v0.10.0
+    hooks:
+      - id: shellcheck
+        args: [-x]
+        exclude: '(_spec\.sh|\.bats)$'   # ShellSpec and Bats are DSLs, not bash
+
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.8.0-1
+    hooks:
+      - id: shfmt
+        args: [-i, "4", -ci, -d]
+        exclude: '(_spec\.sh|\.bats)$'   # shfmt destroys DSL indentation
+
+  - repo: local
+    hooks:
+      - id: bats
+        name: bats
+        entry: bats
+        args: [--tap, tests/]
+        language: system
+        pass_filenames: false
+        types_or: [shell]
+
+      - id: no-sh-extension-on-executables
+        name: final executables must not end in .sh
+        entry: >-
+          bash -c 'for f in "$@"; do
+            if [ -x "$f" ] && case "$f" in *.sh) true;; *) false;; esac; then
+              printf "%s: executable must not have a .sh extension\n" "$f" >&2; exit 1
+            fi
+          done' --
+        language: system
+        types_or: [shell]

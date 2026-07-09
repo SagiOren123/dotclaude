@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+#
+# Claude Code PostToolUse hook: lint and format-check edited shell files.
+#
+# Claude Code passes the tool invocation as JSON on stdin. There is no $FILE_PATH
+# environment variable; read the path out of the JSON.
+#
+# Exit 0  — nothing to say
+# Exit 2  — findings; stderr is fed back to Claude
+#
+# Wire it via tooling/hooks/settings.json. Requires: jq, shellcheck, shfmt.
+
+set -uo pipefail
+
+readonly EX_OK=0
+readonly HOOK_BLOCK=2
+
+main() {
+    local file
+    file=$(jq -r '.tool_input.file_path // empty' 2>/dev/null) || exit "$EX_OK"
+    [[ -n $file && -f $file ]] || exit "$EX_OK"
+
+    is_shell "$file" || exit "$EX_OK"
+
+    local status=$EX_OK dir
+    dir=$(dirname -- "$file")
+
+    # -P lets `-x` resolve `. "$LIB/foo.sh"` relative to the script and its parent.
+    # Without it, every sourced file is SC1091 "not following" and the constants it
+    # defines are then reported as SC2034 "unused".
+    if ! shellcheck -x -P "$dir" -P "$dir/.." "$file" >&2; then
+        status=$HOOK_BLOCK
+    fi
+
+    if ! shfmt -i 4 -ci -d "$file" >&2; then
+        printf '\nshfmt would reformat %s. Run: shfmt -i 4 -ci -w %s\n' "$file" "$file" >&2
+        status=$HOOK_BLOCK
+    fi
+
+    exit "$status"
+}
+
+# is_shell <path> — true for .sh/.bash, or any file whose shebang names a shell.
+#
+# Matching only on *.sh would miss every conforming executable in this package:
+# the rule is that final executables carry no extension.
+#
+# Two file types end in .sh (or look like shell) but are NOT bash. Linting them
+# produces spurious errors, and shfmt destroys their indentation:
+#   *_spec.sh — ShellSpec DSL. A bare '' on its own line is SC2286.
+#   *.bats    — Bats DSL.
+#
+# (A comment line must not begin with the word "shellcheck": it is parsed as a
+# directive and fails with SC1072/SC1073.)
+is_shell() {
+    local file=$1
+
+    case "$file" in
+        *_spec.sh | *.bats) return 1 ;;
+        *.sh | *.bash) return 0 ;;
+    esac
+
+    [[ $(head -c 2 -- "$file") == '#!' ]] || return 1
+    head -n 1 -- "$file" | grep -qE '(^|/| )(ba)?sh( |$)'
+}
+
+main "$@"
