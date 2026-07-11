@@ -1,0 +1,44 @@
+# .outopencode
+
+A minimal, shareable global config package for the [opencode.ai](https://opencode.ai) CLI. Drop it into `~/.config/opencode/` and every session gets domain agents, a handful of workflow skills, and a set of universal rules — no dependency on this monorepo.
+
+## What's inside
+
+```
+AGENTS.md        global rules — always loaded, framework-agnostic
+opencode.json    minimal config ($schema only)
+agents/
+  react.md       client-side React 19.2
+  css.md         modern CSS (layers, tokens, layout, motion, a11y)
+  java.md        plain Java 25 LTS
+  spring.md      Spring Boot 4.1 / Java 25
+  k8s.md         Kubernetes, incl. Helm/Kustomize/GitOps
+  reviewer.md    generic, cross-language code review
+  planner.md     implementation planning, no code edits
+  references/    deep-dive material each domain agent reads on demand
+skills/
+  grill-with-docs, prototype, refactoring-pass, to-spec, to-tickets,
+  writing-great-skills, verify, wayfinder, vite-patterns
+setup.sh         installer
+```
+
+Each domain agent's prompt is intentionally short — the "non-negotiables" for that stack. When a task needs more depth, the agent is instructed to `Read` its matching `agents/references/<name>-deep-dive.md` file, which holds the fuller reasoning, examples, and edge cases.
+
+## Install
+
+```bash
+./setup.sh                  # installs into ~/.config/opencode/
+./setup.sh --dry-run        # preview what would happen
+./setup.sh --target DIR     # install elsewhere (e.g. a test HOME)
+./setup.sh --force          # overwrite without writing .bak backups
+```
+
+Re-running is safe: any file the installer would overwrite is backed up to `<file>.bak` first (unless `--force`), so local edits under `~/.config/opencode/` are never silently discarded.
+
+## Extending it
+
+- **New domain agent**: add `agents/<name>.md` with `description` (required) and `mode: subagent` frontmatter; body = your non-negotiables. Add `agents/references/<name>-deep-dive.md` if the domain has real depth beyond the always-loaded prompt.
+- **New skill**: add `skills/<name>/SKILL.md` with `name` + `description` frontmatter (must match the directory name, lowercase-hyphenated).
+- **New global rule**: edit `AGENTS.md` directly, or add a file and reference it from `opencode.json`'s `instructions` array.
+
+See <https://opencode.ai/docs/agents>, <https://opencode.ai/docs/rules>, and <https://opencode.ai/docs/skills> for the full field reference.
