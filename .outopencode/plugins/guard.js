@@ -36,6 +36,15 @@ const READ_ONLY_AGENTS = {
     bash: /^git\s+(diff|log|show|status|blame)\b/,
     hint: "review++ reviews code; it does not change it.",
   },
+  // opencode's *built-in* plan agent, which ships with edits and bash set to
+  // "ask" - and `--auto` approves everything that is not explicitly denied, so
+  // out of the box it will happily edit your code under auto-approve. It is
+  // named "plan" for planning; hold it to that, on the same terms as plan++.
+  plan: {
+    writeRoots: [PLANS_DIR],
+    bash: null,
+    hint: `the built-in plan agent may only write plans, into ${PLANS_DIR}. For code changes, switch to build.`,
+  },
 }
 
 // write and edit both name their target `filePath`. apply_patch does not - it

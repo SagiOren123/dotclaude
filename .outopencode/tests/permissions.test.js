@@ -220,3 +220,23 @@ test("remember self-ignores when its memory dir is inside the project", () => {
   // Called at init, once the dirs exist.
   expect(lib).toContain("selfIgnore(rememberDir, projectDir)")
 })
+
+// The built-in plan agent has no markdown file, so its permissions live in
+// opencode.json. Without this block it defaults to "ask" — an allow under --auto.
+test("opencode.json locks down the built-in plan agent", () => {
+  const plan = config.agent?.plan?.permission
+  expect(plan).toBeDefined()
+
+  expect(evaluate(plan.edit, "src/a.ts")).toBe("deny")
+  expect(evaluate(plan.edit, "../../../../../.config/opencode/plans/x.md")).toBe("allow")
+  expect(evaluate(plan.bash, "sed -i s/a/b/ f.ts")).toBe("deny")
+  expect(evaluate(plan.task, "general")).toBe("deny")
+  expect(evaluate(plan.task, "explore")).toBe("allow")
+
+  // Nothing that writes may be "ask": under --auto that is an allow.
+  for (const cap of ["edit", "bash", "task"]) {
+    const rule = plan[cap]
+    const actions = typeof rule === "string" ? [rule] : Object.values(rule ?? {})
+    expect(actions).not.toContain("ask")
+  }
+})

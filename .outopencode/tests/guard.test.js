@@ -24,6 +24,8 @@ beforeEach(async () => {
   await guard["chat.params"]({ sessionID: "plan", agent: "plan++" })
   await guard["chat.params"]({ sessionID: "review", agent: "review++" })
   await guard["chat.params"]({ sessionID: "build", agent: "build" })
+  // opencode's built-in plan agent, which ships with edit/bash on "ask".
+  await guard["chat.params"]({ sessionID: "builtin", agent: "plan" })
 })
 
 // Returns true if the call was blocked.
@@ -112,4 +114,18 @@ test("agents the guard does not name are left alone", async () => {
 
 test("an unknown session is not constrained (it is a normal build session)", async () => {
   expect(await blocked("never-seen", "edit", { filePath: "/home/x/proj/a.ts" })).toBe(false)
+})
+
+// opencode's built-in `plan` agent ships with edits and bash set to "ask" — and
+// `--auto` approves everything not explicitly denied, so out of the box it will
+// edit code under auto-approve. It is a planner; hold it to that.
+test("the built-in plan agent is held to the same limits as plan++", async () => {
+  expect(await blocked("builtin", "edit", { filePath: "/home/x/proj/README.md" })).toBe(true)
+  expect(await blocked("builtin", "write", { filePath: "/home/x/proj/a.ts" })).toBe(true)
+  expect(await blocked("builtin", "bash", { command: "sed -i s/a/b/ f.ts" })).toBe(true)
+  expect(await blocked("builtin", "task", { subagent_type: "general" })).toBe(true)
+
+  // Still a planner: it may save a plan, and it may read.
+  expect(await blocked("builtin", "write", { filePath: join(PLANS, "x-2026-07-12.md") })).toBe(false)
+  expect(await blocked("builtin", "read", { filePath: "/etc/hosts" })).toBe(false)
 })

@@ -15,6 +15,20 @@
     }
   },
   "agent": {
+    "plan": {
+      "permission": {
+        "edit": {
+          "*": "deny",
+          "*.config/opencode/plans/*": "allow"
+        },
+        "bash": "deny",
+        "task": {
+          "*": "deny",
+          "explore": "allow",
+          "scout": "allow"
+        }
+      }
+    },
     "java": {
       "color": "#b07219"
     },
