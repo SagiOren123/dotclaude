@@ -75,8 +75,6 @@ Either installer records every file it writes in `<target>/.outopencode-manifest
 
 `--force`/`-Force` skips the backups (it still prunes). `--dry-run`/`-DryRun` prints every backup, install, and removal it would perform and touches nothing.
 
-> **If you installed a version before this one** (installer < 2.0.0), it had no manifest: it overwrote `opencode.json` with the package's `$schema`-only stub and wrote `.bak` files next to the originals. Your real config is probably in `<target>/opencode.json.bak` — restore it before re-running. The current installer removes the stale agents that version left behind, backing each one up first.
-
 ## Extending it
 
 - **New domain agent**: use the `create-subagent` skill — it scaffolds `agents/<name>.md` and an optional `references/<name>/` deep-dive split following the convention every existing domain agent already uses. Doing it by hand: `description` (required) and `mode: subagent` frontmatter for a bounded, delegatable specialist, or `mode: primary` for a full mode you `Tab` into; body = your non-negotiables. `references/<name>/` (top level, not under `agents/`) holds the split-by-topic deep dive if the domain has real depth beyond the always-loaded prompt.
