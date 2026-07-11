@@ -2,9 +2,24 @@
 #
 # setup.sh - install this .outopencode/ package into ~/.config/opencode/
 #
-# Copies AGENTS.md, opencode.json, agents/, skills/, and references/ into the
-# opencode global config directory. Any file this would overwrite is backed
-# up to NAME.bak first, so a re-run never silently discards local edits.
+# Copies AGENTS.md, agents/, skills/, and references/ into the opencode global
+# config directory, and records everything it wrote in .outopencode-manifest.
+# That manifest is what makes a re-run safe:
+#
+#   - a file the manifest says we installed, that you have not edited since, is
+#     overwritten in place with no backup - it is ours, not yours
+#   - a file we did not install, or one you edited after we installed it, is
+#     copied into .outopencode-backup/<timestamp>/ before being replaced
+#   - a file a previous version installed that this version no longer ships (a
+#     renamed agent, a moved reference) is removed, so a rename cannot leave
+#     both the old and the new name loadable at once
+#
+# Without the manifest an installer cannot tell its own output from your files,
+# so a second run backs up its own first run and destroys the original backup.
+#
+# opencode.json is seeded only when the target does not already have one, and
+# is never overwritten or pruned - your model, provider, and MCP settings live
+# there.
 #
 # references/ is intentionally NOT nested under agents/ or skills/ - opencode
 # scans those directories for agent/skill definitions, and a plain reference
@@ -14,31 +29,69 @@
 set -euo pipefail
 
 readonly PROGNAME='outopencode-setup'
-readonly VERSION='1.0.0'
+readonly VERSION='2.0.0'
 readonly INVOKED_AS="${0##*/}"
 
 readonly EX_USAGE=64
+readonly EX_UNAVAILABLE=69
 readonly EX_CANTCREAT=73
+
+readonly MANIFEST_NAME='.outopencode-manifest'
+readonly BACKUP_ROOT_NAME='.outopencode-backup'
+
+# Trees installed wholesale. opencode.json is handled separately (seed-only).
+readonly -a SRC_TREES=(agents skills references)
+
+# Artifacts of installs predating the manifest (the css -> style and
+# planner/reviewer -> plan++/review++ renames, and deep-dive references that
+# used to sit under agents/ where opencode surfaced them as bogus agents).
+# Removed on sight; a pre-manifest install has no other way to shed them.
+readonly -a LEGACY_PATHS=(
+    agents/css.md
+    agents/planner.md
+    agents/reviewer.md
+    agents/references/css-deep-dive.md
+    agents/references/java-deep-dive.md
+    agents/references/k8s-deep-dive.md
+    agents/references/react-deep-dive.md
+    agents/references/spring-deep-dive.md
+    references/css-deep-dive.md
+    references/java-deep-dive.md
+    references/k8s-deep-dive.md
+    references/react-deep-dive.md
+    references/spring-deep-dive.md
+)
 
 SRC_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 TARGET="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
 DRY_RUN=0
 FORCE=0
 
+HASH_CMD=''
+BACKUP_DIR=''
+MANIFEST=''
+NEW_MANIFEST=''
+WOULD=''
+
 usage() {
     cat <<EOF
 Usage: $INVOKED_AS [OPTION]...
 
-Install this opencode config package (AGENTS.md, opencode.json, agents/,
-skills/, references/) into TARGET (default: \$HOME/.config/opencode, or
-\$OPENCODE_CONFIG_DIR if set).
+Install this opencode config package (AGENTS.md, agents/, skills/, references/)
+into TARGET (default: \$HOME/.config/opencode, or \$OPENCODE_CONFIG_DIR if set).
+
+Tracks what it installs in TARGET/$MANIFEST_NAME, so a re-run overwrites its own
+files in place, backs up anything it does not own, and removes files an earlier
+version installed that this one no longer ships.
+
+opencode.json is only written if TARGET has none; an existing one is left alone.
 
 Options:
       --target DIR   install into DIR instead of the default
-  -f, --force        overwrite existing files without writing a .bak copy
-  -n, --dry-run       print what would happen, change nothing
-  -h, --help          display this help and exit
-  -V, --version       output version information and exit
+  -f, --force        overwrite without backing anything up
+  -n, --dry-run      print what would happen, change nothing
+  -h, --help         display this help and exit
+  -V, --version      output version information and exit
 
 Environment:
   OPENCODE_CONFIG_DIR   same as --target
@@ -52,35 +105,111 @@ die() {
     exit "$code"
 }
 
-# run <command...> — honor --dry-run for anything that touches the filesystem.
+note() { printf '%s: %s\n' "$INVOKED_AS" "$*" >&2; }
+
+# run <command...> - honor --dry-run for anything that touches the filesystem.
 run() {
     if [[ $DRY_RUN == 1 ]]; then
-        printf 'would run: %s\n' "$*" >&2
         return 0
     fi
     "$@"
 }
 
-# install_file <src> <dest> — backs up an existing dest to dest.bak unless
-# --force was given, then copies src over it.
-install_file() {
-    local src=$1 dest=$2
-    if [[ -e $dest && $FORCE == 0 ]]; then
-        run cp -p -- "$dest" "$dest.bak"
-        printf '%s: backed up %s -> %s\n' "$INVOKED_AS" "$dest" "$dest.bak" >&2
-    fi
-    run mkdir -p -- "$(dirname -- "$dest")"
-    run cp -p -- "$src" "$dest"
+hash_file() { $HASH_CMD -- "$1" | cut -d' ' -f1; }
+
+# manifest_hash <relpath> - the hash we recorded for relpath last install, if any.
+manifest_hash() {
+    [[ -f $MANIFEST ]] || return 0
+    awk -F'\t' -v p="$1" '$2 == p { print $1; exit }' "$MANIFEST"
 }
 
-# install_tree <src_dir> <dest_dir> — installs every file under src_dir,
-# preserving its relative path under dest_dir, backing up conflicts per-file.
-install_tree() {
-    local src_dir=$1 dest_dir=$2 file rel
-    while IFS= read -r -d '' file; do
-        rel=${file#"$src_dir"/}
-        install_file "$file" "$dest_dir/$rel"
-    done < <(find "$src_dir" -type f -print0)
+# back_up <relpath> - preserve TARGET/relpath under the timestamped backup dir.
+back_up() {
+    local rel=$1 dest="$TARGET/$1" backup
+    backup="$BACKUP_DIR/$rel"
+    run mkdir -p -- "$(dirname -- "$backup")"
+    run cp -p -- "$dest" "$backup"
+    note "${WOULD}backed up $rel -> $BACKUP_ROOT_NAME/${BACKUP_DIR##*/}/$rel"
+}
+
+# install_file <relpath> - copy the packaged file over TARGET/relpath, backing
+# the destination up first unless we installed it and it is untouched.
+install_file() {
+    local rel=$1 src="$SRC_DIR/$1" dest="$TARGET/$1" src_hash recorded current
+
+    src_hash=$(hash_file "$src")
+
+    if [[ -e $dest ]]; then
+        current=$(hash_file "$dest")
+        # Already exactly what we ship: nothing to do, and nothing to back up.
+        if [[ $current == "$src_hash" ]]; then
+            printf '%s\t%s\n' "$src_hash" "$rel" >>"$NEW_MANIFEST"
+            return 0
+        fi
+        recorded=$(manifest_hash "$rel")
+        # Ours and unmodified since we wrote it -> overwrite silently.
+        # Anything else (a file we never installed, or one the user edited) is
+        # preserved before being replaced.
+        if [[ $FORCE == 0 && $current != "$recorded" ]]; then
+            back_up "$rel"
+        fi
+    fi
+
+    run mkdir -p -- "$(dirname -- "$dest")"
+    run cp -p -- "$src" "$dest"
+    printf '%s\t%s\n' "$src_hash" "$rel" >>"$NEW_MANIFEST"
+}
+
+# remove_stale <relpath> <reason> - drop a file this version no longer ships,
+# keeping a backup of it first if the user had changed it.
+remove_stale() {
+    local rel=$1 reason=$2 dest="$TARGET/$1" recorded current
+
+    [[ -e $dest ]] || return 0
+
+    if [[ $FORCE == 0 ]]; then
+        current=$(hash_file "$dest")
+        recorded=$(manifest_hash "$rel")
+        [[ $current == "$recorded" ]] || back_up "$rel"
+    fi
+
+    run rm -f -- "$dest"
+    note "${WOULD}removed $rel ($reason)"
+}
+
+# prune - remove everything the last install wrote that this one does not.
+prune() {
+    local rel
+
+    [[ -f $MANIFEST ]] || return 0
+
+    while IFS=$'\t' read -r _ rel; do
+        [[ -n $rel ]] || continue
+        # Still shipped? Then install_file has already refreshed it.
+        if ! grep -qxF -- "$rel" "$NEW_MANIFEST.paths"; then
+            remove_stale "$rel" 'no longer shipped'
+        fi
+    done <"$MANIFEST"
+}
+
+# prune_empty_dirs - a removed agent or reference can leave its directory behind.
+prune_empty_dirs() {
+    local tree
+    for tree in "${SRC_TREES[@]}"; do
+        [[ -d "$TARGET/$tree" ]] || continue
+        run find "$TARGET/$tree" -mindepth 1 -type d -empty -delete
+    done
+}
+
+# seed_config - write opencode.json only when the target has none. An existing
+# one holds the user's model/provider/MCP settings and is never touched.
+seed_config() {
+    if [[ -e "$TARGET/opencode.json" ]]; then
+        note "kept existing opencode.json (not overwritten)"
+        return 0
+    fi
+    run cp -p -- "$SRC_DIR/opencode.json" "$TARGET/opencode.json"
+    note "${WOULD}seeded opencode.json"
 }
 
 main() {
@@ -119,16 +248,53 @@ main() {
             *) die "$EX_USAGE" "unexpected argument: $1" ;;
         esac
     done
+    [[ $# -eq 0 ]] || die "$EX_USAGE" "unexpected argument: $1"
+
+    if command -v sha256sum >/dev/null 2>&1; then
+        HASH_CMD='sha256sum'
+    elif command -v shasum >/dev/null 2>&1; then
+        HASH_CMD='shasum -a 256'
+    else
+        die "$EX_UNAVAILABLE" 'neither sha256sum nor shasum found; cannot verify file ownership'
+    fi
+
+    if [[ $DRY_RUN == 1 ]]; then
+        WOULD='would have '
+    fi
+
+    MANIFEST="$TARGET/$MANIFEST_NAME"
+    BACKUP_DIR="$TARGET/$BACKUP_ROOT_NAME/$(date +%Y%m%d-%H%M%S)"
+
+    NEW_MANIFEST=$(mktemp) || die "$EX_CANTCREAT" 'cannot create temp manifest'
+    trap 'rm -f -- "$NEW_MANIFEST" "$NEW_MANIFEST.paths"' EXIT
 
     run mkdir -p -- "$TARGET" || die "$EX_CANTCREAT" "cannot create $TARGET"
 
-    install_file "$SRC_DIR/AGENTS.md" "$TARGET/AGENTS.md"
-    install_file "$SRC_DIR/opencode.json" "$TARGET/opencode.json"
-    install_tree "$SRC_DIR/agents" "$TARGET/agents"
-    install_tree "$SRC_DIR/skills" "$TARGET/skills"
-    install_tree "$SRC_DIR/references" "$TARGET/references"
+    local tree file rel
+    install_file 'AGENTS.md'
+    for tree in "${SRC_TREES[@]}"; do
+        while IFS= read -r -d '' file; do
+            rel=${file#"$SRC_DIR"/}
+            install_file "$rel"
+        done < <(find "$SRC_DIR/$tree" -type f -print0)
+    done
 
-    printf '%s: installed into %s\n' "$INVOKED_AS" "$TARGET" >&2
+    cut -f2 "$NEW_MANIFEST" >"$NEW_MANIFEST.paths"
+
+    prune
+    for rel in "${LEGACY_PATHS[@]}"; do
+        remove_stale "$rel" 'superseded by an earlier rename'
+    done
+    prune_empty_dirs
+
+    seed_config
+
+    run cp -- "$NEW_MANIFEST" "$MANIFEST"
+
+    note "${WOULD}installed $(wc -l <"$NEW_MANIFEST" | tr -d ' ') files into $TARGET"
+    if [[ $DRY_RUN == 1 ]]; then
+        note '(dry run: nothing was changed)'
+    fi
 }
 
 main "$@"

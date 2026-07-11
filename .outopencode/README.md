@@ -8,7 +8,7 @@ See [HOW-TO-USE.md](HOW-TO-USE.md) for day-to-day usage once it's installed — 
 
 ```
 AGENTS.md        global rules — always loaded, framework-agnostic
-opencode.json    minimal config ($schema only)
+opencode.json    minimal config ($schema only) — only seeded if you have none
 agents/
   react.md       client-side React 19.2 (subagent)
   style.md       modern CSS, Less, SCSS (layers, tokens, layout, motion, a11y) (subagent)
@@ -45,7 +45,7 @@ Each domain agent's prompt is intentionally short — the "non-negotiables" for 
 ./setup.sh                  # installs into ~/.config/opencode/
 ./setup.sh --dry-run        # preview what would happen
 ./setup.sh --target DIR     # install elsewhere (e.g. a test HOME)
-./setup.sh --force          # overwrite without writing .bak backups
+./setup.sh --force          # overwrite without backing anything up
 ```
 
 ### Windows (native PowerShell)
@@ -56,7 +56,7 @@ opencode's config directory is `~/.config/opencode` on every platform — on nat
 .\setup.ps1                        # installs into $HOME\.config\opencode
 .\setup.ps1 -DryRun                # preview what would happen
 .\setup.ps1 -Target C:\some\dir    # install elsewhere (e.g. a test HOME)
-.\setup.ps1 -Force                 # overwrite without writing .bak backups
+.\setup.ps1 -Force                 # overwrite without backing anything up
 Get-Help .\setup.ps1 -Full         # full parameter reference
 ```
 
@@ -64,7 +64,18 @@ If PowerShell blocks the script with an execution-policy error, either unblock i
 
 Both installers respect `OPENCODE_CONFIG_DIR` (`$env:OPENCODE_CONFIG_DIR` on Windows) if you use a non-default config directory.
 
-Re-running either installer is safe: any file it would overwrite is backed up to `<file>.bak` first (unless `--force`/`-Force`), so local edits under your opencode config directory are never silently discarded.
+### What the installer does to your config directory
+
+Either installer records every file it writes in `<target>/.outopencode-manifest`, and that manifest is what makes re-running it — to upgrade, or after a `git pull` — safe:
+
+- **Files it installed and you haven't touched** are overwritten in place, silently. They're the package's, not yours.
+- **Files it didn't install, or that you edited after it installed them**, are copied to `<target>/.outopencode-backup/<timestamp>/` before being replaced. Nothing is overwritten without a copy surviving.
+- **Files an older version installed that the current one no longer ships** — a renamed agent, a moved reference — are removed. Without this, the `css` → `style` and `planner`/`reviewer` → `plan++`/`review++` renames would leave you with both names loadable at once, and opencode would show duplicate agents.
+- **`opencode.json` is only seeded if you don't already have one.** Your model, provider, and MCP settings live there; the installer never overwrites or removes it.
+
+`--force`/`-Force` skips the backups (it still prunes). `--dry-run`/`-DryRun` prints every backup, install, and removal it would perform and touches nothing.
+
+> **If you installed a version before this one** (installer < 2.0.0), it had no manifest: it overwrote `opencode.json` with the package's `$schema`-only stub and wrote `.bak` files next to the originals. Your real config is probably in `<target>/opencode.json.bak` — restore it before re-running. The current installer removes the stale agents that version left behind, backing each one up first.
 
 ## Extending it
 
