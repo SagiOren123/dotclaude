@@ -152,6 +152,18 @@ function appendText(path, content) {
   writeFileSync(path, existing + content, "utf-8")
 }
 
+// ── Errors ───────────────────────────────────────────────────────────────────
+
+// Memory is a background feature: it must never break a session, so every failure
+// is caught. But caught must not mean invisible - the whole save path was dead for
+// its entire life behind a bare `catch {}`, and the symptom was simply that nothing
+// ever appeared. Failures now always land in <rememberDir>/logs/errors.log.
+function logError(ctx, stage, err) {
+  const line = `${new Date().toISOString()} [${stage}] ${err?.stack || err?.message || err}\n`
+  try { appendText(join(ctx.rememberDir, "logs", "errors.log"), line) } catch {}
+  if (ctx.config?.debug) console.error(`[remember] ${stage}:`, err?.message ?? err)
+}
+
 // ── Keeping memory out of the user's git history ─────────────────────────────
 
 // When memory lives inside the project, drop a .gitignore holding "*" into it.
@@ -255,42 +267,45 @@ async function callModel(ctx, prompt) {
 
 // ── Session extraction (via SDK) ─────────────────────────────────────────────
 
+// The SDK returns Array<{ info: Message, parts: Part[] }>. Both the message and
+// its parts are plain objects - there is no `.data` envelope to unwrap, and the
+// method is session.messages(), not session.message.list().
+async function listMessages(client, sessionId) {
+  const res = await client.session.messages({ path: { id: sessionId } })
+  return res.data ?? []
+}
+
 async function extractSession(client, sessionId) {
   try {
-    const messages = await client.session.message.list({ path: { id: sessionId } })
-    const data = messages.data || []
+    const data = await listMessages(client, sessionId)
     const exchanges = []
     let humanCount = 0
     let agentCount = 0
 
     for (const msg of data) {
-      const msgData = typeof msg.data === "string" ? JSON.parse(msg.data) : msg.data
-      if (!msgData || !msgData.role) continue
+      const role = msg.info?.role
+      if (!role) continue
 
-      const parts = msg.parts || []
       const texts = []
-      for (const part of parts) {
-        const partData = typeof part.data === "string" ? JSON.parse(part.data) : part.data
-        if (!partData) continue
-        if (partData.type === "text" && partData.text) {
-          texts.push(partData.text)
-        } else if (partData.type === "tool" && partData.state?.status === "completed") {
-          const input = partData.state.input || {}
-          if (partData.tool === "read") {
-            texts.push(`[TOOL: Read ${input.filePath?.split("/").pop() || "?"}]`)
-          } else if (partData.tool === "bash") {
-            texts.push(`[TOOL: Bash \`${(input.command || "?").slice(0, 80)}\`]`)
+      for (const part of msg.parts ?? []) {
+        if (part.type === "text" && part.text) {
+          texts.push(part.text)
+        } else if (part.type === "tool" && part.state?.status === "completed") {
+          const input = part.state.input ?? {}
+          if (part.tool === "read") {
+            texts.push(`[TOOL: Read ${String(input.filePath ?? "?").split("/").pop()}]`)
+          } else if (part.tool === "bash") {
+            texts.push(`[TOOL: Bash \`${String(input.command ?? "?").slice(0, 80)}\`]`)
           } else {
-            texts.push(`[TOOL: ${partData.tool}]`)
+            texts.push(`[TOOL: ${part.tool}]`)
           }
         }
       }
 
       if (texts.length === 0) continue
-      const combined = texts.join("\n")
-      const role = msgData.role === "user" ? "HUMAN" : "AGENT"
-      exchanges.push(`\n[${role}]\n${combined}\n${"-".repeat(40)}`)
-      if (role === "HUMAN") humanCount++
+      const speaker = role === "user" ? "HUMAN" : "AGENT"
+      exchanges.push(`\n[${speaker}]\n${texts.join("\n")}\n${"-".repeat(40)}`)
+      if (speaker === "HUMAN") humanCount++
       else agentCount++
     }
 
@@ -353,7 +368,7 @@ async function compressNow(ctx) {
   const template = readText(join(PLUGIN_DIR, "prompts", "compress-ndc.prompt.txt"))
   if (!template) return
 
-  const prompt = template.replace("{{NOW_CONTENT}}", nowContent)
+  const prompt = template.replaceAll("{{NOW_CONTENT}}", nowContent)
   const tz = getTimezone(config)
   const todayPath = join(rememberDir, `today-${nowDate(tz)}.md`)
 
@@ -366,7 +381,7 @@ async function compressNow(ctx) {
     appendText(todayPath, "\n" + result.text)
     writeText(nowPath, "")
   } catch (err) {
-    if (config.debug) console.error("[remember] NDC error:", err.message)
+    logError(ctx, "compress", err)
   }
 }
 
@@ -405,9 +420,9 @@ async function consolidateStaging(ctx) {
   }
 
   const prompt = template
-    .replace("{{STAGING_FILES}}", stagingSection)
-    .replace("{{RECENT}}", recent)
-    .replace("{{ARCHIVE}}", archive)
+    .replaceAll("{{STAGING_FILES}}", stagingSection)
+    .replaceAll("{{RECENT}}", recent)
+    .replaceAll("{{ARCHIVE}}", archive)
 
   const maxBytes = config.thresholds?.consolidate_max_bytes || 600000
   if (maxBytes > 0 && Buffer.byteLength(prompt, "utf-8") > maxBytes) {
@@ -442,7 +457,7 @@ async function consolidateStaging(ctx) {
       try { renameSync(oldPath, oldPath.replace(/\.md$/, ".done.md")) } catch {}
     }
   } catch (err) {
-    if (config.debug) console.error("[remember] consolidation error:", err.message)
+    logError(ctx, "consolidate", err)
   }
 }
 
@@ -490,10 +505,10 @@ async function saveSession(ctx, sessionId) {
   if (!template) return
 
   const prompt = template
-    .replace("{{TIME}}", nowTime(tz, config.time_format))
-    .replace("{{BRANCH}}", await currentBranch($, projectDir))
-    .replace("{{LAST_ENTRY}}", lastEntry)
-    .replace("{{EXTRACT}}", exchanges)
+    .replaceAll("{{TIME}}", nowTime(tz, config.time_format))
+    .replaceAll("{{BRANCH}}", await currentBranch($, projectDir))
+    .replaceAll("{{LAST_ENTRY}}", lastEntry)
+    .replaceAll("{{EXTRACT}}", exchanges)
 
   try {
     writeText(cooldownMarker, String(Math.floor(Date.now() / 1000)))
@@ -515,7 +530,7 @@ async function saveSession(ctx, sessionId) {
     }
     consolidateStaging(ctx).catch(() => {})
   } catch (err) {
-    if (config.debug) console.error("[remember] save error:", err.message)
+    logError(ctx, "save", err)
   }
 }
 
@@ -532,6 +547,16 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   // defers that call to the first actual summarization.
   const ctx = { rememberDir, config, client, smallModel: makeSmallModelResolver(client), $, projectDir }
 
+  // A save is started from a tool hook and must not block it - summarizing takes
+  // seconds, and a tool call should not wait on it. But fire-and-forget alone
+  // loses the save whenever the process ends first, which `opencode run` always
+  // does: it prints its answer and exits while the summarizer is still in flight.
+  // So the work is tracked here and awaited in dispose(), which opencode runs on
+  // shutdown. This is also what deletes the throwaway summarizer session, which a
+  // killed process would otherwise leave orphaned in the session list.
+  let inFlight = Promise.resolve()
+  const track = (work) => { inFlight = inFlight.then(() => work).catch(() => {}) }
+
   // Track last save position per session
   const lastSaveFile = join(rememberDir, "tmp", "last-save.json")
   let lastSave = { session: "", line: 0 }
@@ -542,6 +567,11 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   selfIgnore(rememberDir, projectDir)
 
   return {
+    // ── Let an in-flight save finish before opencode exits ──
+    async dispose() {
+      await inFlight
+    },
+
     // ── Inject memory into system prompt ──
     async "experimental.chat.system.transform"(hookInput, output) {
       const memoryContent = buildMemoryContext(rememberDir, tz)
@@ -561,8 +591,7 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
       if (!sessionID) return
 
       try {
-        const messages = await client.session.message.list({ path: { id: sessionID } })
-        const count = (messages.data || []).length
+        const count = (await listMessages(client, sessionID)).length
 
         const lastCount = lastSave.session === sessionID ? lastSave.line : 0
         const delta = count - lastCount
@@ -574,9 +603,14 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
         if (delta > (config.thresholds?.save_message_delta ?? 20)) {
           lastSave = { session: sessionID, line: count }
           writeText(lastSaveFile, JSON.stringify(lastSave))
-          saveSession(ctx, sessionID).catch(() => {})
+          track(saveSession(ctx, sessionID).catch((err) => logError(ctx, "save", err)))
         }
-      } catch {}
+      } catch (err) {
+        // Never swallow this silently. A `catch {}` here is why a save path that
+        // could not run at all - it called an SDK method that does not exist -
+        // looked exactly like a save path that simply had nothing to do.
+        logError(ctx, "trigger", err)
+      }
     },
 
     // ── Inject env vars for shell scripts ──
