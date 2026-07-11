@@ -2,9 +2,12 @@
 .SYNOPSIS
     Install this .outopencode/ package into the opencode global config directory on Windows.
 .DESCRIPTION
-    Copies AGENTS.md, opencode.json, agents/, and skills/ into the opencode config directory
-    (default: $HOME\.config\opencode, or $env:OPENCODE_CONFIG_DIR if set). Any file this would
-    overwrite is backed up to NAME.bak first, so a re-run never silently discards local edits.
+    Copies AGENTS.md, opencode.json, agents/, skills/, and references/ into the opencode config
+    directory (default: $HOME\.config\opencode, or $env:OPENCODE_CONFIG_DIR if set). Any file
+    this would overwrite is backed up to NAME.bak first, so a re-run never silently discards
+    local edits. references/ deliberately lives at the top level, not nested under agents/ or
+    skills/ - opencode scans those directories for agent/skill definitions, and a reference doc
+    dropped in there gets picked up and shown in the GUI as if it were an agent or command.
 .PARAMETER Target
     Install into this directory instead of the default.
 .PARAMETER Force
@@ -93,5 +96,6 @@ Install-File -SrcPath (Join-Path $SrcDir 'AGENTS.md') -DestPath (Join-Path $Targ
 Install-File -SrcPath (Join-Path $SrcDir 'opencode.json') -DestPath (Join-Path $Target 'opencode.json')
 Install-Tree -SrcDirPath (Join-Path $SrcDir 'agents') -DestDirPath (Join-Path $Target 'agents')
 Install-Tree -SrcDirPath (Join-Path $SrcDir 'skills') -DestDirPath (Join-Path $Target 'skills')
+Install-Tree -SrcDirPath (Join-Path $SrcDir 'references') -DestDirPath (Join-Path $Target 'references')
 
 Write-Host "$ProgName`: installed into $Target"

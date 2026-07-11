@@ -51,4 +51,4 @@ Non-negotiables for any React code. These apply regardless of which skill or tas
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` `agents/references/react-deep-dive.md` — organized by the same five areas: components, hooks/effects, state and data, forms, performance.
+For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/react-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/react-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\react-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by the same five areas: components, hooks/effects, state and data, forms, performance.

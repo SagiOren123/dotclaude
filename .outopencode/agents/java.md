@@ -54,4 +54,4 @@ Non-negotiables for any Java code. These apply regardless of which skill or task
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` `agents/references/java-deep-dive.md` — organized by API design, collections/streams, concurrency, errors/nullability, and modern idioms (records, sealed types, pattern matching).
+For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/java-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/java-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\java-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by API design, collections/streams, concurrency, errors/nullability, and modern idioms (records, sealed types, pattern matching).

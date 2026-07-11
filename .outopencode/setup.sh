@@ -2,9 +2,14 @@
 #
 # setup.sh - install this .outopencode/ package into ~/.config/opencode/
 #
-# Copies AGENTS.md, opencode.json, agents/, and skills/ into the opencode
-# global config directory. Any file this would overwrite is backed up to
-# NAME.bak first, so a re-run never silently discards local edits.
+# Copies AGENTS.md, opencode.json, agents/, skills/, and references/ into the
+# opencode global config directory. Any file this would overwrite is backed
+# up to NAME.bak first, so a re-run never silently discards local edits.
+#
+# references/ is intentionally NOT nested under agents/ or skills/ - opencode
+# scans those directories for agent/skill definitions, and a plain reference
+# doc dropped in there gets picked up and shown in the GUI as if it were an
+# agent or command.
 
 set -euo pipefail
 
@@ -25,8 +30,8 @@ usage() {
 Usage: $INVOKED_AS [OPTION]...
 
 Install this opencode config package (AGENTS.md, opencode.json, agents/,
-skills/) into TARGET (default: \$HOME/.config/opencode, or \$OPENCODE_CONFIG_DIR
-if set).
+skills/, references/) into TARGET (default: \$HOME/.config/opencode, or
+\$OPENCODE_CONFIG_DIR if set).
 
 Options:
       --target DIR   install into DIR instead of the default
@@ -121,6 +126,7 @@ main() {
     install_file "$SRC_DIR/opencode.json" "$TARGET/opencode.json"
     install_tree "$SRC_DIR/agents" "$TARGET/agents"
     install_tree "$SRC_DIR/skills" "$TARGET/skills"
+    install_tree "$SRC_DIR/references" "$TARGET/references"
 
     printf '%s: installed into %s\n' "$INVOKED_AS" "$TARGET" >&2
 }

@@ -15,15 +15,17 @@ agents/
   k8s.md         Kubernetes, incl. Helm/Kustomize/GitOps
   reviewer.md    generic, cross-language code review
   planner.md     implementation planning, no code edits
-  references/    deep-dive material each domain agent reads on demand
 skills/
   grill-with-docs, prototype, refactoring-pass, to-spec, to-tickets,
   writing-great-skills, verify, wayfinder, vite-patterns
+references/      deep-dive material each domain agent reads on demand
 setup.sh         installer (macOS / Linux / WSL)
 setup.ps1        installer (native Windows PowerShell)
 ```
 
-Each domain agent's prompt is intentionally short — the "non-negotiables" for that stack. When a task needs more depth, the agent is instructed to `Read` its matching `agents/references/<name>-deep-dive.md` file, which holds the fuller reasoning, examples, and edge cases.
+Each domain agent's prompt is intentionally short — the "non-negotiables" for that stack. When a task needs more depth, the agent is instructed to `Read` its matching `~/.config/opencode/references/<name>-deep-dive.md` file, which holds the fuller reasoning, examples, and edge cases.
+
+`references/` deliberately lives at the top level, not nested under `agents/` or `skills/` — opencode scans those two directories for agent/skill definitions, and a plain reference doc dropped in there gets picked up and shown in the GUI as if it were an agent or command.
 
 ## Install
 
@@ -56,7 +58,7 @@ Re-running either installer is safe: any file it would overwrite is backed up to
 
 ## Extending it
 
-- **New domain agent**: add `agents/<name>.md` with `description` (required) and `mode: subagent` frontmatter; body = your non-negotiables. Add `agents/references/<name>-deep-dive.md` if the domain has real depth beyond the always-loaded prompt.
+- **New domain agent**: add `agents/<name>.md` with `description` (required) and `mode: subagent` frontmatter; body = your non-negotiables. Add `references/<name>-deep-dive.md` (top level, not under `agents/`) if the domain has real depth beyond the always-loaded prompt, and point to it with its full `~/.config/opencode/references/...` path.
 - **New skill**: add `skills/<name>/SKILL.md` with `name` + `description` frontmatter (must match the directory name, lowercase-hyphenated).
 - **New global rule**: edit `AGENTS.md` directly, or add a file and reference it from `opencode.json`'s `instructions` array.
 

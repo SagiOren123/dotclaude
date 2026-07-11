@@ -48,4 +48,4 @@ Non-negotiables for any Kubernetes workload or manifest. These apply regardless 
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` `agents/references/k8s-deep-dive.md` — organized by workloads, networking, config delivery (Helm/Kustomize/GitOps — the most detailed section), security, and troubleshooting.
+For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/k8s-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/k8s-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\k8s-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by workloads, networking, config delivery (Helm/Kustomize/GitOps — the most detailed section), security, and troubleshooting.

@@ -59,4 +59,4 @@ Non-negotiables for any Spring Boot service. These apply regardless of which ski
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` `agents/references/spring-deep-dive.md` — organized by REST API, DI/config, data/JPA, security, and testing.
+For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/spring-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/spring-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\spring-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by REST API, DI/config, data/JPA, security, and testing.

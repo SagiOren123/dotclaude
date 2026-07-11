@@ -49,4 +49,4 @@ nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` `agents/references/css-deep-dive.md` — organized by the same five areas: architecture, layout, tokens, interaction, performance.
+For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/css-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/css-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\css-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by the same five areas: architecture, layout, tokens, interaction, performance.
