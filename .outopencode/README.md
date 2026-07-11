@@ -13,8 +13,8 @@ agents/
   java.md        plain Java 25 LTS (subagent)
   spring.md      Spring Boot 4.1 / Java 25 (subagent)
   k8s.md         Kubernetes, incl. Helm/Kustomize/GitOps (subagent)
-  review++.md    generic, cross-language code review (primary — Tab into it)
-  plan++.md      implementation planning, no code edits (primary — Tab into it)
+  review++.md    generic, cross-language code review (primary)
+  plan++.md      implementation planning, no code edits (primary)
 skills/
   grill-with-docs, prototype, refactoring-pass, to-spec, to-tickets,
   writing-great-skills, verify, wayfinder, vite-patterns, swarm
