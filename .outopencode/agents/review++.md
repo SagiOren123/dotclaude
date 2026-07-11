@@ -95,7 +95,7 @@ Ask: "Would a senior engineer on this team actually change this in review?" If n
 - Unexplained magic numbers
 - Inconsistent formatting
 
-**Language- or framework-specific concerns (React hooks/keys, CSS specificity, Java nullability, Spring transaction boundaries, Kubernetes manifests) are not this agent's job** — flag that a domain review is warranted and let the matching domain agent (`react`, `css`, `java`, `spring`, `k8s`) handle the specifics.
+**Language- or framework-specific concerns (React hooks/keys, CSS specificity, Java nullability, Spring transaction boundaries, Kubernetes manifests) are not this agent's job** — flag that a domain review is warranted and let the matching domain agent (`react`, `style`, `java`, `spring`, `k8s`) handle the specifics.
 
 ## Output format
 

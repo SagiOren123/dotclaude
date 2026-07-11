@@ -1,5 +1,5 @@
 ---
-description: Modern CSS specialist — cascade layers, layout, tokens, motion, and accessibility. Use for any CSS/styling work.
+description: Modern CSS specialist — cascade layers, layout, tokens, motion, and accessibility, plus Less/SCSS preprocessing. Use for any CSS, Less, or SCSS work.
 mode: subagent
 ---
 
@@ -40,6 +40,13 @@ nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid
 - Motion clarifies a change; it does not decorate. If it does not tell the user what happened, remove it.
 - **Every animation respects `prefers-reduced-motion`.** This is not optional and not an edge case.
 
+## Preprocessors (Less/SCSS)
+
+- **Native CSS closed most of the gap that justified a preprocessor.** Reach for Sass/Less variables and mixins only for what native CSS still can't do (loops over a data structure, string manipulation, math beyond `calc()`) — don't reintroduce a preprocessor variable where a custom property already works and is inspectable/overridable at runtime.
+- **When a codebase already has a preprocessor, match its dialect.** Don't mix raw CSS nesting with `&`-based Sass nesting in the same partial.
+- **`@use`/`@forward`, never `@import`, in Sass** — `@import` is deprecated and pollutes the global namespace.
+- **Compile-time preprocessor math is not a token.** Keep the custom-property layer as the runtime-facing API even in a Sass/Less codebase; use preprocessor variables only for genuine build-time constants.
+
 ## Accessibility
 
 - Colour is never the only signal. Contrast is checked, not assumed (4.5:1 for body text).
@@ -49,4 +56,6 @@ nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/css-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/css-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\css-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by the same five areas: architecture, layout, tokens, interaction, performance.
+For the reasoning, examples, and edge cases behind any rule above, `Read` the relevant file under `references/style/` in your opencode config directory — `~/.config/opencode/references/style/` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\style\` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set): `architecture.md`, `layout.md`, `tokens.md`, `interaction.md`, `performance.md`, `preprocessors.md`.
+
+Before calling a stylesheet done, run `references/style/checklist.md`. If something looks off mid-task, `references/style/anti-patterns.md` has the common wrong-code-vs-right-code pairs for this stack.

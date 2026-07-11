@@ -51,4 +51,6 @@ Non-negotiables for any React code. These apply regardless of which skill or tas
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/react-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/react-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\react-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by the same five areas: components, hooks/effects, state and data, forms, performance.
+For the reasoning, examples, and edge cases behind any rule above, `Read` the relevant file under `references/react/` in your opencode config directory — `~/.config/opencode/references/react/` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\react\` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set): `components.md`, `hooks.md`, `state-and-data.md`, `forms.md`, `performance.md`.
+
+Before calling React code done, run `references/react/checklist.md`. If something looks off mid-task, `references/react/anti-patterns.md` has the common wrong-code-vs-right-code pairs for this stack.

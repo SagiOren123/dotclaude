@@ -59,4 +59,6 @@ Non-negotiables for any Spring Boot service. These apply regardless of which ski
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/spring-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/spring-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\spring-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by REST API, DI/config, data/JPA, security, and testing.
+For the reasoning, examples, and edge cases behind any rule above, `Read` the relevant file under `references/spring/` in your opencode config directory — `~/.config/opencode/references/spring/` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\spring\` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set): `rest-api.md`, `di-configuration.md`, `data-jpa.md`, `security.md`, `testing.md`.
+
+Before calling a Spring Boot change done, run `references/spring/checklist.md`. If something looks off mid-task, `references/spring/anti-patterns.md` has the common wrong-code-vs-right-code pairs for this stack.

@@ -1,0 +1,11 @@
+# Errors and nullability
+
+Part of the Java deep dive. Siblings: `api-design.md`, `collections-streams.md`, `concurrency.md`, `modern-idioms.md`.
+
+- **Design the exception type, not just the message.** The type is the caller's routing decision (`catch`); fields are the debugger's evidence. `OrderNotFoundException(id)` with an `orderId()` accessor, not `RuntimeException("error")`.
+- **Unchecked by default.** Checked only when the immediate caller will write a meaningful, different `catch` — otherwise it's ceremony that produces `catch (Exception e) { throw new RuntimeException(e); }` everywhere.
+- **Never `catch (Exception e)` or `catch (Throwable t)`.** It also swallows `InterruptedException` (hangs shutdown) and your own bugs (`NullPointerException`, `ClassCastException`) as a logged fallback. The one legitimate exception is a top-level dispatch loop that must keep running — and even there, re-interrupt on `InterruptedException`.
+- **A `catch` that does nothing the caller couldn't do better should not exist** — let it propagate. Wrap only to change abstraction level, and always keep the cause (`new InvalidOrderException(msg, e)`) or the stack trace dead-ends in the log.
+- **try-with-resources**, always — a hand-written `finally { close(); }` lets a throwing `close()` silently replace the real exception; try-with-resources attaches it as *suppressed* instead. `finally` must never `return`/`throw` — it discards whatever the `try` produced or threw.
+- **`Optional` is a return type, full stop** — never a field (three states: null/empty/present), never a parameter (overload instead), never a collection element (`List.of()` already represents empty). `optional.get()` is `NoSuchElementException` with extra steps — use `orElseThrow(() -> new X(id))`, `map`, `ifPresentOrElse`.
+- **Never return `null` from a collection-returning method** — `List.of()`, always. `Objects.requireNonNull(x, "name")` at the constructor boundary fails at the violation, not three frames later on a field access. JSpecify's `@NullMarked`/`@Nullable` gives static tools (NullAway, IntelliJ) the non-null-by-default contract that `Optional` doesn't reach (fields, parameters) — pick one convention per codebase and stay consistent.

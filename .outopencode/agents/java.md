@@ -54,4 +54,6 @@ Non-negotiables for any Java code. These apply regardless of which skill or task
 
 ## Going deeper
 
-For the reasoning, examples, and edge cases behind any rule above, `Read` the `references/java-deep-dive.md` file in your opencode config directory — `~/.config/opencode/references/java-deep-dive.md` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\java-deep-dive.md` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set) — organized by API design, collections/streams, concurrency, errors/nullability, and modern idioms (records, sealed types, pattern matching).
+For the reasoning, examples, and edge cases behind any rule above, `Read` the relevant file under `references/java/` in your opencode config directory — `~/.config/opencode/references/java/` on macOS/Linux/WSL, `%USERPROFILE%\.config\opencode\references\java\` on native Windows (or under `$OPENCODE_CONFIG_DIR`/`%OPENCODE_CONFIG_DIR%` if that's set): `api-design.md`, `collections-streams.md`, `concurrency.md`, `errors-nullability.md`, `modern-idioms.md`.
+
+Before calling Java code done, run `references/java/checklist.md`. If something looks off mid-task, `references/java/anti-patterns.md` has the common wrong-code-vs-right-code pairs for this stack.

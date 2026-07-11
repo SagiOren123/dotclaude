@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: Fan a large or multi-stack task out across this package's domain agents (react, css, java, spring, k8s) in parallel instead of working through them one at a time. Use when a task spans more than one stack, or splits into many independent slices of the same stack.
+description: Fan a large or multi-stack task out across this package's domain agents (react, style, java, spring, k8s) in parallel instead of working through them one at a time. Use when a task spans more than one stack, or splits into many independent slices of the same stack.
 ---
 
 Most tasks are one lane: implement the ticket, one file at a time, in order. A swarm is for the other case — a task that's really *several* independent lanes (a React form plus a Spring endpoint plus a Kustomize overlay, or twelve unrelated components that all need the same refactor) where working them sequentially just burns turns waiting on work that doesn't depend on each other.
@@ -13,7 +13,7 @@ Before dispatching anything, write down one row per unit of work:
 |---|---|---|---|
 | Add `/orders` endpoint | `spring` | — | yes |
 | Add `OrdersTable` component | `react` | `/orders` response shape | no — needs the endpoint's DTO shape first |
-| Style the new table | `css` | `OrdersTable` existing | no — needs the component to exist |
+| Style the new table | `style` | `OrdersTable` existing | no — needs the component to exist |
 | Add HPA for the orders service | `k8s` | — | yes |
 
 A lane is parallel-safe only if it doesn't need something another lane produces. "Depends on" isn't optional bookkeeping — it's what decides the dispatch order in step 3.
@@ -29,7 +29,7 @@ When in doubt, serialize. A wrong "parallel-safe" costs a merge conflict; a wron
 
 ## 3. Dispatch
 
-For the lanes with no unresolved dependencies, invoke the `task` tool once per lane, in the same turn, each targeting the matching agent (`react`, `css`, `java`, `spring`, `k8s`) — this is exactly what opencode's own built-in `general` subagent is documented for: "run multiple units of work in parallel."
+For the lanes with no unresolved dependencies, invoke the `task` tool once per lane, in the same turn, each targeting the matching agent (`react`, `style`, `java`, `spring`, `k8s`) — this is exactly what opencode's own built-in `general` subagent is documented for: "run multiple units of work in parallel."
 
 Each dispatch is self-contained: give the target agent the specific file paths and requirement for its lane, not the whole conversation history. It doesn't know about the other lanes and doesn't need to — that's what makes the lanes independent in the first place.
 

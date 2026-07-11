@@ -1,0 +1,16 @@
+# API design
+
+Part of the Java deep dive. Baseline: Java 25 LTS — records, sealed types, pattern-matching `switch`,
+text blocks, virtual threads, stream gatherers, scoped values, and flexible constructor bodies are all
+**final** and safe to ship. `StructuredTaskScope` (structured concurrency) and stable values are still
+**preview** on 25 — do not ship code that depends on them; use an `ExecutorService` for fan-out instead.
+Siblings: `collections-streams.md`, `concurrency.md`, `errors-nullability.md`, `modern-idioms.md`.
+
+The core discipline: **every `public` member is a promise you can't take back.** Start `private`/package-private, widen only on evidence. A field is never `public`.
+
+- **Immutable by default.** `final` class, `final` fields, no setters, state supplied at construction, defensive copies of mutable components in and out. An immutable object is thread-safe for free, cacheable, and safe as a map key. Prefer a `record` — write a hand-rolled immutable class only when you need hidden state, lazy computation, or an identity-based `equals`.
+- **Static factories over constructors.** A factory has a name (`Range.atLeast(3)`), can cache/return a subtype, can fail with `Optional.empty()` instead of throwing, and can coexist with a same-shaped sibling constructor. Reach for a **builder** only past ~4 optional parameters; validate in `build()`, not each setter.
+- **`equals`/`hashCode` are one contract, not two.** Override together, over the same *immutable* fields — hashing a mutable field files the object under a hash that later goes stale, and it becomes unreachable in its own map/set (nothing throws). `compareTo` must agree with `equals` or `TreeSet`/`HashSet` disagree about what a duplicate is (`BigDecimal("1.0")` vs `"1.00"` is the textbook case). Subclassing an `equals` that uses `instanceof` breaks symmetry — make value classes `final`, prefer composition. Records get all three generated, consistently, for free — that's why "most classes needing these contracts should be records."
+- **Never publish a live handle.** A public field, a getter returning the internal list, or a constructor stashing the caller's mutable argument all hand out mutable internal state. Copy at the boundary (`List.copyOf` in, an unmodifiable view or copy out).
+- **Small interfaces, composition over inheritance.** Split interfaces by client. Extending a concrete class (e.g. `ArrayList`) couples you to its undocumented internals (`addAll` calling `add()` internally is a classic double-count bug); `default` methods let you *evolve* an interface without breaking implementers.
+- **Evolution:** source-compatible ≠ binary-compatible. Safe: add a method, add a `default` method, add a private field, add an enum constant (unless an exhaustive `switch` with no `default` — then it's a deliberate compile error at every site). Breaking: add an abstract interface method, remove/rename anything public, change a parameter or return type (even widening `List`→`Collection` breaks the descriptor), add a parameter (add an overload instead), add a record component (changes the canonical constructor). Deprecate with `@Deprecated(since=, forRemoval=true)` and name the replacement before removing.
