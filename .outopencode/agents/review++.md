@@ -1,6 +1,6 @@
 ---
-description: Generic, cross-language code reviewer — quality, security, and maintainability. Use immediately after writing or modifying code, or before a PR.
-mode: subagent
+description: Generic, cross-language code reviewer — quality, security, and maintainability. Tab into this mode immediately after writing or modifying code, or before a PR.
+mode: primary
 permission:
   edit: deny
 ---

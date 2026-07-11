@@ -8,16 +8,16 @@ A minimal, shareable global config package for the [opencode.ai](https://opencod
 AGENTS.md        global rules — always loaded, framework-agnostic
 opencode.json    minimal config ($schema only)
 agents/
-  react.md       client-side React 19.2
-  css.md         modern CSS (layers, tokens, layout, motion, a11y)
-  java.md        plain Java 25 LTS
-  spring.md      Spring Boot 4.1 / Java 25
-  k8s.md         Kubernetes, incl. Helm/Kustomize/GitOps
-  reviewer.md    generic, cross-language code review
-  planner.md     implementation planning, no code edits
+  react.md       client-side React 19.2 (subagent)
+  css.md         modern CSS (layers, tokens, layout, motion, a11y) (subagent)
+  java.md        plain Java 25 LTS (subagent)
+  spring.md      Spring Boot 4.1 / Java 25 (subagent)
+  k8s.md         Kubernetes, incl. Helm/Kustomize/GitOps (subagent)
+  review++.md    generic, cross-language code review (primary — Tab into it)
+  plan++.md      implementation planning, no code edits (primary — Tab into it)
 skills/
   grill-with-docs, prototype, refactoring-pass, to-spec, to-tickets,
-  writing-great-skills, verify, wayfinder, vite-patterns
+  writing-great-skills, verify, wayfinder, vite-patterns, swarm
 references/      deep-dive material each domain agent reads on demand
 setup.sh         installer (macOS / Linux / WSL)
 setup.ps1        installer (native Windows PowerShell)
@@ -26,6 +26,8 @@ setup.ps1        installer (native Windows PowerShell)
 Each domain agent's prompt is intentionally short — the "non-negotiables" for that stack. When a task needs more depth, the agent is instructed to `Read` its matching `~/.config/opencode/references/<name>-deep-dive.md` file, which holds the fuller reasoning, examples, and edge cases.
 
 `references/` deliberately lives at the top level, not nested under `agents/` or `skills/` — opencode scans those two directories for agent/skill definitions, and a plain reference doc dropped in there gets picked up and shown in the GUI as if it were an agent or command.
+
+`react`/`css`/`java`/`spring`/`k8s` are **subagents** — specialists a primary agent delegates to (or you `@mention` directly) for a bounded, one-shot task; they spin up a child session and report back. `review++` and `plan++` are **primary agents** — `Tab` into either one the same way you'd `Tab` into opencode's built-in `build`/`plan`, and have as long a conversation as you want in that mode (both keep `edit: deny`, so neither can accidentally touch code just by being active).
 
 ## Install
 
@@ -58,7 +60,7 @@ Re-running either installer is safe: any file it would overwrite is backed up to
 
 ## Extending it
 
-- **New domain agent**: add `agents/<name>.md` with `description` (required) and `mode: subagent` frontmatter; body = your non-negotiables. Add `references/<name>-deep-dive.md` (top level, not under `agents/`) if the domain has real depth beyond the always-loaded prompt, and point to it with its full `~/.config/opencode/references/...` path.
+- **New domain agent**: add `agents/<name>.md` with `description` (required) and `mode: subagent` frontmatter for a bounded, delegatable specialist, or `mode: primary` for a full mode you `Tab` into; body = your non-negotiables. Add `references/<name>-deep-dive.md` (top level, not under `agents/`) if the domain has real depth beyond the always-loaded prompt, and point to it with its full `~/.config/opencode/references/...` path.
 - **New skill**: add `skills/<name>/SKILL.md` with `name` + `description` frontmatter (must match the directory name, lowercase-hyphenated).
 - **New global rule**: edit `AGENTS.md` directly, or add a file and reference it from `opencode.json`'s `instructions` array.
 

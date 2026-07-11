@@ -1,6 +1,6 @@
 ---
-description: Planning specialist for complex features and refactoring. Use for feature implementation, architectural changes, or complex refactoring before any code is written.
-mode: subagent
+description: Planning specialist for complex features and refactoring. Tab into this mode for feature implementation, architectural changes, or complex refactoring before any code is written.
+mode: primary
 permission:
   edit: deny
   bash: deny
