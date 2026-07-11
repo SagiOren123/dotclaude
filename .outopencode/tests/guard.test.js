@@ -1,0 +1,115 @@
+// Tests for plugins/guard.js — run with: bun test
+//
+// This file deliberately lives outside plugins/. opencode auto-loads
+// plugins/*.{ts,js}, so a test file dropped in there would be loaded as a
+// plugin. setup.sh installs the plugins/ tree only, so tests stay in the repo.
+
+import { test, expect, beforeEach } from "bun:test"
+import { homedir } from "os"
+import { join, relative } from "path"
+
+import { Guard } from "../plugins/guard.js"
+
+const PLANS = join(homedir(), ".config", "opencode", "plans")
+
+// Stand in for the project opencode was launched in; relative tool paths are
+// resolved against this, exactly as opencode resolves them.
+const PROJECT = "/home/x/proj"
+
+let guard
+
+beforeEach(async () => {
+  guard = await Guard({ directory: PROJECT, worktree: PROJECT })
+  // opencode hands the agent name to chat.params, not to tool.execute.before.
+  await guard["chat.params"]({ sessionID: "plan", agent: "plan++" })
+  await guard["chat.params"]({ sessionID: "review", agent: "review++" })
+  await guard["chat.params"]({ sessionID: "build", agent: "build" })
+})
+
+// Returns true if the call was blocked.
+async function blocked(sessionID, tool, args) {
+  try {
+    await guard["tool.execute.before"]({ tool, sessionID, callID: "c" }, { args })
+    return false
+  } catch {
+    return true
+  }
+}
+
+test("plan++ may write a plan into the plans dir", async () => {
+  expect(await blocked("plan", "write", { filePath: join(PLANS, "feature-2026-07-11.md") })).toBe(false)
+})
+
+// Regression: the model writes plan paths relative to the project, e.g.
+// "../../../../../.config/opencode/plans/x.md". Judging the string rather than
+// where it resolves to would deny the one write plan++ exists to perform.
+test("plan++ may write a plan given as a project-relative path", async () => {
+  const rel = relative(PROJECT, join(PLANS, "add-license-2026-07-11.md"))
+  expect(rel.startsWith("..")).toBe(true) // it really is the ../../ form
+  expect(await blocked("plan", "write", { filePath: rel })).toBe(false)
+})
+
+test("plan++ may not touch project files", async () => {
+  expect(await blocked("plan", "edit", { filePath: "/home/x/proj/README.md" })).toBe(true)
+  expect(await blocked("plan", "write", { filePath: "/home/x/proj/a.ts" })).toBe(true)
+})
+
+test("plan++ may not escape the plans dir by traversal or by prefix", async () => {
+  expect(await blocked("plan", "write", { filePath: join(PLANS, "../../../proj/hack.js") })).toBe(true)
+  expect(await blocked("plan", "write", { filePath: `${PLANS}-evil/x.md` })).toBe(true)
+})
+
+test("plan++ may not patch: apply_patch targets project-relative paths only", async () => {
+  expect(await blocked("plan", "apply_patch", { patchText: "*** Update File: src/a.ts" })).toBe(true)
+})
+
+test("plan++ has no shell at all", async () => {
+  expect(await blocked("plan", "bash", { command: "ls" })).toBe(true)
+})
+
+test("read-only tools stay available to plan++", async () => {
+  expect(await blocked("plan", "read", { filePath: "/etc/hosts" })).toBe(false)
+  expect(await blocked("plan", "grep", { pattern: "foo" })).toBe(false)
+})
+
+test("neither agent can launder an edit through a writing subagent", async () => {
+  expect(await blocked("plan", "task", { subagent_type: "general" })).toBe(true)
+  expect(await blocked("review", "task", { subagent_type: "general" })).toBe(true)
+  // The read-only built-ins remain reachable.
+  expect(await blocked("plan", "task", { subagent_type: "explore" })).toBe(false)
+  expect(await blocked("plan", "task", { subagent_type: "scout" })).toBe(false)
+})
+
+test("review++ may inspect history", async () => {
+  expect(await blocked("review", "bash", { command: "git diff --staged" })).toBe(false)
+  expect(await blocked("review", "bash", { command: "git log --oneline -5" })).toBe(false)
+})
+
+test("review++ may not write, anywhere", async () => {
+  expect(await blocked("review", "edit", { filePath: "/home/x/proj/a.ts" })).toBe(true)
+  expect(await blocked("review", "write", { filePath: join(PLANS, "x.md") })).toBe(true)
+})
+
+// The allowlist regex is anchored at the start of the command, so a shell
+// operator would smuggle a second command in behind an approved prefix.
+test("review++ cannot chain a mutating command onto an allowed git command", async () => {
+  expect(await blocked("review", "bash", { command: "git diff && rm -rf /tmp/x" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git log; sed -i s/a/b/ f.ts" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git status | tee ../evil.sh" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git diff $(rm -rf /tmp/y)" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git show HEAD > overwrite.ts" })).toBe(true)
+})
+
+test("review++ cannot reach a mutating shell directly", async () => {
+  expect(await blocked("review", "bash", { command: "sed -i s/a/b/ f.ts" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git checkout -- ." })).toBe(true)
+})
+
+test("agents the guard does not name are left alone", async () => {
+  expect(await blocked("build", "edit", { filePath: "/home/x/proj/a.ts" })).toBe(false)
+  expect(await blocked("build", "bash", { command: "rm -rf /tmp/x && echo hi" })).toBe(false)
+})
+
+test("an unknown session is not constrained (it is a normal build session)", async () => {
+  expect(await blocked("never-seen", "edit", { filePath: "/home/x/proj/a.ts" })).toBe(false)
+})

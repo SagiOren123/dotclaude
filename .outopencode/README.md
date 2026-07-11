@@ -8,8 +8,9 @@ See [HOW-TO-USE.md](HOW-TO-USE.md) for day-to-day usage once it's installed — 
 
 ```
 AGENTS.md          global rules — always loaded, framework-agnostic
-opencode.json      small_model for memory summarization — only seeded if you have none
+opencode.json      permission baseline + agent colors — only seeded if you have none
 plugins/
+  guard.js         enforces plan++/review++ read-only-ness at the tool boundary
   remember.js      continuous memory — entry point (auto-loaded)
   remember/        its implementation, prompts, and config example
 agents/
@@ -33,13 +34,15 @@ references/        deep-dive material, read on demand — one directory per doma
   react/           references/plan/ holds plan++'s worked example.
   k8s/
   plan/
+tests/             bun tests for the guard and the permission config — not installed
 setup.sh           installer (macOS / Linux / WSL)
 setup.ps1          installer (native Windows PowerShell)
 README.md          this file — inventory + install
 HOW-TO-USE.md      day-to-day usage
+PERMISSIONS.md     field guide: how opencode permissions actually behave
 ```
 
-The installers copy `AGENTS.md`, `agents/`, `skills/`, `references/`, and `plugins/`. **These two docs are not installed** — they stay in the source checkout, so keep it (or a copy of them) around.
+The installers copy `AGENTS.md`, `agents/`, `skills/`, `references/`, and `plugins/`. **These two docs and `tests/` are not installed** — they stay in the source checkout, so keep it (or a copy of them) around. (`tests/` is deliberately outside `plugins/`: opencode loads every `plugins/*.js` file, so a test dropped in there would be loaded as a plugin.)
 
 Each domain agent's prompt is deliberately short — the non-negotiables for that stack, nothing more. The depth lives in `references/<domain>/`, which the agent reads on demand; see HOW-TO-USE.md for how that plays out in practice.
 
@@ -84,13 +87,31 @@ Either installer records every file it writes in `<target>/.outopencode-manifest
 
 `--force`/`-Force` skips the backups (it still prunes; the legacy sweep above still backs up). `--dry-run`/`-DryRun` prints every backup, install, and removal it would perform and touches nothing.
 
+## How `plan++` and `review++` are held to read-only
+
+Neither can change your code, and that holds even under `opencode --auto`:
+
+| | may | may not |
+|---|---|---|
+| `plan++` | write a plan into `~/.config/opencode/plans/` | touch project files, run any shell command, delegate to a writing subagent |
+| `review++` | run read-only `git diff`/`log`/`show`/`status`/`blame` | write anything, run any other command, delegate to a writing subagent |
+
+Two layers enforce that. The agents' frontmatter denies the capabilities outright — `deny`, never `ask`, because under auto-approve an `ask` **is** an `allow`. Then `plugins/guard.js` hooks `tool.execute.before` and *throws* on a forbidden call, which is not a permission prompt and so cannot be approved past. When blocked, the model is told to stop and ask you to `Tab` into build mode; that handoff is the point.
+
+**Read [PERMISSIONS.md](PERMISSIONS.md) before writing permission rules for an agent of your own.** It is the field guide to what opencode's permission system actually does — the four ways a lockdown leaks, why a rule that looks correct can silently deny the one write an agent exists to perform, and how to verify any rule against opencode's own log instead of guessing. Every claim in it cost a bug here.
+
+Tests: `bun test tests/`.
+
+> **Upgrading an existing install:** the guard and the agent definitions arrive automatically, because plugins and agents are ordinary installed files. **`opencode.json` is not overwritten if you already have one** — so the `permission` baseline in this package's `opencode.json` won't reach you. Merge it by hand if you want it. The enforcement above does not depend on it.
+>
+> If your `opencode.json` has a `"plugin": ["file:///…/plugins/remember"]` entry from an earlier version, **delete that line**. Plugins here are flat files under `plugins/`, which opencode loads on its own; the entry is now dead config.
+
 ## Extending it
 
 - **New domain agent**: use the `create-subagent` skill — it scaffolds `agents/<name>.md` and an optional `references/<name>/` deep-dive split following the convention every existing domain agent already uses. Doing it by hand: `description` (required) and `mode: subagent` frontmatter for a bounded, delegatable specialist, or `mode: primary` for a full mode you `Tab` into; body = your non-negotiables. `references/<name>/` (top level, not under `agents/`) holds the split-by-topic deep dive if the domain has real depth beyond the always-loaded prompt.
 - **New skill**: add `skills/<name>/SKILL.md` with `name` + `description` frontmatter (`name` must match the directory, lowercase-hyphenated). The `description` is the skill's only trigger surface — opencode calls skills through a `skill` tool, not as slash commands. Push depth into sibling files the SKILL.md points at, rather than growing one long page; see the `writing-great-skills` skill.
 - **New global rule**: edit `AGENTS.md` directly, or add a file and reference it from `opencode.json`'s `instructions` array.
 - **Plans**: `plan++` saves agreed plans to `~/.config/opencode/plans/`. These are plain markdown files the build agent can read as implementation specs. The installer doesn't touch this directory — it's purely runtime output.
-- **Memory**: `plugins/remember.js` loads automatically and writes to `<repo>/.opencode-memory/`, which hides itself from git. If your `opencode.json` carries a `"plugin": ["file:///…/plugins/remember"]` entry from an earlier version, **delete it** — plugins here are flat files under `plugins/`, which opencode loads on its own, and the entry is now dead config.
 - **Docs after any of the above**: use the `write-docs` skill — a general doc writer for READMEs, usage guides, reference pages, and index blurbs. Point it at these docs so they don't drift from what's actually on disk.
 
 See <https://opencode.ai/docs/agents>, <https://opencode.ai/docs/rules>, and <https://opencode.ai/docs/skills> for the full field reference.

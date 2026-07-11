@@ -12,7 +12,9 @@ Reach for a subagent when the task is scoped to one stack: "`@style` fix the car
 
 `review++` and `plan++` are **primary agents** — full modes you `Tab` into, the same way you'd `Tab` into opencode's built-in `build`/`plan`. Once in one, have as long a conversation as you want.
 
-Both set `edit: deny` and scope bash so that denial actually holds — `review++` to read-only git inspection, `plan++` to writing a plan file — and anything outside that scope asks you first. Neither can edit code by being active.
+Neither can change your code — and that is enforced at the tool boundary by `plugins/guard.js`, not merely asked for in a prompt. `plan++` has **no shell** and can write exactly one kind of file: a plan, into `~/.config/opencode/plans/`. `review++` can run read-only `git diff`/`log`/`show`/`status`/`blame` and nothing else. Neither can hand the job to a subagent that *does* have write access. This holds even under `opencode --auto`. (See [README.md](README.md#how-plan-and-review-are-held-to-read-only) for why config alone wasn't enough, and **[PERMISSIONS.md](PERMISSIONS.md)** for the full model — read that before writing permission rules for an agent of your own.)
+
+The practical consequence: when one of them wants a change made, it **stops and asks you to `Tab` into build mode**. That's the intended handoff, not a limitation to work around — it's what makes these two safe to let run.
 
 - `Tab` into `plan++` **before** writing code for anything non-trivial — it plans, it doesn't implement.
 - `Tab` into `review++` **immediately after** writing or modifying code, or before opening a PR.
@@ -63,7 +65,17 @@ When you agree on a plan in `plan++`, it's saved to `~/.config/opencode/plans/{s
 - **Edit a plan**: open the file in any editor, or ask `plan++` to modify specific sections before switching modes
 - **List plans**: `ls ~/.config/opencode/plans/`
 
-After the plan is saved, `plan++` will prompt you to Tab out to build mode. The plan file is your handoff — the build agent can `Read` it to pick up where planning left off.
+### Does build know about the plan after you Tab out?
+
+**Tab keeps you in the same session** — switching primary agents swaps the prompt and permissions, not the conversation. So build already has the plan in context and you can just say **"implement it"**. Nothing needs to read the file, and there is no need for a separate "build++" agent.
+
+The file matters for the *other* case: a **new session** (you quit opencode, or come back tomorrow). Build starts cold and has never seen the plan. Point it at the file:
+
+```
+Read ~/.config/opencode/plans/{filename}.md and implement it.
+```
+
+That's the whole handoff. `plan++` prints both variants when it saves, with the real filename filled in.
 
 ## Memory
 
@@ -71,4 +83,4 @@ After the plan is saved, `plan++` will prompt you to Tab out to build mode. The 
 
 Summarization runs on opencode's own `small_model` (the cheap model it already uses for session titles), so it needs no extra tool or API key. Set `small_model` in `opencode.json` to choose it.
 
-Memory lives in `<repo>/.opencode-memory/`, and hides itself from git with a `.gitignore` holding `*` — it will never show up in `git status` or be swept into a commit. Nothing is required to turn it on; it loads automatically. Tune or disable it with a `config.json` in that directory; see `plugins/remember/config.example.json` for every key.
+Nothing is required to turn this on — it loads automatically. Tune or disable it with a `config.json` in the memory directory; see `plugins/remember/config.example.json` for every key. Note the memory directory is currently **separate** from Claude Code's `.remember/`; the config file documents how to point both tools at one shared store.

@@ -1,0 +1,222 @@
+// Tests for the permission config in agents/*.md and opencode.json — bun test
+//
+// The guard tests cover plugins/guard.js. These cover the layer in front of it:
+// the declarative rules opencode itself evaluates. That layer is where the real
+// bug lived — `edit: {"~/.config/opencode/plans/*.md": allow}` looked right and
+// silently denied every plan write, because opencode matches the path *as the
+// model spelled it* (usually relative), not as it resolves.
+//
+// So these tests model opencode's matcher and assert the verdicts our rules
+// produce. The model is grounded in observed behavior, logged verbatim by
+// opencode 1.17.18:
+//
+//   evaluated permission=edit
+//     pattern=../../../../../.config/opencode/plans/add-license-2026-07-11.md
+//     action.pattern=*                       action.action=deny    (before fix)
+//     action.pattern=*.config/opencode/plans/*  action.action=allow  (after fix)
+//
+// which pins down the two rules that matter: `*` matches across `/`, and the
+// LAST matching rule wins.
+
+import { test, expect } from "bun:test"
+import { readFileSync } from "fs"
+import { homedir } from "os"
+import { join } from "path"
+
+const DIR = join(import.meta.dir, "..")
+
+// ── opencode's matcher, as documented and as observed ────────────────────────
+
+function globToRegExp(pattern) {
+  const expanded = pattern.startsWith("~") ? homedir() + pattern.slice(1) : pattern
+  const escaped = expanded.replace(/[.+^${}()|[\]\\]/g, "\\$&")
+  // `*` = zero or more of any character (crosses `/`); `?` = exactly one.
+  return new RegExp("^" + escaped.replace(/\*/g, ".*").replace(/\?/g, ".") + "$")
+}
+
+// Rules are an action string, or a map of pattern -> action where the last
+// matching entry wins.
+function evaluate(rule, value) {
+  if (rule === undefined) return undefined
+  if (typeof rule === "string") return rule
+
+  let verdict
+  for (const [pattern, action] of Object.entries(rule)) {
+    if (globToRegExp(pattern).test(value)) verdict = action
+  }
+  return verdict
+}
+
+// ── Read the permission block straight out of the shipped files ──────────────
+
+// Minimal parser for the frontmatter subset we use: a `permission:` map whose
+// values are either a scalar action or a nested map of pattern -> action.
+// Hand-rolled rather than pulling in a YAML dep, so the tests stay offline.
+function readAgentPermissions(name) {
+  const text = readFileSync(join(DIR, "agents", `${name}.md`), "utf-8")
+  const frontmatter = text.split("---")[1]
+
+  const permission = {}
+  let key = null
+
+  for (const raw of frontmatter.split("\n")) {
+    const line = raw.replace(/#.*$/, "").trimEnd()
+    if (!line.trim()) continue
+
+    const top = line.match(/^permission:\s*$/)
+    if (top) { key = "__root__"; continue }
+    if (key === null) continue
+
+    const nested = line.match(/^\s{4}"?([^":]+)"?:\s*(\w+)\s*$/)
+    if (nested && key && key !== "__root__") {
+      permission[key][nested[1]] = nested[2]
+      continue
+    }
+
+    const scalar = line.match(/^\s{2}(\w+):\s*(\w+)\s*$/)
+    if (scalar) { permission[scalar[1]] = scalar[2]; key = scalar[1]; continue }
+
+    const mapKey = line.match(/^\s{2}(\w+):\s*$/)
+    if (mapKey) { key = mapKey[1]; permission[key] = {}; continue }
+  }
+
+  return permission
+}
+
+const PLANS = join(homedir(), ".config", "opencode", "plans")
+const plan = readAgentPermissions("plan++")
+const review = readAgentPermissions("review++")
+
+// ── The regression that shipped broken once ──────────────────────────────────
+
+// The exact path opencode logged when plan++ tried to save a plan. If this comes
+// back "deny", plan++ cannot do the one thing it exists for.
+test("plan++ may save a plan written as a project-relative path", () => {
+  const asModelSpelledIt = "../../../../../.config/opencode/plans/add-license-2026-07-11.md"
+  expect(evaluate(plan.edit, asModelSpelledIt)).toBe("allow")
+})
+
+test("plan++ may save a plan written as an absolute path", () => {
+  expect(evaluate(plan.edit, join(PLANS, "feature-2026-07-11.md"))).toBe("allow")
+})
+
+// ── The denials the mode exists to guarantee ─────────────────────────────────
+
+test("plan++ may not write project files, by any spelling", () => {
+  for (const path of ["README.md", "./PLAN.md", "src/a.ts", "/home/sagi/proj/a.ts"]) {
+    expect(evaluate(plan.edit, path)).toBe("deny")
+  }
+})
+
+test("plan++ has no shell", () => {
+  expect(evaluate(plan.bash, "ls")).toBe("deny")
+  expect(evaluate(plan.bash, "git status")).toBe("deny")
+})
+
+test("review++ may inspect history but not mutate through the shell", () => {
+  expect(evaluate(review.bash, "git diff --staged")).toBe("allow")
+  expect(evaluate(review.bash, "git log --oneline")).toBe("allow")
+  expect(evaluate(review.bash, "sed -i s/a/b/ f.ts")).toBe("deny")
+  expect(evaluate(review.bash, "npm install")).toBe("deny")
+})
+
+test("review++ may not write at all", () => {
+  expect(evaluate(review.edit, "src/a.ts")).toBe("deny")
+  expect(evaluate(review.edit, join(PLANS, "x.md"))).toBe("deny")
+})
+
+// ── Invariants that keep the lockdown from silently rotting ──────────────────
+
+// `--auto` approves anything not explicitly denied, so an `ask` on a writing
+// tool is an `allow` in disguise. Nothing that can mutate may be `ask`.
+test("no writing capability is left on 'ask' — under --auto that means allow", () => {
+  for (const [name, perms] of [["plan++", plan], ["review++", review]]) {
+    for (const cap of ["edit", "bash", "task"]) {
+      const rule = perms[cap]
+      const actions = typeof rule === "string" ? [rule] : Object.values(rule ?? {})
+      expect(actions, `${name}.${cap} must never be "ask"`).not.toContain("ask")
+    }
+  }
+})
+
+// Parent permissions do not propagate to subagents: a writing subagent is a
+// clean way around edit:deny. Only the read-only built-ins may be reachable.
+test("both agents deny every subagent except the read-only built-ins", () => {
+  for (const perms of [plan, review]) {
+    expect(evaluate(perms.task, "general")).toBe("deny")
+    expect(evaluate(perms.task, "build")).toBe("deny")
+    expect(evaluate(perms.task, "explore")).toBe("allow")
+    expect(evaluate(perms.task, "scout")).toBe("allow")
+  }
+})
+
+// Catch-alls must come first, since the last matching rule wins. A trailing
+// "*": "deny" would silently override every allow above it.
+test("every rule map starts with its catch-all", () => {
+  for (const perms of [plan, review]) {
+    for (const rule of Object.values(perms)) {
+      if (typeof rule === "string") continue
+      const patterns = Object.keys(rule)
+      if (patterns.includes("*")) {
+        expect(patterns[0], `"*" must be first, not at index ${patterns.indexOf("*")}`).toBe("*")
+      }
+    }
+  }
+})
+
+// ── The shipped opencode.json ────────────────────────────────────────────────
+
+const config = JSON.parse(readFileSync(join(DIR, "opencode.json"), "utf-8"))
+
+test("opencode.json carries no plugin entry — plugins/ auto-loads", () => {
+  // A `plugin` entry would hardcode an absolute path that is wrong on every
+  // machine but the one that wrote it, and would never reach anyone who already
+  // has an opencode.json, since setup.sh only seeds it when absent.
+  expect(config.plugin).toBeUndefined()
+})
+
+test("opencode.json reaches the plans dir however the path is spelled", () => {
+  const ext = config.permission.external_directory
+  expect(evaluate(ext, "../../../../../.config/opencode/plans/x.md")).toBe("allow")
+  expect(evaluate(ext, join(PLANS, "x.md"))).toBe("allow")
+})
+
+test("opencode.json guards the destructive shell defaults", () => {
+  const bash = config.permission.bash
+  expect(evaluate(bash, "rm -rf /tmp/x")).toBe("deny")
+  expect(evaluate(bash, "git push origin main")).toBe("ask")
+  expect(evaluate(bash, "ls")).toBe("allow")
+})
+
+test("summarization is pinned to an opencode model, not another vendor's CLI", () => {
+  expect(config.small_model).toStartWith("opencode/")
+})
+
+// ── remember plugin ──────────────────────────────────────────────────────────
+
+// Memory is written to <project>/<data_dir>/. If data_dir were named after the
+// package (".outopencode"), then in THIS repo — the one that ships the package —
+// the memory directory and the package source directory would be the same path,
+// and now.md/recent.md/archive.md would land next to agents/ and plugins/.
+test("remember's data_dir cannot collide with the package directory", () => {
+  const cfg = JSON.parse(readFileSync(join(DIR, "plugins", "remember", "config.example.json"), "utf-8"))
+  expect(cfg.data_dir).not.toBe(".outopencode")
+  expect(cfg.data_dir).not.toBe(".")
+
+  const lib = readFileSync(join(DIR, "plugins", "remember", "lib.js"), "utf-8")
+  expect(lib).toContain('const DEFAULT_DATA_DIR = ".opencode-memory"')
+  // The old bespoke ~/.outopencode/config.json lookup is gone.
+  expect(lib).not.toContain('".outopencode", "config.json"')
+})
+
+// Memory lives inside the project by default, so it must hide itself from git —
+// a .gitignore holding "*" ignores the whole directory including itself. Without
+// it, every repo shows an untracked .opencode-memory/, and `git add -A` can
+// sweep a conversation log into a commit.
+test("remember self-ignores when its memory dir is inside the project", () => {
+  const lib = readFileSync(join(DIR, "plugins", "remember", "lib.js"), "utf-8")
+  expect(lib).toContain("function selfIgnore(")
+  expect(lib).toContain('writeFileSync(marker, "*\\n", "utf-8")')
+  // Called at init, once the dirs exist.
+  expect(lib).toContain("selfIgnore(rememberDir, projectDir)")
+})
