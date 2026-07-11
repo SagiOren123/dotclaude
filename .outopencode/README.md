@@ -71,9 +71,10 @@ Either installer records every file it writes in `<target>/.outopencode-manifest
 - **Files it installed and you haven't touched** are overwritten in place, silently. They're the package's, not yours.
 - **Files it didn't install, or that you edited after it installed them**, are copied to `<target>/.outopencode-backup/<timestamp>/` before being replaced. Nothing is overwritten without a copy surviving.
 - **Files an older version installed that the current one no longer ships** — a renamed agent, a moved reference — are removed. Without this, the `css` → `style` and `planner`/`reviewer` → `plan++`/`review++` renames would leave you with both names loadable at once, and opencode would show duplicate agents.
+- **Pre-manifest leftovers from those renames** (`agents/css.md`, `agents/planner.md`, `agents/reviewer.md`, the old flat deep-dives) are swept, but only on a target with no manifest, and **always with a backup first — even under `--force`**. Those names aren't the package's to claim: if you wrote your own `agents/planner.md`, you get it back from `.outopencode-backup/`.
 - **`opencode.json` is only seeded if you don't already have one.** Your model, provider, and MCP settings live there; the installer never overwrites or removes it.
 
-`--force`/`-Force` skips the backups (it still prunes). `--dry-run`/`-DryRun` prints every backup, install, and removal it would perform and touches nothing.
+`--force`/`-Force` skips the backups (it still prunes; the legacy sweep above still backs up). `--dry-run`/`-DryRun` prints every backup, install, and removal it would perform and touches nothing.
 
 ## Extending it
 

@@ -45,7 +45,13 @@ readonly -a SRC_TREES=(agents skills references)
 # Artifacts of installs predating the manifest (the css -> style and
 # planner/reviewer -> plan++/review++ renames, and deep-dive references that
 # used to sit under agents/ where opencode surfaced them as bogus agents).
-# Removed on sight; a pre-manifest install has no other way to shed them.
+#
+# These names are not ours to claim: a user may have written their own
+# agents/planner.md. So they are swept only on a pre-manifest target (no
+# manifest = an install that predates it, or a first-time install), and the
+# sweep always backs up first - even under --force, which otherwise skips
+# backups. Once a manifest exists, prune() knows exactly what we installed and
+# this list is not consulted again.
 readonly -a LEGACY_PATHS=(
     agents/css.md
     agents/planner.md
@@ -70,6 +76,7 @@ FORCE=0
 HASH_CMD=''
 BACKUP_DIR=''
 MANIFEST=''
+HAD_MANIFEST=0
 NEW_MANIFEST=''
 WOULD=''
 
@@ -88,7 +95,8 @@ opencode.json is only written if TARGET has none; an existing one is left alone.
 
 Options:
       --target DIR   install into DIR instead of the default
-  -f, --force        overwrite without backing anything up
+  -f, --force        overwrite without backing anything up (the legacy sweep
+                     still backs up - it removes names we cannot prove are ours)
   -n, --dry-run      print what would happen, change nothing
   -h, --help         display this help and exit
   -V, --version      output version information and exit
@@ -177,6 +185,24 @@ remove_stale() {
     note "${WOULD}removed $rel ($reason)"
 }
 
+# sweep_legacy - shed the pre-manifest artifacts, but only from a target that
+# has no manifest, and never without a backup. We cannot prove any of these
+# files is ours (we no longer ship them, so there is no hash to compare), so
+# the user always gets a copy back.
+sweep_legacy() {
+    local rel dest
+
+    [[ $HAD_MANIFEST == 0 ]] || return 0
+
+    for rel in "${LEGACY_PATHS[@]}"; do
+        dest="$TARGET/$rel"
+        [[ -e $dest ]] || continue
+        back_up "$rel"
+        run rm -f -- "$dest"
+        note "${WOULD}removed $rel (superseded by an earlier rename; a copy is in the backup)"
+    done
+}
+
 # prune - remove everything the last install wrote that this one does not.
 prune() {
     local rel
@@ -263,6 +289,9 @@ main() {
     fi
 
     MANIFEST="$TARGET/$MANIFEST_NAME"
+    if [[ -f $MANIFEST ]]; then
+        HAD_MANIFEST=1
+    fi
     BACKUP_DIR="$TARGET/$BACKUP_ROOT_NAME/$(date +%Y%m%d-%H%M%S)"
 
     NEW_MANIFEST=$(mktemp) || die "$EX_CANTCREAT" 'cannot create temp manifest'
@@ -282,9 +311,7 @@ main() {
     cut -f2 "$NEW_MANIFEST" >"$NEW_MANIFEST.paths"
 
     prune
-    for rel in "${LEGACY_PATHS[@]}"; do
-        remove_stale "$rel" 'superseded by an earlier rename'
-    done
+    sweep_legacy
     prune_empty_dirs
 
     seed_config

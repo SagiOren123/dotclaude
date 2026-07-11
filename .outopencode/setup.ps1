@@ -26,7 +26,8 @@
 .PARAMETER Target
     Install into this directory instead of the default.
 .PARAMETER Force
-    Overwrite without backing anything up.
+    Overwrite without backing anything up. The legacy sweep still backs up - it removes
+    names we cannot prove are ours.
 .PARAMETER DryRun
     Print what would happen; change nothing.
 .PARAMETER Version
@@ -63,8 +64,13 @@ $SrcTrees = @('agents', 'skills', 'references')
 
 # Artifacts of installs predating the manifest (the css -> style and
 # planner/reviewer -> plan++/review++ renames, and deep-dive references that used to sit
-# under agents/ where opencode surfaced them as bogus agents). Removed on sight; a
-# pre-manifest install has no other way to shed them.
+# under agents/ where opencode surfaced them as bogus agents).
+#
+# These names are not ours to claim: a user may have written their own agents/planner.md.
+# So they are swept only on a pre-manifest target (no manifest = an install that predates
+# it, or a first-time install), and the sweep always backs up first - even under -Force,
+# which otherwise skips backups. Once a manifest exists, the prune above knows exactly
+# what we installed and this list is not consulted again.
 $LegacyPaths = @(
     'agents/css.md'
     'agents/planner.md'
@@ -88,7 +94,8 @@ $Would = if ($DryRun) { 'would have ' } else { '' }
 # Paths are stored in the manifest with forward slashes so the bash and PowerShell
 # installers can read each other's manifests.
 $OldManifest = @{}
-if (Test-Path -LiteralPath $ManifestPath) {
+$HadManifest = Test-Path -LiteralPath $ManifestPath
+if ($HadManifest) {
     foreach ($line in Get-Content -LiteralPath $ManifestPath) {
         if (-not $line) { continue }
         $parts = $line -split "`t", 2
@@ -194,13 +201,22 @@ foreach ($tree in $SrcTrees) {
     }
 }
 
-# Prune: anything the last install wrote that this one does not ship, plus the known
-# pre-manifest leftovers.
+# Prune: anything the last install wrote that this one does not ship.
 foreach ($rel in $OldManifest.Keys) {
     if (-not $NewPaths.Contains($rel)) { Remove-StaleFile $rel 'no longer shipped' }
 }
-foreach ($rel in $LegacyPaths) {
-    Remove-StaleFile $rel 'superseded by an earlier rename'
+
+# Sweep the pre-manifest leftovers - only from a target with no manifest, and never
+# without a backup. We cannot prove any of these files is ours (we no longer ship them,
+# so there is no hash to compare), so the user always gets a copy back.
+if (-not $HadManifest) {
+    foreach ($rel in $LegacyPaths) {
+        $dest = Resolve-Dest $rel
+        if (-not (Test-Path -LiteralPath $dest)) { continue }
+        Backup-Item $rel
+        Invoke-Step { Remove-Item -LiteralPath $dest -Force }.GetNewClosure()
+        Write-Note "${Would}removed $rel (superseded by an earlier rename; a copy is in the backup)"
+    }
 }
 
 # A removed agent or reference can leave its directory behind.
