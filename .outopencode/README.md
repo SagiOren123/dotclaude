@@ -8,7 +8,10 @@ See [HOW-TO-USE.md](HOW-TO-USE.md) for day-to-day usage once it's installed — 
 
 ```
 AGENTS.md          global rules — always loaded, framework-agnostic
-opencode.json      minimal config ($schema only) — only seeded if you have none
+opencode.json      small_model for memory summarization — only seeded if you have none
+plugins/
+  remember.js      continuous memory — entry point (auto-loaded)
+  remember/        its implementation, prompts, and config example
 agents/
   react.md         client-side React (subagent)
   style.md         modern CSS, Less, SCSS — layers, tokens, layout, motion, a11y (subagent)
@@ -22,7 +25,7 @@ skills/            one directory per skill, each a SKILL.md (+ any sibling files
                      grill-with-docs, prototype, refactoring-pass, to-spec,
                      to-tickets, writing-great-skills, verify, wayfinder,
                      vite-patterns, swarm, create-subagent, teach, write-docs,
-                     brief
+                     brief, remember
 references/        deep-dive material, read on demand — one directory per domain
   style/           (style, java, spring, react, k8s), split into topic files,
   java/            plus a checklist.md (run before calling the work done) and an
@@ -36,7 +39,7 @@ README.md          this file — inventory + install
 HOW-TO-USE.md      day-to-day usage
 ```
 
-The installers copy `AGENTS.md`, `agents/`, `skills/`, and `references/`. **These two docs are not installed** — they stay in the source checkout, so keep it (or a copy of them) around.
+The installers copy `AGENTS.md`, `agents/`, `skills/`, `references/`, and `plugins/`. **These two docs are not installed** — they stay in the source checkout, so keep it (or a copy of them) around.
 
 Each domain agent's prompt is deliberately short — the non-negotiables for that stack, nothing more. The depth lives in `references/<domain>/`, which the agent reads on demand; see HOW-TO-USE.md for how that plays out in practice.
 
@@ -87,6 +90,7 @@ Either installer records every file it writes in `<target>/.outopencode-manifest
 - **New skill**: add `skills/<name>/SKILL.md` with `name` + `description` frontmatter (`name` must match the directory, lowercase-hyphenated). The `description` is the skill's only trigger surface — opencode calls skills through a `skill` tool, not as slash commands. Push depth into sibling files the SKILL.md points at, rather than growing one long page; see the `writing-great-skills` skill.
 - **New global rule**: edit `AGENTS.md` directly, or add a file and reference it from `opencode.json`'s `instructions` array.
 - **Plans**: `plan++` saves agreed plans to `~/.config/opencode/plans/`. These are plain markdown files the build agent can read as implementation specs. The installer doesn't touch this directory — it's purely runtime output.
+- **Memory**: `plugins/remember.js` loads automatically and writes to `<repo>/.opencode-memory/`, which hides itself from git. If your `opencode.json` carries a `"plugin": ["file:///…/plugins/remember"]` entry from an earlier version, **delete it** — plugins here are flat files under `plugins/`, which opencode loads on its own, and the entry is now dead config.
 - **Docs after any of the above**: use the `write-docs` skill — a general doc writer for READMEs, usage guides, reference pages, and index blurbs. Point it at these docs so they don't drift from what's actually on disk.
 
 See <https://opencode.ai/docs/agents>, <https://opencode.ai/docs/rules>, and <https://opencode.ai/docs/skills> for the full field reference.

@@ -2,8 +2,8 @@
 #
 # setup.sh - install this .outopencode/ package into ~/.config/opencode/
 #
-# Copies AGENTS.md, agents/, skills/, and references/ into the opencode global
-# config directory, and records everything it wrote in .outopencode-manifest.
+# Copies AGENTS.md, agents/, skills/, references/, and plugins/ into the opencode
+# global config directory, and records everything it wrote in .outopencode-manifest.
 # That manifest is what makes a re-run safe:
 #
 #   - a file the manifest says we installed, that you have not edited since, is
@@ -40,7 +40,12 @@ readonly MANIFEST_NAME='.outopencode-manifest'
 readonly BACKUP_ROOT_NAME='.outopencode-backup'
 
 # Trees installed wholesale. opencode.json is handled separately (seed-only).
-readonly -a SRC_TREES=(agents skills references)
+#
+# plugins/ is the only tree that ships executable code: opencode auto-loads
+# plugins/*.{ts,js} at startup, with no opencode.json entry. That is deliberate.
+# seed_config() will not touch an existing opencode.json, so a config entry would
+# never reach anyone who already has one - a flat file in this tree always does.
+readonly -a SRC_TREES=(agents skills references plugins)
 
 # Artifacts of installs predating the manifest (the css -> style and
 # planner/reviewer -> plan++/review++ renames, and deep-dive references that
@@ -84,8 +89,9 @@ usage() {
     cat <<EOF
 Usage: $INVOKED_AS [OPTION]...
 
-Install this opencode config package (AGENTS.md, agents/, skills/, references/)
-into TARGET (default: \$HOME/.config/opencode, or \$OPENCODE_CONFIG_DIR if set).
+Install this opencode config package (AGENTS.md, agents/, skills/, references/,
+plugins/) into TARGET (default: \$HOME/.config/opencode, or \$OPENCODE_CONFIG_DIR
+if set).
 
 Tracks what it installs in TARGET/$MANIFEST_NAME, so a re-run overwrites its own
 files in place, backs up anything it does not own, and removes files an earlier

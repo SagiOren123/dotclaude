@@ -1,0 +1,24 @@
+{
+  "_data_dir": "Where memory is written, relative to the project root. Must NOT be '.outopencode': in the repo that ships this package that name IS the package directory, and memory would be written into the source tree. FOOTNOTE: this is deliberately NOT Claude Code's .remember/ - for now the two tools keep separate memory. To share one store across both, set this to '.remember'.",
+  "data_dir": ".opencode-memory",
+
+  "_model": "There is no model setting here, by design. Summarization runs on opencode's own configured small_model (set 'small_model' in opencode.json) via opencode's SDK - it never shells out to another CLI and never names a model of its own. This package ships small_model=opencode/deepseek-v4-flash-free; change it in opencode.json to any model your opencode is authenticated for.",
+
+  "cooldowns": {
+    "save_seconds": 120,
+    "ndc_seconds": 3600
+  },
+  "_thresholds": "save_message_delta: how many new messages in a session before memory is saved. min_messages: sessions with fewer human turns than this are never saved at all.",
+  "thresholds": {
+    "save_message_delta": 20,
+    "min_messages": 3,
+    "extract_max_bytes": 300000,
+    "consolidate_max_bytes": 600000
+  },
+  "features": {
+    "ndc_compression": true
+  },
+  "timezone": "",
+  "time_format": "24h",
+  "debug": false
+}

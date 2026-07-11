@@ -2,8 +2,8 @@
 .SYNOPSIS
     Install this .outopencode/ package into the opencode global config directory on Windows.
 .DESCRIPTION
-    Copies AGENTS.md, agents/, skills/, and references/ into the opencode config directory
-    (default: $HOME\.config\opencode, or $env:OPENCODE_CONFIG_DIR if set), and records
+    Copies AGENTS.md, agents/, skills/, references/, and plugins/ into the opencode config
+    directory (default: $HOME\.config\opencode, or $env:OPENCODE_CONFIG_DIR if set), and records
     everything it wrote in .outopencode-manifest. That manifest is what makes a re-run safe:
 
       - a file the manifest says we installed, that you have not edited since, is overwritten
@@ -60,7 +60,11 @@ $SrcDir = $PSScriptRoot
 
 $ManifestName = '.outopencode-manifest'
 $BackupRootName = '.outopencode-backup'
-$SrcTrees = @('agents', 'skills', 'references')
+# plugins/ is the only tree that ships executable code: opencode auto-loads
+# plugins/*.{ts,js} at startup, with no opencode.json entry. Seed-Config will not
+# touch an existing opencode.json, so a config entry would never reach anyone who
+# already has one - a flat file in this tree always does.
+$SrcTrees = @('agents', 'skills', 'references', 'plugins')
 
 # Artifacts of installs predating the manifest (the css -> style and
 # planner/reviewer -> plan++/review++ renames, and deep-dive references that used to sit

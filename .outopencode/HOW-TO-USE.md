@@ -37,6 +37,7 @@ This means a skill's `description` is its entire trigger surface. There is no wa
 | `create-subagent` | Adding a whole new domain agent (another language, framework, or infra area) to this package. |
 | `teach` | You want something explained (`quick` mode) or want to actually learn a topic across sessions (`deep` mode). |
 | `write-docs` | Writing or refreshing docs — a README, a usage guide, a reference page, or the blurb a newly added item needs in an existing index. |
+| `remember` | Deliberately saving session state so the next session picks up cleanly. (The `remember` *plugin* does this automatically; the skill is for when you want it now.) |
 | `brief` | Answers are running long or burying the point — you want the bottom line first, in plain language. Ask for `caveman` to dial it to ultra-compressed. |
 
 ## Going deeper into a rule
@@ -63,3 +64,11 @@ When you agree on a plan in `plan++`, it's saved to `~/.config/opencode/plans/{s
 - **List plans**: `ls ~/.config/opencode/plans/`
 
 After the plan is saved, `plan++` will prompt you to Tab out to build mode. The plan file is your handoff — the build agent can `Read` it to pick up where planning left off.
+
+## Memory
+
+`plugins/remember.js` gives sessions continuous memory. It periodically summarizes the conversation into a tiered set of markdown files in the project (`now.md` → `today-<date>.md` → `recent.md` → `archive.md`), and injects them back into the system prompt on later sessions, so a new session starts knowing what the last one did.
+
+Summarization runs on opencode's own `small_model` (the cheap model it already uses for session titles), so it needs no extra tool or API key. Set `small_model` in `opencode.json` to choose it.
+
+Memory lives in `<repo>/.opencode-memory/`, and hides itself from git with a `.gitignore` holding `*` — it will never show up in `git status` or be swept into a commit. Nothing is required to turn it on; it loads automatically. Tune or disable it with a `config.json` in that directory; see `plugins/remember/config.example.json` for every key.
