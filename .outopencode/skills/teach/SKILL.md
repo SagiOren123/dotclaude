@@ -1,9 +1,9 @@
 ---
 name: teach
-description: Teach the user a concept, a diff, an idea, or a topic — either as a quick in-session explanation or as a tracked multi-session learning workspace. Use when the user wants something explained, wants to understand a change they didn't write, or says they want to actually learn (not just skim) a topic.
-disable-model-invocation: true
-argument-hint: "What would you like to learn about, and how deep?"
+description: Teach the user a concept, a diff, an idea, or a topic — either as a quick in-session explanation or as a tracked multi-session learning workspace. Use ONLY when the user explicitly asks to be taught or to have something explained ("explain this", "teach me X", "help me understand this diff", "what did I do this week"). Do NOT use this skill to explain your own work in the normal course of a task — narrating a change you just made is not teaching.
 ---
+
+Only run when the user actually asked to be taught something. If they haven't named a topic, ask what they want to learn and how deep before doing anything else.
 
 Two modes, one skill. Default to `quick` unless the user's phrasing says otherwise ("just explain", "quick rundown" → `quick`; "I want to really learn this", "teach me properly", "over a few sessions" → `deep`). If genuinely ambiguous, ask which they want in one line before doing anything else.
 
