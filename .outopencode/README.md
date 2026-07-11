@@ -19,12 +19,15 @@ agents/
 skills/
   grill-with-docs, prototype, refactoring-pass, to-spec, to-tickets,
   writing-great-skills, verify, wayfinder, vite-patterns
-setup.sh         installer
+setup.sh         installer (macOS / Linux / WSL)
+setup.ps1        installer (native Windows PowerShell)
 ```
 
 Each domain agent's prompt is intentionally short — the "non-negotiables" for that stack. When a task needs more depth, the agent is instructed to `Read` its matching `agents/references/<name>-deep-dive.md` file, which holds the fuller reasoning, examples, and edge cases.
 
 ## Install
+
+### macOS / Linux / WSL
 
 ```bash
 ./setup.sh                  # installs into ~/.config/opencode/
@@ -33,7 +36,23 @@ Each domain agent's prompt is intentionally short — the "non-negotiables" for 
 ./setup.sh --force          # overwrite without writing .bak backups
 ```
 
-Re-running is safe: any file the installer would overwrite is backed up to `<file>.bak` first (unless `--force`), so local edits under `~/.config/opencode/` are never silently discarded.
+### Windows (native PowerShell)
+
+opencode's config directory is `~/.config/opencode` on every platform — on native Windows that's `%USERPROFILE%\.config\opencode`, so no path translation is needed:
+
+```powershell
+.\setup.ps1                        # installs into $HOME\.config\opencode
+.\setup.ps1 -DryRun                # preview what would happen
+.\setup.ps1 -Target C:\some\dir    # install elsewhere (e.g. a test HOME)
+.\setup.ps1 -Force                 # overwrite without writing .bak backups
+Get-Help .\setup.ps1 -Full         # full parameter reference
+```
+
+If PowerShell blocks the script with an execution-policy error, either unblock it (`Unblock-File .\setup.ps1`) or run it explicitly bypassed for this invocation: `powershell -ExecutionPolicy Bypass -File .\setup.ps1`.
+
+Both installers respect `OPENCODE_CONFIG_DIR` (`$env:OPENCODE_CONFIG_DIR` on Windows) if you use a non-default config directory.
+
+Re-running either installer is safe: any file it would overwrite is backed up to `<file>.bak` first (unless `--force`/`-Force`), so local edits under your opencode config directory are never silently discarded.
 
 ## Extending it
 
