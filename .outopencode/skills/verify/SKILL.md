@@ -1,37 +1,20 @@
 ---
 name: verify
-description: Verify that a change really works before you claim completion
+description: Prove a change actually works before calling it done. Use when a feature, fix, or refactor is finished and needs evidence, when the user asks whether something works, or before reporting completion of any code change.
 ---
 
-# Verify
-
-Use this skill when the user wants confidence that a feature, fix, or refactor actually works.
-
-## Goal
-Turn vague “it should work” claims into concrete evidence.
+Turn "it should work" into evidence. Every claim you make about the change ends up beside the command that proved it.
 
 ## Workflow
-1. Identify the exact behavior that must be proven.
-2. Prefer existing tests first.
-3. If coverage is missing, run the narrowest direct verification commands available.
-4. If direct automation is not enough, describe the manual validation steps and gather concrete observable evidence.
-5. Report only what was actually verified.
 
-## Verification order
-1. Existing tests
-2. Typecheck / build
-3. Narrow direct command checks
-4. Manual or interactive validation
+1. **Name the behaviors that must hold.** Not "the feature works" — the specific claims the change makes. Each one becomes a line you will have to mark pass, fail, or unverified.
+2. **Run the existing tests first.** They are the cheapest evidence and they already encode what the codebase expects.
+3. **Typecheck and build.** A change that doesn't compile is unverified regardless of what the tests say.
+4. **Fill the gaps with the narrowest direct check available** — a single test, a one-line command, a curl against the running endpoint. If nothing automated can reach it, do the manual validation and record what you observed.
+5. **Report each claim beside the evidence for it.** Which command, and what it printed.
 
-## Rules
-- Do not say a change is complete without evidence.
-- If a check fails, include the failure clearly.
-- If no realistic verification path exists, say that explicitly instead of bluffing.
-- Prefer concise evidence summaries over noisy logs.
+Done means: every behavior from step 1 is marked pass, fail, or unverified — with the reason. An unverified line is an honest outcome; a missing line is not.
 
-## Output
-- What was verified
-- Which commands/tests were run
-- What passed
-- What failed or remains unverified
+## Reporting
 
+State failures as plainly as passes, including the actual output. If no realistic verification path exists for a claim, say so explicitly — that is a finding about the change, not a gap in the report.

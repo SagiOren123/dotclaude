@@ -10,14 +10,18 @@ Reach for a subagent when the task is scoped to one stack: "`@style` fix the car
 
 ## Primary agents: `Tab` into them
 
-`review++` and `plan++` are **primary agents** — full modes you `Tab` into, the same way you'd `Tab` into opencode's built-in `build`/`plan`. Once in one, have as long a conversation as you want; both keep `edit: deny` (no accidental code changes just from being active).
+`review++` and `plan++` are **primary agents** — full modes you `Tab` into, the same way you'd `Tab` into opencode's built-in `build`/`plan`. Once in one, have as long a conversation as you want.
+
+Both set `edit: deny` and scope bash so that denial actually holds — `review++` to read-only git inspection, `plan++` to writing a plan file — and anything outside that scope asks you first. Neither can edit code by being active.
 
 - `Tab` into `plan++` **before** writing code for anything non-trivial — it plans, it doesn't implement.
 - `Tab` into `review++` **immediately after** writing or modifying code, or before opening a PR.
 
-## Skills: `/skill-name` or automatic
+## Skills: name one, or let the agent reach for it
 
-Skills live in `skills/<name>/SKILL.md`. Some are user-invoked only (you type `/name`); most in this package are model-invoked too (opencode reaches for them automatically when a task fits, based on the skill's `description`). If you're not sure whether one fired, just type its name explicitly.
+Skills live in `skills/<name>/SKILL.md`. They are **not** slash commands — opencode exposes them to the agent as a `skill` tool, and the agent decides to call one based on the skill's `description`. To invoke one deliberately, name it in your prompt ("use the `verify` skill", "run `to-tickets` on this"); the agent then calls it, and you approve the call the first time.
+
+This means a skill's `description` is its entire trigger surface. There is no way to mark a skill user-only — if it shouldn't fire on its own, its description has to say so.
 
 | Skill | Reach for it when |
 |---|---|
@@ -28,11 +32,12 @@ Skills live in `skills/<name>/SKILL.md`. Some are user-invoked only (you type `/
 | `to-spec` / `to-tickets` | Turning a discussion into a spec, then a spec into tickets. |
 | `writing-great-skills` | Authoring or reviewing a skill's own `SKILL.md`. |
 | `verify` | Confirming a change actually works before calling it done. |
-| `wayfinder` | Orienting in an unfamiliar part of a codebase. |
+| `wayfinder` | The work is too foggy to plan — chart it as a map of investigation tickets and resolve them one per session. (`to-tickets` is for when the way is already clear and you're slicing execution.) |
 | `vite-patterns` | Vite-specific build/config questions. |
 | `create-subagent` | Adding a whole new domain agent (another language, framework, or infra area) to this package. |
 | `teach` | You want something explained (`quick` mode) or want to actually learn a topic across sessions (`deep` mode). |
-| `write-docs` | This README or this file has drifted from what's actually installed, or you just added an agent/skill. |
+| `write-docs` | Writing or refreshing docs — a README, a usage guide, a reference page, or the blurb a newly added item needs in an existing index. |
+| `brief` | Answers are running long or burying the point — you want the bottom line first, in plain language. Ask for `caveman` to dial it to ultra-compressed. |
 
 ## Going deeper into a rule
 
@@ -47,4 +52,14 @@ Each domain's `references/<name>/` directory also has two consolidated files spa
 
 ## Global rules
 
-`AGENTS.md` loads on every session regardless of which agent or mode is active — it's the framework-agnostic baseline (simplicity, surgical changes, error handling, testing, git workflow). Domain-specific rules live in each agent's own file instead, not here.
+`AGENTS.md` loads on every session regardless of which agent or mode is active — it's the framework-agnostic baseline (prompt defense, simplicity, surgical changes, error handling, security, testing, git workflow). Domain-specific rules live in each agent's own file instead, and code-review criteria live in `review++`, so nothing is stated twice.
+
+## Plans
+
+When you agree on a plan in `plan++`, it's saved to `~/.config/opencode/plans/{slug}-{YYYY-MM-DD}.md`. This gives you a persistent reference the build agent can read.
+
+- **View a plan**: `cat ~/.config/opencode/plans/{filename}.md`
+- **Edit a plan**: open the file in any editor, or ask `plan++` to modify specific sections before switching modes
+- **List plans**: `ls ~/.config/opencode/plans/`
+
+After the plan is saved, `plan++` will prompt you to Tab out to build mode. The plan file is your handoff — the build agent can `Read` it to pick up where planning left off.

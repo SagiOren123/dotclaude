@@ -19,8 +19,9 @@ Non-negotiables for any Kubernetes workload or manifest. These apply regardless 
 
 ## Workloads
 
-- **Every container sets `resources.requests` and `resources.limits`.** No requests means the scheduler is guessing and you are the first pod evicted under pressure.
+- **Every container sets `resources.requests`.** No requests means the scheduler is guessing and you are the first pod evicted under pressure.
 - **Set a memory limit equal to the memory request.** Memory is incompressible: exceeding the limit is an OOMKill, not throttling.
+- **A CPU limit is a deliberate choice, and usually the wrong one.** CPU is compressible — a limit does not protect the node, it just throttles a bursty workload that had idle CPU available. Omit it unless you can say what the limit is protecting against.
 - **Every workload declares `livenessProbe`, `readinessProbe`, and `startupProbe`** — and they are not the same endpoint. A liveness probe that checks a database restarts your pod when the database blips.
 - Handle `SIGTERM` and shut down gracefully. A pod that ignores it is killed after `terminationGracePeriodSeconds`, mid-request.
 - Sidecars are `initContainers` with `restartPolicy: Always` (GA since 1.33) — not extra entries in `containers`.

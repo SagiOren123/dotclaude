@@ -11,8 +11,11 @@ Every agent in this package follows one shape. This skill produces that shape fo
 - **One-line description** — what the agent is for and when to reach for it, in the same voice as the existing `description` frontmatter fields (e.g. `agents/java.md`'s: "Java 25 LTS specialist — types, nulls/errors, collections/streams, concurrency (virtual threads), and modern idioms. Use for any plain-Java work…").
 - **Mode:**
   - `mode: subagent` — a bounded specialist, `@mention`ed or delegated to for a one-shot task (this is what react/style/java/spring/k8s all are).
-  - `mode: primary` — a full mode you `Tab` into for an extended conversation (what `review++`/`plan++` are). Primary agents that must not touch code also need `permission: { edit: deny }` (add `bash: deny` too if it also shouldn't run commands — see `plan++.md`).
+  - `mode: primary` — a full mode you `Tab` into for an extended conversation (what `review++`/`plan++` are). A primary agent that must not touch code needs `edit: deny` **and** a scoped `bash` block — an unrestricted shell walks straight around `edit: deny` via `sed -i`. See `review++.md`'s frontmatter for the pattern.
 - **Deep-dive split?** — does this domain have real depth beyond a short non-negotiables list? If yes, it gets a `references/<name>/` directory (see step 3). If the domain is narrow, skip it — not every agent needs one.
+- **Boundary against its neighbours** — which existing agent does this one abut, and who owns the overlap? Every domain agent states this in its own words (`java` defers Spring concerns to `spring`; `react` defers styling to `style`). An unstated boundary means two agents each assume the other owns the seam, and nobody does.
+
+Step 1 is done when all five are settled. Do not generate a file with a placeholder in it.
 
 ## 2. Generate `agents/<name>.md`
 

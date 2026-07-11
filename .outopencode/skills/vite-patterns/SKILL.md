@@ -1,32 +1,14 @@
 ---
 name: vite-patterns
-description: Vite build tool patterns including config, plugins, HMR, env variables, proxy setup, SSR, library mode, dependency pre-bundling, and build optimization. Activate when working with vite.config.ts, Vite plugins, or Vite-based projects.
-metadata:
-  origin: ECC
+description: Vite build tool patterns — config, plugins, HMR, env variables, proxy setup, SSR, library mode, dependency pre-bundling, and build optimization. Use when working on vite.config.ts, a Vite plugin, or a build/dev-server problem in a Vite project.
 ---
 
-# Vite Patterns
+Build tool and dev server patterns for Vite 8+ projects.
 
-Build tool and dev server patterns for Vite 8+ projects. Covers configuration, environment variables, proxy setup, library mode, dependency pre-bundling, and common production pitfalls.
+Two facts drive most of the rules below:
 
-## When to Use
-
-- Configuring `vite.config.ts` or `vite.config.js`
-- Setting up environment variables or `.env` files
-- Configuring dev server proxy for API backends
-- Optimizing build output (chunks, minification, assets)
-- Publishing libraries with `build.lib`
-- Troubleshooting dependency pre-bundling or CJS/ESM interop
-- Debugging HMR, dev server, or build errors
-- Choosing or ordering Vite plugins
-
-## How It Works
-
-- **Dev mode** serves source files as native ESM — no bundling. Transforms happen on-demand per module request, which is why cold starts are fast and HMR is precise.
-- **Build mode** uses Rolldown (v7+) or Rollup (v5–v6) to bundle the app for production with tree-shaking, code-splitting, and Oxc-based minification.
-- **Dependency pre-bundling** converts CJS/UMD deps to ESM once via esbuild and caches the result under `node_modules/.vite`, so subsequent starts skip the work.
-- **Plugins** share a unified interface across dev and build — the same plugin object works for both the dev server's on-demand transforms and the production pipeline.
-- **Environment variables** are statically inlined at build time. `VITE_`-prefixed vars become public constants in the bundle; everything unprefixed is invisible to client code.
+- **Env vars are statically inlined at build time.** A `VITE_`-prefixed var becomes a public constant in the shipped bundle — there is no such thing as a secret one.
+- **Dev and build run different pipelines.** Dev serves native ESM with no bundling; build goes through Rolldown (v7+) or Rollup (v5–v6). Anything that works in dev and breaks in prod usually lives in that gap.
 
 ## Examples
 
@@ -96,8 +78,6 @@ Most plugin needs are covered by a handful of well-maintained packages. Reach fo
 | `rollup-plugin-visualizer` | Bundle treemap/sunburst report | Periodic bundle size audits (use `enforce: 'post'`) |
 | `vite-plugin-pwa` | Zero-config PWA + Workbox | Offline-capable apps |
 
-**Critical callout:** `vite build` transpiles but does NOT type-check. Type errors silently ship to production unless you add `vite-plugin-checker` or run `tsc --noEmit` in CI.
-
 #### Authoring Custom Plugins
 
 Authoring is rare — most needs are covered by existing plugins. When you do need one, start inline in `vite.config.ts` and only extract if reused.
@@ -162,19 +142,7 @@ import.meta.env.SSR             // boolean
 
 #### Using Env in Config
 
-```typescript
-// vite.config.ts
-import { defineConfig, loadEnv } from 'vite'
-
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd())          // VITE_ prefixed only (safe)
-  return {
-    define: {
-      __API_URL__: JSON.stringify(env.VITE_API_URL),
-    },
-  }
-})
-```
+`loadEnv` in the config factory — see **Config Structure** above for the full block.
 
 ### Security
 
@@ -443,8 +411,6 @@ import.meta.hot.data.count = 0                 // CORRECT
 | `vite --profile` | Debug slow dev server |
 | `vite build && vite preview` | Smoke-test prod bundle locally (NOT a prod server) |
 
-## Related Skills
+## Related
 
-- `frontend-patterns` — React component patterns
-- `docker-patterns` — containerized dev with Vite
-- `nextjs-turbopack` — alternative bundler for Next.js
+Component structure, hooks, and state belong to the `react` agent; stylesheets and the CSS pipeline to `style`. This skill owns the build tool and nothing above it.

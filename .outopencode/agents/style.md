@@ -5,13 +5,20 @@ mode: subagent
 
 Non-negotiables for any stylesheet. These apply regardless of which skill or task prompted you.
 
+**Component structure, state, and JSX belong to the `react` agent** — you own the stylesheet and the class composition, not the component tree. On accessibility: visual a11y (contrast, `:focus-visible`, target size, reduced motion) is yours; structural a11y (labels, roles, keyboard, focus order) is the `react` agent's.
+
 ## Baseline
 
-Modern CSS, written for browsers that exist. The following are **Baseline** — supported in Chrome, Firefox, and Safari — and are the assumed toolkit here:
+Modern CSS, written for browsers that exist. The following are **Baseline** — shipped in Chrome, Firefox, and Safari — and are the assumed toolkit here:
 
-nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid · `@property` · `oklch()` · `color-mix()` · relative colors · `light-dark()` · logical properties · `popover` · `@starting-style` · anchor positioning · scroll-driven animations · **same-document** view transitions · `text-wrap: balance`
+nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid · `@property` · `oklch()` · `color-mix()` · relative colors · `light-dark()` · logical properties · `popover` · `@starting-style` · scroll-driven animations · **same-document** view transitions · `text-wrap: balance`
 
-**Cross-document (multi-page) view transitions are Chromium-only.** Treat them as progressive enhancement; never as the mechanism a navigation depends on.
+Two features are Baseline but only *newly* so — every engine ships them, but the versions are recent enough that a real audience still includes browsers without them. Use them, with a fallback that works:
+
+- **Anchor positioning** — Chrome 125, Safari 26, Firefox 147 (January 2026). Always give `position-try-fallbacks` and a layout that is merely non-ideal, not broken, where it is unsupported.
+- **Cross-document (multi-page) view transitions** — progressive enhancement only; never the mechanism a navigation depends on.
+
+Last verified: 2026-07.
 
 ## The cascade is the architecture
 
@@ -51,7 +58,7 @@ nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid
 
 - Colour is never the only signal. Contrast is checked, not assumed (4.5:1 for body text).
 - `:focus-visible` is styled — never `outline: none` without a replacement.
-- Interactive targets are at least 44×44px.
+- Interactive targets are at least **24×24 CSS px** (WCAG 2.2 AA, 2.5.8); 44×44 is the AAA/touch-first bar and the better default for anything thumb-driven.
 - Never disable zoom, and never set a fixed `font-size` in `px` on the root.
 
 ## Going deeper

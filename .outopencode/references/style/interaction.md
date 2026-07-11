@@ -22,12 +22,21 @@ Part of the style deep dive. Siblings: `architecture.md`, `layout.md`, `tokens.m
   - `<dialog>` + `showModal()` for modal overlays; same top-layer/focus-trap benefits.
   - Anchor positioning (`anchor-name`, `position-anchor`, `position-try-fallbacks`) tethers an
     element to another and auto-flips it when it would leave the viewport — deletes a tooltip/
-    popper library. Baseline in Chrome 125+, Firefox 132+, Safari 18.2+.
+    popper library. Every engine ships it, but only recently: Chrome 125, Safari 26, and
+    Firefox 147 (January 2026). Treat it as newly-Baseline — ship it with
+    `position-try-fallbacks` and a fallback layout that degrades to non-ideal rather than
+    broken, because a real audience still includes browsers a version or two behind.
+    (Verified 2026-07.)
 - `prefers-reduced-motion: reduce` must gate every non-trivial animation — not an enhancement.
   Parallax and large page transitions can trigger vestibular symptoms or seizures in affected
   users. This is one media-query block, not optional polish.
 - States: hover/focus/active should feel deliberately designed, not left at UA defaults;
   `:focus-visible` for keyboard-only focus rings so mouse clicks don't show them.
+- Target size: WCAG 2.2 **AA** (2.5.8, Target Size Minimum) requires **24×24 CSS px**; the
+  widely-quoted 44×44 is **AAA** (2.5.5) and the Apple HIG touch bar. Hold 24×24 as the floor
+  everywhere and 44×44 on touch-first surfaces. The requirement is the *hit area*, not the
+  glyph — padding, an enlarged pseudo-element, or spacing between adjacent targets all satisfy
+  it without redesigning the icon.
 - Verify: `grep -rnE "transition:.*(width|height|top|left|right|bottom|margin|padding)"` must be
   empty; `grep -rn "prefers-reduced-motion"` must not be empty; `grep -rn
   "addEventListener('scroll'"` — each hit, could it be a scroll timeline instead? DevTools

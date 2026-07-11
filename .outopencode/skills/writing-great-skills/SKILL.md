@@ -1,34 +1,28 @@
 ---
 name: writing-great-skills
-description: Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable.
-metadata:
-  invocation: manual-reference-only
+description: Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable. Use when authoring, reviewing, or pruning a SKILL.md.
 ---
-
-Manual reference — invoke by name (`skill({ name: "writing-great-skills" })`) when authoring or editing a skill; not meant to fire automatically off a description match.
 
 A skill exists to wrangle determinism out of a stochastic system. **Predictability** — the agent taking the same _process_ every run, not producing the same output — is the root virtue; every lever below serves it.
 
 **Bold terms** are defined in [`GLOSSARY.md`](GLOSSARY.md); look them up there for the full meaning.
 
-## Invocation
+## Invocation, in opencode
 
-Two choices, trading different costs:
+opencode loads every `skills/<name>/SKILL.md` and exposes it to the agent as a `skill` tool: the agent calls `skill({ name: "..." })` when a task matches the **description**. There is no slash command, and **no field that makes a skill user-only** — opencode's SKILL.md frontmatter is `name`, `description`, and optionally `license`, `compatibility`, `metadata`. (If you have met `disable-model-invocation` elsewhere, it is another harness's field; it does nothing here.)
 
-- A **model-invoked** skill keeps a **description**, so the agent can fire it autonomously _and_ other skills can reach it (you can still type its name too). It contributes to **context load** — the description sits in the window every turn. Mechanics: omit `disable-model-invocation`, and write a model-facing description with rich trigger phrasing ("Use when the user wants…, mentions…").
-- A **user-invoked** skill strips the description from the agent's reach: only you, typing its name, can invoke it — and no other skill can. Zero context load, but it spends **cognitive load**: _you_ are the index that must remember it exists. Mechanics: set `disable-model-invocation: true`; the `description` becomes human-facing — a one-line summary, trigger lists stripped.
+The consequence is the single most important fact about writing skills for this package: **the description is the entire trigger surface, and every skill pays context load for it on every turn.** You cannot opt out of that cost — you can only make the description earn it.
 
-Pick model-invocation only when the agent must reach the skill on its own, or another skill must. If it only ever fires by hand, make it user-invoked and pay no context load.
-
-When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each.
+So: a skill that shouldn't fire on its own has to say so *in the description* ("Use ONLY when the user explicitly asks to…"), the way `teach` does. That is a prompt-level guardrail, not an enforced one — write it as the first thing the agent reads.
 
 ## Writing the description
 
-A model-invoked **description** does two jobs — state what the skill is, and list the **branches** that should trigger it. Every word increases **context load**, so a description earns even harder pruning than the body:
+A **description** does two jobs — state what the skill is, and list the **branches** that should trigger it. Every word increases **context load**, so a description earns even harder pruning than the body:
 
 - **Front-load the skill's leading word** — the description is where it does its invocation work.
 - **One trigger per branch.** Synonyms that rename a single branch are **duplication** — "build features using TDD … asks for test-first development" is one branch written twice. Collapse them; keep only genuinely distinct branches.
 - **Cut identity that's already in the body.** Keep the description to triggers, plus any "when another skill needs…" reach clause.
+- **Name the neighbour.** Where a sibling skill could match the same prompt, say which half is yours and hand over the other — an unstated **confusable boundary** makes the choice between them a coin-flip.
 
 ## Information hierarchy
 
@@ -48,9 +42,9 @@ Where the ladder decides _how far down_ a piece sits, **co-location** decides _w
 
 ## When to split
 
-**Granularity** is how finely you divide skills, and each cut spends one of the two loads, so split only when the cut earns it. Two cuts:
+**Granularity** is how finely you divide skills. Every cut spends **context load** — one more always-loaded description competing for attention with all the others — so split only when the cut earns it. Two cuts:
 
-- **By invocation** — split off a **model-invoked** skill when you have a distinct **leading word** that should trigger it on its own, or another skill must reach it. You pay **context load** for the new always-loaded **description**, so that independent reach has to be worth it.
+- **By branch** — split off a skill when you have a distinct **leading word** that should trigger it on its own, *and* you can state its boundary against its neighbours. A split you can't draw a line around buys a **confusable boundary**, which costs predictability on both skills.
 - **By sequence** — split a run of **steps** when the steps still ahead (a step's **post-completion steps**) tempt the agent to rush the one in front of it (**premature completion**). Keeping them out of view encourages the agent to do more **legwork** on the current task.
 
 ## Pruning

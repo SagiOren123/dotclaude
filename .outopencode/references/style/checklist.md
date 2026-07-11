@@ -162,6 +162,7 @@ section exists here because there's no preprocessor source material to draw from
 - [ ] `:focus-visible` is styled everywhere; no bare `outline: none`
 - [ ] No affordance is hover-only — `:focus-within` (or always-visible on touch) as well
 - [ ] Hover, focus, active, and disabled states are all designed, not defaults
+- [ ] Interactive targets are at least 24×24 CSS px (WCAG 2.2 AA, 2.5.8) — 44×44 for touch-first surfaces; a small icon button can meet it with padding or an enlarged hit area rather than a bigger glyph
 
 ## Performance
 

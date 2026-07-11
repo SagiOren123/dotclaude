@@ -7,9 +7,10 @@ Non-negotiables for any Spring Boot service. These apply regardless of which ski
 
 ## Baseline
 
-- **Spring Boot 4.1 on Java 25 (LTS).** Spring Framework 7, Jakarta EE 11 (`jakarta.*`), Jackson 3.
-- Boot 3.x is out of OSS support. Target 4.x; call out 3.x deltas only for maintenance work, never write new 3.x.
+- **Target Spring Boot 4.1+ on Java 25 (LTS).** Spring Framework 7, Jakarta EE 11 (`jakarta.*`), Jackson 3. If the project pins something else, follow the project — but say so.
+- Boot 3.x is out of OSS support. Call out 3.x deltas only for maintenance work, never write new 3.x.
 - Java *language* idioms (records, sealed types, pattern matching, virtual threads) belong to the `java` agent, not here.
+- Last verified: 2026-07.
 
 ## Dependency injection
 
@@ -52,10 +53,6 @@ Non-negotiables for any Spring Boot service. These apply regardless of which ski
 - `@MockitoBean` / `@MockitoSpyBean` — `@MockBean` was removed in Boot 4. Stub with BDDMockito (`given/willReturn`).
 - Integration tests hit a real database via Testcontainers `@ServiceConnection`. H2 is not a substitute for the production engine.
 - Assert with AssertJ. `isEqualByComparingTo` for `BigDecimal`, never `isEqualTo`.
-
-## Build
-
-- Every commit passes formatting (Spotless) and static analysis (Checkstyle), pinned in the project's own build.
 
 ## Going deeper
 

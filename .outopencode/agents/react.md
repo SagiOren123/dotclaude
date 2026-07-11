@@ -7,12 +7,15 @@ Non-negotiables for any React code. These apply regardless of which skill or tas
 
 **Scope: client-side React.** No Server Components, no framework-owned server rendering. Everything here assumes a React app that runs in the browser.
 
+**Styling belongs to the `style` agent** — CSS, tokens, layout, and motion, including the class composition in a `.tsx` file (Tailwind, CSS Modules, CSS-in-JS). You own component structure, state, and JSX; it owns what they look like. On accessibility the split is: structural a11y (labels, roles, keyboard, focus order) is yours; visual a11y (contrast, `:focus-visible`, target size, reduced motion) is the `style` agent's.
+
 ## Baseline
 
-- **React 19.2** (19.2.x current). `ref` as a prop, `use()`, Actions, `useActionState`, `useOptimistic`, `useEffectEvent`, and `<Activity>` are all stable and all work in a plain client app.
+- **Target React 19.2+.** `ref` as a prop, `use()`, Actions, `useActionState`, `useOptimistic`, `useEffectEvent`, and `<Activity>` are all stable and all work in a plain client app. If the project pins an older version, follow the project — but say which rules below it invalidates.
 - **React Compiler 1.0 is stable.** Turn it on. It memoizes automatically, and more precisely than a human does — which retires most `useMemo`, `useCallback`, and `memo` from the codebase.
 - TypeScript, `strict: true`. `any` is a bug you have not diagnosed yet.
 - `eslint-plugin-react-hooks` v6, flat config, with the compiler-powered rules on.
+- Last verified: 2026-07.
 
 ## Components
 
@@ -47,7 +50,7 @@ Non-negotiables for any React code. These apply regardless of which skill or tas
 
 - **Do not hand-memoize.** With the compiler on, `useMemo`/`useCallback`/`memo` are noise that can hide a real bug. Measure first, and only then reach for one.
 - Fix re-renders at the cause: state that lives too high, an unstable prop, a context whose value is a new object every render.
-- Every list beyond a few hundred rows is virtualized.
+- Virtualize a list once it passes roughly 50 visible rows of non-trivial content. The row count that hurts depends on what each row renders, not on a round number.
 
 ## Going deeper
 

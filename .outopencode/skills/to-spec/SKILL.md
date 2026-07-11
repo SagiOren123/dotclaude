@@ -1,11 +1,11 @@
 ---
 name: to-spec
-description: Turn the current conversation into a spec and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed.
+description: Turn the current conversation into a spec (PRD) and publish it to the project issue tracker — synthesis of what has already been discussed, not a fresh interview. Use when the user wants the discussion written up as a spec. For slicing an existing spec into tickets, see `to-tickets`.
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec (you may know this document as a PRD). Do NOT interview the user — just synthesize what you already know.
+This skill takes the current conversation context and codebase understanding and produces a spec (you may know this document as a PRD). **Synthesize what you already know rather than interviewing the user** — the one question you may ask is the seam check in step 2, because a spec built on the wrong boundaries is worse than no spec.
 
-The issue tracker and triage label vocabulary should have been provided to you — run `/setup-matt-pocock-skills` if not.
+**Tracker:** if the project hasn't told you which issue tracker and triage labels it uses, ask — one line, before you publish. Absent an answer, default to a markdown spec file in the repo.
 
 ## Process
 

@@ -14,25 +14,25 @@ _Avoid_: consistency, reliability, robustness, output-determinism
 
 ## Invocation
 
-How a skill is reached — and the two loads you pay for the choice.
+How a skill is reached — and what it costs.
 
-### Model-Invoked
+### Skill Tool
 
-A skill that keeps its **description** field, so the agent can see it and fire it autonomously — and the human can still type its name, so model-invocation always _includes_ user reach. There is no model-only state: a description only ever _adds_ agent discovery, never removes the human's. Pays a permanent **context load** on every turn in exchange for that discoverability. Reachable by other skills, because the description that makes it agent-discoverable makes it invocable. A model-invoked skill whose content is all **reference** is also one home for shared reference: another skill can invoke it, so reference needed by several skills lives in one place. Pick model-invocation only when the agent must reach the skill on its own; if it never fires except by hand, drop the description and pay no context load.
+How opencode reaches a skill: it exposes every `SKILL.md` to the agent as `skill({ name: "..." })`, and the agent calls one when a task matches its **description**. Skills are not slash commands, and there is no frontmatter field that hides a skill from the agent or makes it human-only. Every skill is therefore agent-discoverable and pays **context load** — the only lever you hold is the wording of the description.
 
-_Avoid_: ability, tool, capability
-
-### User-Invoked
-
-A skill with its **description** stripped — invisible to the agent and reachable only by the human typing its name (user-_only_, where **model-invoked** is user-_and-agent_). Trades agent-discoverability for zero **context load**. Because it has no description, nothing but the human can reach it: no other skill can fire it.
-
-_Avoid_: procedure, workflow, command
+_Avoid_: slash command, ability, capability
 
 ### Description
 
-The skill's machine-readable trigger, and the one **context pointer** a **model-invoked** skill is forced to keep loaded at all times. Its mere presence _is_ the invocation axis: keep it and the skill is model-invoked (and reachable by other skills); delete it and the skill is **user-invoked**, reachable only by the human. The source of a model-invoked skill's **context load**.
+The skill's machine-readable trigger, always loaded, and the whole of its invocation mechanism: the agent decides to fire the skill by matching the task against these words and nothing else. The source of every skill's **context load**, and the one **context pointer** a skill cannot push down the ladder. Because it is the only lever, an unreliable trigger is a description bug, not an agent bug.
 
 _Avoid_: frontmatter, summary
+
+### Guardrailed Description
+
+The prompt-level stand-in for a skill that should fire only when the human asks for it. opencode cannot mark a skill human-only, so the bound has to live in the **description** itself — "Use ONLY when the user explicitly asks to…; do NOT trigger merely because…" — read by the agent, not enforced by the harness. Put it first, where the agent reads it before the triggers. This is the one place **negation** reliably earns its keep, because the behaviour being banned (firing unbidden) has no positive phrasing.
+
+_Avoid_: manual-only, disabled, opt-in
 
 ### Context Pointer
 
@@ -42,25 +42,19 @@ _Avoid_: link, reference, import
 
 ### Context Load
 
-The cost a **model-invoked** skill imposes on the agent's context window — its **description**, always loaded, spending both tokens and attention. What **user-invoked** skills escape by having no description, and the brake on splitting into more model-invoked skills.
+The cost every skill imposes on the agent's context window — its **description**, always loaded, spending both tokens and attention. Unavoidable: opencode has no descriptionless skill, so the cost is not whether you pay but how much. It is the brake on **granularity**, and it compounds — each new description crowds the window and competes for attention with every other, so a package of near-duplicate triggers fires *less* reliably than a lean one.
 
 _Avoid_: token cost, context bloat
 
-### Cognitive Load
+### Confusable Boundary
 
-The cost a **user-invoked** skill imposes on the human — what they must hold in their head: which skills exist and when to reach for each (the human is the index). What **model-invocation** removes by being agent-discoverable, and the brake on splitting into more user-invoked skills. Not a cost to minimise: it is the price of human agency, the reason some skills stay user-invoked. Spend it where human judgement matters; remove it where it does not.
+_Failure mode._ Two skills whose **descriptions** both match the same prompt, so which one fires is a coin-flip — the **predictability** failure specific to the invocation axis. It appears wherever two skills share a domain without naming each other's territory. The cure is reciprocal: each description states what it owns and hands the neighbour its half ("…responses, not documents — for documents, see `write-docs`"). Distinct from **duplication**, which is one meaning stated twice within a skill; this is one trigger claimed twice across skills.
 
-_Avoid_: human index, burden, overhead
-
-### Router Skill
-
-A **user-invoked** skill whose job is to point at your other user-invoked skills — naming each and when to reach for it — so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no **description**, so nothing but the human can reach them. The cure for **cognitive load** when user-invoked skills multiply.
-
-_Avoid_: dispatcher, menu, registry, index, router procedure
+_Avoid_: overlap, collision, ambiguity
 
 ### Granularity
 
-How finely you divide skills. Finer division spends one of the two loads: more **model-invoked** skills spend **context load** (more descriptions crowding the window and competing for attention); more **user-invoked** skills spend **cognitive load** (more for the human to remember and reach for). Two cuts guide the division. By **invocation**, split off a model-invoked skill where you have a distinct **leading word** to trigger it — a trigger word you actually use in your prompts. By **sequence**, split a run of **steps** where a step's **post-completion steps** need hiding, since isolating it in its own context clears what follows. Beware the reverse: merging sequences exposes each step's post-completion steps to what follows, inviting premature completion.
+How finely you divide skills. Every cut spends **context load** — one more description crowding the window — so a cut must earn it. Two cuts do. By **branch**, split off a skill where you have a distinct **leading word** that should trigger it on its own, and where the boundary against its neighbours can be stated cleanly (otherwise you have bought a **confusable boundary**). By **sequence**, split a run of **steps** where a step's **post-completion steps** need hiding, since isolating it in its own context clears what follows. Beware the reverse: merging sequences exposes each step's post-completion steps to what follows, inviting premature completion.
 
 _Avoid_: chunking, modularity
 
@@ -76,7 +70,7 @@ A skill's content ranked by how immediately the agent needs it — a single ladd
 - **Reference**, in-file — secondary
 - **Reference**, disclosed — behind a **context pointer**
 
-A skill with no **steps** uses just the bottom two rungs — often a legitimately flat peer-set (e.g. every rule of a review on one rung), which is a fine arrangement, not a smell. The hierarchy is independent of invocation: a skill can be model- or user-invoked whether it is all steps, all reference, or both. When a skill has steps, in-file reference that should be disclosed buries them and turns attending to them into a coin-flip — a variance lever, not just a legibility one. Keep the top of the ladder legible; push down it whatever you can.
+A skill with no **steps** uses just the bottom two rungs — often a legitimately flat peer-set (e.g. every rule of a review on one rung), which is a fine arrangement, not a smell. When a skill has steps, in-file reference that should be disclosed buries them and turns attending to them into a coin-flip — a variance lever, not just a legibility one. Keep the top of the ladder legible; push down it whatever you can.
 
 _Avoid_: structure, organization, layout
 
@@ -94,7 +88,7 @@ _Avoid_: supporting material, docs, background
 
 ### External Reference
 
-**Reference** that lives outside the skill system — a plain file, no **description**, no **steps**, not invocable — that any skill can point at. The home for shared reference that needn't fire on its own, and the only shared home two **user-invoked** skills can use, since neither has a description and so neither can fire the other.
+**Reference** that lives outside the skill system — a plain file, no **description**, no **steps**, not invocable — that any skill can point at. The home for shared reference that needn't fire on its own, and the one home several skills can share without any of them having to invoke another. In this package it is `references/<domain>/`, which the domain agents read on demand and which costs no **context load** until a pointer fires.
 
 _Avoid_: doc, resource, knowledge base
 
@@ -154,7 +148,7 @@ _Avoid_: horizon, fog of war, lookahead
 
 ### Premature Completion
 
-_Failure mode._ Ending the current step before it is genuinely done, because the agent's attention slips to being done rather than to the work. A between-steps failure: it needs **steps** to occur — a skill with no steps that quits early isn't premature completion but thin **legwork** under an unmet demand. A tug-of-war between two forces: visible **post-completion steps** (the pull forward) and the **completion criterion**'s clarity (the resistance — a sharp, checkable bar holds; a vague one gives way). Fuzziness is the necessary condition: a sharp bound resists the pull no matter how many later steps are visible, so a step that never rushes needs no defending. Two levers hold a step that does, but reach for them in order: **sharpen the bound first** — it is local and cheap. Only when the criterion is irreducibly fuzzy _and_ you actually observe the rush do you **hide the later steps** — and hiding only works across a real context boundary (a user-invoked hand-off or a subagent dispatch; an inline model-invoked call leaves the later steps in context and clears nothing). One cause of thin legwork, but distinct from it: legwork can be thin even when a step runs to full completion.
+_Failure mode._ Ending the current step before it is genuinely done, because the agent's attention slips to being done rather than to the work. A between-steps failure: it needs **steps** to occur — a skill with no steps that quits early isn't premature completion but thin **legwork** under an unmet demand. A tug-of-war between two forces: visible **post-completion steps** (the pull forward) and the **completion criterion**'s clarity (the resistance — a sharp, checkable bar holds; a vague one gives way). Fuzziness is the necessary condition: a sharp bound resists the pull no matter how many later steps are visible, so a step that never rushes needs no defending. Two levers hold a step that does, but reach for them in order: **sharpen the bound first** — it is local and cheap. Only when the criterion is irreducibly fuzzy _and_ you actually observe the rush do you **hide the later steps** — and hiding only works across a real context boundary (a subagent dispatch, or a hand-off the human carries into a fresh session; an inline `skill` call leaves the later steps in context and clears nothing). One cause of thin legwork, but distinct from it: legwork can be thin even when a step runs to full completion.
 
 _Avoid_: premature closure, the rush, rushing, shortcutting
 

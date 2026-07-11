@@ -48,8 +48,7 @@ Non-negotiables for any Java code. These apply regardless of which skill or task
 
 ## Style
 
-- Name for the reader: a variable says what it holds, a method says what it does. `var` where the type is obvious from the right-hand side, an explicit type where it is not.
-- A method does one thing and fits on a screen. A class has one reason to change.
+- `var` where the type is obvious from the right-hand side, an explicit type where it is not.
 - Tests are JUnit 5 with AssertJ assertions.
 
 ## Going deeper

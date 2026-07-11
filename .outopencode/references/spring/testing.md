@@ -34,6 +34,8 @@ production, silently defeating the test that exists to catch it:
 @Testcontainers
 class OrderRepositoryTest {
     @Container @ServiceConnection
+    // Pin the tag your production engine actually runs - the point of Testcontainers
+    // is testing against that, not against whatever is newest.
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17");
     @Autowired TestEntityManager em;
     @Autowired OrderRepository orders;

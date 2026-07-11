@@ -1,11 +1,13 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan or design, which also creates docs (ADRs and glossary) as we go.
+description: A relentless interview that sharpens a plan or design before it is built, writing the decisions down as ADRs and the domain language as a glossary. Use when the user wants a plan or design stress-tested, wants to pin down the domain vocabulary, or is about to build something whose shape is still soft.
 ---
 
 Interview me relentlessly about every aspect of this plan until we reach a shared understanding, while actively building and sharpening the project's domain model as we go — challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise.
 
 Do not enact the plan until I confirm we have reached a shared understanding.
+
+**Done means:** every branch of the design tree has a decision recorded or is explicitly deferred, and I have confirmed it. A branch you never raised is not a branch that was agreed.
 
 ## Grilling
 
