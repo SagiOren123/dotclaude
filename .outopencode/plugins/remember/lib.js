@@ -551,11 +551,16 @@ async function saveSession(ctx, sessionId) {
     appendText(nowPath, "\n" + result.text)
     logSave(ctx, "saved")
 
-    // Compaction passes run in the background; a slow model must not stall a tool call.
+    // Compaction runs in the background: each pass is its own model round-trip, and
+    // a tool call must not wait on it. But it is handed to track() rather than left
+    // to float - saveSession's promise settles the moment these are launched, so an
+    // untracked pass is invisible to dispose() and dies with the process. That is
+    // the very failure track() exists to prevent; the primary save must not be the
+    // only thing it covers.
     if (config.features?.ndc_compression !== false) {
-      compressNow(ctx).catch(() => {})
+      ctx.track(compressNow(ctx).catch((err) => logError(ctx, "compress", err)))
     }
-    consolidateStaging(ctx).catch(() => {})
+    ctx.track(consolidateStaging(ctx).catch((err) => logError(ctx, "consolidate", err)))
   } catch (err) {
     logError(ctx, "save", err)
   }
@@ -569,15 +574,6 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   const config = loadConfig(rememberDir)
   const tz = getTimezone(config)
 
-  // Nothing here may await the SDK: this factory runs while opencode is still
-  // starting its server, and a round-trip would deadlock the boot. The resolver
-  // defers that call to the first actual summarization.
-  //
-  // ownSessions holds the ids of the throwaway summarizer sessions this plugin
-  // creates, so the session.idle trigger can tell its own bookkeeping apart from
-  // a real user session and never summarize itself.
-  const ctx = { rememberDir, config, client, smallModel: makeSmallModelResolver(client), $, projectDir, ownSessions: new Set() }
-
   // A save is started from a tool hook and must not block it - summarizing takes
   // seconds, and a tool call should not wait on it. But fire-and-forget alone
   // loses the save whenever the process ends first, which `opencode run` always
@@ -587,6 +583,31 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   // killed process would otherwise leave orphaned in the session list.
   let inFlight = Promise.resolve()
   const track = (work) => { inFlight = inFlight.then(() => work).catch(() => {}) }
+
+  // Nothing here may await the SDK: this factory runs while opencode is still
+  // starting its server, and a round-trip would deadlock the boot. The resolver
+  // defers that call to the first actual summarization.
+  //
+  // ownSessions holds the ids of the throwaway summarizer sessions this plugin
+  // creates, so the session.idle trigger can tell its own bookkeeping apart from
+  // a real user session and never summarize itself. track is carried here so the
+  // background compaction passes saveSession launches are covered by dispose() too.
+  const ctx = {
+    rememberDir, config, client, smallModel: makeSmallModelResolver(client), $, projectDir,
+    ownSessions: new Set(),
+    track,
+  }
+
+  // Sessions with a save already running. Both triggers fire for the same turn - a
+  // tool completes (tool.execute.after), then the turn ends (session.idle) - and
+  // each one reads the message count and the cooldown marker *before* either writes
+  // them back. Without this, both pass their checks on the same stale state and the
+  // turn is summarized twice: two model calls, two identical entries in now.md.
+  //
+  // The claim below is made synchronously, before the first await. Claiming after it
+  // would leave the race exactly as it was: the second trigger would run its check
+  // while the first is still suspended on listMessages, and see nothing in flight.
+  const saving = new Set()
 
   // Track last save position per session
   const lastSaveFile = join(rememberDir, "tmp", "last-save.json")
@@ -605,6 +626,12 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   async function maybeSave(sessionID) {
     if (!sessionID) return
     if (ctx.ownSessions.has(sessionID)) return
+    if (saving.has(sessionID)) return
+
+    // Claimed here, synchronously, so a second trigger for the same turn returns at
+    // the line above rather than racing this one through the checks below.
+    saving.add(sessionID)
+    let started = false
 
     try {
       const count = (await listMessages(client, sessionID)).length
@@ -615,20 +642,39 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
       if (delta >= (config.thresholds?.save_message_delta ?? 1)) {
         lastSave = { session: sessionID, line: count }
         writeText(lastSaveFile, JSON.stringify(lastSave))
-        track(saveSession(ctx, sessionID).catch((err) => logError(ctx, "save", err)))
+        started = true
+        track(
+          saveSession(ctx, sessionID)
+            .catch((err) => logError(ctx, "save", err))
+            .finally(() => saving.delete(sessionID)),
+        )
       }
     } catch (err) {
       // Never swallow this silently. A `catch {}` here is why a save path that
       // could not run at all - it called an SDK method that does not exist -
       // looked exactly like a save path that simply had nothing to do.
       logError(ctx, "trigger", err)
+    } finally {
+      // Only release here if no save was launched. If one was, it owns the claim
+      // until it settles - releasing now would reopen the race for its whole run.
+      if (!started) saving.delete(sessionID)
     }
   }
 
   return {
     // ── Let an in-flight save finish before opencode exits ──
+    //
+    // Drain the chain, don't just await it once. saveSession tracks its compaction
+    // passes *while it is running*, so `inFlight` grows after dispose() has already
+    // read it - and awaiting the value captured on entry would return before that
+    // late work, leaving exactly the orphaned background pass this is here to stop.
+    // Loop until an await adds nothing new.
     async dispose() {
-      await inFlight
+      let awaited
+      do {
+        awaited = inFlight
+        await awaited
+      } while (inFlight !== awaited)
     },
 
     // ── Inject memory into system prompt ──
