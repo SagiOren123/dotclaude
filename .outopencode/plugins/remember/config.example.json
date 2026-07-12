@@ -8,7 +8,7 @@
     "save_seconds": 120,
     "ndc_seconds": 3600
   },
-  "_thresholds": "save_message_delta: how many new messages before a save is considered. 1 = consider on every tool call; the save_seconds cooldown is what actually paces it, so this is not one summarization per tool call. min_messages: sessions with fewer human turns than this are never saved at all.",
+  "_thresholds": "save_message_delta: how many new messages before a save is considered. 1 = consider on essentially every turn; the save_seconds cooldown (not this number) is what actually paces saves, and session.idle triggers one even on a turn with no tool call. Do NOT set this to the Claude Code original's 50: that was delta_lines_trigger, counting lines in Claude Code's JSONL transcript (~a few exchanges). This port has no such transcript - it counts whole messages via the SDK, so 50 here would mean a 50-message conversation, and memory would almost never save (that unreachable threshold was the original port bug). min_messages: sessions with fewer human turns than this are never saved at all.",
   "thresholds": {
     "save_message_delta": 1,
     "min_messages": 3,
