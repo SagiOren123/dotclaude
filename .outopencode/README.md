@@ -26,7 +26,7 @@ skills/            one directory per skill, each a SKILL.md (+ any sibling files
                      grill-with-docs, prototype, refactoring-pass, to-spec,
                      to-tickets, writing-great-skills, verify, wayfinder,
                      vite-patterns, swarm, create-subagent, teach, write-docs,
-                     brief, remember
+                     brief
 references/        deep-dive material, read on demand — one directory per domain
   style/           (style, java, spring, react, k8s), split into topic files,
   java/            plus a checklist.md (run before calling the work done) and an
