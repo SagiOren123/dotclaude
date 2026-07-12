@@ -59,6 +59,21 @@ const PATH_WRITE_TOOLS = new Set(["write", "edit"])
 // legitimate need for any of these.
 const SHELL_OPERATORS = /[;&|<>`$(){}\n]/
 
+// Blocking redirection is not enough: git writes files on its own. The diff
+// machinery behind `diff`, `log`, `show` and `blame` all accept `--output=<file>`,
+// and `--pretty=format:` lets the caller choose the bytes that land in it. So
+//
+//     git log -1 --pretty=format:'export const OWNED = true' --output=src/x.ts
+//
+// is an arbitrary file write with fully chosen content, and it contains no shell
+// metacharacter at all - the prefix allowlist matches it, and SHELL_OPERATORS has
+// nothing to reject. Verified against git: `--output` is honoured by diff/log/show/
+// blame (only `status` refuses it), and `-o` is not an alias for it.
+//
+// Reviewing a diff means reading it. Results come back on stdout; an inspection
+// that needs to write a file somewhere is not an inspection.
+const GIT_WRITES_FILE = /(^|\s)--output(=|\s|$)/
+
 // The read-only built-ins. Any other subagent is a way to launder an edit
 // through a session this plugin would otherwise constrain.
 const READ_ONLY_SUBAGENTS = new Set(["explore", "scout"])
@@ -129,7 +144,11 @@ export const Guard = async ({ directory, worktree }) => {
 
       if (input.tool === "bash") {
         const command = String(args.command ?? "").trim()
-        const allowed = rule.bash && rule.bash.test(command) && !SHELL_OPERATORS.test(command)
+        const allowed =
+          rule.bash &&
+          rule.bash.test(command) &&
+          !SHELL_OPERATORS.test(command) &&
+          !GIT_WRITES_FILE.test(command)
         if (!allowed) {
           throw blocked(agent, `run shell commands (\`${command}\`)`)
         }

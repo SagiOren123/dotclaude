@@ -107,6 +107,34 @@ test("review++ cannot reach a mutating shell directly", async () => {
   expect(await blocked("review", "bash", { command: "git checkout -- ." })).toBe(true)
 })
 
+// git writes files by itself, with no shell metacharacter anywhere: `--output=`
+// is honoured by diff/log/show/blame, and `--pretty=format:` chooses the bytes.
+// Both the prefix allowlist and the shell-operator check wave this through, so
+// review++ could write arbitrary content to any path — the one thing it exists
+// not to do. Verified against real git before fixing.
+test("review++ cannot make git itself write a file (--output)", async () => {
+  // Fully attacker-chosen content into an arbitrary path. No operator, no redirect.
+  expect(
+    await blocked("review", "bash", {
+      command: "git log -1 --pretty=format:'export const OWNED = true' --output=/home/x/proj/a.ts",
+    }),
+  ).toBe(true)
+
+  // Every subcommand git honours --output for, in both spellings.
+  expect(await blocked("review", "bash", { command: "git show HEAD --output=/home/x/proj/a.ts" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git diff --output=/home/x/proj/a.ts" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git blame --output=/home/x/proj/a.ts f.ts" })).toBe(true)
+  expect(await blocked("review", "bash", { command: "git diff --output /home/x/proj/a.ts" })).toBe(true)
+})
+
+// The fix must not cost review++ the reading it exists to do. `--output-indicator-*`
+// is cosmetic (it picks the +/- marker characters), not a write, and must survive.
+test("review++ keeps the read-only git flags it legitimately needs", async () => {
+  expect(await blocked("review", "bash", { command: "git log -1 --pretty=format:'%h %s'" })).toBe(false)
+  expect(await blocked("review", "bash", { command: "git diff --output-indicator-new=%" })).toBe(false)
+  expect(await blocked("review", "bash", { command: "git diff --stat" })).toBe(false)
+})
+
 test("agents the guard does not name are left alone", async () => {
   expect(await blocked("build", "edit", { filePath: "/home/x/proj/a.ts" })).toBe(false)
   expect(await blocked("build", "bash", { command: "rm -rf /tmp/x && echo hi" })).toBe(false)
