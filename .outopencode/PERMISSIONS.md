@@ -18,6 +18,8 @@ A permission rule resolves to one of three actions:
 | `ask` | prompts you for approval |
 | `deny` | **blocked, and the tool is removed from the agent entirely** |
 
+> Throughout this document, `ask` in code voice means **the permission action above**. The package also ships an *agent* named `ask` (`agents/ask.md`), which is a different thing entirely — and, as it happens, one that carries no `ask` action at all: every capability it has is `deny`.
+
 Rules are keyed by tool: `read`, `edit`, `glob`, `grep`, `list`, `bash`, `task`, `webfetch`, `websearch`, `lsp`, `skill`, `question`, plus two guards, `external_directory` and `doom_loop`. `edit` is the one that isn't 1:1 — it gates **`write`, `edit`, and `apply_patch` together**.
 
 Each key takes either a bare action, or a map of `pattern → action`:
@@ -242,4 +244,6 @@ For any agent that must not change your code:
 - [ ] A plugin enforces the same limits at `tool.execute.before`, resolving paths before comparing.
 - [ ] You have watched the log confirm each rule, rather than assuming it.
 
-In this package: `agents/plan++.md` and `agents/review++.md` are the config layer, `plugins/guard.js` is the enforcement layer, and `tests/permissions.test.js` + `tests/guard.test.js` pin both — including regression tests for every bug named above. Run them with `bun test tests/`.
+In this package: `agents/plan++.md`, `agents/review++.md`, and `agents/ask.md` are the config layer, `plugins/guard.js` is the enforcement layer, and `tests/permissions.test.js` + `tests/guard.test.js` pin both — including regression tests for every bug named above. Run them with `bun test tests/`.
+
+One extra rule for a **bounded** agent (one with a `steps: N` cap, as `ask` has): it must also deny `task` outright. A subagent's iterations do not count against its parent's budget, so a single delegation turns a capped agent into an uncapped one. The cap and the delegation cannot both be real.

@@ -20,20 +20,33 @@ import { resolve, sep } from "path"
 // plan++ writes plans here and nowhere else.
 const PLANS_DIR = resolve(homedir(), ".config", "opencode", "plans") + sep
 
+// The read-only built-ins. Any other subagent is a way to launder an edit
+// through a session this plugin would otherwise constrain.
+const READ_ONLY_SUBAGENTS = new Set(["explore", "scout"])
+
+// No subagent at all. An agent with a step budget (`steps: N`) cannot delegate,
+// because a subagent's iterations do not count against its parent's budget - so
+// one task call turns a 3-step agent into an unbounded one. For `ask`, the
+// budget *is* the feature, so it delegates to nobody.
+const NO_SUBAGENTS = new Set()
+
 // Agents that may not change anything. Everything else (build, the domain
 // agents) is unconstrained by this plugin.
 //
 //   writeRoots - directories the agent may write into. Empty means: nowhere.
 //   bash       - commands the agent may run. null means: no shell at all.
+//   subagents  - subagents it may delegate to. Empty means: none.
 const READ_ONLY_AGENTS = {
   "plan++": {
     writeRoots: [PLANS_DIR],
     bash: null,
+    subagents: READ_ONLY_SUBAGENTS,
     hint: `plan++ may only write plans, into ${PLANS_DIR}.`,
   },
   "review++": {
     writeRoots: [],
     bash: /^git\s+(diff|log|show|status|blame)\b/,
+    subagents: READ_ONLY_SUBAGENTS,
     hint: "review++ reviews code; it does not change it.",
   },
   // opencode's *built-in* plan agent, which ships with edits and bash set to
@@ -43,7 +56,18 @@ const READ_ONLY_AGENTS = {
   plan: {
     writeRoots: [PLANS_DIR],
     bash: null,
+    subagents: READ_ONLY_SUBAGENTS,
     hint: `the built-in plan agent may only write plans, into ${PLANS_DIR}. For code changes, switch to build.`,
+  },
+  // Answers a question in at most three steps - from what it knows, or from what
+  // it can read here. Its frontmatter already denies task, which hides the
+  // subagents from the tool description; this row is the backstop a hand-edited
+  // agent file cannot walk around, and it is what makes `steps: 3` mean anything.
+  ask: {
+    writeRoots: [],
+    bash: null,
+    subagents: NO_SUBAGENTS,
+    hint: "ask answers questions; it does not change code, run commands, or delegate. For a change, switch to build.",
   },
 }
 
@@ -73,10 +97,6 @@ const SHELL_OPERATORS = /[;&|<>`$(){}\n]/
 // Reviewing a diff means reading it. Results come back on stdout; an inspection
 // that needs to write a file somewhere is not an inspection.
 const GIT_WRITES_FILE = /(^|\s)--output(=|\s|$)/
-
-// The read-only built-ins. Any other subagent is a way to launder an edit
-// through a session this plugin would otherwise constrain.
-const READ_ONLY_SUBAGENTS = new Set(["explore", "scout"])
 
 // tool.execute.before is handed {tool, sessionID, callID} - no agent. chat.params
 // is handed {sessionID, agent} and fires on every request to the model, which is
@@ -160,7 +180,7 @@ export const Guard = async ({ directory, worktree }) => {
         // from the tool description. This is the backstop for a hand-edited
         // agent file - the hole is too cheap to leave open in one place only.
         const subagent = String(args.subagent_type ?? args.agent ?? "")
-        if (!READ_ONLY_SUBAGENTS.has(subagent)) {
+        if (!rule.subagents.has(subagent)) {
           throw blocked(agent, `delegate to the \`${subagent}\` subagent`)
         }
       }

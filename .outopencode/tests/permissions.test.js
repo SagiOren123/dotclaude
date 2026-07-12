@@ -83,9 +83,18 @@ function readAgentPermissions(name) {
   return permission
 }
 
+// `steps: N` caps agentic iterations. It lives outside the permission block, so
+// it needs its own read.
+function readAgentSteps(name) {
+  const text = readFileSync(join(DIR, "agents", `${name}.md`), "utf-8")
+  const match = text.split("---")[1].match(/^steps:\s*(\d+)\s*$/m)
+  return match ? Number(match[1]) : undefined
+}
+
 const PLANS = join(homedir(), ".config", "opencode", "plans")
 const plan = readAgentPermissions("plan++")
 const review = readAgentPermissions("review++")
+const ask = readAgentPermissions("ask")
 
 // ── The regression that shipped broken once ──────────────────────────────────
 
@@ -125,12 +134,30 @@ test("review++ may not write at all", () => {
   expect(evaluate(review.edit, join(PLANS, "x.md"))).toBe("deny")
 })
 
+test("ask may not write at all", () => {
+  expect(evaluate(ask.edit, "src/a.ts")).toBe("deny")
+  expect(evaluate(ask.edit, join(PLANS, "x.md"))).toBe("deny")
+})
+
+test("ask has no shell", () => {
+  expect(evaluate(ask.bash, "ls")).toBe("deny")
+  expect(evaluate(ask.bash, "git status")).toBe("deny")
+})
+
+// The cap is the whole point of the mode: three iterations, then opencode forces
+// a text-only reply. Without it, "answers without exploring much" is a request.
+test("ask declares the step cap it exists to honour", () => {
+  expect(readAgentSteps("ask")).toBe(3)
+})
+
 // ── Invariants that keep the lockdown from silently rotting ──────────────────
 
-// `--auto` approves anything not explicitly denied, so an `ask` on a writing
-// tool is an `allow` in disguise. Nothing that can mutate may be `ask`.
-test("no writing capability is left on 'ask' — under --auto that means allow", () => {
-  for (const [name, perms] of [["plan++", plan], ["review++", review]]) {
+// `--auto` approves anything not explicitly denied, so the *action* "ask" on a
+// writing tool is an `allow` in disguise. Nothing that can mutate may carry it.
+// (The agent named `ask` is a different thing entirely — it is one of the agents
+// checked here, and every capability it has is `deny`.)
+test("no writing capability is left on the 'ask' action — under --auto that means allow", () => {
+  for (const [name, perms] of [["plan++", plan], ["review++", review], ["ask", ask]]) {
     for (const cap of ["edit", "bash", "task"]) {
       const rule = perms[cap]
       const actions = typeof rule === "string" ? [rule] : Object.values(rule ?? {})
@@ -140,20 +167,35 @@ test("no writing capability is left on 'ask' — under --auto that means allow",
 })
 
 // Parent permissions do not propagate to subagents: a writing subagent is a
-// clean way around edit:deny. Only the read-only built-ins may be reachable.
-test("both agents deny every subagent except the read-only built-ins", () => {
+// clean way around edit:deny. No read-only agent may reach one, ever.
+test("no read-only agent can reach a writing subagent", () => {
+  for (const [name, perms] of [["plan++", plan], ["review++", review], ["ask", ask]]) {
+    expect(evaluate(perms.task, "general"), `${name} must not reach general`).toBe("deny")
+    expect(evaluate(perms.task, "build"), `${name} must not reach build`).toBe("deny")
+  }
+})
+
+// plan++ and review++ still need to explore to do their jobs.
+test("plan++ and review++ keep the read-only built-in subagents", () => {
   for (const perms of [plan, review]) {
-    expect(evaluate(perms.task, "general")).toBe("deny")
-    expect(evaluate(perms.task, "build")).toBe("deny")
     expect(evaluate(perms.task, "explore")).toBe("allow")
     expect(evaluate(perms.task, "scout")).toBe("allow")
   }
 })
 
+// ask is stricter than the other two, and deliberately so: a subagent's
+// iterations do not count against its parent's `steps`, so a single explore call
+// would turn the 3-step budget above into no budget at all.
+test("ask delegates to nobody — a subagent's steps escape its cap", () => {
+  expect(evaluate(ask.task, "explore")).toBe("deny")
+  expect(evaluate(ask.task, "scout")).toBe("deny")
+  expect(evaluate(ask.task, "general")).toBe("deny")
+})
+
 // Catch-alls must come first, since the last matching rule wins. A trailing
 // "*": "deny" would silently override every allow above it.
 test("every rule map starts with its catch-all", () => {
-  for (const perms of [plan, review]) {
+  for (const perms of [plan, review, ask]) {
     for (const rule of Object.values(perms)) {
       if (typeof rule === "string") continue
       const patterns = Object.keys(rule)

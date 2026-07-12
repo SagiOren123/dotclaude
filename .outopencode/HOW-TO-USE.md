@@ -10,16 +10,17 @@ Reach for a subagent when the task is scoped to one stack: "`@style` fix the car
 
 ## Primary agents: `Tab` into them
 
-`review++` and `plan++` are **primary agents** — full modes you `Tab` into, the same way you'd `Tab` into opencode's built-in `build`/`plan`. Once in one, have as long a conversation as you want.
+`review++`, `plan++`, and `ask` are **primary agents** — full modes you `Tab` into, the same way you'd `Tab` into opencode's built-in `build`/`plan`. Once in one, have as long a conversation as you want.
 
-Neither can change your code — and that is enforced at the tool boundary by `plugins/guard.js`, not merely asked for in a prompt. `plan++` has **no shell** and can write exactly one kind of file: a plan, into `~/.config/opencode/plans/`. `review++` can run read-only `git diff`/`log`/`show`/`status`/`blame` and nothing else. Neither can hand the job to a subagent that *does* have write access. This holds even under `opencode --auto`.
+None of them can change your code — and that is enforced at the tool boundary by `plugins/guard.js`, not merely asked for in a prompt. `plan++` has **no shell** and can write exactly one kind of file: a plan, into `~/.config/opencode/plans/`. `review++` can run read-only `git diff`/`log`/`show`/`status`/`blame` and nothing else. `ask` has no shell either, and cannot even delegate. None of them can hand the job to a subagent that *does* have write access. This holds even under `opencode --auto`.
 
-The same limits apply to opencode's **built-in `plan`** agent, which otherwise ships with `edit` and `bash` on `ask` — and under auto-approve an `ask` is an `allow`, so stock plan mode would edit your code. If you Tab into `plan` and it declines to edit, that's this package holding it to planning; switch to build. (See [README.md](README.md#how-plan-review-and-the-built-in-plan-are-held-to-read-only) for why config alone wasn't enough, and **[PERMISSIONS.md](PERMISSIONS.md)** for the full model — read that before writing permission rules for an agent of your own.)
+The same limits apply to opencode's **built-in `plan`** agent, which otherwise ships with `edit` and `bash` on `ask` — and under auto-approve an `ask` is an `allow`, so stock plan mode would edit your code. If you Tab into `plan` and it declines to edit, that's this package holding it to planning; switch to build. (See [README.md](README.md#how-plan-review-ask-and-the-built-in-plan-are-held-to-read-only) for why config alone wasn't enough, and **[PERMISSIONS.md](PERMISSIONS.md)** for the full model — read that before writing permission rules for an agent of your own.)
 
 The practical consequence: when one of them wants a change made, it **stops and asks you to `Tab` into build mode**. That's the intended handoff, not a limitation to work around — it's what makes these two safe to let run.
 
 - `Tab` into `plan++` **before** writing code for anything non-trivial — it plans, it doesn't implement.
 - `Tab` into `review++` **immediately after** writing or modifying code, or before opening a PR.
+- `Tab` into `ask` when you just want to **know something** — "what's a virtual thread?", "what does this flag do?", "where is auth handled in here?". Any subject; it is not a codebase-only mode. It answers general questions straight out (often with **zero** tool calls) and only reaches for `grep`/`read` when the answer actually depends on *this* repo, in which case it cites `file:line`. It is capped at **three steps** (`steps: 3`) and cannot delegate to a subagent, because a subagent's iterations wouldn't count against that cap and the budget would mean nothing. When a question needs a real investigation, it says so and hands you off rather than half-answering.
 
 ## Skills: name one, or let the agent reach for it
 
@@ -38,7 +39,7 @@ This means a skill's `description` is its entire trigger surface. There is no wa
 | `verify` | Confirming a change actually works before calling it done. |
 | `wayfinder` | The work is too foggy to plan — chart it as a map of investigation tickets and resolve them one per session. (`to-tickets` is for when the way is already clear and you're slicing execution.) |
 | `vite-patterns` | Vite-specific build/config questions. |
-| `create-subagent` | Adding a whole new domain agent (another language, framework, or infra area) to this package. |
+| `create-agent` | Adding a whole new agent to this package — a domain subagent (another language, framework, or infra area), or a primary mode you `Tab` into, with the permission lockdown and tests one needs. |
 | `teach` | You want something explained (`quick` mode) or want to actually learn a topic across sessions (`deep` mode). |
 | `write-docs` | Writing or refreshing docs — a README, a usage guide, a reference page, or the blurb a newly added item needs in an existing index. |
 | `brief` | Answers are running long or burying the point — you want the bottom line first, in plain language. Ask for `caveman` to dial it to ultra-compressed. |

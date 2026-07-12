@@ -26,6 +26,7 @@ beforeEach(async () => {
   await guard["chat.params"]({ sessionID: "build", agent: "build" })
   // opencode's built-in plan agent, which ships with edit/bash on "ask".
   await guard["chat.params"]({ sessionID: "builtin", agent: "plan" })
+  await guard["chat.params"]({ sessionID: "ask", agent: "ask" })
 })
 
 // Returns true if the call was blocked.
@@ -133,6 +134,28 @@ test("review++ keeps the read-only git flags it legitimately needs", async () =>
   expect(await blocked("review", "bash", { command: "git log -1 --pretty=format:'%h %s'" })).toBe(false)
   expect(await blocked("review", "bash", { command: "git diff --output-indicator-new=%" })).toBe(false)
   expect(await blocked("review", "bash", { command: "git diff --stat" })).toBe(false)
+})
+
+// ── ask: read-only, and capped at 3 steps ────────────────────────────────────
+
+test("ask may read, but may not write or run anything", async () => {
+  expect(await blocked("ask", "read", { filePath: "/home/x/proj/a.ts" })).toBe(false)
+  expect(await blocked("ask", "grep", { pattern: "authenticate" })).toBe(false)
+
+  expect(await blocked("ask", "edit", { filePath: "/home/x/proj/a.ts" })).toBe(true)
+  expect(await blocked("ask", "write", { filePath: "/home/x/proj/a.ts" })).toBe(true)
+  expect(await blocked("ask", "write", { filePath: join(PLANS, "x.md") })).toBe(true)
+  expect(await blocked("ask", "bash", { command: "ls" })).toBe(true)
+  expect(await blocked("ask", "bash", { command: "git diff" })).toBe(true)
+})
+
+// The difference between ask and the other three. They may explore; ask may not,
+// because a subagent's iterations do not count against the parent's `steps` — one
+// explore call would turn ask's 3-step budget into no budget at all.
+test("ask delegates to nobody, not even the read-only subagents", async () => {
+  expect(await blocked("ask", "task", { subagent_type: "general" })).toBe(true)
+  expect(await blocked("ask", "task", { subagent_type: "explore" })).toBe(true)
+  expect(await blocked("ask", "task", { subagent_type: "scout" })).toBe(true)
 })
 
 test("agents the guard does not name are left alone", async () => {
