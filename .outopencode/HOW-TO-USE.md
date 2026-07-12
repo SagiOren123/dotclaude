@@ -39,7 +39,6 @@ This means a skill's `description` is its entire trigger surface. There is no wa
 | `create-subagent` | Adding a whole new domain agent (another language, framework, or infra area) to this package. |
 | `teach` | You want something explained (`quick` mode) or want to actually learn a topic across sessions (`deep` mode). |
 | `write-docs` | Writing or refreshing docs — a README, a usage guide, a reference page, or the blurb a newly added item needs in an existing index. |
-| `remember` | Deliberately saving session state so the next session picks up cleanly. (The `remember` *plugin* does this automatically; the skill is for when you want it now.) |
 | `brief` | Answers are running long or burying the point — you want the bottom line first, in plain language. Ask for `caveman` to dial it to ultra-compressed. |
 
 ## Going deeper into a rule
@@ -83,4 +82,12 @@ That's the whole handoff. `plan++` prints both variants when it saves, with the 
 
 Summarization runs on opencode's own `small_model` (the cheap model it already uses for session titles), so it needs no extra tool or API key. Set `small_model` in `opencode.json` to choose it.
 
+If you're ever unsure whether it's working, look at `<memory-dir>/logs/save.log`: every save attempt records its outcome — `saved`, or why not (`skip` when the model judged the exchange not worth keeping, `cooldown`, `too-few-turns`). An empty memory folder with `skip` lines is the system working correctly, not a failure. Genuine errors go to `logs/errors.log`.
+
 Nothing is required to turn this on — it loads automatically. Tune or disable it with a `config.json` in the memory directory; see `plugins/remember/config.example.json` for every key. Note the memory directory is currently **separate** from Claude Code's `.remember/`; the config file documents how to point both tools at one shared store.
+
+### One memory per project directory, not per branch
+
+Memory is stored in the project directory (`.opencode-memory/`), so **every session you run from that directory shares one memory** — including sessions on different branches, and several sessions open at once. This is the normal case and it's fine: switch branches, run two or three sessions against the same checkout, and they all read and write the same store. Each entry is stamped with the branch it came from (`## HH:MM | <branch>`), so you can still see which work was on which branch, and each summary is built from its own session's conversation — the sharing is only the file they land in, nothing gets mixed up mid-summary.
+
+You only get *separate* memory stores if you use **git worktrees** — `git worktree add ../feature-x`, which checks a second branch out into its own folder so you can work two branches literally at the same time. Because that second branch lives in a different directory, it gets its own `.opencode-memory/`. If your team doesn't use worktrees, you never hit this: you always have one shared memory for the project, which is exactly what you'd expect. (Worktrees are the *only* way git lets one repo have two branches checked out at once — plain `git checkout` moves the single working directory from one branch to another, so it keeps the one shared store.)
