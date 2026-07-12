@@ -5,7 +5,9 @@ description: Save session state for clean continuation next session.
 
 Write a handoff note so the next session can continue cleanly. Use your knowledge of the current session — you were here. Write in first person ("I").
 
-**Path:** `{project_root}/.remember/remember.md`
+**Path:** `{project_root}/.opencode-memory/remember.md`
+
+This is opencode's own memory directory — the same one the `remember` plugin uses (its `data_dir`, default `.opencode-memory/`). Keep this handoff there, not in Claude Code's `.remember/`, so the two tools stay separate. If you have changed the plugin's `data_dir`, write the handoff under that directory instead.
 
 **If the file already exists, Read it first before Writing.**
 
