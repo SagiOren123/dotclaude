@@ -8,9 +8,9 @@
     "save_seconds": 120,
     "ndc_seconds": 3600
   },
-  "_thresholds": "save_message_delta: how many new messages in a session before memory is saved. min_messages: sessions with fewer human turns than this are never saved at all.",
+  "_thresholds": "save_message_delta: how many new messages before a save is considered. 1 = consider on every tool call; the save_seconds cooldown is what actually paces it, so this is not one summarization per tool call. min_messages: sessions with fewer human turns than this are never saved at all.",
   "thresholds": {
-    "save_message_delta": 20,
+    "save_message_delta": 1,
     "min_messages": 3,
     "extract_max_bytes": 300000,
     "consolidate_max_bytes": 600000

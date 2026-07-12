@@ -83,6 +83,60 @@ test("the plugin loads and exposes its hooks", async () => {
   expect(typeof hooks["tool.execute.after"]).toBe("function")
   expect(typeof hooks["experimental.chat.system.transform"]).toBe("function")
   expect(typeof hooks["shell.env"]).toBe("function")
+  // The trigger that saves a turn ending in discussion, with no tool call.
+  expect(typeof hooks.event).toBe("function")
+})
+
+// A conversation that ends in discussion never calls a tool, so tool.execute.after
+// never fires. session.idle is the trigger that catches it. Prove the idle event
+// actually reaches into the session (reads its messages) so a save can follow —
+// this is the exact "20 turns and nothing saved" path.
+test("session.idle drives a save on a turn with no tool call", async () => {
+  const read = []
+  const client = {
+    session: {
+      messages: async ({ path }) => { read.push(path.id); return { data: SESSION } },
+    },
+  }
+  const hooks = await Remember({
+    client,
+    directory: "/tmp/remember-test-idle",
+    worktree: "/tmp/remember-test-idle",
+    $: async () => ({ quiet: () => ({ text: async () => "main" }) }),
+  })
+
+  await hooks.event({ event: { type: "session.idle", properties: { sessionID: "live-1" } } })
+
+  expect(read).toContain("live-1")
+})
+
+// A non-idle event must not trigger anything — the hook is a firehose of every
+// event type, and only session.idle should reach the save path.
+test("unrelated events do not trigger a save", async () => {
+  const read = []
+  const client = {
+    session: {
+      messages: async ({ path }) => { read.push(path.id); return { data: SESSION } },
+    },
+  }
+  const hooks = await Remember({
+    client,
+    directory: "/tmp/remember-test-idle2",
+    worktree: "/tmp/remember-test-idle2",
+    $: async () => ({ quiet: () => ({ text: async () => "main" }) }),
+  })
+
+  await hooks.event({ event: { type: "message.updated", properties: { sessionID: "live-2" } } })
+
+  expect(read).not.toContain("live-2")
+})
+
+// The plugin creates throwaway summarizer sessions, which themselves go idle. If
+// the idle trigger did not skip them it would summarize its own bookkeeping,
+// recursively. The guard is a Set of our own session ids, checked before any read.
+test("the idle trigger cannot recurse into the plugin's own summarizer session", () => {
+  expect(LIB).toContain("ctx.ownSessions?.add(sessionID)")
+  expect(LIB).toContain("if (ctx.ownSessions.has(sessionID)) return")
 })
 
 test("counting messages uses the real shape (the trigger's own arithmetic)", async () => {

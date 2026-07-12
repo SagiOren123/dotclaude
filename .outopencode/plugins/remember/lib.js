@@ -3,7 +3,8 @@
 //
 // Hooks implemented:
 //   experimental.chat.system.transform — inject memory into system prompt
-//   tool.execute.after — auto-save when message delta exceeds threshold
+//   tool.execute.after — auto-save when a tool call advances the conversation
+//   event (session.idle) — auto-save when a turn ends with no tool call
 //   shell.env — inject REMEMBER_DIR and PROJECT_DIR for shell scripts
 //
 // The entry point is ../remember.js: opencode auto-loads plugins/*.{ts,js} but
@@ -164,6 +165,17 @@ function logError(ctx, stage, err) {
   if (ctx.config?.debug) console.error(`[remember] ${stage}:`, err?.message ?? err)
 }
 
+// The outcome of every save attempt - "saved", "skip", "cooldown", "too-few-turns"
+// and so on - lands in <rememberDir>/logs/save.log. None of these are errors: a
+// save can correctly decide there is nothing to write (the model returns SKIP for
+// a trivial exchange). But without a record, a correct no-op is indistinguishable
+// from a broken pipeline - both leave an empty folder. This is the log that
+// answers "it ran, and here is why memory did or did not change."
+function logSave(ctx, outcome) {
+  const line = `${new Date().toISOString()} ${outcome}\n`
+  try { appendText(join(ctx.rememberDir, "logs", "save.log"), line) } catch {}
+}
+
 // ── Keeping memory out of the user's git history ─────────────────────────────
 
 // When memory lives inside the project, drop a .gitignore holding "*" into it.
@@ -241,6 +253,11 @@ async function callModel(ctx, prompt) {
   const created = await client.session.create({ body: { title: "remember (memory)" } })
   const sessionID = created?.data?.id
   if (!sessionID) throw new Error("could not create summarization session")
+
+  // Our own summarizer session will itself go idle. Record it so the session.idle
+  // trigger skips it - otherwise the plugin would try to summarize its own
+  // bookkeeping session, recursively.
+  ctx.ownSessions?.add(sessionID)
 
   try {
     const res = await client.session.prompt({
@@ -473,13 +490,21 @@ async function saveSession(ctx, sessionId) {
   if (existsSync(cooldownMarker)) {
     const lastMod = parseInt(readText(cooldownMarker) || "0", 10)
     const elapsed = Math.floor(Date.now() / 1000) - lastMod
-    if (elapsed < (config.cooldowns?.save_seconds || 120)) return
+    if (elapsed < (config.cooldowns?.save_seconds || 120)) {
+      logSave(ctx, `cooldown (${elapsed}s < ${config.cooldowns?.save_seconds || 120}s)`)
+      return
+    }
   }
 
   // Extract
   const extracted = await extractSession(client, sessionId)
-  if (extracted.error || extracted.humanCount === 0) return
-  if (extracted.humanCount < (config.thresholds?.min_messages || 3)) return
+  if (extracted.error) { logSave(ctx, `extract-error: ${extracted.error}`); return }
+  if (extracted.humanCount === 0) { logSave(ctx, "no-human-turns"); return }
+  const minMessages = config.thresholds?.min_messages || 3
+  if (extracted.humanCount < minMessages) {
+    logSave(ctx, `too-few-turns (${extracted.humanCount} < ${minMessages})`)
+    return
+  }
 
   // Truncate if too large
   let exchanges = extracted.exchanges
@@ -502,7 +527,7 @@ async function saveSession(ctx, sessionId) {
   }
 
   const template = readText(join(PLUGIN_DIR, "prompts", "save-session.prompt.txt"))
-  if (!template) return
+  if (!template) { logSave(ctx, "no-template (save-session.prompt.txt missing/empty)"); return }
 
   const prompt = template
     .replaceAll("{{TIME}}", nowTime(tz, config.time_format))
@@ -514,7 +539,8 @@ async function saveSession(ctx, sessionId) {
     writeText(cooldownMarker, String(Math.floor(Date.now() / 1000)))
 
     const result = await callModel(ctx, prompt)
-    if (result.isSkip || !result.text) return
+    if (result.isSkip) { logSave(ctx, "skip (model judged nothing worth saving)"); return }
+    if (!result.text) { logSave(ctx, "empty (model returned no text)"); return }
 
     // Validate format
     const firstLine = result.text.split("\n")[0]
@@ -523,6 +549,7 @@ async function saveSession(ctx, sessionId) {
     }
 
     appendText(nowPath, "\n" + result.text)
+    logSave(ctx, "saved")
 
     // Compaction passes run in the background; a slow model must not stall a tool call.
     if (config.features?.ndc_compression !== false) {
@@ -545,7 +572,11 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   // Nothing here may await the SDK: this factory runs while opencode is still
   // starting its server, and a round-trip would deadlock the boot. The resolver
   // defers that call to the first actual summarization.
-  const ctx = { rememberDir, config, client, smallModel: makeSmallModelResolver(client), $, projectDir }
+  //
+  // ownSessions holds the ids of the throwaway summarizer sessions this plugin
+  // creates, so the session.idle trigger can tell its own bookkeeping apart from
+  // a real user session and never summarize itself.
+  const ctx = { rememberDir, config, client, smallModel: makeSmallModelResolver(client), $, projectDir, ownSessions: new Set() }
 
   // A save is started from a tool hook and must not block it - summarizing takes
   // seconds, and a tool call should not wait on it. But fire-and-forget alone
@@ -565,6 +596,34 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   mkdirSync(join(rememberDir, "tmp"), { recursive: true })
   mkdirSync(join(rememberDir, "logs"), { recursive: true })
   selfIgnore(rememberDir, projectDir)
+
+  // Consider a save for a session that has gained messages since its last save.
+  // Shared by both triggers: a tool finishing (tool.execute.after) and a turn
+  // finishing with no tool at all (session.idle). saveSession's own save_seconds
+  // cooldown is what actually paces the work, so calling this often is cheap - the
+  // delta check here only avoids re-summarizing an unchanged transcript.
+  async function maybeSave(sessionID) {
+    if (!sessionID) return
+    if (ctx.ownSessions.has(sessionID)) return
+
+    try {
+      const count = (await listMessages(client, sessionID)).length
+
+      const lastCount = lastSave.session === sessionID ? lastSave.line : 0
+      const delta = count - lastCount
+
+      if (delta >= (config.thresholds?.save_message_delta ?? 1)) {
+        lastSave = { session: sessionID, line: count }
+        writeText(lastSaveFile, JSON.stringify(lastSave))
+        track(saveSession(ctx, sessionID).catch((err) => logError(ctx, "save", err)))
+      }
+    } catch (err) {
+      // Never swallow this silently. A `catch {}` here is why a save path that
+      // could not run at all - it called an SDK method that does not exist -
+      // looked exactly like a save path that simply had nothing to do.
+      logError(ctx, "trigger", err)
+    }
+  }
 
   return {
     // ── Let an in-flight save finish before opencode exits ──
@@ -587,29 +646,20 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
 
     // ── Auto-save on tool use ──
     async "tool.execute.after"(hookInput) {
-      const { sessionID } = hookInput
-      if (!sessionID) return
+      await maybeSave(hookInput.sessionID)
+    },
 
-      try {
-        const count = (await listMessages(client, sessionID)).length
-
-        const lastCount = lastSave.session === sessionID ? lastSave.line : 0
-        const delta = count - lastCount
-
-        // How many new messages before a save is worth doing. The Claude Code
-        // original counted transcript lines, where 50 is a modest amount of
-        // activity; here it counts whole messages, where 50 is most of a long
-        // session. Configurable, and lower by default, or memory never lands.
-        if (delta > (config.thresholds?.save_message_delta ?? 20)) {
-          lastSave = { session: sessionID, line: count }
-          writeText(lastSaveFile, JSON.stringify(lastSave))
-          track(saveSession(ctx, sessionID).catch((err) => logError(ctx, "save", err)))
-        }
-      } catch (err) {
-        // Never swallow this silently. A `catch {}` here is why a save path that
-        // could not run at all - it called an SDK method that does not exist -
-        // looked exactly like a save path that simply had nothing to do.
-        logError(ctx, "trigger", err)
+    // ── Auto-save when a turn finishes with no tool call ──
+    //
+    // tool.execute.after only fires if the model happened to call a tool, so a
+    // conversation that ends in plain discussion never triggered a save - the
+    // reported "20 turns and nothing saved" case. session.idle fires once per
+    // completed assistant turn regardless of tools, so it catches those. On the
+    // long-lived server (TUI, desktop) it is the trigger that actually lands
+    // memory; the process stays alive, so the tracked save finishes on its own.
+    async event({ event }) {
+      if (event?.type === "session.idle") {
+        await maybeSave(event.properties?.sessionID)
       }
     },
 
