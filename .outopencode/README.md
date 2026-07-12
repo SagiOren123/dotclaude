@@ -87,14 +87,17 @@ Either installer records every file it writes in `<target>/.outopencode-manifest
 
 `--force`/`-Force` skips the backups (it still prunes; the legacy sweep above still backs up). `--dry-run`/`-DryRun` prints every backup, install, and removal it would perform and touches nothing.
 
-## How `plan++` and `review++` are held to read-only
+## How `plan++`, `review++`, and the built-in `plan` are held to read-only
 
-Neither can change your code, and that holds even under `opencode --auto`:
+None of them can change your code, and that holds even under `opencode --auto`:
 
 | | may | may not |
 |---|---|---|
 | `plan++` | write a plan into `~/.config/opencode/plans/` | touch project files, run any shell command, delegate to a writing subagent |
 | `review++` | run read-only `git diff`/`log`/`show`/`status`/`blame` | write anything, run any other command, delegate to a writing subagent |
+| `plan` (opencode's built-in) | write a plan into `~/.config/opencode/plans/` | touch project files, run any shell command, delegate to a writing subagent |
+
+The third row is the one that surprises people. opencode's stock `plan` agent ships with `edit` and `bash` set to **`ask`**, not `deny` — and auto-approve turns every `ask` into an `allow`. So out of the box, `opencode --auto` in plan mode will happily edit your code. It's called *plan*; this package holds it to that, on the same terms as `plan++`. If you Tab into `plan` and it refuses to edit, that is this package, working as intended — switch to build.
 
 Two layers enforce that. The agents' frontmatter denies the capabilities outright — `deny`, never `ask`, because under auto-approve an `ask` **is** an `allow`. Then `plugins/guard.js` hooks `tool.execute.before` and *throws* on a forbidden call, which is not a permission prompt and so cannot be approved past. When blocked, the model is told to stop and ask you to `Tab` into build mode; that handoff is the point.
 
