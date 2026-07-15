@@ -25,6 +25,7 @@ The Status column records desired install state, which `/catalog sync` enforces 
 | CLI Tools | [cli-tools.md](cli-tools.md) |
 | Shell Scripting | [shell-scripting.md](shell-scripting.md) |
 | TypeScript | [typescript.md](typescript.md) |
+| Python | [python.md](python.md) |
 | Productivity | [productivity.md](productivity.md) |
 | Engineering Workflow | [engineering-workflow.md](engineering-workflow.md) |
 | Custom | [custom.md](custom.md) |
@@ -51,5 +52,6 @@ Where candidates for these picks are sourced from, if you want to browse beyond 
 | custom | `custom/skills/` | User-authored custom skills |
 | cli-engineering | `customRepos/cli-engineering/skills/` | 5 shell/CLI skills — authoring, review, docs, testing, standards reference |
 | ts-engineering | `customRepos/ts-engineering/skills/` | 6 TypeScript language & type-system skills — reference, types, generics, assertions, config, testing |
+| python-engineering | `customRepos/python-engineering/skills/` | 6 Python language & standards skills — reference, idioms, typing, data-modeling, tooling, testing |
 
 Note: `repos/firecrawl/` is *not* a skill source in this clone — it's the core Firecrawl product monorepo with empty placeholder stub dirs (`firecrawl-cli-skills/`, `firecrawl-skills/`) pointing at separate, uncloned sibling repos. Any `firecrawl:*` skills in use come from an installed plugin elsewhere, unrelated to this checkout.
