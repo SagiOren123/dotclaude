@@ -1,0 +1,77 @@
+# TypeScript Engineering
+
+Non-negotiables for any TypeScript code. These apply whether or not a skill is active.
+
+**Scope: the TypeScript language and type system.** Framework typing (React/JSX) lives in
+`react-engineering`; this package is language-core and framework-agnostic — it is as true in a
+Node service, a CLI, a library, or a browser app.
+
+## Baseline
+
+- **TypeScript 7.0** (July 2026) — the native Go port, ~10× faster than 6.0, a **drop-in
+  replacement**. Same type system and same `tsconfig`; nothing below changes because the compiler
+  is now native. 6.0 (March 2026) was the last JavaScript-codebase release. Use 7.0.
+- **`strict: true` is mandatory.** It is not a lint level you tune down — it is the language. Also
+  turn on the flags `strict` does *not* imply: `noUncheckedIndexedAccess`, `noImplicitOverride`.
+- **`any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and
+  spreads silently. At an untyped boundary use **`unknown`** and narrow. `noImplicitAny` (part of
+  `strict`) makes the accidental `any` a compile error; the explicit one needs a comment saying why.
+- **The type checker is the test that runs on every keystroke.** Trust it. When you reach for `as`
+  to make an error go away, you are turning it off — see Assertions.
+
+## Types
+
+- **Prefer inference; annotate at boundaries.** Let TypeScript infer locals and return types where
+  it reads clearly. Annotate **function parameters**, **public API return types**, and **exported
+  values** — the contracts other code depends on. Annotating a variable you immediately assign is
+  noise the inference already covers.
+- **Model so illegal states are unrepresentable.** One discriminated union (`{ status: 'loading' }
+  | { status: 'error'; error: E } | { status: 'ok'; data: D }`) beats four booleans that can
+  contradict each other. If a combination must never occur, the type should make it impossible.
+- **`interface` for object shapes that may be extended or implemented; `type` for unions,
+  intersections, tuples, and mapped/conditional types.** Do not mix both for the same thing. Neither
+  is "faster" in any way you will measure.
+- **Derive, do not restate.** A type that can be computed from a value or another type
+  (`keyof`, `typeof`, indexed access, `ReturnType`, `Awaited`) has one source of truth. A hand-copied
+  duplicate drifts the first time one side changes.
+
+## Assertions
+
+- **`satisfies` over `as`.** `satisfies` checks the value against a type *and keeps the narrow
+  inferred type*; `as` overrides the checker and keeps nothing. Reach for `satisfies` first, an
+  annotation second, `as` last.
+- **`as` and the non-null `!` are escape hatches.** Each one is you telling the compiler it is wrong.
+  Every use needs a comment saying why you know better. **Never `as any`** (and never the double
+  `as unknown as T` unless you are writing a genuinely unsound boundary and have said so).
+- **`@ts-expect-error` with a reason, never bare `@ts-ignore`, never `@ts-nocheck`.**
+  `@ts-expect-error` fails the build the day the error disappears, so it cannot rot; `@ts-ignore`
+  silently outlives the bug it hid.
+
+## Config
+
+- **Strict flags on**, plus `noUncheckedIndexedAccess` and `noImplicitOverride`.
+- **Set `module`/`moduleResolution` explicitly** — `nodenext` for Node, `preserve` for a bundler.
+  Never leave them to default.
+- **`verbatimModuleSyntax: true`** and `isolatedModules: true` so `import type` is explicit and the
+  code is safe for any transpiler. `skipLibCheck: true` for build speed.
+
+## Testing
+
+- **Type-level assertions are part of the suite.** `expectTypeOf` (Vitest) and `@ts-expect-error`
+  test the types the same way `expect` tests the values — a public type change should break a test,
+  not surprise a consumer.
+- **Never assert on `any`.** `expectTypeOf(anyValue).toEqualTypeOf<string>()` passes against
+  everything and tests nothing. Assert the negative cases too.
+
+## Where the reasoning lives
+
+Rules above are terse on purpose. The authority and the exact wording behind each:
+
+| Need | Skill |
+|---|---|
+| Look up the exact standard — Handbook, TSConfig reference, utility types | `skills/ts-reference/` |
+| Annotations vs inference, unions, narrowing, objects, utility types | `skills/ts-types/` |
+| Generics, `keyof`/`typeof`, mapped/conditional/template-literal, deriving types | `skills/ts-generics-and-transforms/` |
+| `satisfies` vs `as` vs `!`, error suppression, excess-property and type/value quirks | `skills/ts-annotations-and-assertions/` |
+| `tsconfig` strictness, module resolution, project setup | `skills/ts-config/` |
+| Type-level and runtime testing (`expectTypeOf`, `@ts-expect-error`, Vitest) | `skills/ts-testing/` |
