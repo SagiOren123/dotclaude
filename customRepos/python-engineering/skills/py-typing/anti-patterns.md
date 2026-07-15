@@ -26,17 +26,20 @@ def greet(name: str = None) -> str:     # ← type says str, default says otherw
 The type is a lie — `name` can be `None`. Spell it: `name: str | None = None`, then handle the `None`.
 A strict checker rejects the incompatible default; a lax one ships the bug.
 
-## Truthiness "narrowing" that a strict checker rejects
+## Typing a read-only parameter as an invariant `list`, which rejects a subtype
 
 ```python
-def initial(name: str | None) -> str:
-    if name:                            # narrows away None AND "" — but the type is still str|None to some ops
-        return name[0]
-    return "?"
+def total(invoices: list[Invoice]) -> Decimal: ...
+
+paid: list[PaidInvoice] = load_paid()   # PaidInvoice is a subclass of Invoice
+total(paid)                             # error: list[PaidInvoice] is not a list[Invoice]
 ```
 
-`if name:` conflates `None` with the empty string. Narrow on the thing you mean: `if name is not None
-and name:` or `if name:` only when empty and `None` are genuinely the same case. Be explicit about which.
+`list[T]` is **invariant**: a `list[PaidInvoice]` is not a `list[Invoice]`, because `total` would be
+free to append a plain `Invoice` into your list of `PaidInvoice`. That is the checker protecting you, not
+a false positive. When the parameter is **read-only**, type it with the covariant supertype and both
+pass: `Sequence[Invoice]`, or `Iterable[Invoice]` if you only iterate. Wide, read-only inputs; the
+concrete `list` only when you actually mutate it.
 
 ## `cast` used to silence a real mismatch
 

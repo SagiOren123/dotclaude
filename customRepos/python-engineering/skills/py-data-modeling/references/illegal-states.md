@@ -73,6 +73,10 @@ If the variants must serialize or share a common field, add an explicit discrimi
 `Enum` tag) and `match` on it:
 
 ```python
+import math
+from dataclasses import dataclass
+from typing import Literal, assert_never
+
 @dataclass(frozen=True, slots=True)
 class Circle:
     kind: Literal["circle"]

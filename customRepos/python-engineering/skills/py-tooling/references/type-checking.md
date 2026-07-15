@@ -16,14 +16,17 @@ warn_unreachable = true
 enable_error_code = ["redundant-expr", "possibly-undefined"]
 ```
 
-Run it as `uv run mypy src` (the `strict = true` in config means you don't pass `--strict` on the CLI).
+Run it as `uv run mypy src` — with `strict = true` configured you don't need the flag. Passing
+`--strict` explicitly is equivalent, and is what this package's `Verify` blocks use, since they demo a
+single file with no project config to read.
 
 ## What `strict = true` turns on — and what it doesn't
 
 The bundle enables, among others: `disallow_untyped_defs`, `disallow_incomplete_defs`,
-`check_untyped_defs`, `disallow_untyped_decorators`, `disallow_any_generics`,
+`disallow_untyped_calls`, `check_untyped_defs`, `disallow_untyped_decorators`, `disallow_any_generics`,
 `warn_redundant_casts`, `warn_unused_ignores`, `warn_return_any`, `no_implicit_reexport`,
-`strict_equality`, `strict_optional`.
+`strict_equality`, `extra_checks`. (`strict_optional` is **not** one of them — it is on by default,
+independent of `--strict`, so it is not part of what strict *adds*.)
 
 It is a curated bundle, **not** "every check":
 

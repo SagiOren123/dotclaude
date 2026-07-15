@@ -18,7 +18,7 @@ docs (<https://docs.python.org/3/library/typing.html>) are the API surface for t
 | `Literal["a", "b"]` | A fixed set of literal values | The type-level enum for strings/ints; pairs with narrowing. |
 | `Final` | A name that must not be rebound | PEP 591. Constants and never-reassigned attributes. |
 | `TypeGuard[T]` / `TypeIs[T]` | User-defined narrowing functions | PEP 647 / PEP 742. `TypeIs` narrows in *both* branches; prefer it. |
-| `assert_type(x, T)` | Pin a static type in a test | PEP 675-era testing tool; fails type-check if `x` is not `T`. |
+| `assert_type(x, T)` | Pin a static type in a test | Added in 3.11; fails the type-check if `x` is not exactly `T`. |
 | `reveal_type(x)` | Ask the checker what it inferred | Checker-only; remove before commit. |
 | `cast(T, x)` | Assert a type to the checker | The escape hatch — no runtime effect. Comment every use. |
 | `Any` | Opt out of checking | A bug you have not diagnosed. Prefer `object` + narrowing. |

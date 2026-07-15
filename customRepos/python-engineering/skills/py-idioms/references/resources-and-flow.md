@@ -56,6 +56,22 @@ Type generators you only iterate as `Iterator[T]` (or `Iterable[T]`); reserve `G
 when `send`/return values matter. Reach for `itertools` before writing plumbing by hand — `chain`,
 `islice`, `groupby`, `batched` (3.12), `takewhile`.
 
+## Async: the same idioms, `async`-flavored
+
+When the code is `async`, the resource and iteration idioms carry over with their async spellings:
+
+- **`async with`** for an async resource (a connection pool, an `httpx.AsyncClient`); write one with
+  `contextlib.asynccontextmanager`.
+- **`async for`** over an async iterator; an `async def` with `yield` is an async generator.
+- **Type them from `collections.abc`** — `Awaitable[T]`, `Coroutine`, `AsyncIterator[T]`. An `async def`
+  returns a coroutine, so annotate its **result** (`async def load() -> User`), not the coroutine
+  wrapper.
+- **Never block the event loop.** A synchronous `time.sleep`, a blocking file/DB call, or CPU-bound work
+  inside a coroutine stalls *every* task — use the async equivalent (`asyncio.sleep`, an async driver) or
+  offload with `asyncio.to_thread`.
+- **Structure concurrency with `asyncio.TaskGroup`** (3.11+), not bare `create_task` — it awaits and
+  cancels its children as a unit, so a failure can't orphan a running task.
+
 ## `match` for structural dispatch
 
 When you are branching on the *shape* of data — a variant type, a parsed command, a JSON node — `match`
@@ -81,3 +97,6 @@ destructure `dict`/`list`. For a closed set of variants, pair `match` with the m
 - `@cached_property` — memoize a computed attribute for the instance's lifetime.
 - `partial(fn, arg)` — pre-bind arguments instead of writing a trivial wrapper lambda.
 - `@wraps` — on any decorator, so the wrapped function keeps its name/docstring/annotations.
+- A **closure** (a nested function capturing an enclosing variable) is the lightweight alternative to a
+  one-method class or a `partial`. Reach for `nonlocal` only when the closure must *rebind* what it
+  captured, not merely read it — a stray `nonlocal` is usually a sign the state wants to be an object.

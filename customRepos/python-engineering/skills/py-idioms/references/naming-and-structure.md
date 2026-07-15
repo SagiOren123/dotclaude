@@ -50,6 +50,10 @@ With `mypy`'s `no_implicit_reexport` (part of `--strict`), a name is only re-exp
   static analysis.
 - Import at module top level; a function-local import is a deliberate tool for breaking an import cycle
   or deferring a heavy/optional dependency, not the default.
+- **No work at import time.** Importing a module should *define* things, not *do* them — no network or
+  file I/O, no `print`, no heavy computation at module top level. Put executable behavior behind
+  functions and guard a script entry point with `if __name__ == "__main__":`. Import-time side effects
+  make import order load-bearing and slow every test that touches the module.
 
 ## Docstrings and comments
 

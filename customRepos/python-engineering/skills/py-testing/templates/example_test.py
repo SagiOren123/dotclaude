@@ -32,10 +32,20 @@ def parse_id(raw: str) -> str:
     return raw.removeprefix(prefix)
 
 
+# ── a fixture: shared, typed test data ───────────────────────────────
+@pytest.fixture
+def sample_ids() -> list[str]:
+    return ["user_1", "user_2", "user_42"]
+
+
 # ── runtime: does it produce the right value? ────────────────────────
 @pytest.mark.parametrize("value", ["admin", "editor", "viewer"])
 def test_is_role_accepts_known_roles(value: str) -> None:
     assert is_role(value)
+
+
+def test_parse_id_strips_prefix_for_every_sample(sample_ids: list[str]) -> None:
+    assert all(parse_id(s).isdigit() for s in sample_ids)
 
 
 @pytest.mark.parametrize("value", ["superuser", "", "Admin"])
