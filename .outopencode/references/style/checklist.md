@@ -3,6 +3,11 @@
 Run before calling any stylesheet done. Sourced from the five style topics; no preprocessor
 section exists here because there's no preprocessor source material to draw from yet.
 
+## Browser support
+
+- [ ] Every feature used is valid in **Chrome ≤ 133** (the support ceiling); anything newer is `@supports`-gated with a working fallback
+- [ ] No post-133 feature (`if()`, custom `@function`, `sibling-index()`/`sibling-count()`, reading-flow, scroll-state queries) is relied on as the sole mechanism
+
 ## Architecture
 
 ### The cascade

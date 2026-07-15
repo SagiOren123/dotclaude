@@ -26,15 +26,25 @@ const visible = items.filter(i => i.active);
 **Dependency arrays don't lie — fix the cause, not the array.** Removing a dependency to stop a loop
 hides the loop and buys a stale closure reading last render's props forever. Real causes: an
 object/function recreated every render (hoist it, or use a primitive dep), or state written by the same
-effect that reads it. When an effect must read a value without reacting to it, that read goes in
-`useEffectEvent` — not out of the array:
+effect that reads it. When an effect must read a value without reacting to it, keep that read out of the
+deps — via a ref on **18.x**, or `useEffectEvent` where the React version has it (experimental / 19
+canary — not stable in 18.x):
 
 ```tsx
-const onTick = useEffectEvent((count: number) => log(count, roomId)); // roomId not reactive here
+// 18.x: a ref holds the latest value without making the effect react to it
+const countRef = useRef(count);
+countRef.current = count;
 useEffect(() => {
-  const id = setInterval(() => onTick(count), 1000);
+  const id = setInterval(() => log(countRef.current, roomId), 1000);
   return () => clearInterval(id);
-}, [count]); // onTick excluded — useEffectEvent values are stable
+}, [roomId]);
+
+// Where useEffectEvent is available: the non-reactive read lives in the event, not out of the array
+const onTick = useEffectEvent(() => log(count, roomId)); // count/roomId not reactive here
+useEffect(() => {
+  const id = setInterval(onTick, 1000);
+  return () => clearInterval(id);
+}, []); // onTick excluded — useEffectEvent values are stable
 ```
 
 **Cleanup is half the API, not an edge case.** A subscription without an unsubscribe leaks on every

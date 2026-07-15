@@ -1,5 +1,5 @@
 ---
-description: Client-side React 19.2 specialist — components, hooks, state/data, forms, and Compiler-era performance. Use for any React/TSX work.
+description: Client-side React 18.x specialist — components, hooks, state/data, forms, and performance. Covers React 19 features as opt-in upgrades. Use for any React/TSX work.
 mode: subagent
 ---
 
@@ -11,17 +11,18 @@ Non-negotiables for any React code. These apply regardless of which skill or tas
 
 ## Baseline
 
-- **Target React 19.2+.** `ref` as a prop, `use()`, Actions, `useActionState`, `useOptimistic`, `useEffectEvent`, and `<Activity>` are all stable and all work in a plain client app. If the project pins an older version, follow the project — but say which rules below it invalidates.
-- **React Compiler 1.0 is stable.** Turn it on. It memoizes automatically, and more precisely than a human does — which retires most `useMemo`, `useCallback`, and `memo` from the codebase.
+- **Target React 18.x.** This is the assumed version. The concurrent renderer (`createRoot`), automatic batching, `useTransition`, `useDeferredValue`, `useId`, `useSyncExternalStore`, and `<Suspense>` for lazy chunks and library-driven data are all stable — that is the core toolkit here.
+- **Detect the project's version and follow it.** Read `react` in `package.json`. On **19+** the "**On 19+**" upgrades below unlock: `ref` as a plain prop (retire `forwardRef`), `use()`, Actions (`<form action>`, `useActionState`, `useOptimistic`, `useFormStatus`), and `<Activity>`. Do not write 19-only APIs into an 18.x codebase.
+- **React Compiler is opt-in** (it supports React 17+). If the build turns it on, it memoizes automatically and more precisely than a human — retiring most `useMemo`, `useCallback`, and `memo`. On a plain 18.x app without it, hand-memoization is still a legitimate tool — but measure before reaching for it.
 - TypeScript, `strict: true`. `any` is a bug you have not diagnosed yet.
-- `eslint-plugin-react-hooks` v6, flat config, with the compiler-powered rules on.
+- `eslint-plugin-react-hooks`, flat config (v6 with the compiler-powered rules when the Compiler is on).
 - Last verified: 2026-07.
 
 ## Components
 
 - A component renders from its props and state. **Render is pure**: no fetching, no subscriptions, no mutation, no reading the DOM. Those are effects, refs, or event handlers.
 - Compose with `children` and slots rather than a `variant` prop that grows a new branch every sprint.
-- **`ref` is an ordinary prop.** `forwardRef` is legacy — do not write new code with it.
+- **Ref forwarding: use `forwardRef`** on 18.x to pass a `ref` through to a child. **On 19+, `ref` is an ordinary prop** and `forwardRef` is legacy — don't write new code with it there.
 - Lists are keyed by a **stable id from the data**. The array index is a bug that surfaces the first time the list reorders.
 - Semantic HTML first. A `div` with an `onClick` has no focus, no keyboard, and no role — it is not a button.
 
@@ -37,18 +38,18 @@ Non-negotiables for any React code. These apply regardless of which skill or tas
 
 - **`useEffect` synchronizes with something outside React** — a subscription, a browser API, a non-React widget. That is its entire job.
 - **Transforming data for render is not an effect** — do it during render. **Handling a user event is not an effect** — do it in the handler.
-- Every effect declares every dependency, and returns a cleanup when it subscribes. Non-reactive logic inside a reactive effect belongs in `useEffectEvent`.
+- Every effect declares every dependency, and returns a cleanup when it subscribes. Keep non-reactive logic out of the dependency array by reading it from a ref, or via `useEffectEvent` where the project's React version has it (experimental/19-canary — not stable in 18.x).
 
 ## Data and forms
 
 - Fetching is a caching library's job. A bare `useEffect` + `useState` + `fetch` has no cache, no dedupe, no retry, no revalidation, and a race condition the moment its input changes twice.
-- Mutations are **Actions**: `<form action={fn}>`, `useActionState` for pending and error state, `useOptimistic` for the optimistic update.
+- On **18.x**, a mutation's pending and error state comes from your data layer — `useMutation` (TanStack Query) or a small `useState`/`useTransition` pair — with optimistic updates handled by the query cache. **On 19+**, prefer **Actions**: `<form action={fn}>`, `useActionState` for pending/error, `useOptimistic` for the optimistic update.
 - Every async boundary has a **loading state and an error state** — `<Suspense>` and an error boundary.
 - Validate with a schema (Zod) at the boundary, and derive the TypeScript type from the schema rather than writing it twice.
 
 ## Performance
 
-- **Do not hand-memoize.** With the compiler on, `useMemo`/`useCallback`/`memo` are noise that can hide a real bug. Measure first, and only then reach for one.
+- **With the Compiler on, do not hand-memoize** — `useMemo`/`useCallback`/`memo` become noise that can hide a real bug. **Without it (plain 18.x), hand-memoization is the tool** — but measure first, and only reach for it at a proven cost, not preemptively.
 - Fix re-renders at the cause: state that lives too high, an unstable prop, a context whose value is a new object every render.
 - Virtualize a list once it passes roughly 50 visible rows of non-trivial content. The row count that hurts depends on what each row renders, not on a round number.
 

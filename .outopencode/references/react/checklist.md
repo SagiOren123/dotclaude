@@ -28,7 +28,7 @@ run-before-done checkbox list, grouped by topic.
 
 ### Refs
 
-- [ ] `ref` is passed as a plain prop; no new `forwardRef`
+- [ ] Ref forwarding uses `forwardRef` on 18.x; on 19+ `ref` is a plain prop and no new `forwardRef` is added
 - [ ] Refs are used only for focus, measurement, scrolling, or non-React widgets — never to change rendered output
 
 ### Composition
@@ -65,7 +65,7 @@ run-before-done checkbox list, grouped by topic.
 - [ ] No effect syncs a prop into state — a `key` resets the component instead
 - [ ] Every subscription, listener, timer, and observer returns a cleanup
 - [ ] The app survives StrictMode's double mount without a `didMount` ref
-- [ ] Non-reactive logic inside a reactive effect is in `useEffectEvent`, not omitted from the deps
+- [ ] Non-reactive logic inside a reactive effect is kept out of the deps via a ref (18.x) or `useEffectEvent` (where available) — not silently omitted from the array
 - [ ] `useLayoutEffect` is used only where a measurement must happen before paint
 
 ### Dependencies
@@ -130,11 +130,11 @@ run-before-done checkbox list, grouped by topic.
 
 ### Submission
 
-- [ ] Submit goes through `<form action={…}>` and `useActionState` — no hand-rolled `isLoading`/`error` pair
-- [ ] A nested submit button reads `useFormStatus` rather than taking a `pending` prop
+- [ ] Submit goes through one owned mechanism — a mutation/form library on 18.x, `<form action={…}>` + `useActionState` on 19+ — not a hand-rolled `isLoading`/`error` pair
+- [ ] On 19+, a nested submit button reads `useFormStatus` rather than taking a `pending` prop
 - [ ] A double-click cannot submit twice
-- [ ] Validation failures are **returned**, not thrown; only unrecoverable failures throw
-- [ ] Optimistic updates use `useOptimistic` (no hand-written rollback)
+- [ ] Validation failures are surfaced as state, not thrown; only unrecoverable failures throw
+- [ ] Optimistic updates come from the query cache (18.x) or `useOptimistic` (19+) — no ad-hoc hand-written rollback
 - [ ] Every non-submit button inside the form has `type="button"`
 
 ### Validation
@@ -164,12 +164,12 @@ run-before-done checkbox list, grouped by topic.
 
 ## Performance
 
-### The compiler
+### Memoization
 
-- [ ] React Compiler is enabled in the build
-- [ ] `eslint-plugin-react-hooks` v6 passes — every bailout diagnostic has been fixed, not suppressed
-- [ ] Manual `useMemo` / `useCallback` / `memo` have been removed (compiler on and verified first)
-- [ ] Any remaining manual memo is justified by a profile, and says so
+- [ ] `eslint-plugin-react-hooks` passes — every diagnostic has been fixed, not suppressed
+- [ ] **If the React Compiler is on:** manual `useMemo` / `useCallback` / `memo` have been removed (verified first)
+- [ ] **If it isn't (plain 18.x):** each manual `useMemo` / `useCallback` / `memo` is justified by a profile, not written on faith
+- [ ] Any remaining manual memo says why it exists
 
 ### Measurement
 
@@ -188,7 +188,7 @@ run-before-done checkbox list, grouped by topic.
 ### Volume
 
 - [ ] Every list that can exceed a few hundred rows is virtualized
-- [ ] Hidden-but-expensive UI uses `<Activity>` rather than unmount/remount, where its state should survive
+- [ ] On 19+, hidden-but-expensive UI uses `<Activity>` rather than unmount/remount, where its state should survive (on 18.x, keep it mounted and toggle visibility)
 
 ### Loading
 

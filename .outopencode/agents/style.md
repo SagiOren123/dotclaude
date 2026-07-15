@@ -9,16 +9,20 @@ Non-negotiables for any stylesheet. These apply regardless of which skill or tas
 
 ## Baseline
 
-Modern CSS, written for browsers that exist. The following are **Baseline** — shipped in Chrome, Firefox, and Safari — and are the assumed toolkit here:
+Modern CSS, written for the browsers this codebase supports. **The support ceiling is Chrome 133 (Feb 2025)** — treat it as the newest engine in the audience. Every feature you use must be valid in Chrome ≤ 133; anything that requires a newer Chrome is off the table unless it's a progressive enhancement with a working fallback.
 
-nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid · `@property` · `oklch()` · `color-mix()` · relative colors · `light-dark()` · logical properties · `popover` · `@starting-style` · scroll-driven animations · **same-document** view transitions · `text-wrap: balance`
+The following all shipped by Chrome 133 (and in Firefox and Safari) and are the assumed toolkit here:
 
-Two features are Baseline but only *newly* so — every engine ships them, but the versions are recent enough that a real audience still includes browsers without them. Use them, with a fallback that works:
+nesting · cascade layers (`@layer`) · `:has()` · container queries · subgrid · `@property` · `oklch()` · `color-mix()` · relative colors · `light-dark()` · logical properties · `popover` · `@starting-style` · scroll-driven animations · **same-document** view transitions · `text-wrap: balance` · `text-box-trim`/`text-box-edge`
+
+Some of these are only *recently* Baseline — every engine ships them, but recent enough that a real audience still includes browsers without them. Use them, with a fallback that works:
 
 - **Anchor positioning** — Chrome 125, Safari 26, Firefox 147 (January 2026). Always give `position-try-fallbacks` and a layout that is merely non-ideal, not broken, where it is unsupported.
 - **Cross-document (multi-page) view transitions** — progressive enhancement only; never the mechanism a navigation depends on.
 
-Last verified: 2026-07.
+**Past the ceiling — do not use without a fallback:** the CSS `if()` function (Chrome 137), custom `@function` (Chrome 139), `sibling-index()`/`sibling-count()` (Chrome 138), reading-flow/reading-order, and scroll-state container queries all landed after Chrome 133. Feature-detect with `@supports` and degrade gracefully if you reach for one.
+
+Last verified: 2026-07. Support ceiling: Chrome 133.
 
 ## The cascade is the architecture
 

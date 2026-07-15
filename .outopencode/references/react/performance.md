@@ -2,18 +2,23 @@
 
 Part of the React deep dive. Siblings: `components.md`, `hooks.md`, `state-and-data.md`, `forms.md`.
 
-**Turn on the React Compiler first.** Stable since v1.0 (Oct 2025), it memoizes more precisely than a
-human — including conditionally, which `useMemo` cannot express. With it on:
+**Consider the React Compiler first — it's opt-in and supports React 17+.** Stable since v1.0 (Oct
+2025), it memoizes more precisely than a human — including conditionally, which `useMemo` cannot
+express. Most 18.x apps don't have it on yet, so know both worlds. With it on:
 
 Old advice is now noise: wrapping every callback in `useCallback` (memoized for you; a hand-written
 array just adds a place to get it wrong), wrapping expensive components in `memo()` (the compiler
 memoizes at a finer grain than the component boundary), `useMemo`-ing every derived value (derive during
 render, let the compiler cache it).
 
-What's still yours: the *causes* of re-renders, bundle size, list length, and knowing which one actually
-matters — which only a profile tells you. `useMemo`/`useCallback`/`memo` occurrences should be rare and
-each justified by a profile, not written on faith (a wrong dependency array is a stale-closure
-*correctness* bug traded for an imagined win).
+**Without the Compiler (plain 18.x), `useMemo`/`useCallback`/`memo` are the tools** — but earn each one
+with a profile, not faith. Memoize a genuinely expensive computation, stabilize a prop/context value
+that forces children to re-render, and wrap a heavy pure child in `memo()` once its props are stable.
+
+What's still yours in both worlds: the *causes* of re-renders, bundle size, list length, and knowing
+which one actually matters — which only a profile tells you. With the Compiler on, `useMemo`/
+`useCallback`/`memo` occurrences should be rare and each justified by a profile (a wrong dependency
+array is a stale-closure *correctness* bug traded for an imagined win).
 
 **`memo()` fails silently when the prop changes anyway.** Shallow-compares props; `style={{margin:8}}`
 or `onClick={() => …}` is a new object/function every render, so the compare always fails and `memo`

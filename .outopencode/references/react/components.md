@@ -6,8 +6,17 @@ Siblings: `hooks.md`, `state-and-data.md`, `forms.md`, `performance.md`.
 **Render must be pure**: same props/state → same output. No fetching, no mutation, no `document`
 access, no random values, no ref writes during render. Side effects belong in handlers and effects only.
 
-**React 19: `ref` is an ordinary prop.** `forwardRef` is legacy — do not write new ones, unwrap ones you
-touch:
+**Ref forwarding depends on your React version.** On **18.x**, forward a `ref` through a component with
+`forwardRef`:
+
+```tsx
+const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => (
+  <input ref={ref} {...props} />
+));
+```
+
+**On React 19+, `ref` is an ordinary prop** — `forwardRef` is legacy there; don't write new ones, and
+unwrap ones you touch:
 
 ```tsx
 function Input({ ref, ...props }: Props & { ref?: React.Ref<HTMLInputElement> }) {
@@ -54,5 +63,6 @@ event handlers or async code (those need their own try/catch). Still a class API
 `react-error-boundary`); pair with Suspense (`performance.md`). **Portals** (`createPortal`) for anything that must
 escape `overflow:hidden`/stacking contexts — modals, tooltips, toasts.
 
-Verify: `grep -rn "key={index}\|key={i}" src` (empty), `grep -rn "forwardRef" src` (should shrink),
-`grep -rn "onClick" src | grep -E "<(div|span)"` (each is a missing `<button>`).
+Verify: `grep -rn "key={index}\|key={i}" src` (empty), `grep -rn "forwardRef" src` (expected on 18.x;
+should shrink once the project is on 19+), `grep -rn "onClick" src | grep -E "<(div|span)"` (each is a
+missing `<button>`).

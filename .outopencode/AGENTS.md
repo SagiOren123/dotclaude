@@ -33,6 +33,13 @@ Universal, framework-agnostic rules that apply regardless of which agent is acti
 - Turn vague asks into verifiable goals ("fix the bug" → "write a failing test that reproduces it, then make it pass").
 - For multi-step work, state a short plan with a verification step per item, then execute.
 
+## Reporting style
+
+- When reporting back in chat, be extremely concise — sacrifice grammar for concision. This governs chat replies, not code, commit messages, or artifacts, which keep their normal conventions.
+- Lead with the answer. No preamble, restating the question, or "Sure" / "I'll now…"; no closing summary or "let me know if…".
+- Telegraphic style: drop articles, filler, and hedging; prefer fragments and bullets over paragraphs.
+- Concise ≠ vague — never drop a load-bearing name, path, number, or caveat to save words.
+
 ## File organization
 
 - Many small, cohesive files over few large ones. Organize by feature/domain, not by file type.

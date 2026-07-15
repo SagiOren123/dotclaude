@@ -324,8 +324,10 @@ const handleClick = useCallback(() => setOpen(true), []);
 const label = useMemo(() => `${count} items`, [count]);
 ```
 
-With React Compiler on, this is noise: it is already memoized, more precisely than this. Each hand-written
-memo is a dependency array to get wrong. See the Performance section.
+With React Compiler on, this is noise: it is already memoized, more precisely than this, and each
+hand-written memo is a dependency array to get wrong. On plain 18.x without the Compiler these are
+legitimate — but only at a profiled cost, not on every callback and string template by reflex. See the
+Performance section.
 
 ## State & data
 
@@ -491,6 +493,14 @@ async function onSubmit(e) {
 Reimplemented per form, and the double-click is unhandled — click twice quickly and you submit twice,
 because `isLoading` has not re-rendered the button yet.
 
+On 18.x, route it through a mutation so the same triad isn't reimplemented per form:
+
+```tsx
+const { mutate, isPending } = useMutation({ mutationFn: save }); // button disabled={isPending}
+```
+
+On 19+, an Action does it and also blocks the double-submit:
+
 ```tsx
 const [state, formAction, isPending] = useActionState(save, { error: null });
 ```
@@ -623,7 +633,8 @@ closure**, a correctness bug traded for an imagined win. `useMemo` on a string t
 it saves.
 
 With the React Compiler on, all of it is redundant: it memoizes the same values, more precisely, with no
-arrays for you to get wrong.
+arrays for you to get wrong. Without the Compiler (plain 18.x), the fix isn't to keep all of it — it's to
+delete the memoization that no profile asked for and keep only what a measurement justifies.
 
 ### `memo()` with unstable props
 
