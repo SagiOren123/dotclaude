@@ -2,7 +2,7 @@
   "name": "catalog-tool",
   "private": true,
   "type": "module",
-  "description": "Deterministic sync/diff/audit tool backing the catalog skill",
+  "description": "Sync-only tool backing the catalog skill",
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit -p tsconfig.json"

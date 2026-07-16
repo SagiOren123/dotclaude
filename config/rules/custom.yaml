@@ -16,14 +16,6 @@ entries:
     status: not-installed
     why: |
       Gives Claude passive awareness of catalog paths — required for catalog suggestions and install recommendations
-  - name: "biome-hooks.md"
-    path: ""
-    install: "rules/"
-    source: "custom"
-    status: not-installed
-    why: |
-      Biome format+lint hook config — converted to skill `biome-hooks`; rule file removed
-    note: "removed; superseded by the biome-hooks skill"
   - name: "information-report.md"
     path: "custom/rules/information-report.md"
     install: "rules/information-report.md"
@@ -31,3 +23,14 @@ entries:
     status: installed
     why: |
       Terse, telegraphic reporting style for chat replies — concise output without dropping load-bearing detail
+  - name: "git-workflow.md"
+    path: "custom/rules/git-workflow.md"
+    install: "rules/git-workflow.md"
+    source: "custom"
+    status: installed
+    why: |
+      Rescued 2026-07-16 from rules/ecc/common/git-workflow.md before the ECC rules were uninstalled. Carries a
+      hand-written note that co-author attribution is already disabled globally — a statement of actual configured
+      state, where upstream only ships generic instructions for how to disable it. That wording existed nowhere
+      but ~/.claude and would have been lost on removal. Upstream's dangling development-workflow.md cross-ref
+      dropped, since that rule is no longer installed.

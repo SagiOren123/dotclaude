@@ -32,9 +32,11 @@ entries:
     path: "repos/everything-claude-code/rules/common/agents.md"
     install: "rules/ecc/common/agents.md"
     source: "ECC common"
-    status: installed
+    status: not-installed
     why: |
-      Agent delegation table and parallel execution patterns — essential now that multi-agent workflows are the default
+      Dropped 2026-07-16: redundant with the harness. It hardcodes an 11-agent table, but Claude Code already
+      injects every agent in ~/.claude/agents/ (48 here, ~13.9KB) with fuller descriptions on every request —
+      so this rule spent 1.5KB of always-on context restating a stale subset of what was already there.
   - name: "code-review.md"
     path: "repos/everything-claude-code/rules/common/code-review.md"
     install: "rules/ecc/common/code-review.md"
@@ -67,6 +69,6 @@ entries:
     path: "repos/everything-claude-code/rules/common/performance.md"
     install: "rules/ecc/common/performance.md"
     source: "ECC common"
-    status: installed
+    status: not-installed
     why: |
       Model selection strategy, context window management, extended thinking guidance — was installed alongside the originally-tracked rules as part of the full `common/` directory, previously untracked
