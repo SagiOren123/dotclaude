@@ -1,6 +1,6 @@
 # Custom Skills
 
-User-created skills not sourced from any external repo. Category total is only 9, so all of them are tracked here rather than a top-10 subset.
+User-created skills not sourced from any external repo. Category total is only 10, so all of them are tracked here rather than a top-10 subset.
 
 | # | Skill | Why | Source | Path | Status |
 |---|---|---|---|---|---|
@@ -13,3 +13,4 @@ User-created skills not sourced from any external repo. Category total is only 9
 | 7 | sharpening-wording | Sharpens vague wording into precise, information-dense phrasing for tech/dev writing, CLAUDE.md rules, and agent prompts, on-demand only | custom | `custom/skills/sharpening-wording/` | installed |
 | 8 | refactoring-pass | Small-step, behavior-preserving refactoring discipline distilled from Fowler — cleanup before/after a feature or bug fix when structural friction blocks the work | custom (adapted from `agent-rules-books`) | `custom/skills/refactoring-pass/` | installed |
 | 9 | legacy-code-changes | Legacy-code discipline distilled from Feathers — gain control via characterization tests and seams before changing code whose behavior is unclear or untested | custom (adapted from `agent-rules-books`) | `custom/skills/legacy-code-changes/` | installed |
+| 10 | cold-warm-review | Dual-perspective pre-ship review — parallel COLD (no-context, fact-verifying) + WARM (full-context, intent/delivery) reviewers, merge by severity, stop for approval, then apply | custom | `custom/skills/cold-warm-review/` | installed |
