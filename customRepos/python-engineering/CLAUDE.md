@@ -66,17 +66,40 @@ language-core and framework-agnostic — as true in a CLI, a library, a data pip
 ## Tooling
 
 - **`uv`** manages the environment, the lockfile, and dependency resolution; **`ruff`** is the one lint +
-  format tool; **`mypy --strict`** is the type gate. **`pytest`** runs the tests.
+  format tool; **`mypy --strict`** is the type gate **on `src` and `tests`**. **`pytest`** runs the tests.
 - **`pyproject.toml` is the single config surface** — `[project]`, `[tool.ruff]`, `[tool.mypy]`,
   `[tool.pytest.ini_options]`. No `setup.py`, no `setup.cfg`, no scattered dotfiles.
 - **`src`-layout** (`src/pkg/…`) so tests run against the installed package, not the working directory.
+
+## Modules & navigation
+
+- **Hard cap: no file under `src/` over 250 lines** (`wc -l`). Soft target ~200. Extracting a 30-line
+  `errors.py` while leaving a 500-line `schema.py` is **not** done — keep splitting the fat file
+  (primitives / objects / combinators / parse).
+- **`__init__.py` re-exports the public API only** — constructors and types callers need, not every
+  implementation class.
+- **README shows one happy-path** including how to read the output type (`Schema[T]` / `assert_type`).
+
+## Typed libraries / DSLs (schema, codec, builder)
+
+When authoring a typed library (not app glue), also satisfy:
+
+1. Precise success type — `Schema[T]` / generic `parse` → `T`, **not** `dict[str, object]` / `Any`
+2. Brands for nominal IDs, proven under mypy
+3. `Result` (Ok/Err) for expected validation failure — do not throw for bad input
+4. Lean public exports + navigable modules (above)
+5. Type-level tests next to runtime tests (`assert_type`, brand misuse)
+
+See `skills/py-typing/references/builder-dsl.md`, `skills/py-typing/templates/result.py`, and
+`skills/py-idioms/references/naming-and-structure.md`.
 
 ## Testing
 
 - **pytest, AAA, one behavior per test**, descriptive names that state the behavior under test. Plain
   `assert`; fixtures for setup; `@pytest.mark.parametrize` instead of copy-pasted cases.
-- **The type check is part of the suite.** `mypy --strict` runs in CI next to `pytest` — a type
-  regression fails the build, not a consumer. Use `typing.assert_type` to pin a type in a test.
+- **The type check is part of the suite.** `mypy --strict src tests` runs in CI next to `pytest` — a
+  type regression (including broken `assert_type` pins in tests) fails the build, not a consumer.
+  **`src` green with `tests` red is not done.**
 - **Never let `Any` void an assertion.** A value that is `Any` satisfies every `assert_type`/`isinstance`
   and tests nothing. Assert against `Any` explicitly where it could leak.
 
@@ -88,7 +111,7 @@ Rules above are terse on purpose. The authority and the exact wording behind eac
 |---|---|
 | Look up the exact standard — docs.python.org, a PEP, the typing spec, a stdlib module | `skills/py-reference/` |
 | Pythonic idioms — EAFP, comprehensions, context managers, generators, `pathlib`, `match`, naming | `skills/py-idioms/` |
-| Type hints — annotate vs infer, `X \| None`, PEP 695 generics, `Protocol`, narrowing, `TypedDict` | `skills/py-typing/` |
+| Type hints — annotate vs infer, `X \| None`, PEP 695 generics, `Protocol`, brands, builder DSLs | `skills/py-typing/` |
 | Data modeling — dataclasses/enums, illegal states unrepresentable, boundary validation with pydantic | `skills/py-data-modeling/` |
 | Toolchain — `uv`, `ruff`, `mypy`/`pyright`, `pyproject.toml`, project layout | `skills/py-tooling/` |
 | Testing — pytest AAA, `mypy` as part of the suite, `assert_type`, coverage, property tests | `skills/py-testing/` |

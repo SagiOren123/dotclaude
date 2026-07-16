@@ -30,8 +30,8 @@ a failed test.
    message. `references/pytest.md`.
 2. **`@pytest.mark.parametrize` instead of copy-pasted cases**, fixtures for shared setup, `tmp_path`/
    `monkeypatch` for filesystem and env. `references/pytest.md`.
-3. **Run the type check as part of the suite.** `mypy --strict` in CI next to `pytest`; `assert_type` in
-   a test to pin a public return type. `references/type-check-as-test.md`.
+3. **Run the type check as part of the suite.** `mypy --strict src tests` in CI next to `pytest`;
+   `assert_type` in a test to pin a public return type. `references/type-check-as-test.md`.
 4. **Never assert on `Any`.** A value that is `Any` satisfies every `assert_type`/`isinstance` and tests
    nothing — guard where `Any` could leak. `references/type-check-as-test.md`.
 5. **Coverage as a floor, `hypothesis` for the space you can't enumerate.** Property-based tests find the
@@ -67,9 +67,9 @@ def test_parse_id_type_is_str() -> None:
 ```
 
 ```bash
-uv run pytest           # runtime behavior
-uv run mypy --strict    # the type layer — assert_type lines are checked here
+uv run pytest                      # runtime behavior
+uv run mypy --strict src tests     # the type layer — assert_type lines are checked here
 ```
 
 A type test that never fails when you break the type is not a test — change the asserted type once and
-confirm `mypy` goes red.
+confirm `mypy` goes red. **`mypy src` alone is not the gate** — tests that pin types must be included.

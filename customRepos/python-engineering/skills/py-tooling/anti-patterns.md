@@ -64,3 +64,13 @@ result = thing()   # type: ignore        # ← hides this error and every future
 Suppressing without a code is a permanent blind spot. Use `# type: ignore[code]` and
 `# noqa: RULE` with the specific code and a reason; `--strict`'s `warn_unused_ignores` then cleans them
 up automatically when they're no longer needed.
+
+## Type-checking only `src`, skipping tests
+
+```bash
+uv run mypy --strict src     # ← assert_type pins and typed tests never run
+uv run pytest                # runtime green; type layer in tests still broken
+```
+
+The type gate is **`mypy --strict src tests`**. Type-level tests live under `tests/`; leaving them out of
+mypy means a false green. `src` clean + `tests` dirty is not done.

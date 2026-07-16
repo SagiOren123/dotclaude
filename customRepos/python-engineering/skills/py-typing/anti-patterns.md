@@ -92,3 +92,30 @@ def configure(**kwargs: Any) -> None:   # ← every keyword is unchecked
 
 `**kwargs: Any` opts the whole call surface out of checking. Prefer explicit keyword parameters, a
 `TypedDict` via `Unpack`, or at least `**kwargs: object` so the body must narrow before use.
+
+## Public API that validates at runtime but returns `dict[str, Any]` / `dict[str, object]`
+
+```python
+def object_(shape: Mapping[str, Schema[Any]]) -> Schema[dict[str, Any]]:  # ← Infer is dead
+    ...
+
+def object_(shape: Mapping[str, Schema[object]]) -> Schema[dict[str, object]]:  # ← still dead
+    ...
+```
+
+`dict[str, object]` is not a fix for `Any` — callers still have no field types. Prefer
+`object_schema[UserProfile]({...}) -> Schema[UserProfile]`. See
+[`references/builder-dsl.md`](references/builder-dsl.md).
+
+## `cast` after a successful parse is fine; `Any` in the public return is not
+
+```python
+# OK — runtime already validated; cast recovers a type the checker can't prove:
+return Ok(cast(UserProfile, out))   # comment: keys checked by field schemas
+
+# Not OK — leaks into every consumer:
+def parse(...) -> Any: ...
+```
+
+`cast` at a narrow, commented boundary after validation is an honest escape hatch. Publishing `Any`
+(or `dict[str, Any]` / `dict[str, object]` as the DSL's output) turns the escape hatch into the API.

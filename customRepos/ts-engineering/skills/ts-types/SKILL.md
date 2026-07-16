@@ -20,7 +20,8 @@ how to apply them.
    it as `unknown` and **narrow** before use. `any` turns off checking for everything downstream.
    `references/annotations-and-inference.md`.
 3. **Model so illegal states cannot be written.** Before adding a second boolean, ask whether a
-   discriminated union says it better. `references/unions-and-narrowing.md`.
+   discriminated union says it better. Brand IDs (`UserId` ≠ `OrderId`) when the runtime type is
+   shared. `references/unions-and-narrowing.md`, `references/annotations-and-inference.md`.
 4. **Narrow, do not assert.** Reach for `typeof`/`in`/`instanceof`/a discriminant and let control
    flow narrow the type. An `as` here is skipping the check you actually want.
    `references/unions-and-narrowing.md`.
@@ -32,10 +33,16 @@ how to apply them.
 
 | File | Covers |
 |---|---|
-| `references/annotations-and-inference.md` | Annotate vs infer, contextual typing, `any` vs `unknown`, `void`, literal widening |
+| `references/annotations-and-inference.md` | Annotate vs infer, contextual typing, `any` vs `unknown`, brands, `void`, literal widening |
 | `references/unions-and-narrowing.md` | Unions, literals, wide vs narrow, every narrowing form, discriminated unions, `never` exhaustiveness |
 | `references/objects-and-interfaces.md` | `interface` vs `type`, intersections, `extends`, index signatures, `Record`, `readonly` |
 | `references/utility-types.md` | Deriving object variations without duplication, and the sharp edges of `Omit`/`Readonly`/`Partial` |
+
+## Templates
+
+| File | What |
+|---|---|
+| `templates/result.ts` | `Result` / `ValidationError` / closed `ErrorCode` for validation boundaries |
 
 ## Verify
 

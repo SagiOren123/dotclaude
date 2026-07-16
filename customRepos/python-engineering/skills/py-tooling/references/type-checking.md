@@ -16,9 +16,9 @@ warn_unreachable = true
 enable_error_code = ["redundant-expr", "possibly-undefined"]
 ```
 
-Run it as `uv run mypy src` — with `strict = true` configured you don't need the flag. Passing
-`--strict` explicitly is equivalent, and is what this package's `Verify` blocks use, since they demo a
-single file with no project config to read.
+Run it as `uv run mypy --strict src tests` — with `strict = true` configured you don't need the flag.
+Passing `--strict` explicitly is equivalent, and is what this package's `Verify` blocks use. **Always
+include `tests`**: that is where `assert_type` pins and typed fixtures live; `src`-only is a false green.
 
 ## What `strict = true` turns on — and what it doesn't
 
@@ -79,8 +79,8 @@ strict mode** as the contract — pick one as the CI source of truth and keep it
 ## In CI
 
 ```bash
-uv run mypy src        # authoritative gate (or: pyright)
+uv run mypy --strict src tests   # authoritative gate (or: pyright on the same paths)
 ```
 
 A type regression fails the build here, next to `ruff` and `pytest` — the type check is a first-class
-part of the pipeline, not an optional nicety.
+part of the pipeline, not an optional nicety. **`src`-only is a false green.**

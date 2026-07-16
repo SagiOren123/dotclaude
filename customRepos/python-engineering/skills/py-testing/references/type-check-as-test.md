@@ -9,7 +9,8 @@ A `mypy --strict` failure is a failed test, exactly like a red `pytest`. Source:
 
 ```yaml
 # the test job runs both — a type regression fails the build
-- run: uv run mypy --strict src
+- run: uv run mypy --strict src tests
+  # include tests — assert_type pins live there; src-only is a false green
 - run: uv run pytest
 ```
 
@@ -64,3 +65,22 @@ parse_id(42)  # type: ignore[arg-type]   # a number is not a valid id — mypy m
 
 If a refactor widens the parameter so `42` becomes legal, the now-unnecessary ignore fails the check —
 the test doing its job.
+
+## Brands — prove `UserId` ≠ `OrderId`
+
+```python
+@dataclass(frozen=True, slots=True)
+class Branded[T, B]:
+    value: T
+
+class UserIdBrand: ...
+class OrderIdBrand: ...
+
+def _brand_must_not_mix(u: Branded[str, UserIdBrand]) -> None:
+    take_order(u)  # type: ignore[arg-type]  # UserId is not OrderId — must stay an error
+
+def take_order(o: Branded[str, OrderIdBrand]) -> None: ...
+```
+
+`warn_unused_ignores` fails if the brands ever collapse to the same type. Pair with `assert_type` on
+the happy path. See py-typing `builder-dsl.md` / brands section.

@@ -27,6 +27,41 @@ def handle(raw: dict[str, object]) -> User:
 `ValidationError` with a precise report, caught at the boundary and turned into a 4xx / config error —
 not an `AttributeError` deep in business logic.
 
+## Discriminated unions — use `TypeAdapter`, not `.model_validate` on an alias
+
+A tagged union of models is validated with **`TypeAdapter`**. An `Annotated[A | B, Field(discriminator=…)]`
+alias is a **type expression**, not a model — it has no `.model_validate`.
+
+```python
+from typing import Annotated, Literal
+from pydantic import BaseModel, Field, TypeAdapter
+
+class TaskCreated(BaseModel):
+    type: Literal["TaskCreated"]
+    title: str
+
+class TaskCancelled(BaseModel):
+    type: Literal["TaskCancelled"]
+    reason: str
+
+TaskEvent = Annotated[
+    TaskCreated | TaskCancelled,
+    Field(discriminator="type"),
+]
+adapter: TypeAdapter[TaskCreated | TaskCancelled] = TypeAdapter(TaskEvent)
+
+def parse_event(raw: object) -> TaskCreated | TaskCancelled:
+    return adapter.validate_python(raw)
+```
+
+Alternatives that also work: a single `RootModel[Annotated[…]]`, or validate each arm yourself after
+reading the discriminant. What does **not** work:
+
+```python
+# WRONG — AttributeError / mypy attr-defined: union aliases have no model_validate
+TaskEvent.model_validate(raw)
+```
+
 ## Why pydantic *only* at the edge
 
 - **Runtime validation is exactly what a boundary needs** and what stdlib dataclasses don't do — types,

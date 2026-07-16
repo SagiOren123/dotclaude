@@ -29,6 +29,33 @@ type Getters<T> = { [K in keyof T & string as `get${Capitalize<K>}`]: () => T[K]
 
 Return `never` from the `as` clause to **drop** a key.
 
+### `InferShape` — optional keys as `?: T`, not required `T | undefined`
+
+When building a schema DSL, keys whose schema output includes `undefined` (from `optional(...)`)
+must become **optional properties** on the inferred object — otherwise callers must write
+`age: undefined` and `exactOptionalPropertyTypes` / readability suffer.
+
+```ts
+type Infer<S> = S extends Schema<infer T> ? T : never;
+type Shape = Readonly<Record<string, Schema<unknown>>>;
+
+type Prettify<T> = { [K in keyof T]: T[K] } & {};
+
+type InferShape<S extends Shape> = Prettify<
+  {
+    [K in keyof S as undefined extends Infer<S[K]> ? never : K]: Infer<S[K]>;
+  } & {
+    [K in keyof S as undefined extends Infer<S[K]> ? K : never]?: Exclude<
+      Infer<S[K]>,
+      undefined
+    >;
+  }
+>;
+```
+
+**Anti-pattern:** `{ age: number | undefined }` as a *required* key when runtime treats missing as
+optional. Prefer `{ age?: number }`.
+
 ### Deep versions (what `Partial`/`Readonly` don't give you)
 
 Built-in mapped utilities are shallow. Recurse for depth:

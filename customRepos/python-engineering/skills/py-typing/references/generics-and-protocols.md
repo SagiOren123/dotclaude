@@ -96,3 +96,43 @@ def logged[**P, R](fn: Callable[P, R]) -> Callable[P, R]:
 
 `[**P, R]` is the PEP 695 spelling of a `ParamSpec` plus a return `TypeVar` — the decorated function
 keeps its exact signature for callers.
+
+## Nominal / branded types — `UserId` ≠ `OrderId`
+
+When two values share a runtime representation (`str`) but must not mix at the type level, use a
+**brand** (phantom tag), not a comment:
+
+```python
+from dataclasses import dataclass
+from typing import NewType
+
+UserId = NewType("UserId", str)          # simple case: distinct under mypy
+OrderId = NewType("OrderId", str)
+
+def charge(order: OrderId) -> None: ...
+charge(UserId("u1"))                     # mypy error — good
+
+@dataclass(frozen=True, slots=True)
+class Branded[T, B]:                     # when you need a generic Schema[Branded[str, Tag]]
+    value: T
+
+class UserIdBrand: ...
+class OrderIdBrand: ...
+# Branded[str, UserIdBrand] is not assignable to Branded[str, OrderIdBrand]
+```
+
+`NewType` is enough for most IDs. Reach for a phantom `Branded[T, B]` (or similar) in generic DSLs
+where the brand must be a type parameter. Prove separation with `assert_type` or a deliberately
+failing assignment under mypy (see py-testing).
+
+## Builder / schema DSLs — keep `T` precise; don't collapse to `Any` / `dict[str, object]`
+
+A typed schema library's whole point is that `parse(schema, raw)` returns a precise `T`. Returning
+`dict[str, Any]` **or** `dict[str, object]` from `object(...)` because "Python can't map shapes"
+throws that away.
+
+Full pattern (Result, `Schema[T]`, `object_schema[T]`, brands, module split):
+[`builder-dsl.md`](builder-dsl.md) and [`../templates/result.py`](../templates/result.py).
+
+Anti-pattern: runtime-correct validation whose **public** success type is `Any`, `dict[str, Any]`,
+or `dict[str, object]`. Take an explicit type parameter — don't silently widen.

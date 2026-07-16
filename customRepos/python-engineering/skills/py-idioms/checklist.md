@@ -9,5 +9,6 @@
 - [ ] **`match`** used where the code was an `isinstance` ladder over data shapes.
 - [ ] **No mutable default arguments** (`=[]`/`={}`) — use `None` and build inside.
 - [ ] **No untrusted input string-built into SQL/HTML/shell** — parameters or a t-string-aware API.
-- [ ] **PEP 8 names**, no shadowed builtins, a curated `__all__`, absolute imports, no wildcard imports.
+- [ ] **PEP 8 names**, no shadowed builtins, a curated `__all__` (public DSL only — not every impl class), absolute imports, no wildcard imports.
+- [ ] **Modules stay navigable** — every `src` file ≤250 lines (`wc -l`); keep splitting the fat file after extracting tiny helpers; stranger finds errors/result/constructors in ≤3 files.
 - [ ] **`ruff check` and `ruff format --check` are clean.**

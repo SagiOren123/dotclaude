@@ -3,7 +3,8 @@
 Grep the diff for `as `, `!`, `@ts-`, `any`, `{}` — then walk this list:
 
 - [ ] **Tried in order: annotate → `satisfies` → `as`.** `satisfies` used for typed literals whose
-      keys/values you want to keep.
+      keys/values you want to keep — including closed event-type / ErrorCode tables
+      (`as const satisfies readonly MyUnion[]`).
 - [ ] **No `as` on untrusted input** — external data parsed as `unknown` and schema-validated.
 - [ ] **Every `as` and `!` has a comment** stating what you know that the compiler doesn't.
 - [ ] **No `as any`**; `as unknown as T` only at a genuinely unsound, commented boundary.

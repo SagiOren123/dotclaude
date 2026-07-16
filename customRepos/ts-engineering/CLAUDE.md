@@ -54,6 +54,29 @@ Node service, a CLI, a library, or a browser app.
 - **`verbatimModuleSyntax: true`** and `isolatedModules: true` so `import type` is explicit and the
   code is safe for any transpiler. `skipLibCheck: true` for build speed.
 
+## Modules & navigation
+
+- **Hard cap: no file under `src/` over 250 lines** (`wc -l`). Soft target ~200. Extracting a tiny
+  `errors.ts` while leaving a 500-line `schema.ts` / `compose.ts` is **not** done — keep splitting
+  by **family**: `primitives` / `object` / `combinators` (union, discriminatedUnion, lazy, refine,
+  transform), with `schema.ts` holding types only (`Schema`, `Infer`, `Brand`).
+- **`index.ts` re-exports the public DSL** (constructors + `Infer` / brands / errors), not every
+  internal class. A stranger should find errors / Result / constructors in ≤3 files.
+- **README shows one Infer happy-path** (`type User = Infer<typeof userSchema>`).
+
+## Typed libraries / DSLs (schema, codec, builder)
+
+When authoring a typed library (not app glue), also satisfy:
+
+1. Working `Infer<S>` (or equivalent) — success type derived from the schema, not a hand-copied DTO only
+2. Brands for nominal IDs, proven with `expectTypeOf` / `@ts-expect-error`
+3. `Result` for expected validation failure — do not throw for bad input
+4. Object `InferShape`: optional fields as `?: T`, not required `T | undefined` keys
+5. Lean exports + navigable modules (above)
+
+See `skills/ts-generics-and-transforms/references/mapped-and-conditional.md` (`InferShape`),
+`skills/ts-types/templates/result.ts`, and `skills/ts-config/references/project-setup.md` (layout).
+
 ## Testing
 
 - **Type-level assertions are part of the suite.** `expectTypeOf` (Vitest) and `@ts-expect-error`

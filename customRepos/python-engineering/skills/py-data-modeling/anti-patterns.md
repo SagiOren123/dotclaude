@@ -62,6 +62,16 @@ pydantic belongs at the **boundary**. Threading a `BaseModel` through internal c
 the validation library and re-pays validation cost on trusted data. Validate at the edge, convert to a
 stdlib dataclass, pass that inward.
 
+## Calling `.model_validate` on an `Annotated` / bare union alias
+
+```python
+TaskEvent = Annotated[Created | Cancelled, Field(discriminator="type")]
+TaskEvent.model_validate(raw)   # ← AttributeError: union/Annotated has no model_validate
+```
+
+Discriminated unions are parsed with **`TypeAdapter(TaskEvent).validate_python(raw)`** (or a
+`RootModel`). See [`references/boundary-validation.md`](references/boundary-validation.md).
+
 ## Validating trusted internal data over and over
 
 ```python

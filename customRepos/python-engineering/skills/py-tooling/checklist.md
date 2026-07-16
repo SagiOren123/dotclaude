@@ -8,4 +8,5 @@
 - [ ] **Untyped imports handled per-module** (`[[tool.mypy.overrides]]` / stubs), not a global `ignore_missing_imports`.
 - [ ] **All config in `pyproject.toml`** — no `setup.py`/`setup.cfg`/`mypy.ini`/`.flake8`/`pytest.ini`.
 - [ ] **`src/` layout**, tests under `tests/`, `requires-python` set to the real floor (`>=3.12`).
-- [ ] **A fresh clone goes green** with `uv sync` → `ruff check` → `ruff format --check` → `mypy src` → `pytest`.
+- [ ] **A fresh clone goes green** with `uv sync` → `ruff check` → `ruff format --check` → `mypy --strict src tests` → `pytest`.
+- [ ] **`mypy` covers tests** — type-level pins (`assert_type`) and test helpers are checked; `src`-only green is not enough.

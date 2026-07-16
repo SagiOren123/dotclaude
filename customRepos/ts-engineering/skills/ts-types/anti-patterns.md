@@ -69,3 +69,26 @@ to make it disappear.
 
 Modeling `User` as both an `interface` (in one file) and a `type` (in another) invites drift and
 declaration-merge surprises. One concept, one declaration.
+
+## Comment-only "brands" that don't stop mixing
+
+```ts
+/** User id */ type UserId = string;
+/** Order id */ type OrderId = string;
+charge(userId); // compiles — aliases are erased; both are just string
+```
+
+A JSDoc tag is not a brand. Use `Brand<T, B>` (or equivalent phantom) so `UserId` is not assignable
+to `OrderId`, and prove it with `@ts-expect-error` / `expectTypeOf`. See
+[`references/annotations-and-inference.md`](references/annotations-and-inference.md).
+
+## Optional field inferred as required `T | undefined`
+
+```ts
+type Bad = { age: number | undefined }; // caller must pass age: undefined
+type Good = { age?: number };           // missing key is fine
+```
+
+When `optional(number())` means "key may be absent," `InferShape` must remap to `?:`, not a required
+`T | undefined` property. See ts-generics `InferShape` in
+`../ts-generics-and-transforms/references/mapped-and-conditional.md`.

@@ -47,7 +47,7 @@ how to apply them.
 |---|---|
 | `references/pythonic.md` | EAFP vs LBYL, truthiness, comprehensions vs loops, unpacking, f-strings/t-strings, walrus |
 | `references/resources-and-flow.md` | Context managers, generators/iterators, `match`, `pathlib`, `functools` helpers |
-| `references/naming-and-structure.md` | PEP 8 naming, module/package layout, `__all__`, imports, dunder discipline |
+| `references/naming-and-structure.md` | PEP 8 naming, module size/split, lean `__all__`, imports, dunder discipline |
 
 ## Verify
 

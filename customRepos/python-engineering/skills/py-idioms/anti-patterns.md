@@ -89,3 +89,14 @@ cursor.execute(f"SELECT * FROM users WHERE id = {user_id}")   # ← injection
 An f-string interpolates untrusted input straight into SQL. Use the driver's parameters
 (`execute("… WHERE id = ?", (user_id,))`), or a t-string (3.14) with a t-string-aware API — the point of
 t-strings is exactly this boundary.
+
+## One 400+ line module that owns errors, results, and every constructor
+
+```
+schema.py   # ValidationError, Ok/Err, StringSchema, ObjectSchema, parse, …  ← navigation tax
+```
+
+Types can be perfect and the package still hard to work in. **Hard cap: 250 lines per `src` file.**
+Extracting `errors.py` while leaving a 400+ line core is not done — split primitives / objects /
+combinators until every file fits. Re-export only the public DSL from `__init__.py`. See
+[`references/naming-and-structure.md`](references/naming-and-structure.md).

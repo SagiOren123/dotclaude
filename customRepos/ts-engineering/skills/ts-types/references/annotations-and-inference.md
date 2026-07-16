@@ -58,6 +58,24 @@ if (isUser(data)) {            // narrow with a type predicate or a schema
 }
 ```
 
+## Nominal / branded types — `UserId` ≠ `OrderId`
+
+When two values are both `string` (or `number`) at runtime but must not mix, brand them:
+
+```ts
+type Brand<T, B extends string> = T & { readonly __brand: B };
+type UserId = Brand<string, 'UserId'>;
+type OrderId = Brand<string, 'OrderId'>;
+
+declare function charge(order: OrderId): void;
+declare const userId: UserId;
+// @ts-expect-error — UserId is not OrderId
+charge(userId);
+```
+
+Runtime value is unchanged; the phantom property exists only in the type system. Prefer a shared
+`Brand` helper over ad-hoc intersections. Prove separation with `expectTypeOf` and/or
+`@ts-expect-error` (see ts-testing). A comment that says "this is a user id" is not a brand.
 Validate untrusted input with a schema (Zod, Valibot) and derive the type from the schema — one
 source of truth, runtime and compile time agree.
 

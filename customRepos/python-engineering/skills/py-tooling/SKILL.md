@@ -21,7 +21,8 @@ how to apply them.
    flake8, pyupgrade. Configure a deliberate rule selection under `[tool.ruff.lint]`.
    `references/ruff.md`.
 3. **`mypy --strict` is the type gate**, configured `strict = true` under `[tool.mypy]` (not passed ad
-   hoc). `pyright`/`basedpyright` strict is the fast editor alternative. `references/type-checking.md`.
+   hoc), run on **`src` and `tests`**. `pyright`/`basedpyright` strict is the fast editor alternative.
+   `references/type-checking.md`.
 4. **`pyproject.toml` is the single config surface**, and the package lives under `src/`. One file holds
    `[project]`, `[tool.ruff]`, `[tool.mypy]`, `[tool.pytest.ini_options]`. `references/uv-and-project.md`.
 5. **Check `anti-patterns.md`**, then run `checklist.md`.
@@ -46,13 +47,13 @@ how to apply them.
 
 ## Verify
 
-A fresh clone reaches green with four commands:
+A fresh clone reaches green with these commands:
 
 ```bash
 uv sync                 # build the exact environment from uv.lock
 uv run ruff check       # lint  (add --fix to auto-fix)
 uv run ruff format --check
-uv run mypy --strict src
+uv run mypy --strict src tests   # production code AND tests (assert_type lives here)
 uv run pytest
 ```
 
@@ -72,4 +73,5 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 strict = true
 ```
 
-If any of the four commands isn't clean, the setup isn't done — that is the test.
+If any of those commands isn't clean, the setup isn't done — that is the test. **`mypy` on `src` alone
+with failing tests is not green.**

@@ -22,7 +22,8 @@ how to apply them.
 3. **Spell optionals: `X | None`.** An argument that can be `None` says so in its type; a `None` default
    does not imply it. `references/annotations-and-inference.md`.
 4. **PEP 695 generics and `Protocol`.** `def first[T](xs: list[T]) -> T`, `class Box[T]`; depend on a
-   `Protocol` shape rather than a concrete base when you only call a couple of methods.
+   `Protocol` shape rather than a concrete base when you only call a couple of methods. Use `NewType`
+   / phantom brands when IDs must not mix; keep builder DSLs as `Schema[T]`, not `dict[str, Any]`.
    `references/generics-and-protocols.md`.
 5. **Narrow, don't `cast`.** `isinstance`/`match`/`is None`/`TypeIs` let control flow refine the type; a
    `cast` skips the check you wanted. Type dict-shaped records with `TypedDict`, fixed value sets with
@@ -38,6 +39,8 @@ how to apply them.
 | Optional argument? | `X \| None` in the signature, explicitly | `references/annotations-and-inference.md` |
 | Generic — how? | PEP 695 `class C[T]`/`def f[T]`; legacy `TypeVar` only for a <3.12 floor | `references/generics-and-protocols.md` |
 | Base class or Protocol? | `Protocol` when you only need the shape you call | `references/generics-and-protocols.md` |
+| Same runtime type, different meaning? | `NewType` / phantom brand (`UserId` ≠ `OrderId`) | `references/generics-and-protocols.md` |
+| Schema/builder output type? | `Schema[T]` / `object_schema[T]` — not `dict[str, Any]` or `dict[str, object]` | `references/builder-dsl.md` |
 | Narrow or cast? | Narrow (`isinstance`/`match`/`TypeIs`); `cast` is a commented escape hatch | `references/narrowing-and-special.md` |
 | Typed dict record? | `TypedDict` (with `Required`/`NotRequired`); or a dataclass — see py-data-modeling | `references/narrowing-and-special.md` |
 
@@ -46,8 +49,15 @@ how to apply them.
 | File | Covers |
 |---|---|
 | `references/annotations-and-inference.md` | Annotate vs infer, `X \| None`, `Any` vs `object`, return types, deferred annotations (3.14) |
-| `references/generics-and-protocols.md` | PEP 695 generics, `TypeVar` bounds/variance, `Protocol`, `@overload`, `ParamSpec` |
+| `references/generics-and-protocols.md` | PEP 695 generics, `TypeVar` bounds/variance, `Protocol`, brands/`NewType`, `@overload`, `ParamSpec` |
+| `references/builder-dsl.md` | Schema/codec DSL: `Schema[T]`, Result, `object_schema[T]`, brands, no weak object Infer |
 | `references/narrowing-and-special.md` | `isinstance`/`match`/`assert`/`TypeIs` narrowing, `Literal`, `TypedDict`, `Final`, `cast` |
+
+## Templates
+
+| File | What |
+|---|---|
+| `templates/result.py` | Frozen `Ok`/`Err`/`ValidationError` with closed `ErrorCode` |
 
 ## Verify
 
@@ -64,5 +74,5 @@ def parse_port(raw: str | None) -> int:
 assert_type(parse_port("9000"), int)   # the public type is exactly int, not int | Any
 ```
 
-Run `mypy --strict` (or `pyright`). A missing narrow, an implicit `Any`, an unspelled optional, or a
+Run `mypy --strict src tests` (or `pyright`). A missing narrow, an implicit `Any`, an unspelled optional, or a
 generic that collapsed to `Any` shows up here — that is the test.

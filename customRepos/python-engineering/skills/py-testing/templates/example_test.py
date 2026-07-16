@@ -4,7 +4,7 @@
 - the types with ``typing.assert_type`` and rejected-misuse ``# type: ignore`` lines
 
 Run:  uv run pytest         (runs the runtime tests)
-      uv run mypy --strict  (checks the assert_type lines and the rejection ignores)
+      uv run mypy --strict src tests  (checks the assert_type lines and the rejection ignores)
 
 No ``from __future__ import annotations`` — this assumes a 3.14 baseline where PEP 649/749 make
 annotations deferred by default. ``type Role = ...`` is PEP 695 syntax (3.12+).

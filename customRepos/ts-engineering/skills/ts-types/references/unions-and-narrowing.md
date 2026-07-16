@@ -61,6 +61,10 @@ function render(r: Result) {
 This is the antidote to "boolean soup" — `{ isLoading, isError, data, error }` allows
 `isLoading && isError`, a state your UI never wants. One `status` union forbids it by construction.
 
+For a **schema DSL** `discriminatedUnion(key, variants)`, prefer indexing variants by the literal
+discriminant (a `Map` / record) over try-each parsing — clearer errors and less work. Still keep
+an exhaustive `never` fallback for unknown tags.
+
 ## `unknown` and `never` — the two ends
 
 - **`unknown`** is the widest type: everything is assignable *to* it, nothing is assignable *from* it

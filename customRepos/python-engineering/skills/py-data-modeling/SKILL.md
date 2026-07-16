@@ -35,8 +35,9 @@ how to apply them.
 | Where do I put this record? | Frozen slotted dataclass; `NamedTuple` if immutable + positional | `references/dataclasses-and-enums.md` |
 | Booleans/optionals, or a union? | A union of variants if the combinations aren't all valid | `references/illegal-states.md` |
 | Bare string/int constants? | `Enum`/`StrEnum`/`IntEnum` | `references/dataclasses-and-enums.md` |
-| Validate this input where? | Once, at the boundary, with pydantic → internal stdlib type | `references/boundary-validation.md` |
+| Validate this input where? | Once, at the boundary, with pydantic (`model_validate` / **`TypeAdapter`** for unions) → internal stdlib type | `references/boundary-validation.md` |
 | dataclass or pydantic? | dataclass internally; pydantic only where data crosses a trust boundary | `references/boundary-validation.md` |
+| Discriminated JSON union? | `TypeAdapter(Annotated[A \| B, Field(discriminator=…)])` — not `.model_validate` on the alias | `references/boundary-validation.md` |
 
 ## References
 
@@ -44,7 +45,7 @@ how to apply them.
 |---|---|
 | `references/dataclasses-and-enums.md` | `@dataclass` options (frozen/slots/kw_only), `__post_init__`, `Enum`/`StrEnum`, `NamedTuple`, vs `TypedDict` |
 | `references/illegal-states.md` | Union-of-variants modeling, discriminated dataclasses, exhaustive `match`, `assert_never` |
-| `references/boundary-validation.md` | pydantic v2 at the edge, parse-don't-validate, keeping the core stdlib |
+| `references/boundary-validation.md` | pydantic v2 at the edge, `TypeAdapter` for discriminated unions, parse-don't-validate, keeping the core stdlib |
 
 ## Verify
 

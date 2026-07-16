@@ -55,7 +55,7 @@ restating it. Both exist to kill duplication: a type written twice drifts.
 |---|---|
 | `references/generics.md` | Generic functions/types, constraints, defaults, when inference works and when it doesn't, over-generic APIs |
 | `references/deriving.md` | `keyof`, `typeof`, indexed access, `T[number]`, `ReturnType`/`Parameters`/`Awaited`, deriving vs decoupling |
-| `references/mapped-and-conditional.md` | Mapped types, key remapping, conditional types, `infer`, distributivity, template-literal types |
+| `references/mapped-and-conditional.md` | Mapped types, key remapping, **`InferShape` optionals**, conditional types, `infer`, distributivity, template-literal types |
 
 ## Verify
 

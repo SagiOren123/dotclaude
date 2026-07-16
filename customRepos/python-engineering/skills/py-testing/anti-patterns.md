@@ -63,7 +63,7 @@ If `parse("")` doesn't raise, this test still passes — it asserts nothing. Use
 ## The type check not run in CI
 
 Runtime tests are green, `mypy` is only ever run in someone's editor — so a type regression ships. The
-type layer is only coverage if the checker **runs in the pipeline**. Put `mypy --strict` in the test job
+type layer is only coverage if the checker **runs in the pipeline**. Put `mypy --strict src tests` in the test job
 next to `pytest`.
 
 ## A type test that can never fail

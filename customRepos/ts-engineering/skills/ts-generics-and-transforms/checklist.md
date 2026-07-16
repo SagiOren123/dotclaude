@@ -12,5 +12,6 @@
 - [ ] **Distributivity is intentional** — checked whether the conditional should distribute over
       unions; wrapped in `[ ]` where it shouldn't.
 - [ ] **No hand-rolled reimplementation** of `Partial`/`Pick`/`Omit`/`ReturnType` etc.
+- [ ] **Schema object Infer uses key remapping** — optionals as `?: T` (`InferShape`), not required `T | undefined` keys. See `references/mapped-and-conditional.md`.
 - [ ] **Generic helpers preserve caller types** — return `F`/`T`, not `any`.
 - [ ] Clever transforms carry a one-line comment. `tsc --noEmit` clean.
