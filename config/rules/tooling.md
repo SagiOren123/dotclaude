@@ -1,6 +1,6 @@
 # Tooling Rules
 
-Only 8 total rules in this category — top 5 out of 8.
+Only 8 total rules in this category; 5 tracked.
 
 | # | Rule | Why | Source | Path | Status |
 |---|---|---|---|---|---|

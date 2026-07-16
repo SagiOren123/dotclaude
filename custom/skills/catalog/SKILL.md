@@ -1,19 +1,19 @@
 ---
 name: catalog
-description: Manage personal skill and rules catalog. Use when user wants to sync ~/.claude with top picks, install missing skills, remove unused skills, update skill status, compare installed vs catalog, or audit what's active. Triggers on "sync skills", "install skill", "what's missing", "update catalog", "catalog diff".
+description: Manage personal skill and rules catalog. Use when user wants to sync ~/.claude with the catalog, install missing skills, remove unused skills, update skill status, compare installed vs catalog, or audit what's active. Triggers on "sync skills", "install skill", "what's missing", "update catalog", "catalog diff".
 ---
 
 # Catalog Manager
 
-Syncs `~/.claude/skills/` and `~/.claude/rules/` against the personal top-picks tracker.
+Syncs `~/.claude/skills/` and `~/.claude/rules/` against the personal catalog tracker.
 
 ## Catalog Paths
 
 | Resource | Path |
 |---|---|
 | Config root | `~/gitClones/dotclaude/config/` |
-| Skills top picks | `~/gitClones/dotclaude/config/skills/*.md` (one tracker file per category) |
-| Rules top picks | `~/gitClones/dotclaude/config/rules/*.md` (one tracker file per category) |
+| Skills tracker | `~/gitClones/dotclaude/config/skills/*.md` (one tracker file per category) |
+| Rules tracker | `~/gitClones/dotclaude/config/rules/*.md` (one tracker file per category) |
 | Installed skills | `~/.claude/skills/` |
 | Installed rules | `~/.claude/rules/` |
 
@@ -39,7 +39,7 @@ There is no separate full-catalog layer anymore — `config/skills/` and `config
 
 ### `/catalog diff`
 
-Compare current `~/.claude/skills/` and `~/.claude/rules/` against top picks.
+Compare current `~/.claude/skills/` and `~/.claude/rules/` against the catalog.
 
 Steps:
 1. Read all `config/skills/*.md` and `config/rules/*.md` tracker files
@@ -48,14 +48,14 @@ Steps:
 4. Output three tables:
 
 **Skills diff:**
-| Skill | In Top Picks | Installed | Action |
+| Skill | In Catalog | Installed | Action |
 |---|---|---|---|
 | diagnose | ✓ | ✓ | keep |
 | tdd-workflow | ✓ | ✗ | install |
 | caveman | ✗ | ✓ | remove |
 
 **Rules diff:**
-| Rule | In Top Picks | Installed | Action |
+| Rule | In Catalog | Installed | Action |
 |---|---|---|---|
 | ecc/common/ | ✓ | ✓ | keep |
 | ecc/cpp/ | ✗ | ✓ | remove |
@@ -67,7 +67,7 @@ Steps:
 Install a single skill from its source repo into `~/.claude/skills/`.
 
 Steps:
-1. Look up `<skill-name>` in the top picks tracker to find its source path
+1. Look up `<skill-name>` in the catalog tracker to find its source path
 2. Verify the source dir exists
 3. `cp -r <source-path> ~/.claude/skills/<skill-name>/`
 4. Update the Status column in the relevant `config/skills/<category>.md` from `not-installed` → `installed`
@@ -83,7 +83,7 @@ If source path is ambiguous, check these in order:
 
 ### `/catalog install-all`
 
-Install all top-pick skills whose desired status is `installed` but that are missing from `~/.claude/skills/`.
+Install all tracked skills whose desired status is `installed` but that are missing from `~/.claude/skills/`.
 
 Steps:
 1. Read all `config/skills/*.md` tracker files, collect every row where Status = `installed`
@@ -95,10 +95,10 @@ Steps:
 
 ### `/catalog remove <skill-name>`
 
-Remove a skill from `~/.claude/skills/` that is not in the top picks.
+Remove a skill from `~/.claude/skills/` that is not in the catalog.
 
 Steps:
-1. Confirm the skill is NOT in any top picks tracker
+1. Confirm the skill is NOT in any catalog tracker
 2. `rm -rf ~/.claude/skills/<skill-name>/`
 3. Print confirmation
 
@@ -161,7 +161,7 @@ Custom drift:
 
 ## Rules Sync
 
-Top picks for rules map to directories in `~/.claude/rules/ecc/`. Read `config/rules/languages.md` for the current keep/remove list — it's the source of truth and changes as picks change, so don't hardcode it here.
+Tracked rules map to directories in `~/.claude/rules/ecc/`. Read `config/rules/languages.md` for the current keep/remove list — it's the source of truth and changes as picks change, so don't hardcode it here.
 
 To remove an unlisted language rule dir:
 ```bash

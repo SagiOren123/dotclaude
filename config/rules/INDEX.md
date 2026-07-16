@@ -1,6 +1,6 @@
 # Rules Catalog
 
-Top picks per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a tracker table (rank, rule, why, source, path, **Status**), not a full listing of every rule that exists upstream.
+Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a tracker table (#, rule, why, source, path, **Status**), not a full listing of every rule that exists upstream.
 
 ## Status Values
 

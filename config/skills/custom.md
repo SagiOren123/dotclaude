@@ -1,10 +1,10 @@
 # Custom Skills
 
-User-created skills not sourced from any external repo. Category total is only 10, so all of them are tracked here rather than a top-10 subset.
+User-created skills not sourced from any external repo. Category total is only 10, so all of them are tracked here.
 
 | # | Skill | Why | Source | Path | Status |
 |---|---|---|---|---|---|
-| 1 | catalog | Manages sync of ~/.claude against top-picks — required for all catalog operations (diff, install, remove, audit) | custom | `custom/skills/catalog/` | installed |
+| 1 | catalog | Manages sync of ~/.claude against the catalog — required for all catalog operations (diff, install, remove, audit) | custom | `custom/skills/catalog/` | installed |
 | 2 | biome-hooks | Single-tool format+lint setup for JS/TS — replaces Prettier+ESLint, wires PostToolUse hooks | custom | `custom/skills/biome-hooks/` | installed |
 | 3 | obsidian-syntax | OFM syntax reference for writing/auditing vault notes — wikilinks, embeds, callouts, tags, tables, Mermaid, math | custom | `custom/skills/obsidian/obsidian-syntax/` | installed |
 | 4 | obsidian-vault | Search, create, and manage notes in the Obsidian vault with wikilinks and index notes | custom | `custom/skills/obsidian/obsidian-vault/` | installed |

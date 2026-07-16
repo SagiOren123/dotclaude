@@ -1,6 +1,6 @@
 # Skills Catalog
 
-Top picks per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a tracker table (rank, skill, why, source, path, **Status**), not a full listing of every skill that exists upstream.
+Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a tracker table (#, skill, why, source, path, **Status**), not a full listing of every skill that exists upstream.
 
 ## Status Values
 

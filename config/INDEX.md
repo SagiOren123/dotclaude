@@ -1,6 +1,6 @@
 # config
 
-Personal Claude Code configuration catalog — curated top picks for skills and rules, tracked with a Status column against what's actually installed in `~/.claude/`.
+Personal Claude Code configuration catalog — curated tracker for skills and rules, tracked with a Status column against what's actually installed in `~/.claude/`.
 
 | Section | Path |
 |---|---|
@@ -9,7 +9,7 @@ Personal Claude Code configuration catalog — curated top picks for skills and 
 
 ## Quick Links
 
-### Skills top picks
+### Skills tracker
 - [AI Agents](skills/ai-agents.md)
 - [Frontend](skills/frontend.md)
 - [Backend](skills/backend.md)
@@ -25,7 +25,7 @@ Personal Claude Code configuration catalog — curated top picks for skills and 
 - [Custom](skills/custom.md)
 - [Agent Orchestration & Self-Improvement (cross-cutting)](skills/agent-orchestration.md)
 
-### Rules top picks
+### Rules tracker
 - [Universal](rules/universal.md)
 - [Languages](rules/languages.md)
 - [Web](rules/web.md)
@@ -35,8 +35,8 @@ Personal Claude Code configuration catalog — curated top picks for skills and 
 
 ## Catalog Management
 
-Use the `catalog` skill to sync `~/.claude/` with the top picks:
-- `/catalog diff` — show what's installed vs top picks
-- `/catalog sync` — remove unlisted, install all top picks
+Use the `catalog` skill to sync `~/.claude/` with the catalog:
+- `/catalog diff` — show what's installed vs catalog
+- `/catalog sync` — remove unlisted, install all tracked picks
 - `/catalog status <name> <status>` — update a skill/rule's status
 - `/catalog audit` — summary count by status
