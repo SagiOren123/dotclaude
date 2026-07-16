@@ -48,7 +48,6 @@ Where candidates for these picks are sourced from, if you want to browse beyond 
 | ui-ux-pro-max | `repos/ui-ux-pro-max-skill/` | 7 UI/UX depth skills |
 | webgpu | `repos/webgpu-claude-skill/` | WebGPU patterns |
 | best-practices | `repos/best-practices/` | Engineering kernel |
-| other-skills | `repos/other-skills/` | Karpathy guidelines |
 | custom | `custom/skills/` | User-authored custom skills |
 | cli-engineering | `customRepos/cli-engineering/skills/` | 5 shell/CLI skills — authoring, review, docs, testing, standards reference |
 | ts-engineering | `customRepos/ts-engineering/skills/` | 6 TypeScript language & type-system skills — reference, types, generics, assertions, config, testing |

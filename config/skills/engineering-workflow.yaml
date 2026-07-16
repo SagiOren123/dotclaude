@@ -13,13 +13,6 @@ entries:
     status: installed
     why: |
       Disciplined bug diagnosis loop — the most repeatable debugging workflow: reproduce → minimise → hypothesise → instrument → fix
-  - name: "karpathy-guidelines"
-    path: "repos/other-skills"
-    install: "skills/karpathy-guidelines"
-    source: "other-skills"
-    status: installed
-    why: |
-      Behavioral guidelines to prevent the most common LLM coding mistakes — surgical changes, surface assumptions, no overcomplication
   - name: "improve-codebase-architecture"
     path: "repos/skills/skills/engineering/improve-codebase-architecture"
     install: "skills/improve-codebase-architecture"

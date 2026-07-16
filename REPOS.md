@@ -21,5 +21,3 @@ git clone https://github.com/Leonxlnx/taste-skill.git
 git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
 git clone https://github.com/dgreenheck/webgpu-claude-skill.git
 ```
-
-> `other-skills/` has no remote — created locally.

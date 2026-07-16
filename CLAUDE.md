@@ -4,9 +4,9 @@ Personal Claude Code workspace.
 
 | Directory | What it is |
 |---|---|
-| `repos/` | External git-tracked Claude Code plugin/skill repos — gitignored except `repos/other-skills`; see `repos/CLAUDE.md` for per-project commands |
+| `repos/` | External git-tracked Claude Code plugin/skill repos — all gitignored; see `repos/CLAUDE.md` for per-project commands |
 | `config/` | Personal catalog: curated YAML trackers for skills and rules, each entry carrying a `status` field |
-| `custom/` | User-authored custom skills and rules — canonical source for catalog installs |
+| `custom/` | User-authored custom skills and rules — canonical source for catalog installs; plus `custom/reference/` for idea/reference docs that are neither |
 | `customRepos/` | Locally authored, self-contained packages: multiple skills plus their own `CLAUDE.md` and `tooling/`. Git-tracked (unlike `repos/`). |
 | `research/` | Dated research into how the catalog itself should evolve — findings, sources, and standard proposals, not yet applied to `config/` |
 
@@ -18,7 +18,7 @@ External repos are listed in [`REPOS.md`](REPOS.md) with clone commands. Clone i
 cd repos && git clone <url>
 ```
 
-All `repos/*` entries are gitignored except `repos/other-skills` (locally created, no remote).
+All `repos/*` entries are gitignored — clone them locally as needed.
 
 ## Catalog
 
@@ -36,3 +36,4 @@ Not tracked in the catalog:
 | Item | Type | Source |
 |---|---|---|
 | `statusline.sh` | script | `custom/statusline/statusline.sh` — symlinked from `~/.claude/statusline.sh` |
+| `llm-wiki.md` | reference doc | `custom/reference/llm-wiki.md` — a pattern to share with an agent, not a skill to install |
