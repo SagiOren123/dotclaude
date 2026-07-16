@@ -1,10 +1,10 @@
 # Skills Catalog
 
-Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a tracker table (#, skill, why, source, path, **Status**), not a full listing of every skill that exists upstream.
+Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `status`, `why`), not a full listing of every skill that exists upstream.
 
 ## Status Values
 
-The Status column records desired install state, which `/catalog sync` enforces against `~/.claude/`.
+The `status` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
 
 | Status | Meaning |
 |---|---|
@@ -13,23 +13,23 @@ The Status column records desired install state, which `/catalog sync` enforces 
 
 | Category | File |
 |---|---|
-| AI Agents | [ai-agents.md](ai-agents.md) |
-| Frontend | [frontend.md](frontend.md) |
-| Backend | [backend.md](backend.md) |
-| Testing | [testing.md](testing.md) |
-| Security | [security.md](security.md) |
-| DevOps | [devops.md](devops.md) |
-| Languages | [languages.md](languages.md) |
-| Content & Writing | [content-writing.md](content-writing.md) |
-| Product Management | [product-management.md](product-management.md) |
-| CLI Tools | [cli-tools.md](cli-tools.md) |
-| Shell Scripting | [shell-scripting.md](shell-scripting.md) |
-| TypeScript | [typescript.md](typescript.md) |
-| Python | [python.md](python.md) |
-| Productivity | [productivity.md](productivity.md) |
-| Engineering Workflow | [engineering-workflow.md](engineering-workflow.md) |
-| Custom | [custom.md](custom.md) |
-| Agent Orchestration & Self-Improvement | [agent-orchestration.md](agent-orchestration.md) |
+| AI Agents | [ai-agents.yaml](ai-agents.yaml) |
+| Frontend | [frontend.yaml](frontend.yaml) |
+| Backend | [backend.yaml](backend.yaml) |
+| Testing | [testing.yaml](testing.yaml) |
+| Security | [security.yaml](security.yaml) |
+| DevOps | [devops.yaml](devops.yaml) |
+| Languages | [languages.yaml](languages.yaml) |
+| Content & Writing | [content-writing.yaml](content-writing.yaml) |
+| Product Management | [product-management.yaml](product-management.yaml) |
+| CLI Tools | [cli-tools.yaml](cli-tools.yaml) |
+| Shell Scripting | [shell-scripting.yaml](shell-scripting.yaml) |
+| TypeScript | [typescript.yaml](typescript.yaml) |
+| Python | [python.yaml](python.yaml) |
+| Productivity | [productivity.yaml](productivity.yaml) |
+| Engineering Workflow | [engineering-workflow.yaml](engineering-workflow.yaml) |
+| Custom | [custom.yaml](custom.yaml) |
+| Agent Orchestration & Self-Improvement | [agent-orchestration.yaml](agent-orchestration.yaml) |
 
 ## Workspace Source Projects
 

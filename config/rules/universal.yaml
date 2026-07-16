@@ -1,0 +1,72 @@
+title: "Universal Rules"
+entries:
+  - name: "coding-style.md"
+    path: "repos/everything-claude-code/rules/common/coding-style.md"
+    install: "rules/ecc/common/coding-style.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Immutability, KISS/DRY/YAGNI, naming, file size limits — the single most impactful rule for code quality across any project
+  - name: "security.md"
+    path: "repos/everything-claude-code/rules/common/security.md"
+    install: "rules/ecc/common/security.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Mandatory pre-commit checklist covering secrets, injection, CSRF, auth — catches the most common vulnerabilities before they ship
+  - name: "testing.md"
+    path: "repos/everything-claude-code/rules/common/testing.md"
+    install: "rules/ecc/common/testing.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      80% coverage floor, TDD workflow, AAA pattern, test naming conventions — the testing contract every project needs explicit
+  - name: "development-workflow.md"
+    path: "repos/everything-claude-code/rules/common/development-workflow.md"
+    install: "rules/ecc/common/development-workflow.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Full pipeline from research → plan → TDD → review → commit — prevents skipping steps that cause the most rework
+  - name: "agents.md"
+    path: "repos/everything-claude-code/rules/common/agents.md"
+    install: "rules/ecc/common/agents.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Agent delegation table and parallel execution patterns — essential now that multi-agent workflows are the default
+  - name: "code-review.md"
+    path: "repos/everything-claude-code/rules/common/code-review.md"
+    install: "rules/ecc/common/code-review.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Review triggers, checklist, and severity levels (CRITICAL/HIGH/MEDIUM/LOW) — was installed alongside the originally-tracked rules as part of the full `common/` directory, previously untracked
+  - name: "git-workflow.md"
+    path: "repos/everything-claude-code/rules/common/git-workflow.md"
+    install: "rules/ecc/common/git-workflow.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Commit message format and PR workflow conventions — was installed alongside the originally-tracked rules as part of the full `common/` directory, previously untracked
+  - name: "hooks.md"
+    path: "repos/everything-claude-code/rules/common/hooks.md"
+    install: "rules/ecc/common/hooks.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Hook types, auto-accept permission guidance, TodoWrite best practices — was installed alongside the originally-tracked rules as part of the full `common/` directory, previously untracked
+  - name: "patterns.md"
+    path: "repos/everything-claude-code/rules/common/patterns.md"
+    install: "rules/ecc/common/patterns.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Skeleton-project search discipline and design patterns (repository pattern, API response envelope) — was installed alongside the originally-tracked rules as part of the full `common/` directory, previously untracked
+  - name: "performance.md"
+    path: "repos/everything-claude-code/rules/common/performance.md"
+    install: "rules/ecc/common/performance.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      Model selection strategy, context window management, extended thinking guidance — was installed alongside the originally-tracked rules as part of the full `common/` directory, previously untracked

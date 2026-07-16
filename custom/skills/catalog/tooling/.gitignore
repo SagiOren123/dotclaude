@@ -1,0 +1,3 @@
+# Installed on demand via `bun install`; never committed.
+node_modules/
+bun.lock

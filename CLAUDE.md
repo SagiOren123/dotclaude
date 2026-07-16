@@ -5,7 +5,7 @@ Personal Claude Code workspace.
 | Directory | What it is |
 |---|---|
 | `repos/` | External git-tracked Claude Code plugin/skill repos — gitignored except `repos/other-skills`; see `repos/CLAUDE.md` for per-project commands |
-| `config/` | Personal catalog: curated catalog tracker for skills and rules, with a Status column |
+| `config/` | Personal catalog: curated YAML trackers for skills and rules, each entry carrying a `status` field |
 | `custom/` | User-authored custom skills and rules — canonical source for catalog installs |
 | `customRepos/` | Locally authored, self-contained packages: multiple skills plus their own `CLAUDE.md` and `tooling/`. Git-tracked (unlike `repos/`). |
 | `research/` | Dated research into how the catalog itself should evolve — findings, sources, and standard proposals, not yet applied to `config/` |
@@ -22,21 +22,14 @@ All `repos/*` entries are gitignored except `repos/other-skills` (locally create
 
 ## Catalog
 
-Skills and rules are tracked in `config/skills/*.md` and `config/rules/*.md` with a Status column (`installed` / `not-installed`) recording the desired state that sync enforces. Use the `catalog` skill to sync `~/.claude/` against these picks:
-
-```
-/catalog diff        — compare installed vs catalog
-/catalog sync        — remove unlisted, install all tracked picks
-/catalog audit       — show installed/not-installed counts
-/catalog install X   — install a single skill or rule
-```
+Skills and rules are tracked in `config/skills/*.yaml` and `config/rules/*.yaml` with a `status` field (`installed` / `not-installed`) recording the desired state that sync enforces. Use the `catalog` skill to sync `~/.claude/` against these picks — see [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md) for the commands.
 
 ## Custom items
 
 Authored skills and rules live in `custom/` and are the canonical source for catalog installs. The maintained inventories (the source of truth — keep these current, don't duplicate the lists here):
 
-- Skills → [`config/skills/custom.md`](config/skills/custom.md)
-- Rules → [`config/rules/custom.md`](config/rules/custom.md)
+- Skills → [`config/skills/custom.yaml`](config/skills/custom.yaml)
+- Rules → [`config/rules/custom.yaml`](config/rules/custom.yaml)
 
 Not tracked in the catalog:
 

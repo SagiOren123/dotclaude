@@ -1,0 +1,37 @@
+title: "Domain-Specific Rules"
+entries:
+  - name: "animations.md"
+    path: "repos/everything-claude-code/skills/remotion-video-creation/rules/animations.md"
+    install: "rules/animations.md"
+    source: "Remotion"
+    status: not-installed
+    why: |
+      Remotion animation patterns — springs, interpolation, and easing. Most reused rule across video projects
+  - name: "compositions.md"
+    path: "repos/everything-claude-code/skills/remotion-video-creation/rules/compositions.md"
+    install: "rules/compositions.md"
+    source: "Remotion"
+    status: not-installed
+    why: |
+      Remotion composition structure and lifecycle — foundational rule needed before any other Remotion work
+  - name: "timing.md"
+    path: "repos/everything-claude-code/skills/remotion-video-creation/rules/timing.md"
+    install: "rules/timing.md"
+    source: "Remotion"
+    status: not-installed
+    why: |
+      Frame/time conversion utilities — eliminates the most common off-by-one bugs in video timing
+  - name: "webgpu-threejs-tsl.mdc"
+    path: "repos/webgpu-claude-skill/.cursor/rules/webgpu-threejs-tsl.mdc"
+    install: "rules/webgpu-threejs-tsl.mdc"
+    source: "WebGPU"
+    status: not-installed
+    why: |
+      Three.js TSL shader integration — highest practical value WebGPU rule for web-based 3D projects
+  - name: "compute-shaders.mdc"
+    path: "repos/webgpu-claude-skill/.cursor/rules/compute-shaders.mdc"
+    install: "rules/compute-shaders.mdc"
+    source: "WebGPU"
+    status: not-installed
+    why: |
+      WebGPU compute shader patterns — required for any GPU compute work in the browser

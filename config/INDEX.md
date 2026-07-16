@@ -1,6 +1,6 @@
 # config
 
-Personal Claude Code configuration catalog — curated tracker for skills and rules, tracked with a Status column against what's actually installed in `~/.claude/`.
+Personal Claude Code configuration catalog — curated YAML tracker for skills and rules, tracked with a `status` field against what's actually installed in `~/.claude/`.
 
 | Section | Path |
 |---|---|
@@ -10,33 +10,29 @@ Personal Claude Code configuration catalog — curated tracker for skills and ru
 ## Quick Links
 
 ### Skills tracker
-- [AI Agents](skills/ai-agents.md)
-- [Frontend](skills/frontend.md)
-- [Backend](skills/backend.md)
-- [Testing](skills/testing.md)
-- [Security](skills/security.md)
-- [DevOps](skills/devops.md)
-- [Languages](skills/languages.md)
-- [Content & Writing](skills/content-writing.md)
-- [Product Management](skills/product-management.md)
-- [CLI Tools](skills/cli-tools.md)
-- [Productivity](skills/productivity.md)
-- [Engineering Workflow](skills/engineering-workflow.md)
-- [Custom](skills/custom.md)
-- [Agent Orchestration & Self-Improvement (cross-cutting)](skills/agent-orchestration.md)
+- [AI Agents](skills/ai-agents.yaml)
+- [Frontend](skills/frontend.yaml)
+- [Backend](skills/backend.yaml)
+- [Testing](skills/testing.yaml)
+- [Security](skills/security.yaml)
+- [DevOps](skills/devops.yaml)
+- [Languages](skills/languages.yaml)
+- [Content & Writing](skills/content-writing.yaml)
+- [Product Management](skills/product-management.yaml)
+- [CLI Tools](skills/cli-tools.yaml)
+- [Productivity](skills/productivity.yaml)
+- [Engineering Workflow](skills/engineering-workflow.yaml)
+- [Custom](skills/custom.yaml)
+- [Agent Orchestration & Self-Improvement (cross-cutting)](skills/agent-orchestration.yaml)
 
 ### Rules tracker
-- [Universal](rules/universal.md)
-- [Languages](rules/languages.md)
-- [Web](rules/web.md)
-- [Tooling](rules/tooling.md)
-- [Domain-Specific](rules/domain-specific.md)
-- [Custom](rules/custom.md)
+- [Universal](rules/universal.yaml)
+- [Languages](rules/languages.yaml)
+- [Web](rules/web.yaml)
+- [Tooling](rules/tooling.yaml)
+- [Domain-Specific](rules/domain-specific.yaml)
+- [Custom](rules/custom.yaml)
 
 ## Catalog Management
 
-Use the `catalog` skill to sync `~/.claude/` with the catalog:
-- `/catalog diff` — show what's installed vs catalog
-- `/catalog sync` — remove unlisted, install all tracked picks
-- `/catalog status <name> <status>` — update a skill/rule's status
-- `/catalog audit` — summary count by status
+Use the `catalog` skill to sync `~/.claude/` with the catalog — see [`custom/skills/catalog/SKILL.md`](../custom/skills/catalog/SKILL.md) for the commands.

@@ -1,0 +1,72 @@
+title: "AI Agents"
+entries:
+  - name: "agentic-engineering"
+    path: "repos/everything-claude-code/skills/agentic-engineering"
+    install: "skills/agentic-engineering"
+    source: "ECC"
+    status: installed
+    why: |
+      Core philosophy and operating model for AI-native development — eval-first, decomposition, model routing
+  - name: "agent-harness-construction"
+    path: "repos/everything-claude-code/skills/agent-harness-construction"
+    install: "skills/agent-harness-construction"
+    source: "ECC"
+    status: installed
+    why: |
+      Teaches you how to design action spaces and tool definitions that actually increase agent completion rates
+  - name: "autonomous-loops"
+    path: "repos/everything-claude-code/skills/autonomous-loops"
+    install: "skills/autonomous-loops"
+    source: "ECC"
+    status: installed
+    why: |
+      Patterns for keeping agents running unsupervised — loop management, recovery, and state persistence
+  - name: "eval-harness"
+    path: "repos/everything-claude-code/skills/eval-harness"
+    install: "skills/eval-harness"
+    source: "ECC"
+    status: installed
+    why: |
+      How to build proper evals for agent task completion — the only way to know if your agent actually works
+  - name: "agent-introspection-debugging"
+    path: "repos/everything-claude-code/skills/agent-introspection-debugging"
+    install: "skills/agent-introspection-debugging"
+    source: "ECC"
+    status: installed
+    why: |
+      Systematic debugging when agents fail — capture, diagnose, recover, report
+  - name: "agent-eval"
+    path: "repos/everything-claude-code/skills/agent-eval"
+    install: "skills/agent-eval"
+    source: "ECC"
+    status: installed
+    why: |
+      Head-to-head comparison of coding agents on custom tasks — pass rate, cost, time, consistency
+  - name: "prompt-optimizer"
+    path: "repos/everything-claude-code/skills/prompt-optimizer"
+    install: "skills/prompt-optimizer"
+    source: "ECC"
+    status: installed
+    why: |
+      Systematically optimizes prompts for quality and cost — turns prompt tweaking into a repeatable process
+  - name: "agent-self-evaluation"
+    path: "repos/everything-claude-code/skills/agent-self-evaluation"
+    install: "skills/agent-self-evaluation"
+    source: "ECC"
+    status: installed
+    why: |
+      Self-rates task output on 5 axes with concrete evidence — a cheap quality gate after any non-trivial task
+  - name: "autopilot"
+    path: "repos/oh-my-claudecode/skills/autopilot"
+    install: "skills/autopilot"
+    source: "oh-my-claudecode"
+    status: installed
+    why: |
+      Full autonomous execution from idea to working code — the most hands-off end-to-end mode available
+  - name: "ultrawork"
+    path: "repos/oh-my-claudecode/skills/ultrawork"
+    install: "skills/ultrawork"
+    source: "oh-my-claudecode"
+    status: installed
+    why: |
+      Parallel execution engine for high-throughput task completion — best for large independent workloads

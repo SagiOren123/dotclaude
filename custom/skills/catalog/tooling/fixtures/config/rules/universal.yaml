@@ -1,0 +1,16 @@
+title: "Universal Rules"
+entries:
+  - name: "coding-style.md"
+    path: "repos/everything-claude-code/rules/common/coding-style.md"
+    install: "rules/ecc/common/coding-style.md"
+    source: "ECC common"
+    status: installed
+    why: |
+      style
+  - name: "karpathy-guidelines.md"
+    path: "repos/oh-my-claudecode/templates/rules/karpathy-guidelines.md"
+    install: "rules/karpathy-guidelines.md"
+    source: "OMC"
+    status: installed
+    why: |
+      karpathy

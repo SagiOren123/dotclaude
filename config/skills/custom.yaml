@@ -1,0 +1,74 @@
+title: "Custom Skills"
+intro: |
+  User-created skills not sourced from any external repo. Category total is only 10, so all of them are tracked here.
+entries:
+  - name: "catalog"
+    path: "custom/skills/catalog"
+    install: "skills/catalog"
+    source: "custom"
+    status: installed
+    why: |
+      Manages sync of ~/.claude against the catalog — required for all catalog operations (diff, install, remove, audit)
+  - name: "biome-hooks"
+    path: "custom/skills/biome-hooks"
+    install: "skills/biome-hooks"
+    source: "custom"
+    status: installed
+    why: |
+      Single-tool format+lint setup for JS/TS — replaces Prettier+ESLint, wires PostToolUse hooks
+  - name: "obsidian-syntax"
+    path: "custom/skills/obsidian/obsidian-syntax"
+    install: "skills/obsidian-syntax"
+    source: "custom"
+    status: installed
+    why: |
+      OFM syntax reference for writing/auditing vault notes — wikilinks, embeds, callouts, tags, tables, Mermaid, math
+  - name: "obsidian-vault"
+    path: "custom/skills/obsidian/obsidian-vault"
+    install: "skills/obsidian-vault"
+    source: "custom"
+    status: installed
+    why: |
+      Search, create, and manage notes in the Obsidian vault with wikilinks and index notes
+  - name: "obsidian-todo"
+    path: "custom/skills/obsidian/obsidian-todo"
+    install: "skills/obsidian-todo"
+    source: "custom"
+    status: installed
+    why: |
+      Create and edit todo notes in the Obsidian vault using the Templates/Todo.md schema
+  - name: "save-session"
+    path: "custom/skills/obsidian/save-session"
+    install: "skills/save-session"
+    source: "custom"
+    status: installed
+    why: |
+      Logs session summary + full conversation transcript to Obsidian vault
+  - name: "sharpening-wording"
+    path: "custom/skills/sharpening-wording"
+    install: "skills/sharpening-wording"
+    source: "custom"
+    status: installed
+    why: |
+      Sharpens vague wording into precise, information-dense phrasing for tech/dev writing, CLAUDE.md rules, and agent prompts, on-demand only
+  - name: "refactoring-pass"
+    path: "custom/skills/refactoring-pass"
+    install: "skills/refactoring-pass"
+    source: "custom (adapted from `agent-rules-books`)"
+    status: installed
+    why: |
+      Small-step, behavior-preserving refactoring discipline distilled from Fowler — cleanup before/after a feature or bug fix when structural friction blocks the work
+  - name: "legacy-code-changes"
+    path: "custom/skills/legacy-code-changes"
+    install: "skills/legacy-code-changes"
+    source: "custom (adapted from `agent-rules-books`)"
+    status: installed
+    why: |
+      Legacy-code discipline distilled from Feathers — gain control via characterization tests and seams before changing code whose behavior is unclear or untested
+  - name: "cold-warm-review"
+    path: "custom/skills/cold-warm-review"
+    install: "skills/cold-warm-review"
+    source: "custom"
+    status: installed
+    why: |
+      Dual-perspective pre-ship review — parallel COLD (no-context, fact-verifying) + WARM (full-context, intent/delivery) reviewers, merge by severity, stop for approval, then apply

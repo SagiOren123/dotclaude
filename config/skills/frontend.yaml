@@ -1,0 +1,72 @@
+title: "Frontend"
+entries:
+  - name: "frontend-patterns"
+    path: "repos/everything-claude-code/skills/frontend-patterns"
+    install: "skills/frontend-patterns"
+    source: "ECC"
+    status: installed
+    why: |
+      Foundational patterns for state, data fetching, and component composition — should be default-loaded for any web project
+  - name: "accessibility"
+    path: "repos/everything-claude-code/skills/accessibility"
+    install: "skills/accessibility"
+    source: "ECC"
+    status: installed
+    why: |
+      WCAG 2.2 Level AA compliance — non-negotiable for production apps, catches issues at design time not audit time
+  - name: "impeccable"
+    path: "repos/impeccable/skill"
+    install: "skills/impeccable"
+    source: "impeccable"
+    status: installed
+    why: |
+      23-command design skill — covers layout, color, motion, typography with opinionated taste. Prevents generic template output
+  - name: "design-system"
+    path: "repos/everything-claude-code/skills/design-system"
+    install: "skills/design-system"
+    source: "ECC"
+    status: installed
+    why: |
+      How to build and maintain a design system — tokens, components, documentation. Worth it for any long-lived UI project
+  - name: "liquid-glass-design"
+    path: "repos/everything-claude-code/skills/liquid-glass-design"
+    install: "skills/liquid-glass-design"
+    source: "ECC"
+    status: installed
+    why: |
+      Modern Apple-inspired depth/blur design patterns — useful for native-feeling interfaces and premium aesthetics
+  - name: "react-patterns"
+    path: "repos/everything-claude-code/skills/react-patterns"
+    install: "skills/react-patterns"
+    source: "ECC"
+    status: installed
+    why: |
+      React 18/19 hooks discipline, server/client boundaries, Suspense, and data fetching decision trees
+  - name: "react-performance"
+    path: "repos/everything-claude-code/skills/react-performance"
+    install: "skills/react-performance"
+    source: "ECC"
+    status: installed
+    why: |
+      70+ prioritized performance rules for React/Next.js — waterfalls, bundle size, re-renders
+  - name: "motion-foundations"
+    path: "repos/everything-claude-code/skills/motion-foundations"
+    install: "skills/motion-foundations"
+    source: "ECC"
+    status: installed
+    why: |
+      Motion tokens, spring presets, and accessibility-safe animation rules — the base every other motion skill depends on
+  - name: "taste-skill"
+    path: "repos/taste-skill/skills/taste-skill"
+    install: "skills/taste-skill"
+    source: "taste-skill"
+    status: installed
+    why: |
+      Opinionated aesthetic decision layer — stops output from defaulting to generic template look
+  - name: "ui-ux-pro-max-skill"
+    path: "repos/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max"
+    install: "skills/ui-ux-pro-max-skill"
+    source: "ui-ux-pro-max"
+    status: installed
+    why: |
+      Deep UI/UX skill covering interaction design, usability heuristics, and design critique

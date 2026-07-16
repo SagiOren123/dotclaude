@@ -1,0 +1,72 @@
+title: "Content & Writing"
+entries:
+  - name: "writing-shape"
+    path: "repos/skills/skills/in-progress/writing-shape"
+    install: "skills/writing-shape"
+    source: "skills"
+    status: not-installed
+    why: |
+      Takes a pile of notes and shapes them into a publishable article through conversational drafting — the most complete writing workflow
+  - name: "writing-beats"
+    path: "repos/skills/skills/in-progress/writing-beats"
+    install: "skills/writing-beats"
+    source: "skills"
+    status: not-installed
+    why: |
+      Narrative assembly beat-by-beat — best for long-form, story-driven content where structure matters
+  - name: "article-writing"
+    path: "repos/everything-claude-code/skills/article-writing"
+    install: "skills/article-writing"
+    source: "ECC"
+    status: not-installed
+    why: |
+      Full workflow from research to publish — most comprehensive for standalone articles
+  - name: "brand-voice"
+    path: "repos/everything-claude-code/skills/brand-voice"
+    install: "skills/brand-voice"
+    source: "ECC"
+    status: not-installed
+    why: |
+      Maintains consistent tone across all content — essential once you have a defined voice to preserve
+  - name: "seo"
+    path: "repos/everything-claude-code/skills/seo"
+    install: "skills/seo"
+    source: "ECC"
+    status: not-installed
+    why: |
+      Keyword research, meta tags, structured data — the minimum viable SEO layer for any published content
+  - name: "writing-fragments"
+    path: "repos/skills/skills/in-progress/writing-fragments"
+    install: "skills/writing-fragments"
+    source: "skills"
+    status: installed
+    why: |
+      Mines raw fragments — claims, vignettes, half-thoughts — before you've committed to an article's shape
+  - name: "edit-article"
+    path: "repos/skills/skills/personal/edit-article"
+    install: "skills/edit-article"
+    source: "skills"
+    status: installed
+    why: |
+      Restructures and tightens an existing draft — the pass after writing-shape, not instead of it
+  - name: "content-engine"
+    path: "repos/everything-claude-code/skills/content-engine"
+    install: "skills/content-engine"
+    source: "ECC"
+    status: not-installed
+    why: |
+      Ideation, scheduling, and repurposing pipeline — useful once you're publishing on a cadence
+  - name: "crosspost"
+    path: "repos/everything-claude-code/skills/crosspost"
+    install: "skills/crosspost"
+    source: "ECC"
+    status: not-installed
+    why: |
+      Cross-posts content across platforms with format adaptation — closes the distribution gap
+  - name: "video-editing"
+    path: "repos/everything-claude-code/skills/video-editing"
+    install: "skills/video-editing"
+    source: "ECC"
+    status: not-installed
+    why: |
+      AI-assisted video editing pipeline — FFmpeg, Remotion, fal.ai — for anyone producing video content too

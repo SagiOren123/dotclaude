@@ -1,0 +1,124 @@
+title: "Agent Orchestration & Self-Improvement"
+intro: |
+  Skills that chain multiple agents into a pipeline, or make the system improve its own
+  config/skills/memory over time. Pulled from ai-agents and other categories per the rubric
+  in research/agent-orchestration/proposed-standard.md. This is a genuine cross-cutting tracker
+  (grouped by theme across categories) — not a replacement for the ai-agents category, a curation
+  layer on top of it.
+notes: |
+  ## Explicitly excluded (applied Step 1 of the rubric)
+
+  - `continuous-agent-loop`, `autonomous-agent-harness` — read as Triggered/Background Automation (keep long-running loops alive) rather than chaining distinct skills or writing a persistent cross-session artifact. Re-evaluate if their descriptions turn out to include either.
+entries:
+  - name: "team-agent-orchestration"
+    path: "repos/everything-claude-code/skills/team-agent-orchestration"
+    install: "skills/team-agent-orchestration"
+    source: "ECC"
+    status: installed
+    why: |
+      Work items, ownership, agent Kanban, merge gates — the most direct match for "chain skills into a pipeline"
+  - name: "claude-devfleet"
+    path: "repos/everything-claude-code/skills/claude-devfleet"
+    install: "skills/claude-devfleet"
+    source: "ECC"
+    status: installed
+    why: |
+      Plan, dispatch parallel agents in isolated worktrees, monitor — closest to the Cursor "parallel worktree" feature but with native task tracking
+  - name: "team-builder"
+    path: "repos/everything-claude-code/skills/team-builder"
+    install: "skills/team-builder"
+    source: "ECC"
+    status: installed
+    why: |
+      Interactive picker for composing and dispatching parallel teams — lowers the barrier to using pattern 1 (Parallel Specialists) from skill-chaining.md
+  - name: "team"
+    path: "repos/oh-my-claudecode/skills/team"
+    install: "skills/team"
+    source: "oh-my-claudecode"
+    status: not-installed
+    why: |
+      ~~N coordinated agents on a shared task list via Claude Code's implicit agent teams~~ — **rejected 2026-07-06**: core mechanism is fine (native Task/Teammate), but its pre-analysis and worker-spawn examples call `oh-my-claudecode:planner`/`executor`, which don't exist without the plugin. Removed rather than kept-with-caveats.
+  - name: "sciomc"
+    path: "repos/oh-my-claudecode/skills/sciomc"
+    install: "skills/sciomc"
+    source: "oh-my-claudecode"
+    status: not-installed
+    why: |
+      ~~Parallel scientist agents with AUTO mode~~ — **rejected 2026-07-06**: every worker spawn is `Task(subagent_type="oh-my-claudecode:scientist")`; that agent doesn't exist without the plugin, so the skill's core mechanism is 100% non-functional as installed.
+  - name: "council"
+    path: "repos/everything-claude-code/skills/council"
+    install: "skills/council"
+    source: "ECC"
+    status: installed
+    why: |
+      Multi-agent consensus decision-making — the "adversarial judge" pattern (Gen 2) applied to decisions rather than code review
+  - name: "parallel-execution-optimizer"
+    path: "repos/everything-claude-code/skills/parallel-execution-optimizer"
+    install: "skills/parallel-execution-optimizer"
+    source: "ECC"
+    status: installed
+    why: |
+      Concurrent agents, batched tool calls, isolated worktrees purely for throughput — closest catalog match to Cursor's "8 parallel agents via git worktrees"
+  - name: "ralph"
+    path: "repos/oh-my-claudecode/skills/ralph"
+    install: "skills/ralph"
+    source: "oh-my-claudecode"
+    status: not-installed
+    why: |
+      ~~Self-referential loop with a configurable verification reviewer~~ — **rejected 2026-07-06**: explicitly designed to never pause and report to the user mid-loop ("polite-stop anti-pattern"); only stops on user abort or a fundamental blocker, no iteration/time ceiling by default. Deemed too risky to run unsupervised.
+  - name: "ralplan"
+    path: "repos/oh-my-claudecode/skills/ralplan"
+    install: "skills/ralplan"
+    source: "oh-my-claudecode"
+    status: not-installed
+    why: |
+      ~~Consensus planning entrypoint~~ — **rejected 2026-07-06**: pure alias for `/oh-my-claudecode:plan --consensus` with no implementation of its own; that command doesn't exist since the oh-my-claudecode plugin isn't installed here. 100% non-functional as installed.
+  - name: "dynamic-workflow-mode"
+    path: "repos/everything-claude-code/skills/dynamic-workflow-mode"
+    install: "skills/dynamic-workflow-mode"
+    source: "ECC"
+    status: installed
+    why: |
+      Task-local harnesses + eval gates *and* reusable skill extraction — qualifies on both rubrics at once
+  - name: "agentic-os"
+    path: "repos/everything-claude-code/skills/agentic-os"
+    install: "skills/agentic-os"
+    source: "ECC"
+    status: installed
+    why: |
+      Persistent multi-agent OS with file-based memory — orchestration infrastructure whose memory layer is also self-improvement infrastructure
+  - name: "learner"
+    path: "repos/oh-my-claudecode/skills/learner"
+    install: "skills/learner"
+    source: "oh-my-claudecode"
+    status: installed
+    why: |
+      Extracts a learned skill from the current conversation — the closest catalog match to the community-requested "autonomous skill creation" from GitHub issue #57830. Marked deprecated upstream in favor of `/oh-my-claudecode:skillify`, but that command isn't available here (plugin not installed) and this skill's own workflow is fully self-contained — verified 2026-07-06, kept as-is.
+  - name: "self-improve"
+    path: "repos/oh-my-claudecode/skills/self-improve"
+    install: "skills/self-improve"
+    source: "oh-my-claudecode"
+    status: not-installed
+    why: |
+      ~~Autonomous evolutionary code improvement with tournament selection~~ — **rejected 2026-07-06**: "NEVER stop or pause to ask the user during the improvement loop" by design; also spawns 5 different `oh-my-claudecode:<agent>` types (planner/architect/critic/executor/git-master) that don't exist since the plugin isn't installed. Deemed too risky to run unsupervised, and broken as installed regardless.
+  - name: "continuous-learning-v2"
+    path: "repos/everything-claude-code/skills/continuous-learning-v2"
+    install: "skills/continuous-learning-v2"
+    source: "ECC"
+    status: installed
+    why: |
+      Continuous learning patterns for agents that improve over time — general-purpose complement to the `Learnings.md` pattern in self-improvement.md
+  - name: "autoresearch"
+    path: "repos/oh-my-claudecode/skills/autoresearch"
+    install: "skills/autoresearch"
+    source: "oh-my-claudecode"
+    status: installed
+    why: |
+      Stateful single-mission improvement loop with a strict evaluator contract and decision logs — the "maintenance mechanism" half of the Self-Improvement rubric, packaged
+  - name: "writer-memory"
+    path: "repos/oh-my-claudecode/skills/writer-memory"
+    install: "skills/writer-memory"
+    source: "oh-my-claudecode"
+    status: not-installed
+    why: |
+      ~~Agentic memory for writers (characters, relationships, scenes, themes)~~ — **rejected 2026-07-06**: core CRUD is self-contained, but its deep character-arc analysis path calls `oh-my-claudecode:architect`, which doesn't exist without the plugin. Removed rather than kept-with-caveats.

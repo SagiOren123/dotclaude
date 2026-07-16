@@ -1,0 +1,72 @@
+title: "CLI Tools"
+entries:
+  - name: "cli-hub-meta-skill"
+    path: "repos/CLI-Anything/cli-hub-meta-skill"
+    install: "skills/cli-hub-meta-skill"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      The meta skill — dispatches to any CLI tool by name. Load this instead of individual tools if you use many
+  - name: "cli-anything-obsidian"
+    path: "repos/CLI-Anything/skills/cli-anything-obsidian"
+    install: "skills/cli-anything-obsidian"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      Obsidian note management from Claude — most useful if your vault is your primary knowledge base
+  - name: "cli-anything-exa"
+    path: "repos/CLI-Anything/skills/cli-anything-exa"
+    install: "skills/cli-anything-exa"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      Exa semantic search — better than web search for research and discovery tasks
+  - name: "cli-anything-ollama"
+    path: "repos/CLI-Anything/skills/cli-anything-ollama"
+    install: "skills/cli-anything-ollama"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      Local LLM management — essential if you run models locally alongside Claude
+  - name: "cli-anything-mermaid"
+    path: "repos/CLI-Anything/skills/cli-anything-mermaid"
+    install: "skills/cli-anything-mermaid"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      Diagram generation from text descriptions — high leverage for architecture and flow documentation
+  - name: "cli-anything-browser"
+    path: "repos/CLI-Anything/skills/cli-anything-browser"
+    install: "skills/cli-anything-browser"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      Browser automation and inspection from Claude — useful for quick manual QA without a full E2E harness
+  - name: "cli-anything-n8n"
+    path: "repos/CLI-Anything/skills/cli-anything-n8n"
+    install: "skills/cli-anything-n8n"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      n8n workflow automation control — relevant if any part of the stack runs through n8n
+  - name: "cli-anything-pm2"
+    path: "repos/CLI-Anything/skills/cli-anything-pm2"
+    install: "skills/cli-anything-pm2"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      Process management for Node services — start/stop/monitor without leaving the session
+  - name: "cli-anything-notebooklm"
+    path: "repos/CLI-Anything/skills/cli-anything-notebooklm"
+    install: "skills/cli-anything-notebooklm"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      NotebookLM integration — useful for research synthesis from a source set
+  - name: "cli-anything-zotero"
+    path: "repos/CLI-Anything/skills/cli-anything-zotero"
+    install: "skills/cli-anything-zotero"
+    source: "CLI-Anything"
+    status: not-installed
+    why: |
+      Zotero reference management — relevant for research-heavy or citation-heavy writing work

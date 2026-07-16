@@ -1,0 +1,51 @@
+title: "Web Rules"
+entries:
+  - name: "design-quality.md"
+    path: "repos/everything-claude-code/rules/web/design-quality.md"
+    install: "rules/ecc/web/design-quality.md"
+    source: "ECC web"
+    status: installed
+    why: |
+      Anti-template policy with specific banned patterns — the only rule that actively prevents generic-looking UI from shipping
+  - name: "performance.md"
+    path: "repos/everything-claude-code/rules/web/performance.md"
+    install: "rules/ecc/web/performance.md"
+    source: "ECC web"
+    status: installed
+    why: |
+      Concrete CWV targets and bundle budgets — gives Claude measurable constraints instead of vague "be fast" instructions
+  - name: "security.md"
+    path: "repos/everything-claude-code/rules/web/security.md"
+    install: "rules/ecc/web/security.md"
+    source: "ECC web"
+    status: installed
+    why: |
+      CSP nonce setup, XSS prevention, HTTPS headers — web-specific attack surface not covered by common security rules
+  - name: "patterns.md"
+    path: "repos/everything-claude-code/rules/web/patterns.md"
+    install: "rules/ecc/web/patterns.md"
+    source: "ECC web"
+    status: installed
+    why: |
+      Component composition, state management by concern, URL as state — prevents the most common React/Vue architectural mistakes
+  - name: "hooks.md"
+    path: "repos/everything-claude-code/rules/web/hooks.md"
+    install: "rules/ecc/web/hooks.md"
+    source: "ECC web"
+    status: installed
+    why: |
+      Format-on-save, lint, type-check hooks wired to Write/Edit — automated quality enforcement without manual steps
+  - name: "coding-style.md"
+    path: "repos/everything-claude-code/rules/web/coding-style.md"
+    install: "rules/ecc/web/coding-style.md"
+    source: "ECC web"
+    status: installed
+    why: |
+      Web-specific file organization, CSS custom properties, animation-only-property discipline, semantic HTML — was installed alongside the originally-tracked rules as part of the full `web/` directory, previously untracked
+  - name: "testing.md"
+    path: "repos/everything-claude-code/rules/web/testing.md"
+    install: "rules/ecc/web/testing.md"
+    source: "ECC web"
+    status: installed
+    why: |
+      Priority order for web QA — visual regression, accessibility, performance, cross-browser, responsive — was installed alongside the originally-tracked rules as part of the full `web/` directory, previously untracked

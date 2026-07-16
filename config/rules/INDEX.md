@@ -1,10 +1,10 @@
 # Rules Catalog
 
-Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a tracker table (#, rule, why, source, path, **Status**), not a full listing of every rule that exists upstream.
+Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `status`, `why`), not a full listing of every rule that exists upstream. The `install` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
 
 ## Status Values
 
-The Status column records desired install state, which `/catalog sync` enforces against `~/.claude/`.
+The `status` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
 
 | Status | Meaning |
 |---|---|
@@ -13,12 +13,12 @@ The Status column records desired install state, which `/catalog sync` enforces 
 
 | Category | File |
 |---|---|
-| Universal | [universal.md](universal.md) |
-| Languages | [languages.md](languages.md) |
-| Web | [web.md](web.md) |
-| Tooling | [tooling.md](tooling.md) |
-| Domain-Specific | [domain-specific.md](domain-specific.md) |
-| Custom | [custom.md](custom.md) |
+| Universal | [universal.yaml](universal.yaml) |
+| Languages | [languages.yaml](languages.yaml) |
+| Web | [web.yaml](web.yaml) |
+| Tooling | [tooling.yaml](tooling.yaml) |
+| Domain-Specific | [domain-specific.yaml](domain-specific.yaml) |
+| Custom | [custom.yaml](custom.yaml) |
 
 ## Workspace Source Projects
 

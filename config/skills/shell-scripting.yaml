@@ -1,0 +1,43 @@
+title: "Shell Scripting"
+intro: |
+  Authoring, reviewing, documenting, and testing shell scripts and CLI tools to a consistent standard (clig.dev, GNU Coding Standards, POSIX Issue 8, `sysexits.h`, `man-pages(7)`, ShellCheck).
+
+  Distinct from [cli-tools.md](cli-tools.md), which tracks skills for *driving* external CLIs (Obsidian, Exa, Ollama) rather than *authoring* them.
+
+  Source package: `customRepos/cli-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md` and `tooling/`. The always-on rules in `customRepos/cli-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
+entries:
+  - name: "shell-cli-authoring"
+    path: "customRepos/cli-engineering/skills/shell-cli-authoring"
+    install: "skills/shell-cli-authoring"
+    source: "cli-engineering"
+    status: installed
+    why: |
+      Writes a conforming script from a tested template — strict mode, arg parsing, `--help`/`--version`, stdout/stderr split, `sysexits` codes. Ships 8 tested libraries and 7 templates
+  - name: "shell-script-review"
+    path: "customRepos/cli-engineering/skills/shell-script-review"
+    install: "skills/shell-script-review"
+    source: "cli-engineering"
+    status: installed
+    why: |
+      Findings report by severity, plus the safety gate that stops you executing an unreviewed script — `--help` runs a script that ignores its arguments
+  - name: "shell-cli-reference"
+    path: "customRepos/cli-engineering/skills/shell-cli-reference"
+    install: "skills/shell-cli-reference"
+    source: "cli-engineering"
+    status: installed
+    why: |
+      The exact wording of clig.dev, GNU (incl. all 352 canonical long-option names), POSIX Issue 8, `sysexits.h`, and `man-pages(7)`. Cited by the other four
+  - name: "shell-testing"
+    path: "customRepos/cli-engineering/skills/shell-testing"
+    install: "skills/shell-testing"
+    source: "cli-engineering"
+    status: installed
+    why: |
+      bats and shellspec tests for the CLI interface contract, plus the signal-testing traps that silently make such tests assert nothing
+  - name: "shell-cli-docs"
+    path: "customRepos/cli-engineering/skills/shell-cli-docs"
+    install: "skills/shell-cli-docs"
+    source: "cli-engineering"
+    status: installed
+    why: |
+      `man(1)` pages via scdoc in `man-pages(7)` section order, verified with `groff -ww -z` and `lexgrog`; READMEs and the three documentation layers

@@ -1,0 +1,72 @@
+title: "DevOps"
+entries:
+  - name: "git-workflow"
+    path: "repos/everything-claude-code/skills/git-workflow"
+    install: "skills/git-workflow"
+    source: "ECC"
+    status: installed
+    why: |
+      Branching strategy, commit conventions, rebase vs merge — the foundation every project needs defined early
+  - name: "git-guardrails-claude-code"
+    path: "repos/skills/skills/misc/git-guardrails-claude-code"
+    install: "skills/git-guardrails-claude-code"
+    source: "skills"
+    status: installed
+    why: |
+      Hook-based protection against destructive git commands in Claude Code sessions — prevents accidental force pushes and resets
+  - name: "deployment-patterns"
+    path: "repos/everything-claude-code/skills/deployment-patterns"
+    install: "skills/deployment-patterns"
+    source: "ECC"
+    status: installed
+    why: |
+      Blue-green, canary, feature flags, rollback — load when planning any non-trivial deploy strategy
+  - name: "docker-patterns"
+    path: "repos/everything-claude-code/skills/docker-patterns"
+    install: "skills/docker-patterns"
+    source: "ECC"
+    status: installed
+    why: |
+      Multi-stage builds, layer caching, compose networking — the Docker patterns that actually matter
+  - name: "opensource-pipeline"
+    path: "repos/everything-claude-code/skills/opensource-pipeline"
+    install: "skills/opensource-pipeline"
+    source: "ECC"
+    status: installed
+    why: |
+      Full sanitize → package → publish pipeline — worth loading whenever open-sourcing internal work
+  - name: "kubernetes-patterns"
+    path: "repos/everything-claude-code/skills/kubernetes-patterns"
+    install: "skills/kubernetes-patterns"
+    source: "ECC"
+    status: installed
+    why: |
+      Resource management, RBAC, probes, autoscaling — the K8s patterns that actually get debugged in prod
+  - name: "github-ops"
+    path: "repos/everything-claude-code/skills/github-ops"
+    install: "skills/github-ops"
+    source: "ECC"
+    status: installed
+    why: |
+      PR automation, issue management, Actions workflows — the GitHub-specific glue most repos need
+  - name: "repo-scan"
+    path: "repos/everything-claude-code/skills/repo-scan"
+    install: "skills/repo-scan"
+    source: "ECC"
+    status: installed
+    why: |
+      Scans for secrets, dead code, and stale branches — a good periodic hygiene pass on any repo
+  - name: "config-gc"
+    path: "repos/everything-claude-code/skills/config-gc"
+    install: "skills/config-gc"
+    source: "ECC"
+    status: installed
+    why: |
+      Garbage collection for ~/.claude itself — keeps the harness config from silently bloating over time
+  - name: "production-audit"
+    path: "repos/everything-claude-code/skills/production-audit"
+    install: "skills/production-audit"
+    source: "ECC"
+    status: installed
+    why: |
+      Local-evidence production readiness audit — the "what breaks in prod" pass before a real launch

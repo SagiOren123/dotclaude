@@ -1,0 +1,40 @@
+title: "Language Rules"
+intro: |
+  Picks are the most complete and broadly applicable language rule sets.
+  Each entry represents a full set of 5 rule files for that language.
+entries:
+  - name: "TypeScript"
+    path: "repos/everything-claude-code/rules/typescript"
+    install: "rules/ecc/typescript"
+    source: "ECC"
+    status: installed
+    why: |
+      Most complete language ruleset — covers modern TS patterns, strict type safety, ESLint hooks, and async correctness
+  - name: "Python"
+    path: "repos/everything-claude-code/rules/python"
+    install: "rules/ecc/python"
+    source: "ECC"
+    status: installed
+    why: |
+      Highest signal-to-noise for AI/ML/script work — covers type hints, async, pytest patterns, and security
+  - name: "Go"
+    path: "repos/everything-claude-code/rules/golang"
+    install: "rules/ecc/golang"
+    source: "ECC"
+    status: installed
+    why: |
+      Go's explicit error handling and concurrency make a rule set essential — prevents the most common goroutine and interface mistakes
+  - name: "Rust"
+    path: "repos/everything-claude-code/rules/rust"
+    install: "rules/ecc/rust"
+    source: "ECC"
+    status: installed
+    why: |
+      Rust's compiler strictness means LLMs make ownership/lifetime mistakes without rules — highest payback per install
+  - name: "Kotlin"
+    path: "repos/everything-claude-code/rules/kotlin"
+    install: "rules/ecc/kotlin"
+    source: "ECC"
+    status: installed
+    why: |
+      Coroutines, sealed classes, and null safety have enough footguns to warrant explicit rules — especially useful for Android/KMP

@@ -1,0 +1,16 @@
+title: "Language Rules"
+entries:
+  - name: "TypeScript"
+    path: "repos/everything-claude-code/rules/typescript"
+    install: "rules/ecc/typescript"
+    source: "ECC"
+    status: installed
+    why: |
+      ts ruleset
+  - name: "Go"
+    path: "repos/everything-claude-code/rules/golang"
+    install: "rules/ecc/golang"
+    source: "ECC"
+    status: installed
+    why: |
+      go ruleset
