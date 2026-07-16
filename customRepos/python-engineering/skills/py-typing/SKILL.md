@@ -1,6 +1,6 @@
 ---
 name: py-typing
-description: Type Python to a consistent standard that passes mypy --strict — annotate at boundaries and infer locals, take untyped edges as object or a precise type and narrow instead of reaching for Any, spell optionals as X | None, use PEP 695 generics (class C[T], def f[T]) and Protocol for structural contracts, narrow with isinstance/match/TypeIs, and type dict-shaped records with TypedDict. Use when asked to add or fix type hints, remove an Any, annotate a function or class, write a generic or Protocol, narrow an unknown value, choose between TypedDict/dataclass/Protocol, or get code passing a strict type checker.
+description: Type Python to a consistent standard that passes mypy --strict. Use when asked to add or fix type hints, remove an Any, annotate a function or class, spell an optional as X | None, write a generic (PEP 695) or a Protocol, narrow a value with isinstance/match/TypeIs, choose between TypedDict/dataclass/Protocol, or get code passing a strict type checker.
 ---
 
 # Python Typing

@@ -1,6 +1,6 @@
 ---
 name: py-reference
-description: Canonical reference for the Python language, its type system, and its standard toolchain — docs.python.org, the load-bearing PEPs (8, 484/526/544/585/604/612/646/647/675/695, 649/749/750), the typing specification, the standard library modules worth reaching for first, and the option references for uv/ruff/mypy/pyright. This is a lookup surface cited by the other Python skills rather than a workflow. Use when you need the exact, authoritative wording of a Python rule: what a PEP specifies, how a typing construct behaves, which stdlib module owns a job, or what a tool's option does.
+description: Canonical reference for the Python language, type system, and toolchain — docs.python.org, the load-bearing PEPs, the typing spec, the reach-for-first stdlib, and the uv/ruff/mypy/pyright option refs. A lookup surface the other Python skills cite rather than a workflow. Use when you need the exact, authoritative wording of a Python rule: what a PEP specifies, how a typing construct behaves, which stdlib module owns a job, or what a tool's option does.
 ---
 
 # Python Standards Reference

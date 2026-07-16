@@ -1,6 +1,6 @@
 ---
 name: py-tooling
-description: Set up a Python project on the modern Astral toolchain — uv for the environment, dependency resolution, and lockfile; ruff as the single lint-and-format tool; mypy --strict (or pyright strict) as the type gate; pytest for tests; all configured in pyproject.toml with a src layout. Use when asked to start or configure a Python project, set up uv/ruff/mypy, write or fix pyproject.toml, choose or tune lint rules, configure strict type checking, replace black/isort/flake8/pip, or lay out packages and tests.
+description: Set up a Python project on the modern Astral toolchain — uv, ruff, and mypy --strict, configured in pyproject.toml with a src layout. Use when asked to start or configure a Python project, set up uv/ruff/mypy, write or fix pyproject.toml, choose or tune lint rules, configure strict type checking, replace black/isort/flake8/pip, or lay out packages and tests.
 ---
 
 # Python Tooling

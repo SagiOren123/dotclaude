@@ -1,6 +1,6 @@
 ---
 name: py-idioms
-description: Write Python that reads as Python — EAFP with specific exceptions instead of pre-check walls, comprehensions and generators instead of manual accumulation loops, a context manager for every resource, pathlib instead of os.path string surgery, f-strings (and t-strings where a template needs safe processing), match for structural dispatch, and PEP 8 naming with ruff format as the house style. Use when asked to make code more Pythonic, replace a loop with a comprehension, fix exception handling, manage a file/lock/connection, choose between EAFP and LBYL, use match, iterate lazily with a generator, or name and lay out a module.
+description: Write Python that reads as Python — the idioms a Python reviewer expects. Use when asked to make code more Pythonic, choose between EAFP and LBYL or fix exception handling, replace a loop with a comprehension or a lazy generator, manage a file/lock/connection with a context manager, reach for pathlib over os.path, use match for structural dispatch, apply f-strings/t-strings, or name and lay out a module per PEP 8.
 ---
 
 # Python Idioms

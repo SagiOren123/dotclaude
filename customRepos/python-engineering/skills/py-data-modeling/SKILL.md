@@ -1,6 +1,6 @@
 ---
 name: py-data-modeling
-description: Model data so illegal states are unrepresentable and validate external input at the boundary — frozen slotted dataclasses, Enum/StrEnum, and NamedTuple for internal models; unions of variants plus exhaustive match instead of a bag of optional fields that can contradict each other; and pydantic v2 used only at untrusted edges (HTTP bodies, config, env) to parse into trusted internal types. Use when asked to design a dataclass or model, replace a dict or a pile of booleans with a real type, prevent contradictory states, choose between dataclass/NamedTuple/TypedDict/pydantic, validate external data, or model an enum.
+description: Model data so illegal states are unrepresentable and validate external input at the boundary. Use when asked to design a dataclass or model, replace a dict or a pile of booleans with a real type, prevent contradictory states with a union of variants, model an enum, choose between dataclass/NamedTuple/TypedDict/pydantic, or validate external data at an edge.
 ---
 
 # Python Data Modeling

@@ -1,6 +1,6 @@
 ---
 name: py-testing
-description: Test Python at both the value level and the type level — pytest with AAA structure, plain asserts, fixtures, and parametrize for runtime behavior, plus the type check (mypy --strict) run as part of the suite in CI and typing.assert_type to pin a public type, so a type regression fails a test instead of a consumer. Covers not asserting on Any, coverage targets, and hypothesis for property-based tests. Use when asked to write or fix pytest tests, structure tests, add parametrized cases or fixtures, assert a type in a test, make the type check part of the suite, or add property-based tests.
+description: Test Python at both the value level and the type level — pytest for runtime, and the type check (mypy --strict) run as part of the suite so a type regression fails a test, not a consumer. Use when asked to write or fix pytest tests, structure tests in AAA, add fixtures or parametrized cases, assert a type with assert_type, make the type check part of the suite, guard against asserting on Any, or add hypothesis property-based tests.
 ---
 
 # Python Testing
