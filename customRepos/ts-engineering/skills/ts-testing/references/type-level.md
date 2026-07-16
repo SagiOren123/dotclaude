@@ -14,19 +14,20 @@ the assertions are erased). Reads like `expect`:
 import { expectTypeOf } from 'vitest';
 
 expectTypeOf(value).toEqualTypeOf<Expected>();   // exact match (invariant, both directions)
-expectTypeOf(value).toMatchTypeOf<Partial>();    // assignable-to (looser)
+expectTypeOf(value).toExtend<Base>();            // assignable-to (looser)
 expectTypeOf(fn).parameter(0).toEqualTypeOf<string>();
 expectTypeOf(fn).returns.toEqualTypeOf<number>();
 expectTypeOf<Role>().toEqualTypeOf<'admin' | 'editor' | 'viewer'>();
 ```
 
-Key matchers: `toEqualTypeOf` (exact), `toMatchTypeOf` (assignable), `.parameter(n)`, `.returns`,
+Key matchers: `toEqualTypeOf` (exact), `toExtend` (assignable), `.parameter(n)`, `.returns`,
 `.resolves` (unwrap a Promise), `.items` (array element), `.toBeString()/.toBeNever()/.toBeAny()` and
 their `.not` forms.
 
-**`toEqualTypeOf` vs `toMatchTypeOf`:** `toEqualTypeOf` is exact and mutual — use it for "the type is
-*exactly* this." `toMatchTypeOf` only checks one-way assignability — weaker, and it will pass for a
+**`toEqualTypeOf` vs `toExtend`:** `toEqualTypeOf` is exact and mutual — use it for "the type is
+*exactly* this." `toExtend` only checks one-way assignability — weaker, and it will pass for a
 type that is wider than you meant. Prefer `toEqualTypeOf` unless you specifically mean "assignable to."
+(`toMatchTypeOf` is the older name for `toExtend`, deprecated in `expect-type` 1.x — use `toExtend`.)
 
 ## `@ts-expect-error` — testing rejection
 

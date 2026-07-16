@@ -69,8 +69,8 @@ parseId(42);
 ```
 
 ```bash
-vitest run            # runs runtime tests AND type assertions (expectTypeOf is checked by tsc)
-tsc --noEmit          # the @ts-expect-error lines are validated here too
+vitest --typecheck    # runtime tests + type assertions (expectTypeOf runs only under --typecheck)
+tsc --noEmit          # also validates the @ts-expect-error lines
 ```
 
 A type test that never fails when you break the type is not a test — flip the asserted type once and

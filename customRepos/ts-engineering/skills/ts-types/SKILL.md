@@ -28,16 +28,6 @@ how to apply them.
    utility types instead of hand-copying. `references/objects-and-interfaces.md`, `references/utility-types.md`.
 6. **Check `anti-patterns.md`**, then run `checklist.md`.
 
-## The decisions this skill exists to get right
-
-| Question | Answer | Where |
-|---|---|---|
-| Annotate this, or let it infer? | Annotate boundaries (params, public returns, exports); infer the rest | `references/annotations-and-inference.md` |
-| `any` or `unknown` at this edge? | `unknown`, then narrow. `any` only with a comment saying why | `references/annotations-and-inference.md` |
-| Two booleans, or a union? | A discriminated union if the combinations are not all valid | `references/unions-and-narrowing.md` |
-| `interface` or `type`? | `interface` for extensible object shapes; `type` for unions/tuples/mapped | `references/objects-and-interfaces.md` |
-| New type, or derive one? | Derive with `Pick`/`Omit`/`Partial`/`Record` when it is a variation of an existing one | `references/utility-types.md` |
-
 ## References
 
 | File | Covers |

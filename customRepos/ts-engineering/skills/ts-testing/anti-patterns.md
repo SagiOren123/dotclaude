@@ -13,7 +13,7 @@ expectTypeOf(result).toEqualTypeOf<User>(); // PASSES even though it tests nothi
 ## A type test that cannot fail
 
 ```ts
-expectTypeOf(x).toMatchTypeOf<unknown>(); // everything matches unknown
+expectTypeOf(x).toExtend<unknown>(); // everything is assignable to unknown
 ```
 
 If the asserted type is so wide nothing could violate it, the test proves nothing. Assert the *exact*
@@ -52,10 +52,11 @@ doThing(x);
 Add the reason, same as in production code. And know that if the line *stops* erroring,
 `@ts-expect-error` will fail the build — that is correct; update the test, don't switch to `@ts-ignore`.
 
-## `toMatchTypeOf` where `toEqualTypeOf` was meant
+## `toExtend` (assignable) where `toEqualTypeOf` (exact) was meant
 
-`toMatchTypeOf` only checks one-way assignability, so it passes for a type wider than you intended. Use
+`toExtend` only checks one-way assignability, so it passes for a type wider than you intended. Use
 it only when you genuinely mean "assignable to"; default to `toEqualTypeOf` for "is exactly."
+(`toMatchTypeOf` is the deprecated alias for `toExtend`.)
 
 ## Testing implementation details of a type instead of its contract
 

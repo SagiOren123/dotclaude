@@ -36,7 +36,7 @@ requirement the code does not actually enforce. Constrain to the real shape.
 type NonNull<T> = T extends null | undefined ? never : T;
 type R = NonNull<string | null>; // distributes → string   (usually what you want)
 
-type IsUnion<T> = [T] extends [never] ? never : T; // wrap in tuples to STOP distribution
+type IsNever<T> = [T] extends [never] ? true : false; // wrap in tuples to STOP distribution
 ```
 
 If a conditional type gives a surprising result over a union, it is distributivity. Wrap both sides in

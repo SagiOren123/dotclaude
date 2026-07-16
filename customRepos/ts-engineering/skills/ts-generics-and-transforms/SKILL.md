@@ -1,6 +1,6 @@
 ---
 name: ts-generics-and-transforms
-description: Write TypeScript generics and derived types to a consistent standard — generic functions with the right constraints and inference, and types derived from other types or values with keyof, typeof, indexed access, ReturnType/Parameters/Awaited, and mapped/conditional/template-literal types. Use when asked to write a generic function or type, add a type parameter or constraint, derive a type from a value or another type, avoid restating a type, build a mapped or conditional type, use infer, or work with keyof/typeof/indexed access.
+description: Write TypeScript generics and derived types to a consistent standard — generic functions with the right constraints and inference, and types derived from other types or values with keyof, typeof, indexed access, ReturnType/Parameters/Awaited, and mapped/conditional/template-literal types. Use when asked to write a generic function or type, add a type parameter or constraint, derive a type from a value or another type instead of restating it, build a mapped or conditional type, use infer, or work with keyof/typeof/indexed access.
 ---
 
 # TypeScript Generics and Transforms

@@ -8,9 +8,8 @@ Node service, a CLI, a library, or a browser app.
 
 ## Baseline
 
-- **TypeScript 7.0** (July 2026) — the native Go port, ~10× faster than 6.0, a **drop-in
-  replacement**. Same type system and same `tsconfig`; nothing below changes because the compiler
-  is now native. 6.0 (March 2026) was the last JavaScript-codebase release. Use 7.0.
+- **Use current stable TypeScript (7.0+).** 7.0 (July 2026) is the native Go port — a drop-in
+  replacement with the same type system and `tsconfig`, so every rule below is unchanged.
 - **`strict: true` is mandatory.** It is not a lint level you tune down — it is the language. Also
   turn on the flags `strict` does *not* imply: `noUncheckedIndexedAccess`, `noImplicitOverride`.
 - **`any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and

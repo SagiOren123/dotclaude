@@ -51,8 +51,13 @@ test('parseId signature is string -> string, never any', () => {
 });
 
 // ── type level: does it REJECT misuse? ─────────────────────────────
-// @ts-expect-error — parseId requires a `user_${string}` template literal
-parseId('order_1');
+// These must be TYPE errors but must never RUN: @ts-expect-error suppresses only
+// the type error — at runtime the call still executes (parseId(42) would throw).
+// Keep them in a never-called function so tsc still checks them, Vitest never runs them.
+function _typeRejections() {
+  // @ts-expect-error — parseId requires a `user_${string}` template literal
+  parseId('order_1');
 
-// @ts-expect-error — a number is not a valid id
-parseId(42);
+  // @ts-expect-error — a number is not a valid id
+  parseId(42);
+}
