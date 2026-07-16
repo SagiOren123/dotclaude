@@ -1,6 +1,6 @@
 ---
 name: catalog
-description: Sync personal skill and rules catalog. Use when user wants to sync ~/.claude with the YAML catalog, install or remove skills/rules by flipping status, or fix catalog drift. Triggers on "sync skills", "sync catalog", "catalog sync", "update catalog".
+description: Sync personal skill and rules catalog. Use when user wants to sync ~/.claude with the YAML catalog, install or remove skills/rules by flipping installed, or fix catalog drift. Triggers on "sync skills", "sync catalog", "catalog sync", "update catalog".
 ---
 
 # Catalog Manager
@@ -26,13 +26,13 @@ the dotclaude repo checked out with its `repos/` clones present. Reads
 
 For **every** tracker row:
 
-| `status` | Action |
+| `installed` | Action |
 |---|---|
-| `installed` | Create or **overwrite** `~/.claude/<install>` from the row's `path` |
-| `not-installed` | If the target exists, **remove** it; if absent, skip |
+| `true` | Create or **overwrite** `~/.claude/<install>` from the row's `path` |
+| `false` | If the target exists, **remove** it; if absent, skip |
 
 Items on disk that are not listed in any tracker are left alone. To manage presence, edit YAML
-`status`, then run sync.
+`installed`, then run sync.
 
 Output lines:
 
@@ -48,7 +48,7 @@ Exit code is non-zero if any `source-missing` or unsafe-identity rows occurred.
 ## How to change what is installed
 
 1. Edit the relevant row in `config/skills/*.yaml` or `config/rules/*.yaml`.
-2. Set `status:` to `installed` or `not-installed`.
+2. Set `installed:` to `true` or `false`.
 3. Run the sync command above.
 4. Relay the tool output.
 
@@ -76,7 +76,7 @@ A row whose `path` points at a source that does not exist is reported as source-
 
 ## Safety Rules
 
-- The `status` field in the YAML trackers is the source of truth — re-read the tracker, don't hardcode exceptions.
+- The `installed` field in the YAML trackers is the source of truth — re-read the tracker, don't hardcode exceptions.
 - Sources are never deleted — only `~/.claude/` copies are modified.
 - Sync always mutates; show the user the tool output after running it.
 

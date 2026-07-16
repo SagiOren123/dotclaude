@@ -10,14 +10,14 @@ entries:
     path: "repos/skills/skills/engineering/diagnosing-bugs"
     install: "skills/diagnosing-bugs"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Disciplined bug diagnosis loop — the most repeatable debugging workflow: reproduce → minimise → hypothesise → instrument → fix
   - name: "improve-codebase-architecture"
     path: "custom/skills/improve-codebase-architecture"
     install: "skills/improve-codebase-architecture"
     source: "skills (adapted)"
-    status: installed
+    installed: true
     why: |
       Systematic architecture improvement — finds consolidation opportunities, tightens coupling, improves testability.
       Locally adapted: verify-every-claim gate before the report, persistent XDG report path instead of $TMPDIR,
@@ -26,174 +26,167 @@ entries:
     path: "repos/everything-claude-code/skills/architecture-decision-records"
     install: "skills/architecture-decision-records"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       ADR creation and maintenance — the cheapest way to prevent revisiting the same architectural decisions
   - name: "codebase-onboarding"
     path: "repos/everything-claude-code/skills/codebase-onboarding"
     install: "skills/codebase-onboarding"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Structured onboarding to an unfamiliar codebase — maps architecture, conventions, and key flows quickly
   - name: "best-practices"
     path: "repos/best-practices"
     install: "skills/best-practices"
     source: "best-practices"
-    status: installed
+    installed: true
     why: |
       The six-cut kernel (read first, write second, verify third) — a runnable loop for any non-trivial multi-file diff
   - name: "verify"
     path: "repos/oh-my-claudecode/skills/verify"
     install: "skills/verify"
     source: "oh-my-claudecode"
-    status: installed
+    installed: true
     why: |
       Verifies a change really works before claiming completion — the cheapest possible false-completion guard
   - name: "lfg"
     path: "repos/compound-engineering-plugin/skills/lfg"
     install: "skills/lfg"
     source: "compound-engineering"
-    status: not-installed
+    installed: false
     why: |
       Full hands-off engineering pipeline from planning through a green PR — the most complete orchestration skill here
   - name: "ce-code-review"
     path: "repos/compound-engineering-plugin/skills/ce-code-review"
     install: "skills/ce-code-review"
     source: "compound-engineering"
-    status: not-installed
+    installed: false
     why: |
       Structured code review for bugs, regressions, tests, and standards — a second lens before every PR
   - name: "orch-add-feature"
     path: "repos/everything-claude-code/skills/orch-add-feature"
     install: "skills/orch-add-feature"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Orchestrates a brand-new feature end to end — research, plan, TDD, review, gated commit
   - name: "refactoring-pass"
     path: "custom/skills/refactoring-pass"
     install: "skills/refactoring-pass"
     source: "agent-rules-books (adapted)"
-    status: installed
+    installed: true
     why: |
       Small-step, behavior-preserving refactor discipline distilled from Fowler's Refactoring — no equivalent existed in the catalog before
-  - name: "legacy-code-changes"
-    path: "custom/skills/legacy-code-changes"
-    install: "skills/legacy-code-changes"
-    source: "agent-rules-books (adapted)"
-    status: installed
-    why: |
-      Control-before-design discipline for touching untested/legacy code, distilled from Feathers' Working Effectively with Legacy Code — seams, characterization tests, sprout/wrap methods
   - name: "triage"
     path: "repos/skills/skills/engineering/triage"
     install: "skills/triage"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Rapidly triages a bug or issue to locate the right code and a reproduction before diving in
   - name: "prototype"
     path: "repos/skills/skills/engineering/prototype"
     install: "skills/prototype"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Spikes a throwaway prototype to de-risk an approach before committing to real implementation
   - name: "grill-with-docs"
     path: "repos/skills/skills/engineering/grill-with-docs"
     install: "skills/grill-with-docs"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Interrogates a plan against fetched documentation — grounds design decisions in real API behavior
   - name: "setup-matt-pocock-skills"
     path: "repos/skills/skills/engineering/setup-matt-pocock-skills"
     install: "skills/setup-matt-pocock-skills"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Installer/bootstrapper for the Matt Pocock skill set
   - name: "code-review"
     path: "repos/skills/skills/engineering/code-review"
     install: "skills/code-review"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Matt Pocock's structured code-review pass
   - name: "ask-matt"
     path: "repos/skills/skills/engineering/ask-matt"
     install: "skills/ask-matt"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Answers engineering questions in Matt Pocock's opinionated style
   - name: "codebase-design"
     path: "repos/skills/skills/engineering/codebase-design"
     install: "skills/codebase-design"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Designs module/codebase structure before writing code — boundaries, layering, dependencies
   - name: "domain-modeling"
     path: "repos/skills/skills/engineering/domain-modeling"
     install: "skills/domain-modeling"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Models the problem domain into types and entities before implementation
   - name: "implement"
     path: "repos/skills/skills/engineering/implement"
     install: "skills/implement"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Drives implementation from an agreed plan through to working code
   - name: "research"
     path: "repos/skills/skills/engineering/research"
     install: "skills/research"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Structured technical research pass for an engineering question
   - name: "resolving-merge-conflicts"
     path: "repos/skills/skills/engineering/resolving-merge-conflicts"
     install: "skills/resolving-merge-conflicts"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Disciplined workflow for resolving merge conflicts safely
   - name: "zoom-out"
     path: "custom/skills/zoom-out"
     install: "skills/zoom-out"
     source: "skills (vendored)"
-    status: installed
+    installed: true
     why: |
       Steps back to reassess approach/architecture mid-task (removed upstream — vendored locally)
   - name: "wayfinder"
     path: "repos/skills/skills/engineering/wayfinder"
     install: "skills/wayfinder"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Navigates an unfamiliar codebase to find where a change belongs
   - name: "wizard"
     path: "repos/skills/skills/in-progress/wizard"
     install: "skills/wizard"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Guided step-by-step workflow wizard for multi-step tasks
   - name: "scaffold-exercises"
     path: "repos/skills/skills/misc/scaffold-exercises"
     install: "skills/scaffold-exercises"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Scaffolds coding exercises / starter files
   - name: "setup-pre-commit"
     path: "repos/skills/skills/misc/setup-pre-commit"
     install: "skills/setup-pre-commit"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Configures pre-commit hooks for a repo

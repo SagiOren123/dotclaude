@@ -11,69 +11,69 @@ entries:
     path: "repos/pm-skills/pm-execution"
     install: "skills/pm-execution"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       Broadest PM skill — PRDs, OKRs, roadmaps, sprints, prioritization. Load this first
   - name: "pm-product-discovery"
     path: "repos/pm-skills/pm-product-discovery"
     install: "skills/pm-product-discovery"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       Ideation, experiments, assumption testing, customer interview synthesis — the part most PMs underinvest in
   - name: "to-spec"
     path: "repos/skills/skills/engineering/to-spec"
     install: "skills/to-spec"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Turns conversation context directly into a structured spec/PRD — no interview, high friction savings vs writing from scratch
   - name: "pm-product-strategy"
     path: "repos/pm-skills/pm-product-strategy"
     install: "skills/pm-product-strategy"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       Vision, lean canvas, SWOT, pricing — required for any strategy or fundraising work
   - name: "to-tickets"
     path: "repos/skills/skills/engineering/to-tickets"
     install: "skills/to-tickets"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Breaks a plan/spec into independently-grabbable tracer-bullet tickets with blocking edges, published to the configured tracker — closes the loop from strategy to execution
   - name: "pm-go-to-market"
     path: "repos/pm-skills/pm-go-to-market"
     install: "skills/pm-go-to-market"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       Beachhead segment, battlecards, GTM motions — needed the moment a feature is ready to ship to users
   - name: "pm-marketing-growth"
     path: "repos/pm-skills/pm-marketing-growth"
     install: "skills/pm-marketing-growth"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       North star metric, positioning, product naming — the growth-facing counterpart to pm-execution
   - name: "pm-market-research"
     path: "repos/pm-skills/pm-market-research"
     install: "skills/pm-market-research"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       Competitor analysis, market sizing, segmentation — grounds decisions before committing to a strategy
   - name: "pm-data-analytics"
     path: "repos/pm-skills/pm-data-analytics"
     install: "skills/pm-data-analytics"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       A/B test analysis, cohort analysis, SQL queries — turns product questions into measurable answers
   - name: "pm-toolkit"
     path: "repos/pm-skills/pm-toolkit"
     install: "skills/pm-toolkit"
     source: "pm-skills"
-    status: not-installed
+    installed: false
     why: |
       NDA drafting, grammar check, privacy policy, resume review — the small recurring PM chores

@@ -8,7 +8,7 @@ See [`CLAUDE.md`](CLAUDE.md) for the workspace directory layout.
 
 ## Catalog
 
-Skills and rules are tracked in `config/skills/*.yaml` and `config/rules/*.yaml` with a `status` field (`installed` / `not-installed`) recording the desired state that sync enforces. The `catalog` skill syncs `~/.claude/` against these picks — see [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md) for the commands.
+Skills and rules are tracked in `config/skills/*.yaml` and `config/rules/*.yaml` with an `installed` field (`true` / `false`) recording the desired state that sync enforces. The `catalog` skill syncs `~/.claude/` against these picks — see [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md) for the commands.
 
 ## Repos
 

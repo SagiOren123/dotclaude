@@ -1,15 +1,15 @@
 # Skills Catalog
 
-Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `status`, `why`), not a full listing of every skill that exists upstream.
+Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `installed`, `why`), not a full listing of every skill that exists upstream.
 
-## Status Values
+## `installed` field
 
-The `status` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
+The `installed` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
 
-| Status | Meaning |
+| Value | Meaning |
 |---|---|
-| `installed` | Should be present in `~/.claude/skills/` (sync installs it) |
-| `not-installed` | Should not be installed (sync leaves it out) |
+| `true` | Should be present in `~/.claude/skills/` (sync installs it) |
+| `false` | Should not be installed (sync leaves it out) |
 
 | Category | File |
 |---|---|

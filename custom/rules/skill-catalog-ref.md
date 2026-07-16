@@ -9,7 +9,7 @@ My personal curated catalogs live under:
 | Rules tracker | `~/gitClones/dotclaude/config/rules/*.yaml` (one tracker file per category) |
 | Master index | `~/gitClones/dotclaude/config/INDEX.md` |
 
-There is no separate full-catalog layer — `config/skills/` and `config/rules/` hold only the curated YAML tracker files plus an `INDEX.md`. Each tracker has a top-level `entries:` list whose rows carry `name`, `path` (source), `install` (target under `~/.claude/`, and the row identity), `source`, `why`, and **`status`**. A row's `path` is the sole source locator — there is no path
+There is no separate full-catalog layer — `config/skills/` and `config/rules/` hold only the curated YAML tracker files plus an `INDEX.md`. Each tracker has a top-level `entries:` list whose rows carry `name`, `path` (source), `install` (target under `~/.claude/`, and the row identity), `source`, `why`, and **`installed`**. A row's `path` is the sole source locator — there is no path
 template to derive; `source` is a display-only label.
 
 ## When to Consult
@@ -29,9 +29,9 @@ Categories each as a YAML tracker: `ai-agents`, `frontend`, `backend`, `testing`
 
 6 categories: `universal`, `languages`, `web`, `tooling`, `domain-specific`, `custom`.
 
-## Status Values
+## `installed` field
 
-| Status | Meaning |
+| Value | Meaning |
 |---|---|
-| `installed` | Sync should keep it present in `~/.claude/` |
-| `not-installed` | Sync should leave it out (never evaluated, declined, or intentionally off — rationale in `why` when present) |
+| `true` | Sync should keep it present in `~/.claude/` |
+| `false` | Sync should leave it out (never evaluated, declined, or intentionally off — rationale in `why` when present) |

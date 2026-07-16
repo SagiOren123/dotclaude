@@ -1,15 +1,15 @@
 # Rules Catalog
 
-Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `status`, `why`), not a full listing of every rule that exists upstream. The `install` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
+Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `installed`, `why`), not a full listing of every rule that exists upstream. The `install` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
 
-## Status Values
+## `installed` field
 
-The `status` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
+The `installed` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
 
-| Status | Meaning |
+| Value | Meaning |
 |---|---|
-| `installed` | Should be present in `~/.claude/rules/` (sync installs it) |
-| `not-installed` | Should not be installed (sync leaves it out) |
+| `true` | Should be present in `~/.claude/rules/` (sync installs it) |
+| `false` | Should not be installed (sync leaves it out) |
 
 | Category | File |
 |---|---|

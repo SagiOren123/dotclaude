@@ -4,69 +4,69 @@ entries:
     path: "repos/everything-claude-code/skills/backend-patterns"
     install: "skills/backend-patterns"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Core server patterns for request handling, middleware, error boundaries — baseline for any backend project
   - name: "api-design"
     path: "repos/everything-claude-code/skills/api-design"
     install: "skills/api-design"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       REST conventions, versioning, error formats, pagination — prevents the most common API design mistakes
   - name: "hexagonal-architecture"
     path: "repos/everything-claude-code/skills/hexagonal-architecture"
     install: "skills/hexagonal-architecture"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Ports & adapters — the cleanest pattern for testable, swappable backends. Worth loading for any medium+ project
   - name: "database-migrations"
     path: "repos/everything-claude-code/skills/database-migrations"
     install: "skills/database-migrations"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Safe migration patterns with rollback strategies — zero-downtime deploys and schema evolution
   - name: "mcp-server-patterns"
     path: "repos/everything-claude-code/skills/mcp-server-patterns"
     install: "skills/mcp-server-patterns"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       How to build MCP servers that expose tools to Claude — increasingly relevant as agentic tooling grows
   - name: "postgres-patterns"
     path: "repos/everything-claude-code/skills/postgres-patterns"
     install: "skills/postgres-patterns"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Indexing, partitioning, CTEs, JSONB — the Postgres patterns that actually show up in production bugs
   - name: "redis-patterns"
     path: "repos/everything-claude-code/skills/redis-patterns"
     install: "skills/redis-patterns"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Caching strategies, distributed locks, rate limiting — the Redis patterns most backends eventually need
   - name: "error-handling"
     path: "repos/everything-claude-code/skills/error-handling"
     install: "skills/error-handling"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Typed errors, retries, and circuit breakers across TypeScript/Python/Go — prevents silent failures
   - name: "fastapi-patterns"
     path: "repos/everything-claude-code/skills/fastapi-patterns"
     install: "skills/fastapi-patterns"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Pydantic v2 schemas, DI, async handlers, and testing with httpx — the FastAPI patterns worth getting right early
   - name: "prisma-patterns"
     path: "repos/everything-claude-code/skills/prisma-patterns"
     install: "skills/prisma-patterns"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Flags the sharp edges — updateMany not returning records, $transaction timeouts, serverless connection exhaustion

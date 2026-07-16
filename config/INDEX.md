@@ -1,6 +1,6 @@
 # config
 
-Personal Claude Code configuration catalog — curated YAML tracker for skills and rules, tracked with a `status` field against what's actually installed in `~/.claude/`.
+Personal Claude Code configuration catalog — curated YAML tracker for skills and rules, tracked with an `installed` field against what's actually present in `~/.claude/`.
 
 | Section | Path |
 |---|---|

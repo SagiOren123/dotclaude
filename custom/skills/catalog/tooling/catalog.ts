@@ -2,8 +2,8 @@
 // Catalog CLI — sync ~/.claude against config/skills/*.yaml and config/rules/*.yaml.
 //
 // For every tracker row:
-//   status: installed      → create/overwrite ~/.claude/<install> from <path>
-//   status: not-installed  → remove ~/.claude/<install> if it exists
+//   installed: true   → create/overwrite ~/.claude/<install> from <path>
+//   installed: false  → remove ~/.claude/<install> if it exists
 //
 //   bun run catalog.ts
 //   bun run catalog.ts sync
@@ -14,14 +14,12 @@ import { homedir } from "node:os";
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
-export type Status = "installed" | "not-installed";
-
 export interface Entry {
   name: string;
   path: string; // source, repo-relative (dir or file)
   install: string; // target, ~/.claude-relative (dir or file); also the identity
   source: string; // human-facing label, unused by the tool
-  status: Status;
+  installed: boolean;
   why: string;
   note?: string;
   file: string;
@@ -41,7 +39,7 @@ export interface SyncRoots {
 // ── Load / paths ────────────────────────────────────────────────────────────
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
-const asStatus = (v: unknown): Status => (str(v) === "installed" ? "installed" : "not-installed");
+const asInstalled = (v: unknown): boolean => v === true;
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -84,7 +82,7 @@ function toEntry(row: Record<string, unknown>, file: string): Entry {
     path: str(row.path),
     install,
     source: str(row.source),
-    status: asStatus(row.status),
+    installed: asInstalled(row.installed),
     why: str(row.why),
     file,
   };
@@ -125,7 +123,7 @@ export function syncEntry(entry: Entry, roots: SyncRoots): SyncResult | null {
 
   const target = targetPathFor(entry, roots.claudeHome);
 
-  if (entry.status === "installed") {
+  if (entry.installed) {
     if (entry.path === "" || !existsSync(sourcePathFor(entry, roots.dotclaudeRoot))) {
       return { op: "source-missing", identity, path: entry.path };
     }
@@ -136,7 +134,7 @@ export function syncEntry(entry: Entry, roots: SyncRoots): SyncResult | null {
     return { op: "install", identity };
   }
 
-  // not-installed
+  // installed: false
   if (!existsSync(target)) return null;
   rmSync(target, { recursive: true, force: true });
   return { op: "remove", identity };
@@ -189,8 +187,8 @@ export function renderResults(results: SyncResult[]): string {
 
 const USAGE = `catalog [sync]
   Sync all YAML tracker rows into ~/.claude (always applies).
-  installed     → create/overwrite target from source
-  not-installed → remove target if present`;
+  installed: true  → create/overwrite target from source
+  installed: false → remove target if present`;
 
 function main(): number {
   const argv = process.argv.slice(2);

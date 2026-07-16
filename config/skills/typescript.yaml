@@ -10,41 +10,41 @@ entries:
     path: "customRepos/ts-engineering/skills/ts-reference"
     install: "skills/ts-reference"
     source: "ts-engineering"
-    status: installed
+    installed: true
     why: |
       Canonical lookup surface — TypeScript Handbook, TSConfig Reference, built-in utility types, and a Total TypeScript chapter index. Cited by the other five instead of duplicating source text
   - name: "ts-types"
     path: "customRepos/ts-engineering/skills/ts-types"
     install: "skills/ts-types"
     source: "ts-engineering"
-    status: installed
+    installed: true
     why: |
       Annotate at boundaries / infer locals, `unknown` not `any` at edges, model illegal states unrepresentable with discriminated unions, narrowing, `interface` vs `type`, utility types
   - name: "ts-generics-and-transforms"
     path: "customRepos/ts-engineering/skills/ts-generics-and-transforms"
     install: "skills/ts-generics-and-transforms"
     source: "ts-engineering"
-    status: installed
+    installed: true
     why: |
       Generic functions with the right constraints and inference; deriving types with `keyof`/`typeof`/indexed access/`ReturnType`/`Awaited`; mapped, conditional, and template-literal types
   - name: "ts-annotations-and-assertions"
     path: "customRepos/ts-engineering/skills/ts-annotations-and-assertions"
     install: "skills/ts-annotations-and-assertions"
     source: "ts-engineering"
-    status: installed
+    installed: true
     why: |
       `satisfies` over `as`, non-null `!` and `as` as commented escape hatches, `@ts-expect-error` over `@ts-ignore`/`@ts-nocheck`, and the weird parts (excess-property, empty-object `{}`, `as const`)
   - name: "ts-config"
     path: "customRepos/ts-engineering/skills/ts-config"
     install: "skills/ts-config"
     source: "ts-engineering"
-    status: installed
+    installed: true
     why: |
       Strict `tsconfig` plus the flags `strict` omits (`noUncheckedIndexedAccess`, `noImplicitOverride`), explicit `module`/`moduleResolution` (`nodenext`/`preserve`), `verbatimModuleSyntax`/`isolatedModules`/`erasableSyntaxOnly`, and a recommended base
   - name: "ts-testing"
     path: "customRepos/ts-engineering/skills/ts-testing"
     install: "skills/ts-testing"
     source: "ts-engineering"
-    status: installed
+    installed: true
     why: |
       Type-level assertions (`expectTypeOf`, `@ts-expect-error`, `tsd`) as part of the suite plus runtime Vitest AAA — and the `any`-trap that makes a green type suite assert nothing

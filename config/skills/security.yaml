@@ -4,69 +4,69 @@ entries:
     path: "repos/everything-claude-code/skills/security-review"
     install: "skills/security-review"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Comprehensive OWASP Top 10 review — load before any commit touching auth, payments, or user data
   - name: "security-scan"
     path: "repos/everything-claude-code/skills/security-scan"
     install: "skills/security-scan"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Automated dependency vulnerability and misconfiguration scanning — catches what manual review misses
   - name: "gateguard"
     path: "repos/everything-claude-code/skills/gateguard"
     install: "skills/gateguard"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Policy enforcement at request boundaries — the right pattern for multi-tenant and permissioned APIs
   - name: "safety-guard"
     path: "repos/everything-claude-code/skills/safety-guard"
     install: "skills/safety-guard"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Output validation and content filtering for LLM-powered features — essential for any user-facing AI
   - name: "security-bounty-hunter"
     path: "repos/everything-claude-code/skills/security-bounty-hunter"
     install: "skills/security-bounty-hunter"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Bug bounty style threat modeling — structured exploit identification, higher signal than checklist reviews
   - name: "django-security"
     path: "repos/everything-claude-code/skills/django-security"
     install: "skills/django-security"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Django-specific hardening — the vulnerabilities the framework doesn't stop you from introducing
   - name: "laravel-security"
     path: "repos/everything-claude-code/skills/laravel-security"
     install: "skills/laravel-security"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Laravel-specific hardening patterns — mass assignment, policy gaps, and Eloquent injection traps
   - name: "springboot-security"
     path: "repos/everything-claude-code/skills/springboot-security"
     install: "skills/springboot-security"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Spring Boot security config review — auth filters, CSRF, and common Spring misconfiguration
   - name: "llm-trading-agent-security"
     path: "repos/everything-claude-code/skills/llm-trading-agent-security"
     install: "skills/llm-trading-agent-security"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Security review for LLM-driven trading agents — relevant whenever an agent has spend/execution authority
   - name: "defi-amm-security"
     path: "repos/everything-claude-code/skills/defi-amm-security"
     install: "skills/defi-amm-security"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       AMM/DeFi-specific security patterns — relevant for any on-chain or smart-contract-adjacent work

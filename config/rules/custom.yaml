@@ -6,28 +6,28 @@ entries:
     path: "custom/rules/deprecated/obsidian-session-log.md"
     install: "rules/obsidian-session-log.md"
     source: "custom"
-    status: not-installed
+    installed: false
     why: |
       Auto-logs every session to Obsidian vault — core personal knowledge management, fires at session end
   - name: "skill-catalog-ref.md"
     path: "custom/rules/skill-catalog-ref.md"
     install: "rules/skill-catalog-ref.md"
     source: "custom"
-    status: not-installed
+    installed: false
     why: |
       Gives Claude passive awareness of catalog paths — required for catalog suggestions and install recommendations
   - name: "information-report.md"
     path: "custom/rules/information-report.md"
     install: "rules/information-report.md"
     source: "custom"
-    status: installed
+    installed: true
     why: |
       Terse, telegraphic reporting style for chat replies — concise output without dropping load-bearing detail
   - name: "git-workflow.md"
     path: "custom/rules/git-workflow.md"
     install: "rules/git-workflow.md"
     source: "custom"
-    status: installed
+    installed: true
     why: |
       Rescued 2026-07-16 from rules/ecc/common/git-workflow.md before the ECC rules were uninstalled. Carries a
       hand-written note that co-author attribution is already disabled globally — a statement of actual configured

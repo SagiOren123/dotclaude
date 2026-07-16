@@ -4,90 +4,90 @@ entries:
     path: "repos/skills/skills/productivity/grill-me"
     install: "skills/grill-me"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Stress-tests plans and designs through relentless questioning — highest ROI before committing to an approach. Now a thin stub that runs `/grilling` (see `grilling`, row 10)
   - name: "handoff"
     path: "repos/skills/skills/productivity/handoff"
     install: "skills/handoff"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Compact conversation context into a handoff doc — critical for long sessions or multi-agent workflows
   - name: "writing-great-skills"
     path: "repos/skills/skills/productivity/writing-great-skills"
     install: "skills/writing-great-skills"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Reference for writing and editing skills well — vocabulary and principles for predictable skills (reference doc, `disable-model-invocation: true`)
   - name: "search-first"
     path: "repos/everything-claude-code/skills/search-first"
     install: "skills/search-first"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Enforces search-before-write discipline — prevents reinventing wheels, finds existing solutions first
   - name: "ck"
     path: "repos/everything-claude-code/skills/ck"
     install: "skills/ck"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Persistent per-project memory with deterministic Node.js commands — consistent behavior across model versions
   - name: "teach"
     path: "repos/skills/skills/productivity/teach"
     install: "skills/teach"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Teaches the user a new skill or concept within the workspace — turns sessions into a learning loop
   - name: "remember"
     path: "repos/oh-my-claudecode/skills/remember"
     install: "skills/remember"
     source: "oh-my-claudecode"
-    status: installed
+    installed: true
     why: |
       Reviews reusable project knowledge and decides what belongs in memory, notepad, or durable docs
   - name: "research-ops"
     path: "repos/everything-claude-code/skills/research-ops"
     install: "skills/research-ops"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Structured research workflows with source tracking — keeps ad-hoc research from evaporating
   - name: "knowledge-ops"
     path: "repos/everything-claude-code/skills/knowledge-ops"
     install: "skills/knowledge-ops"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Capture, organize, retrieve, and synthesize information — the general-purpose PKM layer
   - name: "grilling"
     path: "repos/skills/skills/productivity/grilling"
     install: "skills/grilling"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       The real relentless-questioning logic behind the `grill-me` stub
   - name: "caveman"
     path: "custom/skills/caveman"
     install: "skills/caveman"
     source: "skills (vendored)"
-    status: installed
+    installed: true
     why: |
       Terse "caveman"-style response mode (removed upstream — vendored locally)
   - name: "claude-handoff"
     path: "repos/skills/skills/in-progress/claude-handoff"
     install: "skills/claude-handoff"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Produces a structured handoff doc to pass context to a fresh Claude session (distinct from `handoff`, row 2)
   - name: "loop-me"
     path: "repos/skills/skills/in-progress/loop-me"
     install: "skills/loop-me"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Sets up a self-looping task iteration

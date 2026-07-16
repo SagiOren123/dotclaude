@@ -4,69 +4,69 @@ entries:
     path: "repos/everything-claude-code/skills/tdd-workflow"
     install: "skills/tdd-workflow"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Red-green-refactor with 80%+ coverage enforced — the single highest-leverage testing habit to build
   - name: "e2e-testing"
     path: "repos/everything-claude-code/skills/e2e-testing"
     install: "skills/e2e-testing"
     source: "ECC"
-    status: installed
+    installed: true
     why: |
       Playwright-based end-to-end testing — catches integration failures that unit tests miss
   - name: "ai-regression-testing"
     path: "repos/everything-claude-code/skills/ai-regression-testing"
     install: "skills/ai-regression-testing"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Regression patterns specific to AI-assisted development — catches cases where the same model writes and reviews code
   - name: "browser-qa"
     path: "repos/everything-claude-code/skills/browser-qa"
     install: "skills/browser-qa"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Browser automation for visual regression and accessibility audits — complements E2E with quality checks
   - name: "verification-loop"
     path: "repos/everything-claude-code/skills/verification-loop"
     install: "skills/verification-loop"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Run-check-retry loop pattern — useful for non-deterministic systems and async operations
   - name: "benchmark"
     path: "repos/everything-claude-code/skills/benchmark"
     install: "skills/benchmark"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Micro-benchmarks, load tests, and profiling workflows — the baseline performance-testing skill
   - name: "gan-style-harness"
     path: "repos/everything-claude-code/skills/gan-style-harness"
     install: "skills/gan-style-harness"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Generator/evaluator harness for iterative quality improvement — good for anything scored, not just code
   - name: "tdd"
     path: "repos/skills/skills/engineering/tdd"
     install: "skills/tdd"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Matt Pocock's TDD skill — integration tests with issue-tracker integration, a different angle from tdd-workflow
   - name: "migrate-to-shoehorn"
     path: "repos/skills/skills/misc/migrate-to-shoehorn"
     install: "skills/migrate-to-shoehorn"
     source: "skills"
-    status: installed
+    installed: true
     why: |
       Migrates test files from `as` type assertions to @total-typescript/shoehorn — a real recurring TS test-hygiene fix
   - name: "benchmark-optimization-loop"
     path: "repos/everything-claude-code/skills/benchmark-optimization-loop"
     install: "skills/benchmark-optimization-loop"
     source: "ECC"
-    status: not-installed
+    installed: false
     why: |
       Recursive optimization via variant trials and repeated measured tests — pairs well with `benchmark`

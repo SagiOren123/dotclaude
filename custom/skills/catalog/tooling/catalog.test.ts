@@ -28,7 +28,7 @@ function at<T>(arr: readonly T[], i: number): T {
   return v;
 }
 
-function entry(partial: Partial<Entry> & Pick<Entry, "name" | "install" | "path" | "status">): Entry {
+function entry(partial: Partial<Entry> & Pick<Entry, "name" | "install" | "path" | "installed">): Entry {
   return {
     source: "test",
     why: "",
@@ -43,10 +43,10 @@ function tempRoots(): { dotclaudeRoot: string; claudeHome: string } {
 }
 
 describe("parseTracker", () => {
-  test("skills: names, statuses, install identities", () => {
+  test("skills: names, installed flags, install identities", () => {
     const rows = parseTracker(read("skills/uniform.yaml"), "uniform.yaml");
     expect(rows.map((r) => r.name)).toEqual(["alpha", "beta", "gamma"]);
-    expect(rows.map((r) => r.status)).toEqual(["installed", "not-installed", "installed"]);
+    expect(rows.map((r) => r.installed)).toEqual([true, false, true]);
     expect(identityOf(at(rows, 0))).toBe("skills/alpha");
     expect(identityOf(at(rows, 2))).toBe("skills/gamma");
   });
@@ -63,8 +63,24 @@ describe("parseTracker", () => {
 
   test("rejects an entry with no install", () => {
     expect(() =>
-      parseTracker(`entries:\n  - name: bad\n    path: "x"\n    status: installed\n`, "bad.yaml"),
+      parseTracker(`entries:\n  - name: bad\n    path: "x"\n    installed: true\n`, "bad.yaml"),
     ).toThrow(/missing 'install'/);
+  });
+
+  test("missing installed defaults to false", () => {
+    const rows = parseTracker(
+      `entries:\n  - name: x\n    path: p\n    install: skills/x\n    source: t\n    why: w\n`,
+      "missing.yaml",
+    );
+    expect(at(rows, 0).installed).toBe(false);
+  });
+
+  test("only literal true counts as installed", () => {
+    const rows = parseTracker(
+      `entries:\n  - name: a\n    path: p\n    install: skills/a\n    installed: "true"\n    source: t\n    why: w\n`,
+      "string.yaml",
+    );
+    expect(at(rows, 0).installed).toBe(false);
   });
 });
 
@@ -111,7 +127,7 @@ describe("syncEntry", () => {
         name: "alpha",
         install: "skills/alpha",
         path: "custom/skills/alpha",
-        status: "installed",
+        installed: true,
       }),
       roots,
     );
@@ -132,7 +148,7 @@ describe("syncEntry", () => {
         name: "alpha",
         install: "skills/alpha",
         path: "custom/skills/alpha",
-        status: "installed",
+        installed: true,
       }),
       roots,
     );
@@ -148,7 +164,7 @@ describe("syncEntry", () => {
         name: "alpha",
         install: "skills/alpha",
         path: "custom/skills/alpha",
-        status: "installed",
+        installed: true,
       }),
       roots,
     );
@@ -170,7 +186,7 @@ describe("syncEntry", () => {
         name: "beta",
         install: "skills/beta",
         path: "custom/skills/beta",
-        status: "not-installed",
+        installed: false,
       }),
       roots,
     );
@@ -186,7 +202,7 @@ describe("syncEntry", () => {
         name: "beta",
         install: "skills/beta",
         path: "custom/skills/beta",
-        status: "not-installed",
+        installed: false,
       }),
       roots,
     );
@@ -200,7 +216,7 @@ describe("syncEntry", () => {
         name: "evil",
         install: "skills/../evil",
         path: "custom/skills/evil",
-        status: "installed",
+        installed: true,
       }),
       roots,
     );

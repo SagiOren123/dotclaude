@@ -4,20 +4,20 @@ entries:
     path: "repos/x/skills/alpha"
     install: "skills/alpha"
     source: "S"
-    status: installed
+    installed: true
     why: |
       alpha why
   - name: "beta"
     path: "repos/x/skills/beta"
     install: "skills/beta"
     source: "S"
-    status: not-installed
+    installed: false
     why: |
       beta why
   - name: "gamma"
     path: "custom/skills/gamma"
     install: "skills/gamma"
     source: "custom"
-    status: installed
+    installed: true
     why: |
       gamma why

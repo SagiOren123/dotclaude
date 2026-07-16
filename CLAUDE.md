@@ -5,7 +5,7 @@ Personal Claude Code workspace.
 | Directory | What it is |
 |---|---|
 | `repos/` | External git-tracked Claude Code plugin/skill repos — all gitignored; see `repos/CLAUDE.md` for per-project commands |
-| `config/` | Personal catalog: curated YAML trackers for skills and rules, each entry carrying a `status` field |
+| `config/` | Personal catalog: curated YAML trackers for skills and rules, each entry carrying an `installed` field |
 | `custom/` | User-authored custom skills and rules — canonical source for catalog installs; plus `custom/reference/` for idea/reference docs that are neither |
 | `customRepos/` | Locally authored, self-contained packages: multiple skills plus their own `CLAUDE.md` and `tooling/`. Git-tracked (unlike `repos/`). |
 | `research/` | Dated research into how the catalog itself should evolve — findings, sources, and standard proposals, not yet applied to `config/` |
@@ -22,7 +22,7 @@ All `repos/*` entries are gitignored — clone them locally as needed.
 
 ## Catalog
 
-Skills and rules are tracked in `config/skills/*.yaml` and `config/rules/*.yaml` with a `status` field (`installed` / `not-installed`) recording the desired state that sync enforces. Use the `catalog` skill to sync `~/.claude/` against these picks — see [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md) for the commands.
+Skills and rules are tracked in `config/skills/*.yaml` and `config/rules/*.yaml` with an `installed` field (`true` / `false`) recording the desired state that sync enforces. Use the `catalog` skill to sync `~/.claude/` against these picks — see [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md) for the commands.
 
 ## Custom items
 
