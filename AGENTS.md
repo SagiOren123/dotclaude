@@ -4,6 +4,9 @@
 - Catalog tool should be sync-only: parse YAML trackers, then for each row apply `installed` (`true` → create/overwrite, `false` → remove if present).
 - When changing catalog, prefers separating unrelated concerns into different branches/PRs or worktrees (e.g. tool/script vs tracker YAML; schema vs skill-description trims).
 - Prefers short skill `SKILL.md` frontmatter descriptions to cut always-on context, while keeping definitive trigger/guiding keywords (especially on `*-engineering` skills).
+- Prefers catalog roots via `DOTCLAUDE_ROOT` / `CLAUDE_HOME` or home-relative defaults over filesystem marker-walking (`findDotclaudeRoot` / similar).
+- Prefers plain TypeScript annotations (`const x: T = …`) for simple object literals over `satisfies` unless literal narrowing is needed.
+- Prefers package-level `CLAUDE.md` (e.g. `customRepos/ts-engineering`) stay thin/index-like; detailed examples belong in dedicated skill files, not duplicated in `CLAUDE.md`.
 
 ## Learned Workspace Facts
 
