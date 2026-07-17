@@ -1,3 +1,4 @@
+.cursor/hooks/state/
 repos/*
 
-.cursor/hooks/state/
+AGENTS.md
