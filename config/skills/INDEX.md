@@ -1,6 +1,6 @@
 # Skills Catalog
 
-Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `installed`, `why`), not a full listing of every skill that exists upstream.
+Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every skill that exists upstream.
 
 ## `installed` field
 
@@ -22,7 +22,6 @@ The `installed` field records desired install state, which `/catalog sync` enfor
 | Languages | [languages.yaml](languages.yaml) |
 | Content & Writing | [content-writing.yaml](content-writing.yaml) |
 | Product Management | [product-management.yaml](product-management.yaml) |
-| CLI Tools | [cli-tools.yaml](cli-tools.yaml) |
 | Shell Scripting | [shell-scripting.yaml](shell-scripting.yaml) |
 | TypeScript | [typescript.yaml](typescript.yaml) |
 | Python | [python.yaml](python.yaml) |

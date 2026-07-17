@@ -3,37 +3,27 @@ intro: |
   Only 8 total rules in this category; 5 tracked.
 entries:
   - name: "karpathy-guidelines.md"
-    path: "repos/oh-my-claudecode/templates/rules/karpathy-guidelines.md"
-    install: "rules/karpathy-guidelines.md"
-    source: "OMC templates"
+    description: "Karpathy Coding Guidelines."
     installed: true
-    why: |
-      Single most impactful behavioral rule — prevents overcomplication, forces surgical changes, surfaces assumptions. Works for any project
+    source: "repos/oh-my-claudecode/templates/rules/karpathy-guidelines.md"
+    path: "rules/karpathy-guidelines.md"
   - name: "everything-claude-code-guardrails.md"
-    path: "repos/everything-claude-code/.claude/rules/everything-claude-code-guardrails.md"
-    install: "rules/everything-claude-code-guardrails.md"
-    source: "ECC .claude"
+    description: "Everything Claude Code Guardrails."
     installed: false
-    why: |
-      Shows the best example of a well-written project-local guardrail — model this when writing your own project constraints
+    source: "repos/everything-claude-code/.claude/rules/everything-claude-code-guardrails.md"
+    path: "rules/everything-claude-code-guardrails.md"
   - name: "security.md"
-    path: "repos/oh-my-claudecode/templates/rules/security.md"
-    install: "rules/security.md"
-    source: "OMC templates"
+    description: "Security Rules."
     installed: false
-    why: |
-      OMC's leaner security template — useful as a starting point for new projects before adopting the full ECC common security rule
+    source: "repos/oh-my-claudecode/templates/rules/security.md"
+    path: "rules/security.md"
   - name: "testing.md"
-    path: "repos/oh-my-claudecode/templates/rules/testing.md"
-    install: "rules/testing.md"
-    source: "OMC templates"
+    description: "Testing Rules."
     installed: false
-    why: |
-      OMC's testing template — minimal TDD contract for new projects, easier to customize than the full ECC version
+    source: "repos/oh-my-claudecode/templates/rules/testing.md"
+    path: "rules/testing.md"
   - name: "node.md"
-    path: "repos/everything-claude-code/.claude/rules/node.md"
-    install: "rules/node.md"
-    source: "ECC .claude"
+    description: "Node.js Rules for everything-claude-code."
     installed: false
-    why: |
-      Node.js project-local rule covering CommonJS vs ESM, hook script conventions — adapt for any Node.js project's local rules
+    source: "repos/everything-claude-code/.claude/rules/node.md"
+    path: "rules/node.md"

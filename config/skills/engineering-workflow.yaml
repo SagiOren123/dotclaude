@@ -7,186 +7,132 @@ intro: |
   `teach`, `grilling` → productivity) were not duplicated here.
 entries:
   - name: "diagnosing-bugs"
-    path: "repos/skills/skills/engineering/diagnosing-bugs"
-    install: "skills/diagnosing-bugs"
-    source: "skills"
+    description: "Diagnosis loop for hard bugs and performance regressions."
     installed: true
-    why: |
-      Disciplined bug diagnosis loop — the most repeatable debugging workflow: reproduce → minimise → hypothesise → instrument → fix
+    source: "repos/skills/skills/engineering/diagnosing-bugs"
+    path: "skills/diagnosing-bugs"
   - name: "improve-codebase-architecture"
-    path: "custom/skills/improve-codebase-architecture"
-    install: "skills/improve-codebase-architecture"
-    source: "skills (adapted)"
+    description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one…
     installed: true
-    why: |
-      Systematic architecture improvement — finds consolidation opportunities, tightens coupling, improves testability.
-      Locally adapted: verify-every-claim gate before the report, persistent XDG report path instead of $TMPDIR,
-      light-mode report default, and a step 4 that reconciles the report against what actually shipped.
+    source: "custom/skills/improve-codebase-architecture"
+    path: "skills/improve-codebase-architecture"
   - name: "architecture-decision-records"
-    path: "repos/everything-claude-code/skills/architecture-decision-records"
-    install: "skills/architecture-decision-records"
-    source: "ECC"
+    description: Capture architectural decisions made during Claude Code sessions as structured ADRs. Auto-detects decision moments,…
     installed: true
-    why: |
-      ADR creation and maintenance — the cheapest way to prevent revisiting the same architectural decisions
+    source: "repos/everything-claude-code/skills/architecture-decision-records"
+    path: "skills/architecture-decision-records"
   - name: "codebase-onboarding"
-    path: "repos/everything-claude-code/skills/codebase-onboarding"
-    install: "skills/codebase-onboarding"
-    source: "ECC"
+    description: Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points,…
     installed: true
-    why: |
-      Structured onboarding to an unfamiliar codebase — maps architecture, conventions, and key flows quickly
+    source: "repos/everything-claude-code/skills/codebase-onboarding"
+    path: "skills/codebase-onboarding"
   - name: "best-practices"
-    path: "repos/best-practices"
-    install: "skills/best-practices"
-    source: "best-practices"
+    description: The six-cut kernel (read first, write second, verify third) and its runnable loop. Use before a non-trivial multi-file…
     installed: true
-    why: |
-      The six-cut kernel (read first, write second, verify third) — a runnable loop for any non-trivial multi-file diff
+    source: "repos/best-practices"
+    path: "skills/best-practices"
   - name: "verify"
-    path: "repos/oh-my-claudecode/skills/verify"
-    install: "skills/verify"
-    source: "oh-my-claudecode"
+    description: "Verify that a change really works before you claim completion."
     installed: true
-    why: |
-      Verifies a change really works before claiming completion — the cheapest possible false-completion guard
+    source: "repos/oh-my-claudecode/skills/verify"
+    path: "skills/verify"
   - name: "lfg"
-    path: "repos/compound-engineering-plugin/skills/lfg"
-    install: "skills/lfg"
-    source: "compound-engineering"
+    description: Run the full autonomous shipping pipeline end-to-end, hands-off with no check-ins: plan, implement, review and fix,…
     installed: false
-    why: |
-      Full hands-off engineering pipeline from planning through a green PR — the most complete orchestration skill here
+    source: "repos/compound-engineering-plugin/skills/lfg"
+    path: "skills/lfg"
   - name: "ce-code-review"
-    path: "repos/compound-engineering-plugin/skills/ce-code-review"
-    install: "skills/ce-code-review"
-    source: "compound-engineering"
+    description: Structured code review for bugs, regressions, tests, and standards. Use before PRs or when asked for review;…
     installed: false
-    why: |
-      Structured code review for bugs, regressions, tests, and standards — a second lens before every PR
+    source: "repos/compound-engineering-plugin/skills/ce-code-review"
+    path: "skills/ce-code-review"
   - name: "orch-add-feature"
-    path: "repos/everything-claude-code/skills/orch-add-feature"
-    install: "skills/orch-add-feature"
-    source: "ECC"
+    description: Orchestrate building a brand-new feature end to end — research, plan, TDD implementation, review, and gated commit —…
     installed: false
-    why: |
-      Orchestrates a brand-new feature end to end — research, plan, TDD, review, gated commit
+    source: "repos/everything-claude-code/skills/orch-add-feature"
+    path: "skills/orch-add-feature"
   - name: "refactoring-pass"
-    path: "custom/skills/refactoring-pass"
-    install: "skills/refactoring-pass"
-    source: "agent-rules-books (adapted)"
+    description: Refactoring discipline distilled from Fowler — small-step, behavior-preserving structural change. Use for a…
     installed: true
-    why: |
-      Small-step, behavior-preserving refactor discipline distilled from Fowler's Refactoring — no equivalent existed in the catalog before
+    source: "custom/skills/refactoring-pass"
+    path: "skills/refactoring-pass"
   - name: "triage"
-    path: "repos/skills/skills/engineering/triage"
-    install: "skills/triage"
-    source: "skills"
+    description: Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, and write…
     installed: true
-    why: |
-      Rapidly triages a bug or issue to locate the right code and a reproduction before diving in
+    source: "repos/skills/skills/engineering/triage"
+    path: "skills/triage"
   - name: "prototype"
-    path: "repos/skills/skills/engineering/prototype"
-    install: "skills/prototype"
-    source: "skills"
+    description: "Build a throwaway prototype to answer a design question."
     installed: true
-    why: |
-      Spikes a throwaway prototype to de-risk an approach before committing to real implementation
+    source: "repos/skills/skills/engineering/prototype"
+    path: "skills/prototype"
   - name: "grill-with-docs"
-    path: "repos/skills/skills/engineering/grill-with-docs"
-    install: "skills/grill-with-docs"
-    source: "skills"
+    description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
     installed: true
-    why: |
-      Interrogates a plan against fetched documentation — grounds design decisions in real API behavior
+    source: "repos/skills/skills/engineering/grill-with-docs"
+    path: "skills/grill-with-docs"
   - name: "setup-matt-pocock-skills"
-    path: "repos/skills/skills/engineering/setup-matt-pocock-skills"
-    install: "skills/setup-matt-pocock-skills"
-    source: "skills"
+    description: Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc…
     installed: true
-    why: |
-      Installer/bootstrapper for the Matt Pocock skill set
+    source: "repos/skills/skills/engineering/setup-matt-pocock-skills"
+    path: "skills/setup-matt-pocock-skills"
   - name: "code-review"
-    path: "repos/skills/skills/engineering/code-review"
-    install: "skills/code-review"
-    source: "skills"
+    description: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code…
     installed: true
-    why: |
-      Matt Pocock's structured code-review pass
+    source: "repos/skills/skills/engineering/code-review"
+    path: "skills/code-review"
   - name: "ask-matt"
-    path: "repos/skills/skills/engineering/ask-matt"
-    install: "skills/ask-matt"
-    source: "skills"
+    description: "Ask which skill or flow fits your situation. A router over the skills in this repo."
     installed: true
-    why: |
-      Answers engineering questions in Matt Pocock's opinionated style
+    source: "repos/skills/skills/engineering/ask-matt"
+    path: "skills/ask-matt"
   - name: "codebase-design"
-    path: "repos/skills/skills/engineering/codebase-design"
-    install: "skills/codebase-design"
-    source: "skills"
+    description: "Shared vocabulary for designing deep modules."
     installed: true
-    why: |
-      Designs module/codebase structure before writing code — boundaries, layering, dependencies
+    source: "repos/skills/skills/engineering/codebase-design"
+    path: "skills/codebase-design"
   - name: "domain-modeling"
-    path: "repos/skills/skills/engineering/domain-modeling"
-    install: "skills/domain-modeling"
-    source: "skills"
+    description: "Build and sharpen a project's domain model."
     installed: true
-    why: |
-      Models the problem domain into types and entities before implementation
+    source: "repos/skills/skills/engineering/domain-modeling"
+    path: "skills/domain-modeling"
   - name: "implement"
-    path: "repos/skills/skills/engineering/implement"
-    install: "skills/implement"
-    source: "skills"
+    description: "Implement a piece of work based on a spec or set of tickets."
     installed: true
-    why: |
-      Drives implementation from an agreed plan through to working code
+    source: "repos/skills/skills/engineering/implement"
+    path: "skills/implement"
   - name: "research"
-    path: "repos/skills/skills/engineering/research"
-    install: "skills/research"
-    source: "skills"
+    description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo.
     installed: true
-    why: |
-      Structured technical research pass for an engineering question
+    source: "repos/skills/skills/engineering/research"
+    path: "skills/research"
   - name: "resolving-merge-conflicts"
-    path: "repos/skills/skills/engineering/resolving-merge-conflicts"
-    install: "skills/resolving-merge-conflicts"
-    source: "skills"
+    description: "Use when you need to resolve an in-progress git merge/rebase conflict."
     installed: true
-    why: |
-      Disciplined workflow for resolving merge conflicts safely
+    source: "repos/skills/skills/engineering/resolving-merge-conflicts"
+    path: "skills/resolving-merge-conflicts"
   - name: "zoom-out"
-    path: "custom/skills/zoom-out"
-    install: "skills/zoom-out"
-    source: "skills (vendored)"
+    description: "Tell the agent to zoom out and give broader context or a higher-level perspective."
     installed: true
-    why: |
-      Steps back to reassess approach/architecture mid-task (removed upstream — vendored locally)
+    source: "custom/skills/zoom-out"
+    path: "skills/zoom-out"
   - name: "wayfinder"
-    path: "repos/skills/skills/engineering/wayfinder"
-    install: "skills/wayfinder"
-    source: "skills"
+    description: Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue…
     installed: true
-    why: |
-      Navigates an unfamiliar codebase to find where a change belongs
+    source: "repos/skills/skills/engineering/wayfinder"
+    path: "skills/wayfinder"
   - name: "wizard"
-    path: "repos/skills/skills/in-progress/wizard"
-    install: "skills/wizard"
-    source: "skills"
+    description: Generate an interactive bash wizard that walks a human through a manual procedure — third-party setup, a one-off…
     installed: true
-    why: |
-      Guided step-by-step workflow wizard for multi-step tasks
+    source: "repos/skills/skills/in-progress/wizard"
+    path: "skills/wizard"
   - name: "scaffold-exercises"
-    path: "repos/skills/skills/misc/scaffold-exercises"
-    install: "skills/scaffold-exercises"
-    source: "skills"
+    description: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
     installed: true
-    why: |
-      Scaffolds coding exercises / starter files
+    source: "repos/skills/skills/misc/scaffold-exercises"
+    path: "skills/scaffold-exercises"
   - name: "setup-pre-commit"
-    path: "repos/skills/skills/misc/setup-pre-commit"
-    install: "skills/setup-pre-commit"
-    source: "skills"
+    description: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.
     installed: true
-    why: |
-      Configures pre-commit hooks for a repo
+    source: "repos/skills/skills/misc/setup-pre-commit"
+    path: "skills/setup-pre-commit"

@@ -7,44 +7,32 @@ intro: |
   Source package: `customRepos/ts-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md`. The always-on rules in `customRepos/ts-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
 entries:
   - name: "ts-reference"
-    path: "customRepos/ts-engineering/skills/ts-reference"
-    install: "skills/ts-reference"
-    source: "ts-engineering"
+    description: Canonical reference for TypeScript language and configuration — the TypeScript Handbook, the TSConfig reference, the…
     installed: true
-    why: |
-      Canonical lookup surface — TypeScript Handbook, TSConfig Reference, built-in utility types, and a Total TypeScript chapter index. Cited by the other five instead of duplicating source text
+    source: "customRepos/ts-engineering/skills/ts-reference"
+    path: "skills/ts-reference"
   - name: "ts-types"
-    path: "customRepos/ts-engineering/skills/ts-types"
-    install: "skills/ts-types"
-    source: "ts-engineering"
+    description: Write TypeScript types to a consistent standard — prefer inference and annotate only at boundaries, use unknown…
     installed: true
-    why: |
-      Annotate at boundaries / infer locals, `unknown` not `any` at edges, model illegal states unrepresentable with discriminated unions, narrowing, `interface` vs `type`, utility types
+    source: "customRepos/ts-engineering/skills/ts-types"
+    path: "skills/ts-types"
   - name: "ts-generics-and-transforms"
-    path: "customRepos/ts-engineering/skills/ts-generics-and-transforms"
-    install: "skills/ts-generics-and-transforms"
-    source: "ts-engineering"
+    description: Write TypeScript generics and derived types to a consistent standard — generic functions with the right constraints…
     installed: true
-    why: |
-      Generic functions with the right constraints and inference; deriving types with `keyof`/`typeof`/indexed access/`ReturnType`/`Awaited`; mapped, conditional, and template-literal types
+    source: "customRepos/ts-engineering/skills/ts-generics-and-transforms"
+    path: "skills/ts-generics-and-transforms"
   - name: "ts-annotations-and-assertions"
-    path: "customRepos/ts-engineering/skills/ts-annotations-and-assertions"
-    install: "skills/ts-annotations-and-assertions"
-    source: "ts-engineering"
+    description: Use TypeScript's assertion and annotation tools correctly — satisfies to check a value while keeping its narrow type,…
     installed: true
-    why: |
-      `satisfies` over `as`, non-null `!` and `as` as commented escape hatches, `@ts-expect-error` over `@ts-ignore`/`@ts-nocheck`, and the weird parts (excess-property, empty-object `{}`, `as const`)
+    source: "customRepos/ts-engineering/skills/ts-annotations-and-assertions"
+    path: "skills/ts-annotations-and-assertions"
   - name: "ts-config"
-    path: "customRepos/ts-engineering/skills/ts-config"
-    install: "skills/ts-config"
-    source: "ts-engineering"
+    description: Write a tsconfig.json to a consistent standard — strict on plus the flags strict does not imply…
     installed: true
-    why: |
-      Strict `tsconfig` plus the flags `strict` omits (`noUncheckedIndexedAccess`, `noImplicitOverride`), explicit `module`/`moduleResolution` (`nodenext`/`preserve`), `verbatimModuleSyntax`/`isolatedModules`/`erasableSyntaxOnly`, and a recommended base
+    source: "customRepos/ts-engineering/skills/ts-config"
+    path: "skills/ts-config"
   - name: "ts-testing"
-    path: "customRepos/ts-engineering/skills/ts-testing"
-    install: "skills/ts-testing"
-    source: "ts-engineering"
+    description: Test TypeScript code at both the value level and the type level — runtime tests with Vitest (AAA structure), and…
     installed: true
-    why: |
-      Type-level assertions (`expectTypeOf`, `@ts-expect-error`, `tsd`) as part of the suite plus runtime Vitest AAA — and the `any`-trap that makes a green type suite assert nothing
+    source: "customRepos/ts-engineering/skills/ts-testing"
+    path: "skills/ts-testing"

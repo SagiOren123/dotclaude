@@ -3,72 +3,52 @@ intro: |
   Picks are the most versatile / generally applicable language skill per ecosystem.
 entries:
   - name: "python-patterns"
-    path: "repos/everything-claude-code/skills/python-patterns"
-    install: "skills/python-patterns"
-    source: "ECC"
+    description: Pythonic idioms, PEP 8 standards, type hints, and best practices for building robust, efficient, and maintainable…
     installed: true
-    why: |
-      Python idioms, type hints, async — the broadest coverage language skill given Python's dominance in AI/ML/scripts
+    source: "repos/everything-claude-code/skills/python-patterns"
+    path: "skills/python-patterns"
   - name: "golang-patterns"
-    path: "repos/everything-claude-code/skills/golang-patterns"
-    install: "skills/golang-patterns"
-    source: "ECC"
+    description: Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications.
     installed: true
-    why: |
-      Go idioms, error handling, goroutines — Go's simplicity makes this skill high signal-to-noise
+    source: "repos/everything-claude-code/skills/golang-patterns"
+    path: "skills/golang-patterns"
   - name: "rust-patterns"
-    path: "repos/everything-claude-code/skills/rust-patterns"
-    install: "skills/rust-patterns"
-    source: "ECC"
+    description: Idiomatic Rust patterns, ownership, error handling, traits, concurrency, and best practices for building safe,…
     installed: true
-    why: |
-      Ownership, lifetimes, error handling — Rust's complexity means this skill pays back most for AI-assisted code
+    source: "repos/everything-claude-code/skills/rust-patterns"
+    path: "skills/rust-patterns"
   - name: "kotlin-coroutines-flows"
-    path: "repos/everything-claude-code/skills/kotlin-coroutines-flows"
-    install: "skills/kotlin-coroutines-flows"
-    source: "ECC"
+    description: Kotlin Coroutines and Flow patterns for Android and KMP — structured concurrency, Flow operators, StateFlow, error…
     installed: false
-    why: |
-      Coroutines and Flow are the hardest parts of Kotlin to get right — this skill specifically targets them
+    source: "repos/everything-claude-code/skills/kotlin-coroutines-flows"
+    path: "skills/kotlin-coroutines-flows"
   - name: "dart-flutter-patterns"
-    path: "repos/everything-claude-code/skills/dart-flutter-patterns"
-    install: "skills/dart-flutter-patterns"
-    source: "ECC"
+    description: Production-ready Dart and Flutter patterns covering null safety, immutable state, async composition, widget…
     installed: false
-    why: |
-      Flutter/Dart cross-platform patterns — highest leverage for mobile+web from one codebase
+    source: "repos/everything-claude-code/skills/dart-flutter-patterns"
+    path: "skills/dart-flutter-patterns"
   - name: "swiftui-patterns"
-    path: "repos/everything-claude-code/skills/swiftui-patterns"
-    install: "skills/swiftui-patterns"
-    source: "ECC"
+    description: SwiftUI architecture patterns, state management with @Observable, view composition, navigation, performance…
     installed: false
-    why: |
-      Views, state, bindings, environment, animations — the core SwiftUI vocabulary for iOS/macOS work
+    source: "repos/everything-claude-code/skills/swiftui-patterns"
+    path: "skills/swiftui-patterns"
   - name: "springboot-patterns"
-    path: "repos/everything-claude-code/skills/springboot-patterns"
-    install: "skills/springboot-patterns"
-    source: "ECC"
+    description: Spring Boot architecture patterns, REST API design, layered services, data access, caching, async processing, and…
     installed: false
-    why: |
-      Beans, configuration, REST controllers, data access — the Spring Boot baseline for Java backends
+    source: "repos/everything-claude-code/skills/springboot-patterns"
+    path: "skills/springboot-patterns"
   - name: "laravel-patterns"
-    path: "repos/everything-claude-code/skills/laravel-patterns"
-    install: "skills/laravel-patterns"
-    source: "ECC"
+    description: Laravel architecture patterns, routing/controllers, Eloquent ORM, service layers, queues, events, caching, and API…
     installed: false
-    why: |
-      Eloquent, jobs, events, service providers — the PHP ecosystem's most common production patterns
+    source: "repos/everything-claude-code/skills/laravel-patterns"
+    path: "skills/laravel-patterns"
   - name: "dotnet-patterns"
-    path: "repos/everything-claude-code/skills/dotnet-patterns"
-    install: "skills/dotnet-patterns"
-    source: "ECC"
+    description: Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building…
     installed: false
-    why: |
-      Dependency injection, middleware, configuration — the .NET conventions worth getting right
+    source: "repos/everything-claude-code/skills/dotnet-patterns"
+    path: "skills/dotnet-patterns"
   - name: "quarkus-patterns"
-    path: "repos/everything-claude-code/skills/quarkus-patterns"
-    install: "skills/quarkus-patterns"
-    source: "ECC"
+    description: Quarkus 3.x LTS architecture patterns with Camel for messaging, RESTful API design, CDI services, data access with…
     installed: false
-    why: |
-      Camel messaging, RESTful APIs, CDI, Panache — covers the Java ecosystem beyond Spring
+    source: "repos/everything-claude-code/skills/quarkus-patterns"
+    path: "skills/quarkus-patterns"

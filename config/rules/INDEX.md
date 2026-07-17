@@ -1,6 +1,6 @@
 # Rules Catalog
 
-Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, `path`, `install`, `source`, `installed`, `why`), not a full listing of every rule that exists upstream. The `install` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
+Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every rule that exists upstream. The `path` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
 
 ## `installed` field
 

@@ -3,72 +3,52 @@ intro: |
   User-created skills not sourced from any external repo. Category total is only 10, so all of them are tracked here.
 entries:
   - name: "catalog"
-    path: "custom/skills/catalog"
-    install: "skills/catalog"
-    source: "custom"
+    description: "Sync personal skill and rules catalog."
     installed: true
-    why: |
-      Manages sync of ~/.claude against the catalog — required for all catalog operations (diff, install, remove, audit)
+    source: "custom/skills/catalog"
+    path: "skills/catalog"
   - name: "biome-hooks"
-    path: "custom/skills/biome-hooks"
-    install: "skills/biome-hooks"
-    source: "custom"
+    description: Set up Biome as the single format+lint tool for a JS/TS project and wire PostToolUse hooks.
     installed: true
-    why: |
-      Single-tool format+lint setup for JS/TS — replaces Prettier+ESLint, wires PostToolUse hooks
+    source: "custom/skills/biome-hooks"
+    path: "skills/biome-hooks"
   - name: "obsidian-syntax"
-    path: "custom/skills/obsidian/obsidian-syntax"
-    install: "skills/obsidian-syntax"
-    source: "custom"
+    description: Write and audit Obsidian Flavored Markdown (OFM) syntax correctly — wikilinks, embeds, callouts, tags, block…
     installed: false
-    why: |
-      OFM syntax reference for writing/auditing vault notes — wikilinks, embeds, callouts, tags, tables, Mermaid, math
+    source: "custom/skills/obsidian/obsidian-syntax"
+    path: "skills/obsidian-syntax"
   - name: "obsidian-vault"
-    path: "custom/skills/obsidian/obsidian-vault"
-    install: "skills/obsidian-vault"
-    source: "custom"
+    description: "Search, create, and manage notes in the Obsidian vault with wikilinks and index notes."
     installed: true
-    why: |
-      Search, create, and manage notes in the Obsidian vault with wikilinks and index notes
+    source: "custom/skills/obsidian/obsidian-vault"
+    path: "skills/obsidian-vault"
   - name: "obsidian-todo"
-    path: "custom/skills/obsidian/obsidian-todo"
-    install: "skills/obsidian-todo"
-    source: "custom"
+    description: Create and edit todo notes in the Obsidian vault (~/gitClones/codex) using the Templates/Todo.md schema — assign a…
     installed: true
-    why: |
-      Create and edit todo notes in the Obsidian vault using the Templates/Todo.md schema
+    source: "custom/skills/obsidian/obsidian-todo"
+    path: "skills/obsidian-todo"
   - name: "save-session"
-    path: "custom/skills/obsidian/save-session"
-    install: "skills/save-session"
-    source: "custom"
+    description: "Write a session summary + full conversation log to the Obsidian vault."
     installed: true
-    why: |
-      Logs session summary + full conversation transcript to Obsidian vault
+    source: "custom/skills/obsidian/save-session"
+    path: "skills/save-session"
   - name: "sharpening-wording"
-    path: "custom/skills/sharpening-wording"
-    install: "skills/sharpening-wording"
-    source: "custom"
+    description: Sharpens vague or bloated wording into precise, information-dense phrasing for PRDs, todos, commit messages, code…
     installed: false
-    why: |
-      Sharpens vague wording into precise, information-dense phrasing for tech/dev writing, CLAUDE.md rules, and agent prompts, on-demand only
+    source: "custom/skills/sharpening-wording"
+    path: "skills/sharpening-wording"
   - name: "refactoring-pass"
-    path: "custom/skills/refactoring-pass"
-    install: "skills/refactoring-pass"
-    source: "custom (adapted from `agent-rules-books`)"
+    description: Refactoring discipline distilled from Fowler — small-step, behavior-preserving structural change. Use for a…
     installed: true
-    why: |
-      Small-step, behavior-preserving refactoring discipline distilled from Fowler — cleanup before/after a feature or bug fix when structural friction blocks the work
+    source: "custom/skills/refactoring-pass"
+    path: "skills/refactoring-pass"
   - name: "legacy-code-changes"
-    path: "custom/skills/legacy-code-changes"
-    install: "skills/legacy-code-changes"
-    source: "custom (adapted from `agent-rules-books`)"
+    description: Legacy-code discipline distilled from Feathers — gain control (characterization tests, seams) before improving design.
     installed: true
-    why: |
-      Legacy-code discipline distilled from Feathers — gain control via characterization tests and seams before changing code whose behavior is unclear or untested
+    source: "custom/skills/legacy-code-changes"
+    path: "skills/legacy-code-changes"
   - name: "cold-warm-review"
-    path: "custom/skills/cold-warm-review"
-    install: "skills/cold-warm-review"
-    source: "custom"
+    description: Cold + warm dual review before shipping a non-trivial diff — a feature, doc, skill/rule, or refactor. A no-context…
     installed: true
-    why: |
-      Dual-perspective pre-ship review — parallel COLD (no-context, fact-verifying) + WARM (full-context, intent/delivery) reviewers, merge by severity, stop for approval, then apply
+    source: "custom/skills/cold-warm-review"
+    path: "skills/cold-warm-review"

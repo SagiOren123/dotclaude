@@ -3,34 +3,22 @@ intro: |
   User-created always-on rules not sourced from any external repo.
 entries:
   - name: "obsidian-session-log.md"
-    path: "custom/rules/deprecated/obsidian-session-log.md"
-    install: "rules/obsidian-session-log.md"
-    source: "custom"
+    description: "Obsidian Session Logging."
     installed: false
-    why: |
-      Auto-logs every session to Obsidian vault — core personal knowledge management, fires at session end
+    source: "custom/rules/deprecated/obsidian-session-log.md"
+    path: "rules/obsidian-session-log.md"
   - name: "skill-catalog-ref.md"
-    path: "custom/rules/skill-catalog-ref.md"
-    install: "rules/skill-catalog-ref.md"
-    source: "custom"
+    description: "Skill & Rules Catalog Reference."
     installed: false
-    why: |
-      Gives Claude passive awareness of catalog paths — required for catalog suggestions and install recommendations
+    source: "custom/rules/skill-catalog-ref.md"
+    path: "rules/skill-catalog-ref.md"
   - name: "information-report.md"
-    path: "custom/rules/information-report.md"
-    install: "rules/information-report.md"
-    source: "custom"
+    description: "information-report."
     installed: true
-    why: |
-      Terse, telegraphic reporting style for chat replies — concise output without dropping load-bearing detail
+    source: "custom/rules/information-report.md"
+    path: "rules/information-report.md"
   - name: "git-workflow.md"
-    path: "custom/rules/git-workflow.md"
-    install: "rules/git-workflow.md"
-    source: "custom"
+    description: "Git Workflow."
     installed: true
-    why: |
-      Rescued 2026-07-16 from rules/ecc/common/git-workflow.md before the ECC rules were uninstalled. Carries a
-      hand-written note that co-author attribution is already disabled globally — a statement of actual configured
-      state, where upstream only ships generic instructions for how to disable it. That wording existed nowhere
-      but ~/.claude and would have been lost on removal. Upstream's dangling development-workflow.md cross-ref
-      dropped, since that rule is no longer installed.
+    source: "custom/rules/git-workflow.md"
+    path: "rules/git-workflow.md"

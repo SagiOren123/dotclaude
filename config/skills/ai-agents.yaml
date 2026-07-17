@@ -1,72 +1,52 @@
 title: "AI Agents"
 entries:
   - name: "agentic-engineering"
-    path: "repos/everything-claude-code/skills/agentic-engineering"
-    install: "skills/agentic-engineering"
-    source: "ECC"
+    description: Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing.
     installed: true
-    why: |
-      Core philosophy and operating model for AI-native development — eval-first, decomposition, model routing
+    source: "repos/everything-claude-code/skills/agentic-engineering"
+    path: "skills/agentic-engineering"
   - name: "agent-harness-construction"
-    path: "repos/everything-claude-code/skills/agent-harness-construction"
-    install: "skills/agent-harness-construction"
-    source: "ECC"
+    description: Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates.
     installed: true
-    why: |
-      Teaches you how to design action spaces and tool definitions that actually increase agent completion rates
+    source: "repos/everything-claude-code/skills/agent-harness-construction"
+    path: "skills/agent-harness-construction"
   - name: "autonomous-loops"
-    path: "repos/everything-claude-code/skills/autonomous-loops"
-    install: "skills/autonomous-loops"
-    source: "ECC"
+    description: Patterns and architectures for autonomous Claude Code loops — from simple sequential pipelines to RFC-driven…
     installed: true
-    why: |
-      Patterns for keeping agents running unsupervised — loop management, recovery, and state persistence
+    source: "repos/everything-claude-code/skills/autonomous-loops"
+    path: "skills/autonomous-loops"
   - name: "eval-harness"
-    path: "repos/everything-claude-code/skills/eval-harness"
-    install: "skills/eval-harness"
-    source: "ECC"
+    description: Formal evaluation framework for Claude Code sessions implementing eval-driven development (EDD) principles.
     installed: true
-    why: |
-      How to build proper evals for agent task completion — the only way to know if your agent actually works
+    source: "repos/everything-claude-code/skills/eval-harness"
+    path: "skills/eval-harness"
   - name: "agent-introspection-debugging"
-    path: "repos/everything-claude-code/skills/agent-introspection-debugging"
-    install: "skills/agent-introspection-debugging"
-    source: "ECC"
+    description: Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and…
     installed: true
-    why: |
-      Systematic debugging when agents fail — capture, diagnose, recover, report
+    source: "repos/everything-claude-code/skills/agent-introspection-debugging"
+    path: "skills/agent-introspection-debugging"
   - name: "agent-eval"
-    path: "repos/everything-claude-code/skills/agent-eval"
-    install: "skills/agent-eval"
-    source: "ECC"
+    description: Head-to-head comparison of coding agents (Claude Code, Aider, Codex, etc.) on custom tasks with pass rate, cost, time,…
     installed: true
-    why: |
-      Head-to-head comparison of coding agents on custom tasks — pass rate, cost, time, consistency
+    source: "repos/everything-claude-code/skills/agent-eval"
+    path: "skills/agent-eval"
   - name: "prompt-optimizer"
-    path: "repos/everything-claude-code/skills/prompt-optimizer"
-    install: "skills/prompt-optimizer"
-    source: "ECC"
+    description: ">-."
     installed: true
-    why: |
-      Systematically optimizes prompts for quality and cost — turns prompt tweaking into a repeatable process
+    source: "repos/everything-claude-code/skills/prompt-optimizer"
+    path: "skills/prompt-optimizer"
   - name: "agent-self-evaluation"
-    path: "repos/everything-claude-code/skills/agent-self-evaluation"
-    install: "skills/agent-self-evaluation"
-    source: "ECC"
+    description: Use after completing any non-trivial task. The agent self-rates its output on 5 axes — accuracy, completeness,…
     installed: true
-    why: |
-      Self-rates task output on 5 axes with concrete evidence — a cheap quality gate after any non-trivial task
+    source: "repos/everything-claude-code/skills/agent-self-evaluation"
+    path: "skills/agent-self-evaluation"
   - name: "autopilot"
-    path: "repos/oh-my-claudecode/skills/autopilot"
-    install: "skills/autopilot"
-    source: "oh-my-claudecode"
+    description: "Full autonomous execution from idea to working code."
     installed: true
-    why: |
-      Full autonomous execution from idea to working code — the most hands-off end-to-end mode available
+    source: "repos/oh-my-claudecode/skills/autopilot"
+    path: "skills/autopilot"
   - name: "ultrawork"
-    path: "repos/oh-my-claudecode/skills/ultrawork"
-    install: "skills/ultrawork"
-    source: "oh-my-claudecode"
+    description: "Parallel execution engine for high-throughput task completion."
     installed: true
-    why: |
-      Parallel execution engine for high-throughput task completion — best for large independent workloads
+    source: "repos/oh-my-claudecode/skills/ultrawork"
+    path: "skills/ultrawork"

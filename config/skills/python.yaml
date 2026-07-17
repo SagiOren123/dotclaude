@@ -7,44 +7,32 @@ intro: |
   Source package: `customRepos/python-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md`. The always-on rules in `customRepos/python-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
 entries:
   - name: "py-reference"
-    path: "customRepos/python-engineering/skills/py-reference"
-    install: "skills/py-reference"
-    source: "python-engineering"
+    description: Canonical reference for the Python language, type system, and toolchain — docs.python.org, the load-bearing PEPs, the…
     installed: true
-    why: |
-      Canonical lookup surface — docs.python.org, the load-bearing PEPs, the typing spec, the reach-for-first stdlib, and the uv/ruff/mypy/pyright option references. Cited by the other five instead of duplicating source text
+    source: "customRepos/python-engineering/skills/py-reference"
+    path: "skills/py-reference"
   - name: "py-idioms"
-    path: "customRepos/python-engineering/skills/py-idioms"
-    install: "skills/py-idioms"
-    source: "python-engineering"
+    description: "Write Python that reads as Python — the idioms a Python reviewer expects."
     installed: true
-    why: |
-      EAFP with specific exceptions, comprehensions/generators over accumulation loops, a context manager for every resource, `pathlib` over `os.path`, f-strings/t-strings, `match`, and PEP 8 naming with `ruff format` as the house style
+    source: "customRepos/python-engineering/skills/py-idioms"
+    path: "skills/py-idioms"
   - name: "py-typing"
-    path: "customRepos/python-engineering/skills/py-typing"
-    install: "skills/py-typing"
-    source: "python-engineering"
+    description: "Type Python to a consistent standard that passes mypy --strict."
     installed: true
-    why: |
-      Annotate at boundaries / infer locals, `object`+narrow not `Any` at edges, `X | None`, PEP 695 generics and `Protocol`, narrowing (`isinstance`/`match`/`TypeIs`), `TypedDict`/`Literal`/`Final` — passing `mypy --strict`
+    source: "customRepos/python-engineering/skills/py-typing"
+    path: "skills/py-typing"
   - name: "py-data-modeling"
-    path: "customRepos/python-engineering/skills/py-data-modeling"
-    install: "skills/py-data-modeling"
-    source: "python-engineering"
+    description: Model data so illegal states are unrepresentable and validate external input at the boundary.
     installed: true
-    why: |
-      Frozen slotted dataclasses, `Enum`/`StrEnum`/`NamedTuple`, unions of variants + exhaustive `match`/`assert_never` so illegal states are unrepresentable, and pydantic v2 validation only at untrusted boundaries
+    source: "customRepos/python-engineering/skills/py-data-modeling"
+    path: "skills/py-data-modeling"
   - name: "py-tooling"
-    path: "customRepos/python-engineering/skills/py-tooling"
-    install: "skills/py-tooling"
-    source: "python-engineering"
+    description: Set up a Python project on the modern Astral toolchain — uv, ruff, and mypy --strict, configured in pyproject.toml…
     installed: true
-    why: |
-      The Astral toolchain — `uv` for env/deps/lockfile, `ruff` as the one lint+format tool, `mypy --strict` (or pyright strict) as the type gate, all in `pyproject.toml` with a `src` layout
+    source: "customRepos/python-engineering/skills/py-tooling"
+    path: "skills/py-tooling"
   - name: "py-testing"
-    path: "customRepos/python-engineering/skills/py-testing"
-    install: "skills/py-testing"
-    source: "python-engineering"
+    description: Test Python at both the value level and the type level — pytest for runtime, and the type check (mypy --strict) run as…
     installed: true
-    why: |
-      pytest AAA with parametrize/fixtures/`pytest.raises`, the type check (`mypy --strict`) run as part of the suite with `assert_type`, the `Any`-trap that voids a type test, coverage as a floor, and `hypothesis` property tests
+    source: "customRepos/python-engineering/skills/py-testing"
+    path: "skills/py-testing"

@@ -1,72 +1,52 @@
 title: "Frontend"
 entries:
   - name: "frontend-patterns"
-    path: "repos/everything-claude-code/skills/frontend-patterns"
-    install: "skills/frontend-patterns"
-    source: "ECC"
+    description: Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices.
     installed: true
-    why: |
-      Foundational patterns for state, data fetching, and component composition — should be default-loaded for any web project
+    source: "repos/everything-claude-code/skills/frontend-patterns"
+    path: "skills/frontend-patterns"
   - name: "accessibility"
-    path: "repos/everything-claude-code/skills/accessibility"
-    install: "skills/accessibility"
-    source: "ECC"
+    description: "Design, implement, and audit inclusive digital products using WCAG 2.2 Level AA."
     installed: true
-    why: |
-      WCAG 2.2 Level AA compliance — non-negotiable for production apps, catches issues at design time not audit time
+    source: "repos/everything-claude-code/skills/accessibility"
+    path: "skills/accessibility"
   - name: "impeccable"
-    path: "repos/impeccable/skill"
-    install: "skills/impeccable"
-    source: "impeccable"
+    description: "impeccable."
     installed: true
-    why: |
-      23-command design skill — covers layout, color, motion, typography with opinionated taste. Prevents generic template output
+    source: "repos/impeccable/skill"
+    path: "skills/impeccable"
   - name: "design-system"
-    path: "repos/everything-claude-code/skills/design-system"
-    install: "skills/design-system"
-    source: "ECC"
+    description: "Generate or audit design systems, check visual consistency, and review styling PRs."
     installed: true
-    why: |
-      How to build and maintain a design system — tokens, components, documentation. Worth it for any long-lived UI project
+    source: "repos/everything-claude-code/skills/design-system"
+    path: "skills/design-system"
   - name: "liquid-glass-design"
-    path: "repos/everything-claude-code/skills/liquid-glass-design"
-    install: "skills/liquid-glass-design"
-    source: "ECC"
+    description: iOS 26 Liquid Glass design system — dynamic glass material with blur, reflection, and interactive morphing for…
     installed: true
-    why: |
-      Modern Apple-inspired depth/blur design patterns — useful for native-feeling interfaces and premium aesthetics
+    source: "repos/everything-claude-code/skills/liquid-glass-design"
+    path: "skills/liquid-glass-design"
   - name: "react-patterns"
-    path: "repos/everything-claude-code/skills/react-patterns"
-    install: "skills/react-patterns"
-    source: "ECC"
+    description: React 18/19 patterns including hooks discipline, server/client component boundaries, Suspense + error boundaries, form…
     installed: true
-    why: |
-      React 18/19 hooks discipline, server/client boundaries, Suspense, and data fetching decision trees
+    source: "repos/everything-claude-code/skills/react-patterns"
+    path: "skills/react-patterns"
   - name: "react-performance"
-    path: "repos/everything-claude-code/skills/react-performance"
-    install: "skills/react-performance"
-    source: "ECC"
+    description: React and Next.js performance optimization patterns adapted from Vercel Engineering's React Best Practices…
     installed: true
-    why: |
-      70+ prioritized performance rules for React/Next.js — waterfalls, bundle size, re-renders
+    source: "repos/everything-claude-code/skills/react-performance"
+    path: "skills/react-performance"
   - name: "motion-foundations"
-    path: "repos/everything-claude-code/skills/motion-foundations"
-    install: "skills/motion-foundations"
-    source: "ECC"
+    description: Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for…
     installed: true
-    why: |
-      Motion tokens, spring presets, and accessibility-safe animation rules — the base every other motion skill depends on
+    source: "repos/everything-claude-code/skills/motion-foundations"
+    path: "skills/motion-foundations"
   - name: "taste-skill"
-    path: "repos/taste-skill/skills/taste-skill"
-    install: "skills/taste-skill"
-    source: "taste-skill"
+    description: Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right…
     installed: true
-    why: |
-      Opinionated aesthetic decision layer — stops output from defaulting to generic template look
+    source: "repos/taste-skill/skills/taste-skill"
+    path: "skills/taste-skill"
   - name: "ui-ux-pro-max-skill"
-    path: "repos/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max"
-    install: "skills/ui-ux-pro-max-skill"
-    source: "ui-ux-pro-max"
+    description: UI/UX design intelligence for web and mobile. Searchable local database with 84 styles, 192 color palettes, 74 font…
     installed: true
-    why: |
-      Deep UI/UX skill covering interaction design, usability heuristics, and design critique
+    source: "repos/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max"
+    path: "skills/ui-ux-pro-max-skill"

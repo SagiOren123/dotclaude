@@ -1,93 +1,67 @@
 title: "Productivity"
 entries:
   - name: "grill-me"
-    path: "repos/skills/skills/productivity/grill-me"
-    install: "skills/grill-me"
-    source: "skills"
+    description: "A relentless interview to sharpen a plan or design."
     installed: true
-    why: |
-      Stress-tests plans and designs through relentless questioning — highest ROI before committing to an approach. Now a thin stub that runs `/grilling` (see `grilling`, row 10)
+    source: "repos/skills/skills/productivity/grill-me"
+    path: "skills/grill-me"
   - name: "handoff"
-    path: "repos/skills/skills/productivity/handoff"
-    install: "skills/handoff"
-    source: "skills"
+    description: "Compact the current conversation into a handoff document for another agent to pick up."
     installed: true
-    why: |
-      Compact conversation context into a handoff doc — critical for long sessions or multi-agent workflows
+    source: "repos/skills/skills/productivity/handoff"
+    path: "skills/handoff"
   - name: "writing-great-skills"
-    path: "repos/skills/skills/productivity/writing-great-skills"
-    install: "skills/writing-great-skills"
-    source: "skills"
+    description: Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable.
     installed: true
-    why: |
-      Reference for writing and editing skills well — vocabulary and principles for predictable skills (reference doc, `disable-model-invocation: true`)
+    source: "repos/skills/skills/productivity/writing-great-skills"
+    path: "skills/writing-great-skills"
   - name: "search-first"
-    path: "repos/everything-claude-code/skills/search-first"
-    install: "skills/search-first"
-    source: "ECC"
+    description: Research-before-coding workflow. Search for existing tools, libraries, and patterns before writing custom code.…
     installed: true
-    why: |
-      Enforces search-before-write discipline — prevents reinventing wheels, finds existing solutions first
+    source: "repos/everything-claude-code/skills/search-first"
+    path: "skills/search-first"
   - name: "ck"
-    path: "repos/everything-claude-code/skills/ck"
-    install: "skills/ck"
-    source: "ECC"
+    description: Persistent per-project memory for Claude Code. Auto-loads project context on session start, tracks sessions with git…
     installed: true
-    why: |
-      Persistent per-project memory with deterministic Node.js commands — consistent behavior across model versions
+    source: "repos/everything-claude-code/skills/ck"
+    path: "skills/ck"
   - name: "teach"
-    path: "repos/skills/skills/productivity/teach"
-    install: "skills/teach"
-    source: "skills"
+    description: "Teach the user a new skill or concept, within this workspace."
     installed: true
-    why: |
-      Teaches the user a new skill or concept within the workspace — turns sessions into a learning loop
+    source: "repos/skills/skills/productivity/teach"
+    path: "skills/teach"
   - name: "remember"
-    path: "repos/oh-my-claudecode/skills/remember"
-    install: "skills/remember"
-    source: "oh-my-claudecode"
+    description: Review reusable project knowledge and decide what belongs in project memory, notepad, or durable docs.
     installed: true
-    why: |
-      Reviews reusable project knowledge and decides what belongs in memory, notepad, or durable docs
+    source: "repos/oh-my-claudecode/skills/remember"
+    path: "skills/remember"
   - name: "research-ops"
-    path: "repos/everything-claude-code/skills/research-ops"
-    install: "skills/research-ops"
-    source: "ECC"
+    description: "Evidence-first current-state research workflow for ECC."
     installed: true
-    why: |
-      Structured research workflows with source tracking — keeps ad-hoc research from evaporating
+    source: "repos/everything-claude-code/skills/research-ops"
+    path: "skills/research-ops"
   - name: "knowledge-ops"
-    path: "repos/everything-claude-code/skills/knowledge-ops"
-    install: "skills/knowledge-ops"
-    source: "ECC"
+    description: Knowledge base management, ingestion, sync, and retrieval across multiple storage layers (local files, MCP memory,…
     installed: true
-    why: |
-      Capture, organize, retrieve, and synthesize information — the general-purpose PKM layer
+    source: "repos/everything-claude-code/skills/knowledge-ops"
+    path: "skills/knowledge-ops"
   - name: "grilling"
-    path: "repos/skills/skills/productivity/grilling"
-    install: "skills/grilling"
-    source: "skills"
+    description: "Grill the user relentlessly about a plan, decision, or idea."
     installed: true
-    why: |
-      The real relentless-questioning logic behind the `grill-me` stub
+    source: "repos/skills/skills/productivity/grilling"
+    path: "skills/grilling"
   - name: "caveman"
-    path: "custom/skills/caveman"
-    install: "skills/caveman"
-    source: "skills (vendored)"
+    description: Ultra-compressed communication mode. Cuts token usage ~75% by dropping filler, articles, and pleasantries while…
     installed: true
-    why: |
-      Terse "caveman"-style response mode (removed upstream — vendored locally)
+    source: "custom/skills/caveman"
+    path: "skills/caveman"
   - name: "claude-handoff"
-    path: "repos/skills/skills/in-progress/claude-handoff"
-    install: "skills/claude-handoff"
-    source: "skills"
+    description: Hand the current conversation off to a fresh background agent that picks up the work immediately.
     installed: true
-    why: |
-      Produces a structured handoff doc to pass context to a fresh Claude session (distinct from `handoff`, row 2)
+    source: "repos/skills/skills/in-progress/claude-handoff"
+    path: "skills/claude-handoff"
   - name: "loop-me"
-    path: "repos/skills/skills/in-progress/loop-me"
-    install: "skills/loop-me"
-    source: "skills"
+    description: "Grill me about specs for the workflows I want to build, within this workspace."
     installed: true
-    why: |
-      Sets up a self-looping task iteration
+    source: "repos/skills/skills/in-progress/loop-me"
+    path: "skills/loop-me"

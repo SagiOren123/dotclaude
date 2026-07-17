@@ -13,14 +13,13 @@ Run the tool and relay its output.
 
 ```
 bun run ~/gitClones/dotclaude/custom/skills/catalog/tooling/catalog.ts
-# or
-bun run ~/gitClones/dotclaude/custom/skills/catalog/tooling/catalog.ts sync
 ```
 
-Always applies. No dry-run flag. Roots are auto-detected (`DOTCLAUDE_ROOT` marker-walks to the
-repo; `CLAUDE_HOME` defaults to `~/.claude`); override with env vars only for testing. Requires
-the dotclaude repo checked out with its `repos/` clones present. Reads
-`config/skills/*.yaml` and `config/rules/*.yaml` — YAML is the source of truth.
+Always applies. No dry-run flag. No subcommands. Roots default to
+`~/gitClones/dotclaude` and `~/.claude`; override with `DOTCLAUDE_ROOT` /
+`CLAUDE_HOME` only for testing. Requires the dotclaude repo checked out with its
+`repos/` clones present. Reads `config/skills/*.yaml` and `config/rules/*.yaml` —
+YAML is the source of truth.
 
 ## What sync does
 
@@ -28,7 +27,7 @@ For **every** tracker row:
 
 | `installed` | Action |
 |---|---|
-| `true` | Create or **overwrite** `~/.claude/<install>` from the row's `path` |
+| `true` | Create or **overwrite** `~/.claude/<path>` from the row's `source` |
 | `false` | If the target exists, **remove** it; if absent, skip |
 
 Items on disk that are not listed in any tracker are left alone. To manage presence, edit YAML
@@ -56,23 +55,26 @@ Do **not** invent install/remove/diff/refresh/audit/status subcommands — the t
 
 ## How resolution works
 
-Every YAML row is one flat entry with two path fields:
+Every YAML row is one flat entry:
 
 | Field | Meaning |
 |---|---|
-| `path` | Source locator, repo-relative — a directory or a file. Copied verbatim on install. |
-| `install` | Target under `~/.claude/`, and the row's identity. |
+| `name` | Display label |
+| `description` | Optional short human one-liner for browsing; ignored by sync |
+| `installed` | Literal `true` → install/overwrite; else remove-if-present |
+| `source` | Repo-relative copy-from — a directory or a file. Copied verbatim on install |
+| `path` | Target under `~/.claude/`, and the row's identity |
 
-Kind is inferred from the `install` prefix — `skills/…` vs `rules/…`:
+Kind is inferred from the `path` prefix — `skills/…` vs `rules/…`:
 
-| `install` example | Installs to |
+| `path` example | Installs to |
 |---|---|
 | `skills/<name>` | `~/.claude/skills/<name>/` |
 | `rules/ecc/<lang>` | `~/.claude/rules/ecc/<lang>/` (whole language ruleset) |
 | `rules/ecc/<dir>/<file>` | `~/.claude/rules/ecc/<dir>/<file>` (`dir` is typically `common` or `web`) |
 | `rules/<file>` | `~/.claude/rules/<file>` |
 
-A row whose `path` points at a source that does not exist is reported as source-missing — fix the row.
+A row whose `source` does not exist is reported as source-missing — fix the row.
 
 ## Safety Rules
 

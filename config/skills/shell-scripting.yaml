@@ -7,37 +7,27 @@ intro: |
   Source package: `customRepos/cli-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md` and `tooling/`. The always-on rules in `customRepos/cli-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
 entries:
   - name: "shell-cli-authoring"
-    path: "customRepos/cli-engineering/skills/shell-cli-authoring"
-    install: "skills/shell-cli-authoring"
-    source: "cli-engineering"
+    description: Write a new shell script or CLI tool to a consistent standard — strict mode, quoted expansions, getopts or while/case…
     installed: true
-    why: |
-      Writes a conforming script from a tested template — strict mode, arg parsing, `--help`/`--version`, stdout/stderr split, `sysexits` codes. Ships 8 tested libraries and 7 templates
+    source: "customRepos/cli-engineering/skills/shell-cli-authoring"
+    path: "skills/shell-cli-authoring"
   - name: "shell-script-review"
-    path: "customRepos/cli-engineering/skills/shell-script-review"
-    install: "skills/shell-script-review"
-    source: "cli-engineering"
+    description: Review, audit, check, or fix an existing shell script. Produces a findings report covering ShellCheck results,…
     installed: true
-    why: |
-      Findings report by severity, plus the safety gate that stops you executing an unreviewed script — `--help` runs a script that ignores its arguments
+    source: "customRepos/cli-engineering/skills/shell-script-review"
+    path: "skills/shell-script-review"
   - name: "shell-cli-reference"
-    path: "customRepos/cli-engineering/skills/shell-cli-reference"
-    install: "skills/shell-cli-reference"
-    source: "cli-engineering"
+    description: Canonical reference for command-line interface standards — clig.dev, GNU Coding Standards, POSIX Utility Syntax…
     installed: true
-    why: |
-      The exact wording of clig.dev, GNU (incl. all 352 canonical long-option names), POSIX Issue 8, `sysexits.h`, and `man-pages(7)`. Cited by the other four
+    source: "customRepos/cli-engineering/skills/shell-cli-reference"
+    path: "skills/shell-cli-reference"
   - name: "shell-testing"
-    path: "customRepos/cli-engineering/skills/shell-testing"
-    install: "skills/shell-testing"
-    source: "cli-engineering"
+    description: Test a shell script. Produces a test strategy plus generated bats-core or ShellSpec tests covering the CLI interface…
     installed: true
-    why: |
-      bats and shellspec tests for the CLI interface contract, plus the signal-testing traps that silently make such tests assert nothing
+    source: "customRepos/cli-engineering/skills/shell-testing"
+    path: "skills/shell-testing"
   - name: "shell-cli-docs"
-    path: "customRepos/cli-engineering/skills/shell-cli-docs"
-    install: "skills/shell-cli-docs"
-    source: "cli-engineering"
+    description: Write a man page, a README, or usage documentation for a shell script or CLI tool. Produces a man(1) page via scdoc or…
     installed: true
-    why: |
-      `man(1)` pages via scdoc in `man-pages(7)` section order, verified with `groff -ww -z` and `lexgrog`; READMEs and the three documentation layers
+    source: "customRepos/cli-engineering/skills/shell-cli-docs"
+    path: "skills/shell-cli-docs"

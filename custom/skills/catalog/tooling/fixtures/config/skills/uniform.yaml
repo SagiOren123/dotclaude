@@ -1,23 +1,17 @@
 title: "Uniform Skills"
 entries:
   - name: "alpha"
-    path: "repos/x/skills/alpha"
-    install: "skills/alpha"
-    source: "S"
+    description: alpha description
     installed: true
-    why: |
-      alpha why
+    source: "repos/x/skills/alpha"
+    path: "skills/alpha"
   - name: "beta"
-    path: "repos/x/skills/beta"
-    install: "skills/beta"
-    source: "S"
+    description: beta description
     installed: false
-    why: |
-      beta why
+    source: "repos/x/skills/beta"
+    path: "skills/beta"
   - name: "gamma"
-    path: "custom/skills/gamma"
-    install: "skills/gamma"
-    source: "custom"
+    description: gamma description
     installed: true
-    why: |
-      gamma why
+    source: "custom/skills/gamma"
+    path: "skills/gamma"

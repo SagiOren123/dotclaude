@@ -1,72 +1,52 @@
 title: "Backend"
 entries:
   - name: "backend-patterns"
-    path: "repos/everything-claude-code/skills/backend-patterns"
-    install: "skills/backend-patterns"
-    source: "ECC"
+    description: Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express,…
     installed: true
-    why: |
-      Core server patterns for request handling, middleware, error boundaries — baseline for any backend project
+    source: "repos/everything-claude-code/skills/backend-patterns"
+    path: "skills/backend-patterns"
   - name: "api-design"
-    path: "repos/everything-claude-code/skills/api-design"
-    install: "skills/api-design"
-    source: "ECC"
+    description: REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning,…
     installed: true
-    why: |
-      REST conventions, versioning, error formats, pagination — prevents the most common API design mistakes
+    source: "repos/everything-claude-code/skills/api-design"
+    path: "skills/api-design"
   - name: "hexagonal-architecture"
-    path: "repos/everything-claude-code/skills/hexagonal-architecture"
-    install: "skills/hexagonal-architecture"
-    source: "ECC"
+    description: Design, implement, and refactor Ports & Adapters systems with clear domain boundaries, dependency inversion, and…
     installed: true
-    why: |
-      Ports & adapters — the cleanest pattern for testable, swappable backends. Worth loading for any medium+ project
+    source: "repos/everything-claude-code/skills/hexagonal-architecture"
+    path: "skills/hexagonal-architecture"
   - name: "database-migrations"
-    path: "repos/everything-claude-code/skills/database-migrations"
-    install: "skills/database-migrations"
-    source: "ECC"
+    description: Database migration best practices for schema changes, data migrations, rollbacks, and zero-downtime deployments across…
     installed: false
-    why: |
-      Safe migration patterns with rollback strategies — zero-downtime deploys and schema evolution
+    source: "repos/everything-claude-code/skills/database-migrations"
+    path: "skills/database-migrations"
   - name: "mcp-server-patterns"
-    path: "repos/everything-claude-code/skills/mcp-server-patterns"
-    install: "skills/mcp-server-patterns"
-    source: "ECC"
+    description: Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. Use…
     installed: false
-    why: |
-      How to build MCP servers that expose tools to Claude — increasingly relevant as agentic tooling grows
+    source: "repos/everything-claude-code/skills/mcp-server-patterns"
+    path: "skills/mcp-server-patterns"
   - name: "postgres-patterns"
-    path: "repos/everything-claude-code/skills/postgres-patterns"
-    install: "skills/postgres-patterns"
-    source: "ECC"
+    description: PostgreSQL database patterns for query optimization, schema design, indexing, and security. Based on Supabase best…
     installed: false
-    why: |
-      Indexing, partitioning, CTEs, JSONB — the Postgres patterns that actually show up in production bugs
+    source: "repos/everything-claude-code/skills/postgres-patterns"
+    path: "skills/postgres-patterns"
   - name: "redis-patterns"
-    path: "repos/everything-claude-code/skills/redis-patterns"
-    install: "skills/redis-patterns"
-    source: "ECC"
+    description: Redis data structure patterns, caching strategies, distributed locks, rate limiting, pub/sub, and connection…
     installed: false
-    why: |
-      Caching strategies, distributed locks, rate limiting — the Redis patterns most backends eventually need
+    source: "repos/everything-claude-code/skills/redis-patterns"
+    path: "skills/redis-patterns"
   - name: "error-handling"
-    path: "repos/everything-claude-code/skills/error-handling"
-    install: "skills/error-handling"
-    source: "ECC"
+    description: Patterns for robust error handling across TypeScript, Python, and Go. Covers typed errors, error boundaries, retries,…
     installed: false
-    why: |
-      Typed errors, retries, and circuit breakers across TypeScript/Python/Go — prevents silent failures
+    source: "repos/everything-claude-code/skills/error-handling"
+    path: "skills/error-handling"
   - name: "fastapi-patterns"
-    path: "repos/everything-claude-code/skills/fastapi-patterns"
-    install: "skills/fastapi-patterns"
-    source: "ECC"
+    description: FastAPI best practices covering project structure, Pydantic v2 schemas, dependency injection, async handlers,…
     installed: false
-    why: |
-      Pydantic v2 schemas, DI, async handlers, and testing with httpx — the FastAPI patterns worth getting right early
+    source: "repos/everything-claude-code/skills/fastapi-patterns"
+    path: "skills/fastapi-patterns"
   - name: "prisma-patterns"
-    path: "repos/everything-claude-code/skills/prisma-patterns"
-    install: "skills/prisma-patterns"
-    source: "ECC"
+    description: Prisma ORM patterns for TypeScript backends — schema design, query optimization, transactions, pagination, and…
     installed: false
-    why: |
-      Flags the sharp edges — updateMany not returning records, $transaction timeouts, serverless connection exhaustion
+    source: "repos/everything-claude-code/skills/prisma-patterns"
+    path: "skills/prisma-patterns"

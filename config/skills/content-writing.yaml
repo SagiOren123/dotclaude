@@ -1,72 +1,52 @@
 title: "Content & Writing"
 entries:
   - name: "writing-shape"
-    path: "repos/skills/skills/in-progress/writing-shape"
-    install: "skills/writing-shape"
-    source: "skills"
+    description: "Writing, exploit — shape raw material into an article, paragraph by paragraph."
     installed: false
-    why: |
-      Takes a pile of notes and shapes them into a publishable article through conversational drafting — the most complete writing workflow
+    source: "repos/skills/skills/in-progress/writing-shape"
+    path: "skills/writing-shape"
   - name: "writing-beats"
-    path: "repos/skills/skills/in-progress/writing-beats"
-    install: "skills/writing-beats"
-    source: "skills"
+    description: Writing, exploit — assemble raw material into a journey of beats, grounding each term before a beat leans on it.
     installed: false
-    why: |
-      Narrative assembly beat-by-beat — best for long-form, story-driven content where structure matters
+    source: "repos/skills/skills/in-progress/writing-beats"
+    path: "skills/writing-beats"
   - name: "article-writing"
-    path: "repos/everything-claude-code/skills/article-writing"
-    install: "skills/article-writing"
-    source: "ECC"
+    description: Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice…
     installed: false
-    why: |
-      Full workflow from research to publish — most comprehensive for standalone articles
+    source: "repos/everything-claude-code/skills/article-writing"
+    path: "skills/article-writing"
   - name: "brand-voice"
-    path: "repos/everything-claude-code/skills/brand-voice"
-    install: "skills/brand-voice"
-    source: "ECC"
+    description: Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse…
     installed: false
-    why: |
-      Maintains consistent tone across all content — essential once you have a defined voice to preserve
+    source: "repos/everything-claude-code/skills/brand-voice"
+    path: "skills/brand-voice"
   - name: "seo"
-    path: "repos/everything-claude-code/skills/seo"
-    install: "skills/seo"
-    source: "ECC"
+    description: Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web…
     installed: false
-    why: |
-      Keyword research, meta tags, structured data — the minimum viable SEO layer for any published content
+    source: "repos/everything-claude-code/skills/seo"
+    path: "skills/seo"
   - name: "writing-fragments"
-    path: "repos/skills/skills/in-progress/writing-fragments"
-    install: "skills/writing-fragments"
-    source: "skills"
+    description: "Writing, explore — mine raw fragments, no structure yet."
     installed: true
-    why: |
-      Mines raw fragments — claims, vignettes, half-thoughts — before you've committed to an article's shape
+    source: "repos/skills/skills/in-progress/writing-fragments"
+    path: "skills/writing-fragments"
   - name: "edit-article"
-    path: "repos/skills/skills/personal/edit-article"
-    install: "skills/edit-article"
-    source: "skills"
+    description: Edit and improve articles by restructuring sections, improving clarity, and tightening prose.
     installed: true
-    why: |
-      Restructures and tightens an existing draft — the pass after writing-shape, not instead of it
+    source: "repos/skills/skills/personal/edit-article"
+    path: "skills/edit-article"
   - name: "content-engine"
-    path: "repos/everything-claude-code/skills/content-engine"
-    install: "skills/content-engine"
-    source: "ECC"
+    description: Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform…
     installed: false
-    why: |
-      Ideation, scheduling, and repurposing pipeline — useful once you're publishing on a cadence
+    source: "repos/everything-claude-code/skills/content-engine"
+    path: "skills/content-engine"
   - name: "crosspost"
-    path: "repos/everything-claude-code/skills/crosspost"
-    install: "skills/crosspost"
-    source: "ECC"
+    description: Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. Adapts content per platform using…
     installed: false
-    why: |
-      Cross-posts content across platforms with format adaptation — closes the distribution gap
+    source: "repos/everything-claude-code/skills/crosspost"
+    path: "skills/crosspost"
   - name: "video-editing"
-    path: "repos/everything-claude-code/skills/video-editing"
-    install: "skills/video-editing"
-    source: "ECC"
+    description: AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pipeline…
     installed: false
-    why: |
-      AI-assisted video editing pipeline — FFmpeg, Remotion, fal.ai — for anyone producing video content too
+    source: "repos/everything-claude-code/skills/video-editing"
+    path: "skills/video-editing"

@@ -1,13 +1,12 @@
 // Fixture-driven unit tests for the sync-only catalog tool.
 // Run with: bun test
 
-import { describe, expect, test } from "bun:test";
+import { describe, expect, expectTypeOf, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
 import {
-  identityOf,
   isSafeIdentity,
   parseTracker,
   renderResults,
@@ -28,13 +27,8 @@ function at<T>(arr: readonly T[], i: number): T {
   return v;
 }
 
-function entry(partial: Partial<Entry> & Pick<Entry, "name" | "install" | "path" | "installed">): Entry {
-  return {
-    source: "test",
-    why: "",
-    file: "test.yaml",
-    ...partial,
-  };
+function entry(partial: Entry): Entry {
+  return partial;
 }
 
 function tempRoots(): { dotclaudeRoot: string; claudeHome: string } {
@@ -43,33 +37,44 @@ function tempRoots(): { dotclaudeRoot: string; claudeHome: string } {
 }
 
 describe("parseTracker", () => {
-  test("skills: names, installed flags, install identities", () => {
+  test("skills: names, installed flags, path identities", () => {
     const rows = parseTracker(read("skills/uniform.yaml"), "uniform.yaml");
     expect(rows.map((r) => r.name)).toEqual(["alpha", "beta", "gamma"]);
+    expect(rows.map((r) => r.path)).toEqual(["skills/alpha", "skills/beta", "skills/gamma"]);
     expect(rows.map((r) => r.installed)).toEqual([true, false, true]);
-    expect(identityOf(at(rows, 0))).toBe("skills/alpha");
-    expect(identityOf(at(rows, 2))).toBe("skills/gamma");
   });
 
   test("rules: ecc-dir / ecc-file / root-file identities", () => {
     const langs = parseTracker(read("rules/languages.yaml"), "languages.yaml");
-    expect(identityOf(at(langs, 0))).toBe("rules/ecc/typescript");
-    expect(identityOf(at(langs, 1))).toBe("rules/ecc/golang");
+    expect(at(langs, 0).path).toBe("rules/ecc/typescript");
+    expect(at(langs, 1).path).toBe("rules/ecc/golang");
 
     const univ = parseTracker(read("rules/universal.yaml"), "universal.yaml");
-    expect(identityOf(at(univ, 0))).toBe("rules/ecc/common/coding-style.md");
-    expect(identityOf(at(univ, 1))).toBe("rules/karpathy-guidelines.md");
+    expect(at(univ, 0).path).toBe("rules/ecc/common/coding-style.md");
+    expect(at(univ, 1).path).toBe("rules/karpathy-guidelines.md");
   });
 
-  test("rejects an entry with no install", () => {
+  test("rejects an entry with no path", () => {
     expect(() =>
-      parseTracker(`entries:\n  - name: bad\n    path: "x"\n    installed: true\n`, "bad.yaml"),
-    ).toThrow(/missing 'install'/);
+      parseTracker(
+        `entries:\n  - name: bad\n    source: "x"\n    installed: true\n`,
+        "bad.yaml",
+      ),
+    ).toThrow(/missing 'path'/);
+  });
+
+  test("rejects an entry with no source", () => {
+    expect(() =>
+      parseTracker(
+        `entries:\n  - name: bad\n    path: skills/bad\n    installed: true\n`,
+        "bad.yaml",
+      ),
+    ).toThrow(/missing 'source'/);
   });
 
   test("missing installed defaults to false", () => {
     const rows = parseTracker(
-      `entries:\n  - name: x\n    path: p\n    install: skills/x\n    source: t\n    why: w\n`,
+      `entries:\n  - name: x\n    source: p\n    path: skills/x\n    description: w\n`,
       "missing.yaml",
     );
     expect(at(rows, 0).installed).toBe(false);
@@ -77,7 +82,7 @@ describe("parseTracker", () => {
 
   test("only literal true counts as installed", () => {
     const rows = parseTracker(
-      `entries:\n  - name: a\n    path: p\n    install: skills/a\n    installed: "true"\n    source: t\n    why: w\n`,
+      `entries:\n  - name: a\n    source: p\n    path: skills/a\n    installed: "true"\n    description: w\n`,
       "string.yaml",
     );
     expect(at(rows, 0).installed).toBe(false);
@@ -85,7 +90,7 @@ describe("parseTracker", () => {
 });
 
 describe("paths", () => {
-  test("source path joins root + path", () => {
+  test("source path joins root + source", () => {
     const rows = parseTracker(read("skills/uniform.yaml"), "uniform.yaml");
     expect(sourcePathFor(at(rows, 2), "/root")).toBe("/root/custom/skills/gamma");
     expect(sourcePathFor(at(rows, 0), "/root")).toBe("/root/repos/x/skills/alpha");
@@ -125,8 +130,8 @@ describe("syncEntry", () => {
     const result = syncEntry(
       entry({
         name: "alpha",
-        install: "skills/alpha",
-        path: "custom/skills/alpha",
+        path: "skills/alpha",
+        source: "custom/skills/alpha",
         installed: true,
       }),
       roots,
@@ -146,8 +151,8 @@ describe("syncEntry", () => {
     const result = syncEntry(
       entry({
         name: "alpha",
-        install: "skills/alpha",
-        path: "custom/skills/alpha",
+        path: "skills/alpha",
+        source: "custom/skills/alpha",
         installed: true,
       }),
       roots,
@@ -157,13 +162,13 @@ describe("syncEntry", () => {
     expect(readFileSync(join(roots.claudeHome, "skills", "alpha", "SKILL.md"), "utf8")).toBe("# source\n");
   });
 
-  test("installed: source-missing when path absent", () => {
+  test("installed: source-missing when source absent", () => {
     const roots = tempRoots();
     const result = syncEntry(
       entry({
         name: "alpha",
-        install: "skills/alpha",
-        path: "custom/skills/alpha",
+        path: "skills/alpha",
+        source: "custom/skills/alpha",
         installed: true,
       }),
       roots,
@@ -171,7 +176,7 @@ describe("syncEntry", () => {
     expect(result).toEqual({
       op: "source-missing",
       identity: "skills/alpha",
-      path: "custom/skills/alpha",
+      source: "custom/skills/alpha",
     });
     expect(existsSync(join(roots.claudeHome, "skills", "alpha"))).toBe(false);
   });
@@ -184,8 +189,8 @@ describe("syncEntry", () => {
     const result = syncEntry(
       entry({
         name: "beta",
-        install: "skills/beta",
-        path: "custom/skills/beta",
+        path: "skills/beta",
+        source: "custom/skills/beta",
         installed: false,
       }),
       roots,
@@ -200,8 +205,8 @@ describe("syncEntry", () => {
     const result = syncEntry(
       entry({
         name: "beta",
-        install: "skills/beta",
-        path: "custom/skills/beta",
+        path: "skills/beta",
+        source: "custom/skills/beta",
         installed: false,
       }),
       roots,
@@ -214,8 +219,8 @@ describe("syncEntry", () => {
     const result = syncEntry(
       entry({
         name: "evil",
-        install: "skills/../evil",
-        path: "custom/skills/evil",
+        path: "skills/../evil",
+        source: "custom/skills/evil",
         installed: true,
       }),
       roots,
@@ -235,24 +240,22 @@ describe("syncAll", () => {
     writeFileSync(join(roots.claudeHome, "skills", "stray", "SKILL.md"), "# stray\n");
 
     const rows = parseTracker(read("skills/uniform.yaml"), "uniform.yaml");
-    // Remap fixture paths so only gamma has a real source under our temp root.
     const entries = rows.map((r) =>
-      r.name === "gamma"
-        ? { ...r, path: "custom/skills/gamma" }
-        : r.name === "alpha"
-          ? { ...r, path: "missing/alpha" }
+      r.path === "skills/gamma"
+        ? { ...r, source: "custom/skills/gamma" }
+        : r.path === "skills/alpha"
+          ? { ...r, source: "missing/alpha" }
           : r,
     );
 
     const results = syncAll(entries, roots);
     expect(results).toEqual([
-      { op: "source-missing", identity: "skills/alpha", path: "missing/alpha" },
+      { op: "source-missing", identity: "skills/alpha", source: "missing/alpha" },
       { op: "remove", identity: "skills/beta" },
       { op: "install", identity: "skills/gamma" },
     ]);
     expect(existsSync(join(roots.claudeHome, "skills", "gamma", "SKILL.md"))).toBe(true);
     expect(existsSync(join(roots.claudeHome, "skills", "beta"))).toBe(false);
-    // Unlisted on disk is not touched.
     expect(existsSync(join(roots.claudeHome, "skills", "stray", "SKILL.md"))).toBe(true);
   });
 });
@@ -262,10 +265,34 @@ describe("renderResults", () => {
     const results: SyncResult[] = [
       { op: "install", identity: "skills/a" },
       { op: "remove", identity: "skills/b" },
-      { op: "source-missing", identity: "skills/c", path: "x" },
+      { op: "source-missing", identity: "skills/c", source: "x" },
     ];
     expect(renderResults(results)).toBe(
       ["+ skills/a", "- skills/b", "! skills/c (source missing: x)", "installed=1  removed=1  missing=1"].join("\n"),
     );
+  });
+});
+
+describe("types", () => {
+  test("Entry and SyncResult contracts", () => {
+    expectTypeOf<Entry>().toEqualTypeOf<{
+      name: string;
+      installed: boolean;
+      source: string;
+      path: string;
+    }>();
+    expectTypeOf(syncEntry).returns.toEqualTypeOf<SyncResult | null>();
+    expectTypeOf(sourcePathFor).returns.toEqualTypeOf<string>();
+    expectTypeOf(targetPathFor).returns.toEqualTypeOf<string>();
+  });
+
+  test("source-missing carries source, not path", () => {
+    const missing = {
+      op: "source-missing" as const,
+      identity: "skills/a",
+      source: "custom/skills/a",
+    };
+    expectTypeOf(missing).toMatchTypeOf<SyncResult>();
+    expectTypeOf(missing).not.toHaveProperty("path");
   });
 });

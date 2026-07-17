@@ -19,7 +19,6 @@ Personal Claude Code configuration catalog — curated YAML tracker for skills a
 - [Languages](skills/languages.yaml)
 - [Content & Writing](skills/content-writing.yaml)
 - [Product Management](skills/product-management.yaml)
-- [CLI Tools](skills/cli-tools.yaml)
 - [Productivity](skills/productivity.yaml)
 - [Engineering Workflow](skills/engineering-workflow.yaml)
 - [Custom](skills/custom.yaml)

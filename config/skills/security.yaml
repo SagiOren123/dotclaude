@@ -1,72 +1,52 @@
 title: "Security"
 entries:
   - name: "security-review"
-    path: "repos/everything-claude-code/skills/security-review"
-    install: "skills/security-review"
-    source: "ECC"
+    description: "Comprehensive security checklist and patterns for auth, input, secrets, and APIs."
     installed: true
-    why: |
-      Comprehensive OWASP Top 10 review — load before any commit touching auth, payments, or user data
+    source: "repos/everything-claude-code/skills/security-review"
+    path: "skills/security-review"
   - name: "security-scan"
-    path: "repos/everything-claude-code/skills/security-scan"
-    install: "skills/security-scan"
-    source: "ECC"
+    description: Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and…
     installed: true
-    why: |
-      Automated dependency vulnerability and misconfiguration scanning — catches what manual review misses
+    source: "repos/everything-claude-code/skills/security-scan"
+    path: "skills/security-scan"
   - name: "gateguard"
-    path: "repos/everything-claude-code/skills/gateguard"
-    install: "skills/gateguard"
-    source: "ECC"
+    description: Fact-forcing gate that blocks Edit/Write/Bash (including MultiEdit) and demands concrete investigation (importers,…
     installed: false
-    why: |
-      Policy enforcement at request boundaries — the right pattern for multi-tenant and permissioned APIs
+    source: "repos/everything-claude-code/skills/gateguard"
+    path: "skills/gateguard"
   - name: "safety-guard"
-    path: "repos/everything-claude-code/skills/safety-guard"
-    install: "skills/safety-guard"
-    source: "ECC"
+    description: "Prevent destructive operations on production systems and autonomous agent runs."
     installed: false
-    why: |
-      Output validation and content filtering for LLM-powered features — essential for any user-facing AI
+    source: "repos/everything-claude-code/skills/safety-guard"
+    path: "skills/safety-guard"
   - name: "security-bounty-hunter"
-    path: "repos/everything-claude-code/skills/security-bounty-hunter"
-    install: "skills/security-bounty-hunter"
-    source: "ECC"
+    description: Hunt for exploitable, bounty-worthy security issues in repositories. Focuses on remotely reachable vulnerabilities…
     installed: false
-    why: |
-      Bug bounty style threat modeling — structured exploit identification, higher signal than checklist reviews
+    source: "repos/everything-claude-code/skills/security-bounty-hunter"
+    path: "skills/security-bounty-hunter"
   - name: "django-security"
-    path: "repos/everything-claude-code/skills/django-security"
-    install: "skills/django-security"
-    source: "ECC"
+    description: Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS…
     installed: false
-    why: |
-      Django-specific hardening — the vulnerabilities the framework doesn't stop you from introducing
+    source: "repos/everything-claude-code/skills/django-security"
+    path: "skills/django-security"
   - name: "laravel-security"
-    path: "repos/everything-claude-code/skills/laravel-security"
-    install: "skills/laravel-security"
-    source: "ECC"
+    description: Laravel security best practices — authentication, authorization, Eloquent safety, CSRF, XSS prevention, API security,…
     installed: false
-    why: |
-      Laravel-specific hardening patterns — mass assignment, policy gaps, and Eloquent injection traps
+    source: "repos/everything-claude-code/skills/laravel-security"
+    path: "skills/laravel-security"
   - name: "springboot-security"
-    path: "repos/everything-claude-code/skills/springboot-security"
-    install: "skills/springboot-security"
-    source: "ECC"
+    description: Spring Security best practices for authn/authz, validation, CSRF, secrets, headers, rate limiting, and dependency…
     installed: false
-    why: |
-      Spring Boot security config review — auth filters, CSRF, and common Spring misconfiguration
+    source: "repos/everything-claude-code/skills/springboot-security"
+    path: "skills/springboot-security"
   - name: "llm-trading-agent-security"
-    path: "repos/everything-claude-code/skills/llm-trading-agent-security"
-    install: "skills/llm-trading-agent-security"
-    source: "ECC"
+    description: Security patterns for autonomous trading agents with wallet or transaction authority. Covers prompt injection, spend…
     installed: false
-    why: |
-      Security review for LLM-driven trading agents — relevant whenever an agent has spend/execution authority
+    source: "repos/everything-claude-code/skills/llm-trading-agent-security"
+    path: "skills/llm-trading-agent-security"
   - name: "defi-amm-security"
-    path: "repos/everything-claude-code/skills/defi-amm-security"
-    install: "skills/defi-amm-security"
-    source: "ECC"
+    description: Security checklist for Solidity AMM contracts, liquidity pools, and swap flows. Covers reentrancy, CEI ordering,…
     installed: false
-    why: |
-      AMM/DeFi-specific security patterns — relevant for any on-chain or smart-contract-adjacent work
+    source: "repos/everything-claude-code/skills/defi-amm-security"
+    path: "skills/defi-amm-security"
