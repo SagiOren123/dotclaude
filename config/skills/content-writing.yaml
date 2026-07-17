@@ -6,22 +6,22 @@ entries:
     source: "repos/skills/skills/in-progress/writing-shape"
     path: "skills/writing-shape"
   - name: "writing-beats"
-    description: Writing, exploit — assemble raw material into a journey of beats, grounding each term before a beat leans on it.
+    description: "Writing, exploit — assemble raw material into a journey of beats, grounding each term before a beat leans on it."
     installed: false
     source: "repos/skills/skills/in-progress/writing-beats"
     path: "skills/writing-beats"
   - name: "article-writing"
-    description: Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice…
+    description: "Long-form articles and guides in a voice derived from supplied examples"
     installed: false
     source: "repos/everything-claude-code/skills/article-writing"
     path: "skills/article-writing"
   - name: "brand-voice"
-    description: Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse…
+    description: "Build a reusable writing style profile from real posts, docs, and site copy"
     installed: false
     source: "repos/everything-claude-code/skills/brand-voice"
     path: "skills/brand-voice"
   - name: "seo"
-    description: Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web…
+    description: "Technical SEO, on-page, structured data, Core Web Vitals, and keyword mapping"
     installed: false
     source: "repos/everything-claude-code/skills/seo"
     path: "skills/seo"
@@ -31,22 +31,22 @@ entries:
     source: "repos/skills/skills/in-progress/writing-fragments"
     path: "skills/writing-fragments"
   - name: "edit-article"
-    description: Edit and improve articles by restructuring sections, improving clarity, and tightening prose.
+    description: "Edit and improve articles by restructuring sections, improving clarity, and tightening prose."
     installed: true
     source: "repos/skills/skills/personal/edit-article"
     path: "skills/edit-article"
   - name: "content-engine"
-    description: Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform…
+    description: "Platform-native content systems for X, LinkedIn, TikTok, YouTube, and newsletters"
     installed: false
     source: "repos/everything-claude-code/skills/content-engine"
     path: "skills/content-engine"
   - name: "crosspost"
-    description: Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. Adapts content per platform using…
+    description: "Distribute content across X, LinkedIn, Threads, and Bluesky, adapted per platform"
     installed: false
     source: "repos/everything-claude-code/skills/crosspost"
     path: "skills/crosspost"
   - name: "video-editing"
-    description: AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pipeline…
+    description: "AI-assisted video editing from raw capture through FFmpeg, Remotion, and polish"
     installed: false
     source: "repos/everything-claude-code/skills/video-editing"
     path: "skills/video-editing"

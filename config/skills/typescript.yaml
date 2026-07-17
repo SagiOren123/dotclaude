@@ -7,32 +7,32 @@ intro: |
   Source package: `customRepos/ts-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md`. The always-on rules in `customRepos/ts-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
 entries:
   - name: "ts-reference"
-    description: Canonical reference for TypeScript language and configuration — the TypeScript Handbook, the TSConfig reference, the…
+    description: "Authoritative lookup for TS language, tsconfig flags, and utility types"
     installed: true
     source: "customRepos/ts-engineering/skills/ts-reference"
     path: "skills/ts-reference"
   - name: "ts-types"
-    description: Write TypeScript types to a consistent standard — prefer inference and annotate only at boundaries, use unknown…
+    description: "Type to standard — infer by default, unknown at edges, illegal states unrepresentable"
     installed: true
     source: "customRepos/ts-engineering/skills/ts-types"
     path: "skills/ts-types"
   - name: "ts-generics-and-transforms"
-    description: Write TypeScript generics and derived types to a consistent standard — generic functions with the right constraints…
+    description: "Generic functions with the right constraints, and types derived from types"
     installed: true
     source: "customRepos/ts-engineering/skills/ts-generics-and-transforms"
     path: "skills/ts-generics-and-transforms"
   - name: "ts-annotations-and-assertions"
-    description: Use TypeScript's assertion and annotation tools correctly — satisfies to check a value while keeping its narrow type,…
+    description: "satisfies vs as vs annotation, with escape hatches used deliberately"
     installed: true
     source: "customRepos/ts-engineering/skills/ts-annotations-and-assertions"
     path: "skills/ts-annotations-and-assertions"
   - name: "ts-config"
-    description: Write a tsconfig.json to a consistent standard — strict on plus the flags strict does not imply…
+    description: "Write a tsconfig to standard — strict plus the flags strict does not imply"
     installed: true
     source: "customRepos/ts-engineering/skills/ts-config"
     path: "skills/ts-config"
   - name: "ts-testing"
-    description: Test TypeScript code at both the value level and the type level — runtime tests with Vitest (AAA structure), and…
+    description: "Vitest at runtime plus expectTypeOf and tsd assertions at the type level"
     installed: true
     source: "customRepos/ts-engineering/skills/ts-testing"
     path: "skills/ts-testing"

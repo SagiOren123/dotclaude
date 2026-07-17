@@ -7,27 +7,27 @@ intro: |
   Source package: `customRepos/cli-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md` and `tooling/`. The always-on rules in `customRepos/cli-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
 entries:
   - name: "shell-cli-authoring"
-    description: Write a new shell script or CLI tool to a consistent standard — strict mode, quoted expansions, getopts or while/case…
+    description: "Write a shell script to standard — strict mode, getopts, --help, exit codes"
     installed: true
     source: "customRepos/cli-engineering/skills/shell-cli-authoring"
     path: "skills/shell-cli-authoring"
   - name: "shell-script-review"
-    description: Review, audit, check, or fix an existing shell script. Produces a findings report covering ShellCheck results,…
+    description: "Audit an existing shell script for bugs, security, and clig.dev conformance"
     installed: true
     source: "customRepos/cli-engineering/skills/shell-script-review"
     path: "skills/shell-script-review"
   - name: "shell-cli-reference"
-    description: Canonical reference for command-line interface standards — clig.dev, GNU Coding Standards, POSIX Utility Syntax…
+    description: "Authoritative lookup for CLI standards — clig.dev, POSIX, sysexits, man pages"
     installed: true
     source: "customRepos/cli-engineering/skills/shell-cli-reference"
     path: "skills/shell-cli-reference"
   - name: "shell-testing"
-    description: Test a shell script. Produces a test strategy plus generated bats-core or ShellSpec tests covering the CLI interface…
+    description: "Generate bats-core or ShellSpec tests for a script's interface and data path"
     installed: true
     source: "customRepos/cli-engineering/skills/shell-testing"
     path: "skills/shell-testing"
   - name: "shell-cli-docs"
-    description: Write a man page, a README, or usage documentation for a shell script or CLI tool. Produces a man(1) page via scdoc or…
+    description: "Write a man page, README, or usage docs for a CLI tool"
     installed: true
     source: "customRepos/cli-engineering/skills/shell-cli-docs"
     path: "skills/shell-cli-docs"

@@ -3,22 +3,22 @@ intro: |
   Only 8 total rules in this category; 5 tracked.
 entries:
   - name: "karpathy-guidelines.md"
-    description: "Karpathy Coding Guidelines."
+    description: "Curb common LLM coding failures — think first, stay simple, edit surgically"
     installed: true
     source: "repos/oh-my-claudecode/templates/rules/karpathy-guidelines.md"
     path: "rules/karpathy-guidelines.md"
   - name: "everything-claude-code-guardrails.md"
-    description: "Everything Claude Code Guardrails."
+    description: "Guardrails against role, identity, and project-rule overrides"
     installed: false
     source: "repos/everything-claude-code/.claude/rules/everything-claude-code-guardrails.md"
     path: "rules/everything-claude-code-guardrails.md"
   - name: "security.md"
-    description: "Security Rules."
+    description: "Pre-commit security checklist and secret management"
     installed: false
     source: "repos/oh-my-claudecode/templates/rules/security.md"
     path: "rules/security.md"
   - name: "testing.md"
-    description: "Testing Rules."
+    description: "Test coverage minimums, TDD workflow, and AAA structure"
     installed: false
     source: "repos/oh-my-claudecode/templates/rules/testing.md"
     path: "rules/testing.md"

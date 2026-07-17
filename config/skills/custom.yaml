@@ -1,19 +1,19 @@
 title: "Custom Skills"
 intro: |
-  User-created skills not sourced from any external repo. Category total is only 10, so all of them are tracked here.
+  Every skill sourced from `custom/` is tracked here, whatever its topic — locally authored, adopted from a repo that dropped it, or a copy taken so it could be modified. Filing by source rather than by topic keeps one home per custom skill; splitting them across topical trackers is what previously produced a duplicate row.
 entries:
   - name: "catalog"
-    description: "Sync personal skill and rules catalog."
+    description: "Sync ~/.claude against the YAML trackers by flipping installed"
     installed: true
     source: "custom/skills/catalog"
     path: "skills/catalog"
   - name: "biome-hooks"
-    description: Set up Biome as the single format+lint tool for a JS/TS project and wire PostToolUse hooks.
+    description: "Set up Biome as the single format+lint tool for a JS/TS project and wire PostToolUse hooks."
     installed: true
     source: "custom/skills/biome-hooks"
     path: "skills/biome-hooks"
   - name: "obsidian-syntax"
-    description: Write and audit Obsidian Flavored Markdown (OFM) syntax correctly — wikilinks, embeds, callouts, tags, block…
+    description: "Write and audit Obsidian Flavored Markdown — wikilinks, embeds, callouts, tags"
     installed: false
     source: "custom/skills/obsidian/obsidian-syntax"
     path: "skills/obsidian-syntax"
@@ -23,7 +23,7 @@ entries:
     source: "custom/skills/obsidian/obsidian-vault"
     path: "skills/obsidian-vault"
   - name: "obsidian-todo"
-    description: Create and edit todo notes in the Obsidian vault (~/gitClones/codex) using the Templates/Todo.md schema — assign a…
+    description: "Create and edit vault todo notes on the Templates/Todo.md schema"
     installed: true
     source: "custom/skills/obsidian/obsidian-todo"
     path: "skills/obsidian-todo"
@@ -33,22 +33,37 @@ entries:
     source: "custom/skills/obsidian/save-session"
     path: "skills/save-session"
   - name: "sharpening-wording"
-    description: Sharpens vague or bloated wording into precise, information-dense phrasing for PRDs, todos, commit messages, code…
+    description: "Sharpen vague wording into precise phrasing; explicit invocation only"
     installed: false
     source: "custom/skills/sharpening-wording"
     path: "skills/sharpening-wording"
   - name: "refactoring-pass"
-    description: Refactoring discipline distilled from Fowler — small-step, behavior-preserving structural change. Use for a…
+    description: "Fowler-style small-step, behavior-preserving structural change"
     installed: true
     source: "custom/skills/refactoring-pass"
     path: "skills/refactoring-pass"
   - name: "legacy-code-changes"
-    description: Legacy-code discipline distilled from Feathers — gain control (characterization tests, seams) before improving design.
+    description: "Legacy-code discipline distilled from Feathers — gain control (characterization tests, seams) before improving design."
     installed: true
     source: "custom/skills/legacy-code-changes"
     path: "skills/legacy-code-changes"
   - name: "cold-warm-review"
-    description: Cold + warm dual review before shipping a non-trivial diff — a feature, doc, skill/rule, or refactor. A no-context…
+    description: "Parallel cold and warm review of a diff before shipping, merged by severity"
     installed: true
     source: "custom/skills/cold-warm-review"
     path: "skills/cold-warm-review"
+  - name: "improve-codebase-architecture"
+    description: "Scan for deepening opportunities, report as HTML, then grill the one you pick"
+    installed: true
+    source: "custom/skills/improve-codebase-architecture"
+    path: "skills/improve-codebase-architecture"
+  - name: "zoom-out"
+    description: "Tell the agent to zoom out and give broader context or a higher-level perspective"
+    installed: true
+    source: "custom/skills/zoom-out"
+    path: "skills/zoom-out"
+  - name: "caveman"
+    description: "Ultra-compressed replies — roughly 75% fewer tokens, full technical accuracy"
+    installed: true
+    source: "custom/skills/caveman"
+    path: "skills/caveman"

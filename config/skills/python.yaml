@@ -7,7 +7,7 @@ intro: |
   Source package: `customRepos/python-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md`. The always-on rules in `customRepos/python-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
 entries:
   - name: "py-reference"
-    description: Canonical reference for the Python language, type system, and toolchain — docs.python.org, the load-bearing PEPs, the…
+    description: "Authoritative lookup for Python language, typing spec, stdlib, and toolchain"
     installed: true
     source: "customRepos/python-engineering/skills/py-reference"
     path: "skills/py-reference"
@@ -22,17 +22,17 @@ entries:
     source: "customRepos/python-engineering/skills/py-typing"
     path: "skills/py-typing"
   - name: "py-data-modeling"
-    description: Model data so illegal states are unrepresentable and validate external input at the boundary.
+    description: "Model data so illegal states are unrepresentable and validate external input at the boundary."
     installed: true
     source: "customRepos/python-engineering/skills/py-data-modeling"
     path: "skills/py-data-modeling"
   - name: "py-tooling"
-    description: Set up a Python project on the modern Astral toolchain — uv, ruff, and mypy --strict, configured in pyproject.toml…
+    description: "Set up a Python project on uv, ruff, and mypy --strict with a src layout"
     installed: true
     source: "customRepos/python-engineering/skills/py-tooling"
     path: "skills/py-tooling"
   - name: "py-testing"
-    description: Test Python at both the value level and the type level — pytest for runtime, and the type check (mypy --strict) run as…
+    description: "pytest at the value level plus mypy --strict run as part of the suite"
     installed: true
     source: "customRepos/python-engineering/skills/py-testing"
     path: "skills/py-testing"

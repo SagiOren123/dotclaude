@@ -22,7 +22,14 @@ export type SyncResult =
   | { op: "install"; identity: string; }
   | { op: "remove"; identity: string; }
   | { op: "source-missing"; identity: string; source: string; }
-  | { op: "unsafe"; identity: string; };
+  | { op: "unsafe"; identity: string; field: "path" | "source"; }
+  | { op: "tracker-error"; identity: string; detail: string; };
+
+/** Rows that loaded, plus the tracker files that failed to load at all. */
+export interface Catalog {
+  entries: Entry[];
+  errors: SyncResult[];
+}
 
 export interface SyncRoots {
   dotclaudeRoot: string;
@@ -42,17 +49,18 @@ export function targetPathFor(e: Entry, home: string): string {
   return join(home, e.path);
 }
 
-export function parseTracker(text: string, file: string): Entry[] {
+/** Throws on a malformed tracker; the caller attaches the file name. */
+export function parseTracker(text: string): Entry[] {
   const doc = Bun.YAML.parse(text);
   if (!isRecord(doc)) return [];
   const rows = Array.isArray(doc.entries) ? doc.entries : [];
   return rows.filter(isRecord).map((row) => {
     const name = str(row.name);
-    if (!name) throw new Error(`${file}: entry missing 'name'`);
+    if (!name) throw new Error("entry missing 'name'");
     const source = str(row.source);
-    if (!source) throw new Error(`${file}: entry '${name}' missing 'source'`);
+    if (!source) throw new Error(`entry '${name}' missing 'source'`);
     const path = str(row.path);
-    if (!path) throw new Error(`${file}: entry '${name}' missing 'path'`);
+    if (!path) throw new Error(`entry '${name}' missing 'path'`);
     return {
       name,
       installed: asInstalled(row.installed),
@@ -67,33 +75,52 @@ export function isSafeIdentity(identity: string): boolean {
   return identity.split("/").every((seg) => seg.length > 0 && seg !== "." && seg !== "..");
 }
 
-function loadDir(dir: string): Entry[] {
-  if (!existsSync(dir)) return [];
+/**
+ * One unreadable tracker must not take the whole catalog down with it, so a
+ * failed file is reported as a row and the remaining files still sync.
+ */
+function loadDir(dir: string, label: string): Catalog {
+  if (!existsSync(dir)) return { entries: [], errors: [] };
   const entries: Entry[] = [];
-  for (const name of readdirSync(dir)) {
+  const errors: SyncResult[] = [];
+  for (const name of readdirSync(dir).sort()) {
     if (!name.endsWith(".yaml")) continue;
-    const file = join(dir, name);
-    entries.push(...parseTracker(readFileSync(file, "utf8"), file));
+    try {
+      entries.push(...parseTracker(readFileSync(join(dir, name), "utf8")));
+    } catch (err) {
+      errors.push({
+        op: "tracker-error",
+        identity: `${label}/${name}`,
+        detail: err instanceof Error ? err.message : String(err),
+      });
+    }
   }
-  return entries;
+  return { entries, errors };
 }
 
-export function loadEntries(dotclaudeRoot: string): Entry[] {
-  return [
-    ...loadDir(join(dotclaudeRoot, "config", "skills")),
-    ...loadDir(join(dotclaudeRoot, "config", "rules")),
+export function loadCatalog(dotclaudeRoot: string): Catalog {
+  const dirs = [
+    loadDir(join(dotclaudeRoot, "config", "skills"), "config/skills"),
+    loadDir(join(dotclaudeRoot, "config", "rules"), "config/rules"),
   ];
+  return {
+    entries: dirs.flatMap((d) => d.entries),
+    errors: dirs.flatMap((d) => d.errors),
+  };
 }
 
 export function syncEntry(entry: Entry, roots: SyncRoots): SyncResult | null {
   const identity = entry.path;
-  if (!isSafeIdentity(identity)) return { op: "unsafe", identity };
+  // Both sides are guarded: `path` decides what gets written to or deleted from
+  // ~/.claude, `source` decides what gets read out of the repo.
+  if (!isSafeIdentity(identity)) return { op: "unsafe", identity, field: "path" };
+  if (!isSafeIdentity(entry.source)) return { op: "unsafe", identity, field: "source" };
 
   const target = targetPathFor(entry, roots.claudeHome);
 
   if (entry.installed) {
     const from = sourcePathFor(entry, roots.dotclaudeRoot);
-    if (!entry.source || !existsSync(from)) {
+    if (!existsSync(from)) {
       return { op: "source-missing", identity, source: entry.source };
     }
     mkdirSync(dirname(target), { recursive: true });
@@ -121,6 +148,7 @@ export function renderResults(results: SyncResult[]): string {
   let removed = 0;
   let missing = 0;
   let unsafe = 0;
+  let errors = 0;
   const lines: string[] = [];
   for (const r of results) {
     switch (r.op) {
@@ -138,7 +166,11 @@ export function renderResults(results: SyncResult[]): string {
         break;
       case "unsafe":
         unsafe++;
-        lines.push(`! ${r.identity} (unsafe identity)`);
+        lines.push(`! ${r.identity} (unsafe ${r.field})`);
+        break;
+      case "tracker-error":
+        errors++;
+        lines.push(`! ${r.identity} (unreadable: ${r.detail})`);
         break;
       default: {
         const _exhaustive: never = r;
@@ -146,18 +178,23 @@ export function renderResults(results: SyncResult[]): string {
       }
     }
   }
-  lines.push(
-    `installed=${installed}  removed=${removed}  missing=${missing}${unsafe ? `  unsafe=${unsafe}` : ""}`,
-  );
+  const extra = [
+    unsafe ? `  unsafe=${unsafe}` : "",
+    errors ? `  tracker-errors=${errors}` : "",
+  ].join("");
+  lines.push(`installed=${installed}  removed=${removed}  missing=${missing}${extra}`);
   return lines.join("\n");
 }
+
+const FAILED_OPS: ReadonlySet<SyncResult["op"]> = new Set(["source-missing", "unsafe", "tracker-error"]);
 
 if (import.meta.main) {
   const roots = {
     dotclaudeRoot: process.env.DOTCLAUDE_ROOT ?? join(homedir(), "gitClones", "dotclaude"),
     claudeHome: process.env.CLAUDE_HOME ?? join(homedir(), ".claude"),
   } as const satisfies SyncRoots;
-  const results = syncAll(loadEntries(roots.dotclaudeRoot), roots);
+  const catalog = loadCatalog(roots.dotclaudeRoot);
+  const results = [...catalog.errors, ...syncAll(catalog.entries, roots)];
   console.log(renderResults(results));
-  process.exit(results.some((r) => r.op === "source-missing" || r.op === "unsafe") ? 1 : 0);
+  process.exit(results.some((r) => FAILED_OPS.has(r.op)) ? 1 : 0);
 }

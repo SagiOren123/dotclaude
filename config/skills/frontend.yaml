@@ -1,7 +1,7 @@
 title: "Frontend"
 entries:
   - name: "frontend-patterns"
-    description: Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices.
+    description: "Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices."
     installed: true
     source: "repos/everything-claude-code/skills/frontend-patterns"
     path: "skills/frontend-patterns"
@@ -11,7 +11,7 @@ entries:
     source: "repos/everything-claude-code/skills/accessibility"
     path: "skills/accessibility"
   - name: "impeccable"
-    description: "impeccable."
+    description: "Design, critique, and polish frontend interfaces — UX, hierarchy, a11y, motion"
     installed: true
     source: "repos/impeccable/skill"
     path: "skills/impeccable"
@@ -21,32 +21,32 @@ entries:
     source: "repos/everything-claude-code/skills/design-system"
     path: "skills/design-system"
   - name: "liquid-glass-design"
-    description: iOS 26 Liquid Glass design system — dynamic glass material with blur, reflection, and interactive morphing for…
+    description: "iOS 26 Liquid Glass material for SwiftUI, UIKit, and WidgetKit"
     installed: true
     source: "repos/everything-claude-code/skills/liquid-glass-design"
     path: "skills/liquid-glass-design"
   - name: "react-patterns"
-    description: React 18/19 patterns including hooks discipline, server/client component boundaries, Suspense + error boundaries, form…
+    description: "React 18/19 hooks discipline, server/client boundaries, Suspense, and a11y"
     installed: true
     source: "repos/everything-claude-code/skills/react-patterns"
     path: "skills/react-patterns"
   - name: "react-performance"
-    description: React and Next.js performance optimization patterns adapted from Vercel Engineering's React Best Practices…
+    description: "70+ React and Next.js performance rules across eight priority categories"
     installed: true
     source: "repos/everything-claude-code/skills/react-performance"
     path: "skills/react-performance"
   - name: "motion-foundations"
-    description: Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for…
+    description: "Motion tokens, springs, and a11y/SSR safety for motion/react — the base layer"
     installed: true
     source: "repos/everything-claude-code/skills/motion-foundations"
     path: "skills/motion-foundations"
   - name: "taste-skill"
-    description: Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right…
+    description: "Anti-slop frontend for landing pages and redesigns that avoid looking templated"
     installed: true
     source: "repos/taste-skill/skills/taste-skill"
     path: "skills/taste-skill"
   - name: "ui-ux-pro-max-skill"
-    description: UI/UX design intelligence for web and mobile. Searchable local database with 84 styles, 192 color palettes, 74 font…
+    description: "Searchable UI/UX database — styles, palettes, fonts, and motion across 22 stacks"
     installed: true
     source: "repos/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max"
     path: "skills/ui-ux-pro-max-skill"

@@ -38,11 +38,16 @@ Output lines:
 ```
 + skills/foo          # installed/overwritten
 - skills/bar          # removed
-! skills/baz (source missing: …)
-installed=N  removed=M  missing=K
+! skills/baz (source missing: …)                    # fix the row's source
+! skills/qux (unsafe path|source)                   # row escapes its root — fix the row
+! config/skills/x.yaml (unreadable: …)              # whole file skipped — fix the YAML
+installed=N  removed=M  missing=K  unsafe=K  tracker-errors=K
 ```
 
-Exit code is non-zero if any `source-missing` or unsafe-identity rows occurred.
+A tracker file that cannot be read is reported and skipped; every other file still syncs. The
+`unsafe=` and `tracker-errors=` counts appear only when non-zero.
+
+Exit code is non-zero if any row was source-missing or unsafe, or any tracker was unreadable.
 
 ## How to change what is installed
 
@@ -76,11 +81,22 @@ Kind is inferred from the `path` prefix — `skills/…` vs `rules/…`:
 
 A row whose `source` does not exist is reported as source-missing — fix the row.
 
+Two rows must not share a `path` — the second would silently overwrite the first, and which one
+wins depends on file order. The test suite enforces this.
+
+### Quoting
+
+Always wrap `description:` in double quotes. Prose is full of `: ` and ` #`, and an unquoted YAML
+scalar reads those as structure — a colon-space makes the parser see a nested mapping and reject
+the file, while a ` #` silently truncates the value. If the text itself contains a double quote,
+rephrase it rather than escaping.
+
 ## Safety Rules
 
 - The `installed` field in the YAML trackers is the source of truth — re-read the tracker, don't hardcode exceptions.
 - Sources are never deleted — only `~/.claude/` copies are modified.
 - Sync always mutates; show the user the tool output after running it.
+- Both `path` and `source` are checked for traversal; a row that escapes either root is refused.
 
 ## Tooling
 

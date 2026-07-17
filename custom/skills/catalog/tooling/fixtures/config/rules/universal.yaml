@@ -1,12 +1,12 @@
 title: "Universal Rules"
 entries:
   - name: "coding-style.md"
-    description: style
+    description: "style"
     installed: true
     source: "repos/everything-claude-code/rules/common/coding-style.md"
     path: "rules/ecc/common/coding-style.md"
   - name: "karpathy-guidelines.md"
-    description: karpathy
+    description: "karpathy"
     installed: true
     source: "repos/oh-my-claudecode/templates/rules/karpathy-guidelines.md"
     path: "rules/karpathy-guidelines.md"

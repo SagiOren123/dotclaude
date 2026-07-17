@@ -11,23 +11,18 @@ entries:
     installed: true
     source: "repos/skills/skills/engineering/diagnosing-bugs"
     path: "skills/diagnosing-bugs"
-  - name: "improve-codebase-architecture"
-    description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one…
-    installed: true
-    source: "custom/skills/improve-codebase-architecture"
-    path: "skills/improve-codebase-architecture"
   - name: "architecture-decision-records"
-    description: Capture architectural decisions made during Claude Code sessions as structured ADRs. Auto-detects decision moments,…
+    description: "Capture decisions as structured ADRs with context and alternatives"
     installed: true
     source: "repos/everything-claude-code/skills/architecture-decision-records"
     path: "skills/architecture-decision-records"
   - name: "codebase-onboarding"
-    description: Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points,…
+    description: "Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo"
     installed: true
     source: "repos/everything-claude-code/skills/codebase-onboarding"
     path: "skills/codebase-onboarding"
   - name: "best-practices"
-    description: The six-cut kernel (read first, write second, verify third) and its runnable loop. Use before a non-trivial multi-file…
+    description: "The six-cut kernel — read, write, verify — and its ten-checkpoint loop"
     installed: true
     source: "repos/best-practices"
     path: "skills/best-practices"
@@ -37,27 +32,22 @@ entries:
     source: "repos/oh-my-claudecode/skills/verify"
     path: "skills/verify"
   - name: "lfg"
-    description: Run the full autonomous shipping pipeline end-to-end, hands-off with no check-ins: plan, implement, review and fix,…
+    description: "Hands-off pipeline: plan, implement, review, commit, push, open a PR, watch CI"
     installed: false
     source: "repos/compound-engineering-plugin/skills/lfg"
     path: "skills/lfg"
   - name: "ce-code-review"
-    description: Structured code review for bugs, regressions, tests, and standards. Use before PRs or when asked for review;…
+    description: "Structured review for bugs, regressions, tests, and standards"
     installed: false
     source: "repos/compound-engineering-plugin/skills/ce-code-review"
     path: "skills/ce-code-review"
   - name: "orch-add-feature"
-    description: Orchestrate building a brand-new feature end to end — research, plan, TDD implementation, review, and gated commit —…
+    description: "Orchestrate a new feature end to end, delegating each phase to an ECC agent"
     installed: false
     source: "repos/everything-claude-code/skills/orch-add-feature"
     path: "skills/orch-add-feature"
-  - name: "refactoring-pass"
-    description: Refactoring discipline distilled from Fowler — small-step, behavior-preserving structural change. Use for a…
-    installed: true
-    source: "custom/skills/refactoring-pass"
-    path: "skills/refactoring-pass"
   - name: "triage"
-    description: Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, and write…
+    description: "Move issues and external PRs through triage roles into agent-ready briefs"
     installed: true
     source: "repos/skills/skills/engineering/triage"
     path: "skills/triage"
@@ -67,17 +57,17 @@ entries:
     source: "repos/skills/skills/engineering/prototype"
     path: "skills/prototype"
   - name: "grill-with-docs"
-    description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+    description: "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go."
     installed: true
     source: "repos/skills/skills/engineering/grill-with-docs"
     path: "skills/grill-with-docs"
   - name: "setup-matt-pocock-skills"
-    description: Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc…
+    description: "One-time repo setup for the engineering skills — tracker, labels, doc layout"
     installed: true
     source: "repos/skills/skills/engineering/setup-matt-pocock-skills"
     path: "skills/setup-matt-pocock-skills"
   - name: "code-review"
-    description: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code…
+    description: "Dual-axis review of a branch or PR: repo standards plus originating spec"
     installed: true
     source: "repos/skills/skills/engineering/code-review"
     path: "skills/code-review"
@@ -102,7 +92,7 @@ entries:
     source: "repos/skills/skills/engineering/implement"
     path: "skills/implement"
   - name: "research"
-    description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo.
+    description: "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo."
     installed: true
     source: "repos/skills/skills/engineering/research"
     path: "skills/research"
@@ -111,28 +101,23 @@ entries:
     installed: true
     source: "repos/skills/skills/engineering/resolving-merge-conflicts"
     path: "skills/resolving-merge-conflicts"
-  - name: "zoom-out"
-    description: "Tell the agent to zoom out and give broader context or a higher-level perspective."
-    installed: true
-    source: "custom/skills/zoom-out"
-    path: "skills/zoom-out"
   - name: "wayfinder"
-    description: Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue…
+    description: "Map oversized work as decision tickets and resolve them one at a time"
     installed: true
     source: "repos/skills/skills/engineering/wayfinder"
     path: "skills/wayfinder"
   - name: "wizard"
-    description: Generate an interactive bash wizard that walks a human through a manual procedure — third-party setup, a one-off…
+    description: "Generate a bash wizard that walks a human through a manual procedure"
     installed: true
     source: "repos/skills/skills/in-progress/wizard"
     path: "skills/wizard"
   - name: "scaffold-exercises"
-    description: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
+    description: "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting."
     installed: true
     source: "repos/skills/skills/misc/scaffold-exercises"
     path: "skills/scaffold-exercises"
   - name: "setup-pre-commit"
-    description: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.
+    description: "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
     installed: true
     source: "repos/skills/skills/misc/setup-pre-commit"
     path: "skills/setup-pre-commit"

@@ -1,17 +1,17 @@
 title: "Testing"
 entries:
   - name: "tdd-workflow"
-    description: Writing new features, fixing bugs, or refactoring code. Enforces test-driven development with 80%+…
+    description: "Enforce TDD with 80%+ coverage across unit, integration, and E2E"
     installed: true
     source: "repos/everything-claude-code/skills/tdd-workflow"
     path: "skills/tdd-workflow"
   - name: "e2e-testing"
-    description: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky…
+    description: "Playwright E2E — Page Object Model, CI integration, and flaky test strategy"
     installed: true
     source: "repos/everything-claude-code/skills/e2e-testing"
     path: "skills/e2e-testing"
   - name: "ai-regression-testing"
-    description: Regression testing strategies for AI-assisted development. Sandbox-mode API testing without database dependencies,…
+    description: "Regression testing for AI-written code, catching same-model blind spots"
     installed: false
     source: "repos/everything-claude-code/skills/ai-regression-testing"
     path: "skills/ai-regression-testing"
@@ -31,12 +31,12 @@ entries:
     source: "repos/everything-claude-code/skills/benchmark"
     path: "skills/benchmark"
   - name: "gan-style-harness"
-    description: GAN-inspired Generator-Evaluator agent harness for building high-quality applications autonomously. Based on…
+    description: "Generator-Evaluator harness that iterates an app to a quality threshold"
     installed: false
     source: "repos/everything-claude-code/skills/gan-style-harness"
     path: "skills/gan-style-harness"
   - name: "tdd"
-    description: "Test-driven development."
+    description: "The red-green-refactor loop, and what makes a test worth keeping"
     installed: true
     source: "repos/skills/skills/engineering/tdd"
     path: "skills/tdd"
@@ -46,7 +46,7 @@ entries:
     source: "repos/skills/skills/misc/migrate-to-shoehorn"
     path: "skills/migrate-to-shoehorn"
   - name: "benchmark-optimization-loop"
-    description: Use when the user asks to make something faster, try many variants, run recursive optimization, benchmark…
+    description: "Benchmark variants repeatedly and pick the best by measurement"
     installed: false
     source: "repos/everything-claude-code/skills/benchmark-optimization-loop"
     path: "skills/benchmark-optimization-loop"

@@ -7,12 +7,12 @@ intro: |
   layer on top of it.
 entries:
   - name: "team-agent-orchestration"
-    description: Run team-based orchestration for agent squads using work items, ownership, agent Kanban, merge gates, and control pane…
+    description: "Agent squads with work items, ownership, Kanban, and merge gates"
     installed: true
     source: "repos/everything-claude-code/skills/team-agent-orchestration"
     path: "skills/team-agent-orchestration"
   - name: "claude-devfleet"
-    description: Orchestrate multi-agent coding tasks via Claude DevFleet — plan projects, dispatch parallel agents in isolated…
+    description: "Dispatch parallel agents across isolated worktrees and read their reports"
     installed: true
     source: "repos/everything-claude-code/skills/claude-devfleet"
     path: "skills/claude-devfleet"
@@ -37,7 +37,7 @@ entries:
     source: "repos/everything-claude-code/skills/council"
     path: "skills/council"
   - name: "parallel-execution-optimizer"
-    description: Use when the user wants a task done much faster through parallel work, concurrent agents, batched tool calls, isolated…
+    description: "Speed a task up with concurrent agents and batched calls, without losing correctness"
     installed: true
     source: "repos/everything-claude-code/skills/parallel-execution-optimizer"
     path: "skills/parallel-execution-optimizer"
@@ -47,17 +47,17 @@ entries:
     source: "repos/oh-my-claudecode/skills/ralph"
     path: "skills/ralph"
   - name: "ralplan"
-    description: Consensus planning entrypoint that auto-gates vague ralph/autopilot/team requests before execution.
+    description: "Consensus planning entrypoint that auto-gates vague ralph/autopilot/team requests before execution."
     installed: false
     source: "repos/oh-my-claudecode/skills/ralplan"
     path: "skills/ralplan"
   - name: "dynamic-workflow-mode"
-    description: Design task-local harnesses, eval gates, and reusable skill extraction for Claude dynamic workflow mode and other…
+    description: "Task-local harnesses, eval gates, and reusable skill extraction"
     installed: true
     source: "repos/everything-claude-code/skills/dynamic-workflow-mode"
     path: "skills/dynamic-workflow-mode"
   - name: "agentic-os"
-    description: Build persistent multi-agent operating systems on Claude Code. Covers kernel architecture, specialist agents, slash…
+    description: "Persistent multi-agent OS on Claude Code — kernel, specialists, file-based memory"
     installed: true
     source: "repos/everything-claude-code/skills/agentic-os"
     path: "skills/agentic-os"
@@ -72,12 +72,12 @@ entries:
     source: "repos/oh-my-claudecode/skills/self-improve"
     path: "skills/self-improve"
   - name: "continuous-learning-v2"
-    description: Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and…
+    description: "Instinct-based learning from sessions, scored and evolved into skills"
     installed: true
     source: "repos/everything-claude-code/skills/continuous-learning-v2"
     path: "skills/continuous-learning-v2"
   - name: "autoresearch"
-    description: Stateful single-mission improvement loop with strict evaluator contract, markdown decision logs, and max-runtime stop…
+    description: "Stateful single-mission improvement loop with an evaluator contract and decision logs"
     installed: true
     source: "repos/oh-my-claudecode/skills/autoresearch"
     path: "skills/autoresearch"

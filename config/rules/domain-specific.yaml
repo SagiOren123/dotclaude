@@ -1,27 +1,27 @@
 title: "Domain-Specific Rules"
 entries:
   - name: "animations.md"
-    description: "animations."
+    description: "Fundamental animation skills for Remotion"
     installed: false
     source: "repos/everything-claude-code/skills/remotion-video-creation/rules/animations.md"
     path: "rules/animations.md"
   - name: "compositions.md"
-    description: "compositions."
+    description: "Remotion compositions, stills, folders, default props, and dynamic metadata"
     installed: false
     source: "repos/everything-claude-code/skills/remotion-video-creation/rules/compositions.md"
     path: "rules/compositions.md"
   - name: "timing.md"
-    description: "timing."
+    description: "Remotion interpolation curves — linear, easing, and spring animations"
     installed: false
     source: "repos/everything-claude-code/skills/remotion-video-creation/rules/timing.md"
     path: "rules/timing.md"
   - name: "webgpu-threejs-tsl.mdc"
-    description: "WebGPU Three.js with TSL."
+    description: "Three.js WebGPU entry point — renderer setup, node materials, TSL syntax"
     installed: false
     source: "repos/webgpu-claude-skill/.cursor/rules/webgpu-threejs-tsl.mdc"
     path: "rules/webgpu-threejs-tsl.mdc"
   - name: "compute-shaders.mdc"
-    description: "Three.js WebGPU Compute Shaders (TSL)."
+    description: "TSL compute passes — instanced buffers, particles, atomics, barriers"
     installed: false
     source: "repos/webgpu-claude-skill/.cursor/rules/compute-shaders.mdc"
     path: "rules/compute-shaders.mdc"

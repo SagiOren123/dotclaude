@@ -1,42 +1,42 @@
 title: "AI Agents"
 entries:
   - name: "agentic-engineering"
-    description: Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing.
+    description: "Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing."
     installed: true
     source: "repos/everything-claude-code/skills/agentic-engineering"
     path: "skills/agentic-engineering"
   - name: "agent-harness-construction"
-    description: Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates.
+    description: "Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates."
     installed: true
     source: "repos/everything-claude-code/skills/agent-harness-construction"
     path: "skills/agent-harness-construction"
   - name: "autonomous-loops"
-    description: Patterns and architectures for autonomous Claude Code loops — from simple sequential pipelines to RFC-driven…
+    description: "Autonomous loop architectures, from sequential pipelines to multi-agent DAGs"
     installed: true
     source: "repos/everything-claude-code/skills/autonomous-loops"
     path: "skills/autonomous-loops"
   - name: "eval-harness"
-    description: Formal evaluation framework for Claude Code sessions implementing eval-driven development (EDD) principles.
+    description: "Formal evaluation framework for Claude Code sessions implementing eval-driven development (EDD) principles."
     installed: true
     source: "repos/everything-claude-code/skills/eval-harness"
     path: "skills/eval-harness"
   - name: "agent-introspection-debugging"
-    description: Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and…
+    description: "Self-debugging workflow for agent failures — capture, diagnose, recover, report"
     installed: true
     source: "repos/everything-claude-code/skills/agent-introspection-debugging"
     path: "skills/agent-introspection-debugging"
   - name: "agent-eval"
-    description: Head-to-head comparison of coding agents (Claude Code, Aider, Codex, etc.) on custom tasks with pass rate, cost, time,…
+    description: "Head-to-head coding-agent comparison on pass rate, cost, time, and consistency"
     installed: true
     source: "repos/everything-claude-code/skills/agent-eval"
     path: "skills/agent-eval"
   - name: "prompt-optimizer"
-    description: ">-."
+    description: "Analyze a raw prompt and return an optimized rewrite; advisory only, never executes"
     installed: true
     source: "repos/everything-claude-code/skills/prompt-optimizer"
     path: "skills/prompt-optimizer"
   - name: "agent-self-evaluation"
-    description: Use after completing any non-trivial task. The agent self-rates its output on 5 axes — accuracy, completeness,…
+    description: "Self-rate finished output on five axes with evidence and a 1-5 scorecard"
     installed: true
     source: "repos/everything-claude-code/skills/agent-self-evaluation"
     path: "skills/agent-self-evaluation"

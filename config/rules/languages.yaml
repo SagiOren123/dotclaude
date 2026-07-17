@@ -4,27 +4,27 @@ intro: |
   Each entry represents a full set of 5 rule files for that language.
 entries:
   - name: "TypeScript"
-    description: "TypeScript."
+    description: "ECC TypeScript ruleset — style, testing, and tooling conventions"
     installed: false
     source: "repos/everything-claude-code/rules/typescript"
     path: "rules/ecc/typescript"
   - name: "Python"
-    description: "Python."
+    description: "ECC Python ruleset — style, testing, and tooling conventions"
     installed: false
     source: "repos/everything-claude-code/rules/python"
     path: "rules/ecc/python"
   - name: "Go"
-    description: "Go."
+    description: "ECC Go ruleset — style, testing, and tooling conventions"
     installed: false
     source: "repos/everything-claude-code/rules/golang"
     path: "rules/ecc/golang"
   - name: "Rust"
-    description: "Rust."
+    description: "ECC Rust ruleset — style, testing, and tooling conventions"
     installed: false
     source: "repos/everything-claude-code/rules/rust"
     path: "rules/ecc/rust"
   - name: "Kotlin"
-    description: "Kotlin."
+    description: "ECC Kotlin ruleset — style, testing, and tooling conventions"
     installed: false
     source: "repos/everything-claude-code/rules/kotlin"
     path: "rules/ecc/kotlin"

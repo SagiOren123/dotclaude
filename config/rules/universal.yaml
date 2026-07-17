@@ -1,52 +1,52 @@
 title: "Universal Rules"
 entries:
   - name: "coding-style.md"
-    description: "Coding Style."
+    description: "Immutability, KISS/DRY/YAGNI, file organization, and naming conventions"
     installed: true
     source: "repos/everything-claude-code/rules/common/coding-style.md"
     path: "rules/ecc/common/coding-style.md"
   - name: "security.md"
-    description: "Security Guidelines."
+    description: "Mandatory pre-commit security checks and secret management"
     installed: true
     source: "repos/everything-claude-code/rules/common/security.md"
     path: "rules/ecc/common/security.md"
   - name: "testing.md"
-    description: "Testing Requirements."
+    description: "80% coverage minimum, TDD workflow, and AAA test structure"
     installed: true
     source: "repos/everything-claude-code/rules/common/testing.md"
     path: "rules/ecc/common/testing.md"
   - name: "development-workflow.md"
-    description: "Development Workflow."
+    description: "Research, plan, TDD, review, then commit — the full feature pipeline"
     installed: true
     source: "repos/everything-claude-code/rules/common/development-workflow.md"
     path: "rules/ecc/common/development-workflow.md"
   - name: "agents.md"
-    description: "Agent Orchestration."
+    description: "When to delegate to which specialist agent"
     installed: false
     source: "repos/everything-claude-code/rules/common/agents.md"
     path: "rules/ecc/common/agents.md"
   - name: "code-review.md"
-    description: "Code Review Standards."
+    description: "Review triggers, severity levels, and the approval criteria"
     installed: true
     source: "repos/everything-claude-code/rules/common/code-review.md"
     path: "rules/ecc/common/code-review.md"
   - name: "git-workflow.md"
-    description: "Git Workflow."
+    description: "Conventional commit format and the PR workflow"
     installed: true
     source: "repos/everything-claude-code/rules/common/git-workflow.md"
     path: "rules/ecc/common/git-workflow.md"
   - name: "hooks.md"
-    description: "Hooks System."
+    description: "PreToolUse/PostToolUse/Stop hooks and TodoWrite practice"
     installed: true
     source: "repos/everything-claude-code/rules/common/hooks.md"
     path: "rules/ecc/common/hooks.md"
   - name: "patterns.md"
-    description: "Common Patterns."
+    description: "Skeleton projects, repository pattern, and API response envelopes"
     installed: true
     source: "repos/everything-claude-code/rules/common/patterns.md"
     path: "rules/ecc/common/patterns.md"
   - name: "performance.md"
-    description: "Performance Optimization."
+    description: "Pick the model for the job (Haiku/Sonnet/Opus) and manage context window"
     installed: false
     source: "repos/everything-claude-code/rules/common/performance.md"
     path: "rules/ecc/common/performance.md"
