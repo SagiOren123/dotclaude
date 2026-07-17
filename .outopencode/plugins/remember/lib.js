@@ -1,6 +1,13 @@
 // opencode-remember — Continuous memory for OpenCode
 // Ported from claude-remember v0.8.3 by Digital Process Tools
 //
+// This file is the opencode adapter: it knows the hook names, the SDK, and the
+// host's boot constraints, and it wires them to modules that know none of that.
+//
+//   config.js     — resolve the store directory + merged config, once
+//   store.js      — the memory files and the rules for changing them
+//   transcript.js — the SDK's message shape → a summarizable transcript
+//
 // Hooks implemented:
 //   experimental.chat.system.transform — inject memory into system prompt
 //   tool.execute.after — auto-save when a tool call advances the conversation
@@ -10,113 +17,18 @@
 // The entry point is ../remember.js: opencode auto-loads plugins/*.{ts,js} but
 // does not descend into subdirectories, so the flat file re-exports this module.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, renameSync } from "fs"
+import { existsSync, writeFileSync } from "fs"
 import { join, dirname, resolve, sep } from "path"
 import { fileURLToPath } from "url"
-import { homedir } from "os"
+
+import { resolveConfig } from "./config.js"
+import { createStore, readText, writeText, appendText, parseConsolidation } from "./store.js"
+import { listMessages, extractSession, truncateToBytes } from "./transcript.js"
 
 // fileURLToPath, not url.pathname: on Windows the latter yields "/C:/..." with a
 // leading slash, and every prompt template read below would silently come back
 // empty (readText swallows the error), disabling summarization altogether.
 const PLUGIN_DIR = dirname(fileURLToPath(import.meta.url))
-
-// ── Path resolution ──────────────────────────────────────────────────────────
-
-// Memory lands in <project>/<DEFAULT_DATA_DIR>/. It must not be named after the
-// config package (".outopencode"): in the repo that *ships* that package, the two
-// are the same directory, and memory files would be written straight into the
-// source tree alongside agents/ and plugins/.
-//
-// FOOTNOTE: this is deliberately separate from Claude Code's `.remember/`, so the
-// two tools keep their own memory. Set data_dir to ".remember" to share one store.
-const DEFAULT_DATA_DIR = ".opencode-memory"
-
-// Where a user-global override lives. Under the opencode config dir, not a
-// bespoke ~/.outopencode/ that nothing else would ever create.
-const USER_CONFIG = join(homedir(), ".config", "opencode", "remember.json")
-
-function sessionDirSlug(projectDir) {
-  return projectDir.replace(/[^a-zA-Z0-9]/g, "-")
-}
-
-function resolveRememberDir(projectDir) {
-  let dataDir = DEFAULT_DATA_DIR
-
-  // Read user-global config for data_dir
-  if (existsSync(USER_CONFIG)) {
-    try {
-      const userCfg = JSON.parse(readFileSync(USER_CONFIG, "utf-8"))
-      if (userCfg.data_dir) dataDir = userCfg.data_dir
-    } catch {}
-  }
-
-  // Read plugin-bundled config for data_dir
-  const bundledCfgPath = join(PLUGIN_DIR, "config.example.json")
-  if (dataDir === DEFAULT_DATA_DIR && existsSync(bundledCfgPath)) {
-    try {
-      const bundledCfg = JSON.parse(readFileSync(bundledCfgPath, "utf-8"))
-      if (bundledCfg.data_dir) dataDir = bundledCfg.data_dir
-    } catch {}
-  }
-
-  // Resolve absolute/external paths
-  if (dataDir.startsWith("/") || dataDir.startsWith("~")) {
-    const slug = sessionDirSlug(projectDir)
-    const expanded = dataDir.replace(/^~/, homedir())
-    return expanded.replace(/\{slug\}/g, slug)
-  }
-
-  // Relative path: resolve against project dir
-  return join(projectDir, dataDir)
-}
-
-// ── Config merge ─────────────────────────────────────────────────────────────
-
-function loadConfig(rememberDir) {
-  const defaults = {
-    cooldowns: { save_seconds: 120, ndc_seconds: 3600 },
-    thresholds: { min_messages: 3, extract_max_bytes: 300000, consolidate_max_bytes: 600000 },
-    features: { ndc_compression: true },
-    timezone: "",
-    time_format: "24h",
-    debug: false,
-  }
-
-  const sources = []
-
-  // Plugin-bundled
-  const bundledPath = join(PLUGIN_DIR, "config.example.json")
-  if (existsSync(bundledPath)) {
-    try { sources.push(JSON.parse(readFileSync(bundledPath, "utf-8"))) } catch {}
-  }
-
-  // User-global
-  if (existsSync(USER_CONFIG)) {
-    try { sources.push(JSON.parse(readFileSync(USER_CONFIG, "utf-8"))) } catch {}
-  }
-
-  // Per-project
-  const projectPath = join(rememberDir, "config.json")
-  if (existsSync(projectPath)) {
-    try { sources.push(JSON.parse(readFileSync(projectPath, "utf-8"))) } catch {}
-  }
-
-  // Deep merge (later wins)
-  return sources.reduce((acc, s) => deepMerge(acc, s), defaults)
-}
-
-function deepMerge(target, source) {
-  const result = { ...target }
-  for (const key of Object.keys(source)) {
-    if (key.startsWith("_")) continue
-    if (source[key] && typeof source[key] === "object" && !Array.isArray(source[key])) {
-      result[key] = deepMerge(result[key] || {}, source[key])
-    } else {
-      result[key] = source[key]
-    }
-  }
-  return result
-}
 
 // ── Time helpers ─────────────────────────────────────────────────────────────
 
@@ -136,23 +48,6 @@ function nowTime(tz, format) {
   return new Date().toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false })
 }
 
-// ── File I/O helpers ─────────────────────────────────────────────────────────
-
-function readText(path) {
-  try { return readFileSync(path, "utf-8") } catch { return "" }
-}
-
-function writeText(path, content) {
-  mkdirSync(dirname(path), { recursive: true })
-  writeFileSync(path, content, "utf-8")
-}
-
-function appendText(path, content) {
-  mkdirSync(dirname(path), { recursive: true })
-  const existing = readText(path)
-  writeFileSync(path, existing + content, "utf-8")
-}
-
 // ── Errors ───────────────────────────────────────────────────────────────────
 
 // Memory is a background feature: it must never break a session, so every failure
@@ -161,7 +56,7 @@ function appendText(path, content) {
 // ever appeared. Failures now always land in <rememberDir>/logs/errors.log.
 function logError(ctx, stage, err) {
   const line = `${new Date().toISOString()} [${stage}] ${err?.stack || err?.message || err}\n`
-  try { appendText(join(ctx.rememberDir, "logs", "errors.log"), line) } catch {}
+  try { appendText(ctx.store.path("logs/errors.log"), line) } catch {}
   if (ctx.config?.debug) console.error(`[remember] ${stage}:`, err?.message ?? err)
 }
 
@@ -173,7 +68,7 @@ function logError(ctx, stage, err) {
 // answers "it ran, and here is why memory did or did not change."
 function logSave(ctx, outcome) {
   const line = `${new Date().toISOString()} ${outcome}\n`
-  try { appendText(join(ctx.rememberDir, "logs", "save.log"), line) } catch {}
+  try { appendText(ctx.store.path("logs/save.log"), line) } catch {}
 }
 
 // ── Keeping memory out of the user's git history ─────────────────────────────
@@ -282,112 +177,34 @@ async function callModel(ctx, prompt) {
   }
 }
 
-// ── Session extraction (via SDK) ─────────────────────────────────────────────
+// ── Prompt templates ─────────────────────────────────────────────────────────
 
-// The SDK returns Array<{ info: Message, parts: Part[] }>. Both the message and
-// its parts are plain objects - there is no `.data` envelope to unwrap, and the
-// method is session.messages(), not session.message.list().
-async function listMessages(client, sessionId) {
-  const res = await client.session.messages({ path: { id: sessionId } })
-  return res.data ?? []
+function readTemplate(name) {
+  return readText(join(PLUGIN_DIR, "prompts", name))
 }
-
-async function extractSession(client, sessionId) {
-  try {
-    const data = await listMessages(client, sessionId)
-    const exchanges = []
-    let humanCount = 0
-    let agentCount = 0
-
-    for (const msg of data) {
-      const role = msg.info?.role
-      if (!role) continue
-
-      const texts = []
-      for (const part of msg.parts ?? []) {
-        if (part.type === "text" && part.text) {
-          texts.push(part.text)
-        } else if (part.type === "tool" && part.state?.status === "completed") {
-          const input = part.state.input ?? {}
-          if (part.tool === "read") {
-            texts.push(`[TOOL: Read ${String(input.filePath ?? "?").split("/").pop()}]`)
-          } else if (part.tool === "bash") {
-            texts.push(`[TOOL: Bash \`${String(input.command ?? "?").slice(0, 80)}\`]`)
-          } else {
-            texts.push(`[TOOL: ${part.tool}]`)
-          }
-        }
-      }
-
-      if (texts.length === 0) continue
-      const speaker = role === "user" ? "HUMAN" : "AGENT"
-      exchanges.push(`\n[${speaker}]\n${texts.join("\n")}\n${"-".repeat(40)}`)
-      if (speaker === "HUMAN") humanCount++
-      else agentCount++
-    }
-
-    return {
-      exchanges: `Session: ${sessionId}\n${"=".repeat(60)}\n${exchanges.join("\n")}`,
-      humanCount,
-      agentCount,
-      total: data.length,
-    }
-  } catch (err) {
-    return { exchanges: "", humanCount: 0, agentCount: 0, total: 0, error: err.message }
-  }
-}
-
-// ── Memory file reading ──────────────────────────────────────────────────────
-
-function buildMemoryContext(rememberDir, tz) {
-  const today = nowDate(tz)
-  const files = [
-    "identity.md",
-    "core-memories.md",
-    `today-${today}.md`,
-    "now.md",
-    "recent.md",
-    "archive.md",
-  ]
-
-  const sections = []
-  for (const name of files) {
-    const path = join(rememberDir, name)
-    const content = readText(path).trim()
-    if (content) {
-      sections.push(`--- ${name} ---\n${content}`)
-    }
-  }
-
-  return sections.length > 0 ? sections.join("\n\n") : ""
-}
-
-// ── Session history hint ────────────────────────────────────────────────────
 
 function getHistoryHint() {
-  return readText(join(PLUGIN_DIR, "prompts", "session-history-hint.txt")).trim()
+  return readTemplate("session-history-hint.txt").trim()
 }
 
 // ── NDC compression ──────────────────────────────────────────────────────────
 
 async function compressNow(ctx) {
-  const { rememberDir, config } = ctx
-  const nowPath = join(rememberDir, "now.md")
-  const nowContent = readText(nowPath).trim()
+  const { store, config } = ctx
+  const nowContent = store.read("now.md").trim()
   if (!nowContent) return
 
-  const ndcMarker = join(rememberDir, "tmp", "last-ndc.ts")
+  const ndcMarker = store.path("tmp/last-ndc.ts")
   if (existsSync(ndcMarker)) {
     const age = Date.now() - parseInt(readText(ndcMarker) || "0", 10) * 1000
     if (age < (config.cooldowns?.ndc_seconds || 3600) * 1000) return
   }
 
-  const template = readText(join(PLUGIN_DIR, "prompts", "compress-ndc.prompt.txt"))
+  const template = readTemplate("compress-ndc.prompt.txt")
   if (!template) return
 
   const prompt = template.replaceAll("{{NOW_CONTENT}}", nowContent)
-  const tz = getTimezone(config)
-  const todayPath = join(rememberDir, `today-${nowDate(tz)}.md`)
+  const todayPath = store.path(`today-${nowDate(getTimezone(config))}.md`)
 
   try {
     writeText(ndcMarker, String(Math.floor(Date.now() / 1000)))
@@ -396,7 +213,7 @@ async function compressNow(ctx) {
     if (result.isSkip || !result.text) return
 
     appendText(todayPath, "\n" + result.text)
-    writeText(nowPath, "")
+    writeText(store.path("now.md"), "")
   } catch (err) {
     logError(ctx, "compress", err)
   }
@@ -405,74 +222,43 @@ async function compressNow(ctx) {
 // ── Consolidation ────────────────────────────────────────────────────────────
 
 async function consolidateStaging(ctx) {
-  const { rememberDir, config } = ctx
+  const { store, config } = ctx
   const today = nowDate(getTimezone(config))
 
-  // Find past-day staging files
-  const stagingFiles = {}
-  try {
-    for (const name of readdirSync(rememberDir)) {
-      if (!name.startsWith("today-") || !name.endsWith(".md")) continue
-      if (name.includes(today)) continue
-      if (name.endsWith(".done.md")) continue
-      const content = readText(join(rememberDir, name)).trim()
-      if (content) stagingFiles[name] = content
-    }
-  } catch {}
+  const staging = store.listStaging(today)
+  if (Object.keys(staging).length === 0) return
 
-  if (Object.keys(stagingFiles).length === 0) return
-
-  const recentPath = join(rememberDir, "recent.md")
-  const archivePath = join(rememberDir, "archive.md")
-  const recent = readText(recentPath)
-  const archive = readText(archivePath)
-
-  const template = readText(join(PLUGIN_DIR, "prompts", "consolidate-staging.prompt.txt"))
+  const template = readTemplate("consolidate-staging.prompt.txt")
   if (!template) return
 
-  // Build staging section
   let stagingSection = ""
-  for (const [filename, content] of Object.entries(stagingFiles).sort()) {
+  for (const [filename, content] of Object.entries(staging).sort()) {
     stagingSection += `\n--- ${filename} ---\n${content}\n`
   }
 
   const prompt = template
     .replaceAll("{{STAGING_FILES}}", stagingSection)
-    .replaceAll("{{RECENT}}", recent)
-    .replaceAll("{{ARCHIVE}}", archive)
+    .replaceAll("{{RECENT}}", store.read("recent.md"))
+    .replaceAll("{{ARCHIVE}}", store.read("archive.md"))
 
   const maxBytes = config.thresholds?.consolidate_max_bytes || 600000
   if (maxBytes > 0 && Buffer.byteLength(prompt, "utf-8") > maxBytes) {
-    if (config.debug) console.error("[remember] consolidation prompt too large, skipping")
+    logSave(ctx, "consolidate-skip (prompt too large)")
     return
   }
 
   try {
     const result = await callModel(ctx, prompt)
-    if (result.isSkip || !result.text.includes("===RECENT===")) return
+    if (result.isSkip) return
 
-    // Parse response
-    let recentNew = ""
-    let archiveNew = ""
-    if (result.text.includes("===ARCHIVE===")) {
-      const parts = result.text.split("===ARCHIVE===")
-      recentNew = parts[0].replace("===RECENT===", "").trim()
-      archiveNew = parts[1].trim()
-    } else {
-      recentNew = result.text.replace("===RECENT===", "").trim()
-    }
+    // Parsing the reply and changing the store are two steps, deliberately. The
+    // parse may return a section as null - the model said nothing about it - and
+    // only the store decides what that means. It used to mean "".
+    const next = parseConsolidation(result.text)
+    if (!next) return
 
-    if (recentNew && !recentNew.startsWith("# Recent")) recentNew = "# Recent\n\n" + recentNew
-    if (archiveNew && !archiveNew.startsWith("# Archive")) archiveNew = "# Archive\n\n" + archiveNew
-
-    writeText(recentPath, recentNew)
-    writeText(archivePath, archiveNew)
-
-    // Rename processed staging files
-    for (const name of Object.keys(stagingFiles)) {
-      const oldPath = join(rememberDir, name)
-      try { renameSync(oldPath, oldPath.replace(/\.md$/, ".done.md")) } catch {}
-    }
+    const outcome = store.commitConsolidation({ ...next, staged: Object.keys(staging) })
+    if (!outcome.ok) logSave(ctx, `consolidate-${outcome.reason}`)
   } catch (err) {
     logError(ctx, "consolidate", err)
   }
@@ -481,12 +267,12 @@ async function consolidateStaging(ctx) {
 // ── Save session ─────────────────────────────────────────────────────────────
 
 async function saveSession(ctx, sessionId) {
-  const { rememberDir, config, client, $, projectDir } = ctx
+  const { store, config, client, $, projectDir } = ctx
   const tz = getTimezone(config)
-  const nowPath = join(rememberDir, "now.md")
+  const nowPath = store.path("now.md")
 
   // Cooldown check
-  const cooldownMarker = join(rememberDir, "tmp", "last-save-ts")
+  const cooldownMarker = store.path("tmp/last-save-ts")
   if (existsSync(cooldownMarker)) {
     const lastMod = parseInt(readText(cooldownMarker) || "0", 10)
     const elapsed = Math.floor(Date.now() / 1000) - lastMod
@@ -496,7 +282,6 @@ async function saveSession(ctx, sessionId) {
     }
   }
 
-  // Extract
   const extracted = await extractSession(client, sessionId)
   if (extracted.error) { logSave(ctx, `extract-error: ${extracted.error}`); return }
   if (extracted.humanCount === 0) { logSave(ctx, "no-human-turns"); return }
@@ -506,27 +291,19 @@ async function saveSession(ctx, sessionId) {
     return
   }
 
-  // Truncate if too large
-  let exchanges = extracted.exchanges
-  const maxBytes = config.thresholds?.extract_max_bytes || 300000
-  if (maxBytes > 0 && Buffer.byteLength(exchanges, "utf-8") > maxBytes) {
-    const bytes = new TextEncoder().encode(exchanges)
-    const kept = bytes.slice(-maxBytes)
-    exchanges = `[NOTE: transcript truncated to last ${maxBytes} of ${bytes.length} bytes]\n\n` + new TextDecoder().decode(kept)
-  }
+  const exchanges = truncateToBytes(extracted.exchanges, config.thresholds?.extract_max_bytes || 300000)
 
   // Get last entry for dedup
   let lastEntry = "(no previous entry)"
-  if (existsSync(nowPath)) {
-    const content = readText(nowPath)
-    const headers = [...content.matchAll(/^## .+$/gm)]
+  const nowContent = store.read("now.md")
+  if (nowContent) {
+    const headers = [...nowContent.matchAll(/^## .+$/gm)]
     if (headers.length > 0) {
-      const lastIdx = content.lastIndexOf(headers[headers.length - 1][0])
-      lastEntry = content.slice(lastIdx)
+      lastEntry = nowContent.slice(nowContent.lastIndexOf(headers[headers.length - 1][0]))
     }
   }
 
-  const template = readText(join(PLUGIN_DIR, "prompts", "save-session.prompt.txt"))
+  const template = readTemplate("save-session.prompt.txt")
   if (!template) { logSave(ctx, "no-template (save-session.prompt.txt missing/empty)"); return }
 
   const prompt = template
@@ -570,8 +347,8 @@ async function saveSession(ctx, sessionId) {
 
 export const Remember = async ({ client, directory, worktree, $ }) => {
   const projectDir = worktree || directory
-  const rememberDir = resolveRememberDir(projectDir)
-  const config = loadConfig(rememberDir)
+  const { rememberDir, config, warnings } = resolveConfig(projectDir)
+  const store = createStore(rememberDir)
   const tz = getTimezone(config)
 
   // A save is started from a tool hook and must not block it - summarizing takes
@@ -593,7 +370,7 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   // a real user session and never summarize itself. track is carried here so the
   // background compaction passes saveSession launches are covered by dispose() too.
   const ctx = {
-    rememberDir, config, client, smallModel: makeSmallModelResolver(client), $, projectDir,
+    store, config, client, smallModel: makeSmallModelResolver(client), $, projectDir,
     ownSessions: new Set(),
     track,
   }
@@ -610,13 +387,16 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
   const saving = new Set()
 
   // Track last save position per session
-  const lastSaveFile = join(rememberDir, "tmp", "last-save.json")
+  const lastSaveFile = store.path("tmp/last-save.json")
   let lastSave = { session: "", line: 0 }
   try { lastSave = JSON.parse(readText(lastSaveFile)) } catch {}
 
-  mkdirSync(join(rememberDir, "tmp"), { recursive: true })
-  mkdirSync(join(rememberDir, "logs"), { recursive: true })
+  store.init()
   selfIgnore(rememberDir, projectDir)
+
+  // A setting that cannot take effect must not do so quietly - that is the same
+  // failure this plugin's whole error-logging story exists to prevent.
+  for (const warning of warnings) logError(ctx, "config", new Error(warning))
 
   // Consider a save for a session that has gained messages since its last save.
   // Shared by both triggers: a tool finishing (tool.execute.after) and a turn
@@ -679,7 +459,7 @@ export const Remember = async ({ client, directory, worktree, $ }) => {
 
     // ── Inject memory into system prompt ──
     async "experimental.chat.system.transform"(hookInput, output) {
-      const memoryContent = buildMemoryContext(rememberDir, tz)
+      const memoryContent = store.readContext(nowDate(tz))
       if (!memoryContent) return
 
       const hint = getHistoryHint()

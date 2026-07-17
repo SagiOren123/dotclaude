@@ -19,11 +19,14 @@
 // LAST matching rule wins.
 
 import { test, expect } from "bun:test"
-import { readFileSync } from "fs"
+import { readFileSync, rmSync } from "fs"
 import { homedir } from "os"
 import { join } from "path"
 
 const DIR = join(import.meta.dir, "..")
+// The repo that ships this package — the case where a data_dir named after the
+// package would put memory files in the source tree.
+const REPO_ROOT = join(DIR, "..")
 
 // ── opencode's matcher, as documented and as observed ────────────────────────
 
@@ -240,27 +243,43 @@ test("summarization is pinned to an opencode model, not another vendor's CLI", (
 // package (".outopencode"), then in THIS repo — the one that ships the package —
 // the memory directory and the package source directory would be the same path,
 // and now.md/recent.md/archive.md would land next to agents/ and plugins/.
-test("remember's data_dir cannot collide with the package directory", () => {
+test("remember's data_dir cannot collide with the package directory", async () => {
   const cfg = JSON.parse(readFileSync(join(DIR, "plugins", "remember", "config.example.json"), "utf-8"))
   expect(cfg.data_dir).not.toBe(".outopencode")
   expect(cfg.data_dir).not.toBe(".")
 
-  const lib = readFileSync(join(DIR, "plugins", "remember", "lib.js"), "utf-8")
-  expect(lib).toContain('const DEFAULT_DATA_DIR = ".opencode-memory"')
-  // The old bespoke ~/.outopencode/config.json lookup is gone.
-  expect(lib).not.toContain('".outopencode", "config.json"')
+  // Asserted by resolving, not by grepping for the constant's spelling: what
+  // matters is where memory actually lands for this repo, which is the case the
+  // collision would ruin. The bundled config is read for real — it is the thing
+  // under test — while the user and project layers are stubbed empty, so this
+  // asserts the shipped default rather than whatever is on the machine running it.
+  const { resolveConfig } = await import("../plugins/remember/config.js")
+  const { rememberDir } = resolveConfig(REPO_ROOT, { user: {}, project: {} })
+
+  expect(rememberDir).not.toBe(DIR)
+  expect(rememberDir).not.toBe(REPO_ROOT)
+  expect(rememberDir).toBe(join(REPO_ROOT, ".opencode-memory"))
 })
 
 // Memory lives inside the project by default, so it must hide itself from git —
 // a .gitignore holding "*" ignores the whole directory including itself. Without
 // it, every repo shows an untracked .opencode-memory/, and `git add -A` can
 // sweep a conversation log into a commit.
-test("remember self-ignores when its memory dir is inside the project", () => {
-  const lib = readFileSync(join(DIR, "plugins", "remember", "lib.js"), "utf-8")
-  expect(lib).toContain("function selfIgnore(")
-  expect(lib).toContain('writeFileSync(marker, "*\\n", "utf-8")')
-  // Called at init, once the dirs exist.
-  expect(lib).toContain("selfIgnore(rememberDir, projectDir)")
+test("remember self-ignores when its memory dir is inside the project", async () => {
+  const { Remember } = await import("../plugins/remember/lib.js")
+  const project = "/tmp/remember-selfignore"
+  rmSync(project, { recursive: true, force: true })
+
+  await Remember({
+    client: { session: { messages: async () => ({ data: [] }) } },
+    directory: project,
+    worktree: project,
+    $: () => ({ quiet: () => ({ text: async () => "main" }) }),
+  })
+
+  // Booted for real, so this fails if selfIgnore stops being called at init —
+  // which grepping for the call expression could not tell you.
+  expect(readFileSync(join(project, ".opencode-memory", ".gitignore"), "utf-8")).toBe("*\n")
 })
 
 // The built-in plan agent has no markdown file, so its permissions live in

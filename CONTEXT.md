@@ -23,6 +23,18 @@ The curated tracker (`config/skills/*.yaml`, `config/rules/*.yaml` — one file 
 A locally authored, self-contained unit that ships several skills together with its own always-on `CLAUDE.md` and its own `tooling/` (hooks, pre-commit). Distinct from `custom/skills/`, which holds individual skills with no rules or tooling of their own, and from `repos/`, which holds *external* clones (gitignored). A package is git-tracked in this repo; its skills are catalog-installed individually, while its `CLAUDE.md` stays in the package and is never installed to `~/.claude/rules/`.
 _Avoid_: Repo (implies an external clone with a remote), Skill (a package contains several)
 
+**Memory Store** (`.outopencode/plugins/remember/store.js`):
+The directory of memory files a project accumulates (`now.md`, `today-<date>.md`, `recent.md`, `archive.md`, plus `identity.md` / `core-memories.md`), together with the rules for changing them. The store — not its callers — decides what a model's reply is allowed to do to it; the one rule it enforces unconditionally is that a commit never replaces memory with nothing.
+_Avoid_: Memory dir (names the storage, not the rules), Cache (implies disposable — the archive has no other copy)
+
+**Rotation chain**:
+The one-way path a memory takes through the store: a session summary is appended to `now.md`, NDC compression folds `now.md` into `today-<date>.md`, consolidation compresses past-day staging files into `recent.md`, and entries older than three days rotate from `recent.md` into `archive.md`. Nothing rotates out of `archive.md`, which makes it the terminus and the only file with no upstream copy to rebuild it from.
+_Avoid_: Pipeline (implies steps run as one pass; these are three independently paced passes), Compaction (names one step, not the chain)
+
+**Staging file** (`today-<date>.md`):
+A past-day file holding raw entries not yet consolidated into `recent.md`. Renamed to `today-<date>.done.md` once — and only once — a consolidation commits, since until then it is the only source that could rebuild what a bad commit would destroy.
+_Avoid_: Temp file (it is durable and load-bearing until consumed)
+
 **Cross-cutting tracker**:
 A picks file (e.g. `config/skills/agent-orchestration.yaml`) that pulls candidates from multiple categories around a shared theme, rather than being scoped to one category. Note: a tracker scoped by *source repo* (as the former `matt-pocock` tracker was) is NOT cross-cutting — those were folded into their functional categories, keeping `source` on each row.
 _Avoid_: Category (a cross-cutting tracker is explicitly not a category)
