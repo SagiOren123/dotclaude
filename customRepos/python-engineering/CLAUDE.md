@@ -73,17 +73,13 @@ language-core and framework-agnostic — as true in a CLI, a library, a data pip
 
 ## Typed libraries / DSLs (schema, codec, builder)
 
-When authoring a typed library (not app glue), also satisfy:
-
-1. Precise success type — `Schema[T]` / generic `parse` → `T`, **not** `dict[str, object]` / `Any`
-2. Brands for nominal IDs, proven under mypy
-3. `Result` (Ok/Err) for expected validation failure — do not throw for bad input
-4. **Split by family, not by triviality; `__init__.py` exports the public API only.**
-5. Type-level tests next to runtime tests (`assert_type`, brand misuse)
-
-See `skills/py-typing/references/builder-dsl.md`, `skills/py-typing/templates/result.py`, and
-`skills/py-idioms/references/naming-and-structure.md` — which owns the module layout, the `__all__`
-rule, and the done-check.
+- **Authoring a typed library, not app glue?** A schema, codec, or builder whose *callers* depend on
+  the types it infers has a stricter bar than the rules above — precise success types, brands, `Result`
+  over throwing, type-level tests. `skills/py-typing/references/builder-dsl.md` owns the shape;
+  `skills/py-typing/checklist.md` is the done-check; `skills/py-typing/templates/result.py` is the
+  `Result` starting point.
+- **Splitting a module?** `skills/py-idioms/references/naming-and-structure.md` owns the layout and the
+  `__all__` rule.
 
 ## Testing
 

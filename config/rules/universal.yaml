@@ -30,11 +30,6 @@ entries:
     installed: true
     source: "repos/everything-claude-code/rules/common/code-review.md"
     path: "rules/ecc/common/code-review.md"
-  - name: "git-workflow.md"
-    description: "Conventional commit format and the PR workflow"
-    installed: true
-    source: "repos/everything-claude-code/rules/common/git-workflow.md"
-    path: "rules/ecc/common/git-workflow.md"
   - name: "hooks.md"
     description: "PreToolUse/PostToolUse/Stop hooks and TodoWrite practice"
     installed: true

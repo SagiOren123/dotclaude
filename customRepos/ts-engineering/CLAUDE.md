@@ -57,17 +57,12 @@ Node service, a CLI, a library, or a browser app.
 
 ## Typed libraries / DSLs (schema, codec, builder)
 
-When authoring a typed library (not app glue), also satisfy:
-
-1. Working `Infer<S>` (or equivalent) — success type derived from the schema, not a hand-copied DTO only
-2. Brands for nominal IDs, proven with `expectTypeOf` / `@ts-expect-error`
-3. `Result` for expected validation failure — do not throw for bad input
-4. Object `InferShape`: optional fields as `?: T`, not required `T | undefined` keys
-5. **Split by family, not by triviality; `index.ts` exports the public surface only.**
-
-See `skills/ts-generics-and-transforms/references/mapped-and-conditional.md` (`InferShape`),
-`skills/ts-types/templates/result.ts`, and `skills/ts-config/references/project-setup.md` — which
-owns the module layout, the export rule, and the done-check.
+- **Authoring a typed library, not app glue?** A schema, codec, or builder whose *callers* depend on
+  the types it infers has a stricter bar than the rules above — a working `Infer<S>`, brands, `Result`
+  over throwing, type-level tests. `skills/ts-generics-and-transforms/references/mapped-and-conditional.md`
+  owns `InferShape`; `skills/ts-generics-and-transforms/checklist.md` is the done-check;
+  `skills/ts-types/templates/result.ts` is the `Result` starting point.
+- **Splitting a module?** `skills/ts-config/references/project-setup.md` owns the source layout.
 
 ## Testing
 
