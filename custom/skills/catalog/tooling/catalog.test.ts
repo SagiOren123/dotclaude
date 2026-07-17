@@ -28,10 +28,6 @@ function at<T>(arr: readonly T[], i: number): T {
   return v;
 }
 
-function entry(partial: Entry): Entry {
-  return partial;
-}
-
 function tempRoots(): { dotclaudeRoot: string; claudeHome: string } {
   const dir = mkdtempSync(join(tmpdir(), "catalog-test-"));
   return { dotclaudeRoot: join(dir, "dotclaude"), claudeHome: join(dir, "claude") };
@@ -125,12 +121,12 @@ describe("syncEntry", () => {
     writeFileSync(join(roots.dotclaudeRoot, "custom", "skills", "alpha", "SKILL.md"), "# alpha\n");
 
     const result = syncEntry(
-      entry({
+      {
         name: "alpha",
         path: "skills/alpha",
         source: "custom/skills/alpha",
         installed: true,
-      }),
+      },
       roots,
     );
 
@@ -146,12 +142,12 @@ describe("syncEntry", () => {
     writeFileSync(join(roots.claudeHome, "skills", "alpha", "SKILL.md"), "# old\n");
 
     const result = syncEntry(
-      entry({
+      {
         name: "alpha",
         path: "skills/alpha",
         source: "custom/skills/alpha",
         installed: true,
-      }),
+      },
       roots,
     );
 
@@ -162,12 +158,12 @@ describe("syncEntry", () => {
   test("installed: source-missing when source absent", () => {
     const roots = tempRoots();
     const result = syncEntry(
-      entry({
+      {
         name: "alpha",
         path: "skills/alpha",
         source: "custom/skills/alpha",
         installed: true,
-      }),
+      },
       roots,
     );
     expect(result).toEqual({
@@ -184,12 +180,12 @@ describe("syncEntry", () => {
     writeFileSync(join(roots.claudeHome, "skills", "beta", "SKILL.md"), "# beta\n");
 
     const result = syncEntry(
-      entry({
+      {
         name: "beta",
         path: "skills/beta",
         source: "custom/skills/beta",
         installed: false,
-      }),
+      },
       roots,
     );
 
@@ -200,12 +196,12 @@ describe("syncEntry", () => {
   test("not-installed: no-op when target absent", () => {
     const roots = tempRoots();
     const result = syncEntry(
-      entry({
+      {
         name: "beta",
         path: "skills/beta",
         source: "custom/skills/beta",
         installed: false,
-      }),
+      },
       roots,
     );
     expect(result).toBeNull();
@@ -214,12 +210,12 @@ describe("syncEntry", () => {
   test("unsafe path is reported and skipped", () => {
     const roots = tempRoots();
     const result = syncEntry(
-      entry({
+      {
         name: "evil",
         path: "skills/../evil",
         source: "custom/skills/evil",
         installed: true,
-      }),
+      },
       roots,
     );
     expect(result).toEqual({ op: "unsafe", identity: "skills/../evil", field: "path" });
@@ -228,12 +224,12 @@ describe("syncEntry", () => {
   test("unsafe source is reported and nothing is copied", () => {
     const roots = tempRoots();
     const result = syncEntry(
-      entry({
+      {
         name: "evil",
         path: "skills/evil",
         source: "../../../etc",
         installed: true,
-      }),
+      },
       roots,
     );
     expect(result).toEqual({ op: "unsafe", identity: "skills/evil", field: "source" });
@@ -243,7 +239,7 @@ describe("syncEntry", () => {
   test("an empty source is unsafe, not source-missing", () => {
     const roots = tempRoots();
     const result = syncEntry(
-      entry({ name: "x", path: "skills/x", source: "", installed: true }),
+      { name: "x", path: "skills/x", source: "", installed: true },
       roots,
     );
     expect(result).toEqual({ op: "unsafe", identity: "skills/x", field: "source" });
@@ -254,7 +250,7 @@ describe("syncEntry", () => {
     mkdirSync(join(roots.claudeHome, "skills", "evil"), { recursive: true });
 
     const result = syncEntry(
-      entry({ name: "evil", path: "skills/evil", source: "../../../etc", installed: false }),
+      { name: "evil", path: "skills/evil", source: "../../../etc", installed: false },
       roots,
     );
 

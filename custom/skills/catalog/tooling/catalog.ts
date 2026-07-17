@@ -36,7 +36,7 @@ export interface SyncRoots {
   claudeHome: string;
 }
 
-const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
+const trimmedString = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 const asInstalled = (v: unknown): boolean => v === true;
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
@@ -55,11 +55,11 @@ export function parseTracker(text: string): Entry[] {
   if (!isRecord(doc)) return [];
   const rows = Array.isArray(doc.entries) ? doc.entries : [];
   return rows.filter(isRecord).map((row) => {
-    const name = str(row.name);
+    const name = trimmedString(row.name);
     if (!name) throw new Error("entry missing 'name'");
-    const source = str(row.source);
+    const source = trimmedString(row.source);
     if (!source) throw new Error(`entry '${name}' missing 'source'`);
-    const path = str(row.path);
+    const path = trimmedString(row.path);
     if (!path) throw new Error(`entry '${name}' missing 'path'`);
     return {
       name,
@@ -189,10 +189,10 @@ export function renderResults(results: SyncResult[]): string {
 const FAILED_OPS: ReadonlySet<SyncResult["op"]> = new Set(["source-missing", "unsafe", "tracker-error"]);
 
 if (import.meta.main) {
-  const roots = {
+  const roots: SyncRoots = {
     dotclaudeRoot: process.env.DOTCLAUDE_ROOT ?? join(homedir(), "gitClones", "dotclaude"),
     claudeHome: process.env.CLAUDE_HOME ?? join(homedir(), ".claude"),
-  } as const satisfies SyncRoots;
+  };
   const catalog = loadCatalog(roots.dotclaudeRoot);
   const results = [...catalog.errors, ...syncAll(catalog.entries, roots)];
   console.log(renderResults(results));
