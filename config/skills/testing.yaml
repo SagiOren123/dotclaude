@@ -1,4 +1,8 @@
 title: "Testing"
+scope: |
+  Writing and running tests, from repos/ — TDD discipline, E2E, browser QA, regression and
+  benchmark loops. Language-specific test practice lives in the matching *-engineering
+  package; confirming a change works by hand is engineering-workflow.
 entries:
   - name: "tdd-workflow"
     description: "Enforce TDD with 80%+ coverage across unit, integration, and E2E"

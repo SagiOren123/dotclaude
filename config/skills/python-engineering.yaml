@@ -1,10 +1,8 @@
-title: "Python"
-intro: |
-  The Python language, type system, and standard toolchain to a consistent standard — Pythonic idioms (EAFP, comprehensions, context managers, `pathlib`, `match`), strict typing that passes `mypy --strict`, illegal-states-unrepresentable data modeling, the `uv`/`ruff` toolchain, and pytest with the type check run as part of the suite (docs.python.org, the typing spec, the load-bearing PEPs, Astral tooling).
-
-  Distinct from [languages.md](languages.md), which tracks broad multi-language pattern skills, and from [backend.md](backend.md), which tracks service/API skills; this is the dedicated Python language package. Web-framework typing (FastAPI/Django/Flask) would live in its own package, not here.
-
-  Source package: `customRepos/python-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md`. The always-on rules in `customRepos/python-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
+title: "Python Engineering"
+scope: |
+  Every skill sourced from customRepos/python-engineering, whatever its topic. The package is
+  the tracker: typing, idioms, data modeling, testing, tooling, and the standards reference.
+  Python skills sourced from repos/ are not filed here — they go to a topical tracker.
 entries:
   - name: "py-reference"
     description: "Authoritative lookup for Python language, typing spec, stdlib, and toolchain"

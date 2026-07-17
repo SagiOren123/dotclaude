@@ -1,4 +1,8 @@
 title: "Web Rules"
+scope: |
+  Web-specific rules from everything-claude-code. Targets rules/ecc/web/ — the web-flavored
+  counterparts to universal.yaml's files. Install alongside universal, never instead of it.
+  Nothing here is currently installed; the rows are a record of what was evaluated.
 entries:
   - name: "design-quality.md"
     description: "Ship opinionated UI, not generic template-looking frontend output"

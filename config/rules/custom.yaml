@@ -1,5 +1,5 @@
 title: "Custom Rules"
-intro: |
+scope: |
   User-created always-on rules not sourced from any external repo.
 entries:
   - name: "obsidian-session-log.md"

@@ -1,4 +1,8 @@
 title: "AI Agents"
+scope: |
+  Skills for building, harnessing, and evaluating an individual agent — action spaces,
+  tool definitions, eval harnesses, self-assessment. Chaining several agents together or
+  persisting memory across sessions belongs in agent-orchestration.
 entries:
   - name: "agentic-engineering"
     description: "Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing."

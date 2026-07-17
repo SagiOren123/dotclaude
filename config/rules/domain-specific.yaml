@@ -1,4 +1,8 @@
 title: "Domain-Specific Rules"
+scope: |
+  Rules that only apply inside one narrow domain — animation timing, WebGPU/TSL, shaders.
+  Installed only while working in that domain. A rule that applies to all web work belongs in
+  web.yaml; one that applies everywhere belongs in universal.yaml.
 entries:
   - name: "animations.md"
     description: "Fundamental animation skills for Remotion"

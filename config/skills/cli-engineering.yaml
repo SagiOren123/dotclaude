@@ -1,10 +1,8 @@
-title: "Shell Scripting"
-intro: |
-  Authoring, reviewing, documenting, and testing shell scripts and CLI tools to a consistent standard (clig.dev, GNU Coding Standards, POSIX Issue 8, `sysexits.h`, `man-pages(7)`, ShellCheck).
-
-  Distinct from [cli-tools.md](cli-tools.md), which tracks skills for *driving* external CLIs (Obsidian, Exa, Ollama) rather than *authoring* them.
-
-  Source package: `customRepos/cli-engineering/` — a locally authored, self-contained package with its own `CLAUDE.md` and `tooling/`. The always-on rules in `customRepos/cli-engineering/CLAUDE.md` are **not** installed into `~/.claude/rules/`; they apply within the package and wherever a project copies them.
+title: "Shell / CLI Engineering"
+scope: |
+  Every skill sourced from customRepos/cli-engineering, whatever its topic. The package is
+  the tracker: shell/CLI authoring, review, testing, docs, and the standards reference.
+  Shell skills sourced from repos/ are not filed here — they go to a topical tracker.
 entries:
   - name: "shell-cli-authoring"
     description: "Write a shell script to standard — strict mode, getopts, --help, exit codes"

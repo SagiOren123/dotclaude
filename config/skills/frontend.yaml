@@ -1,4 +1,8 @@
 title: "Frontend"
+scope: |
+  What the user sees, from repos/ — components, styling, design systems, accessibility,
+  motion, and visual taste. Framework-agnostic; TypeScript language practice belongs in
+  ts-engineering.
 entries:
   - name: "frontend-patterns"
     description: "Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices."
@@ -7,7 +11,7 @@ entries:
     path: "skills/frontend-patterns"
   - name: "accessibility"
     description: "Design, implement, and audit inclusive digital products using WCAG 2.2 Level AA."
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/accessibility"
     path: "skills/accessibility"
   - name: "impeccable"
@@ -22,12 +26,12 @@ entries:
     path: "skills/design-system"
   - name: "liquid-glass-design"
     description: "iOS 26 Liquid Glass material for SwiftUI, UIKit, and WidgetKit"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/liquid-glass-design"
     path: "skills/liquid-glass-design"
   - name: "react-patterns"
     description: "React 18/19 hooks discipline, server/client boundaries, Suspense, and a11y"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/react-patterns"
     path: "skills/react-patterns"
   - name: "react-performance"
@@ -37,7 +41,7 @@ entries:
     path: "skills/react-performance"
   - name: "motion-foundations"
     description: "Motion tokens, springs, and a11y/SSR safety for motion/react — the base layer"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/motion-foundations"
     path: "skills/motion-foundations"
   - name: "taste-skill"

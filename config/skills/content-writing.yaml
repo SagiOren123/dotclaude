@@ -1,4 +1,8 @@
 title: "Content & Writing"
+scope: |
+  Prose and publishing skills from repos/ — drafting, editing, voice, SEO, distribution.
+  Writing docs *for code* is engineering-workflow; writing skills themselves is ai-agents.
+  Nothing here is currently installed; the rows are a record of what was evaluated.
 entries:
   - name: "writing-shape"
     description: "Writing, exploit — shape raw material into an article, paragraph by paragraph."
@@ -27,12 +31,12 @@ entries:
     path: "skills/seo"
   - name: "writing-fragments"
     description: "Writing, explore — mine raw fragments, no structure yet."
-    installed: true
+    installed: false
     source: "repos/skills/skills/in-progress/writing-fragments"
     path: "skills/writing-fragments"
   - name: "edit-article"
     description: "Edit and improve articles by restructuring sections, improving clarity, and tightening prose."
-    installed: true
+    installed: false
     source: "repos/skills/skills/personal/edit-article"
     path: "skills/edit-article"
   - name: "content-engine"

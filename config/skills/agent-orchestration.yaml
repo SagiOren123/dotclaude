@@ -1,10 +1,9 @@
 title: "Agent Orchestration & Self-Improvement"
-intro: |
+scope: |
   Skills that chain multiple agents into a pipeline, or make the system improve its own
-  config/skills/memory over time. Pulled from ai-agents and other categories per the rubric
-  in research/agent-orchestration/proposed-standard.md. This is a genuine cross-cutting tracker
-  (grouped by theme across categories) — not a replacement for the ai-agents category, a curation
-  layer on top of it.
+  memory over time. A cross-cutting curation layer over ai-agents — grouped by theme
+  rather than by subject. Building or evaluating a single agent belongs in ai-agents;
+  orchestrating several, or persisting knowledge across sessions, belongs here.
 entries:
   - name: "team-agent-orchestration"
     description: "Agent squads with work items, ownership, Kanban, and merge gates"

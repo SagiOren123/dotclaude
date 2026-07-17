@@ -1,5 +1,5 @@
 title: "Custom Skills"
-intro: |
+scope: |
   Every skill sourced from `custom/` is tracked here, whatever its topic — locally authored, adopted from a repo that dropped it, or a copy taken so it could be modified. Filing by source rather than by topic keeps one home per custom skill; splitting them across topical trackers is what previously produced a duplicate row.
 entries:
   - name: "catalog"
@@ -64,6 +64,6 @@ entries:
     path: "skills/zoom-out"
   - name: "caveman"
     description: "Ultra-compressed replies — roughly 75% fewer tokens, full technical accuracy"
-    installed: true
+    installed: false
     source: "custom/skills/caveman"
     path: "skills/caveman"

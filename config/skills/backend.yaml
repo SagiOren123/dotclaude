@@ -1,4 +1,8 @@
 title: "Backend"
+scope: |
+  Server-side construction from repos/ — API shape, data access, and service architecture.
+  Deployment and containers belong in devops; language-level idioms belong in the matching
+  *-engineering package.
 entries:
   - name: "backend-patterns"
     description: "Backend architecture, API design, and server-side practice for Node/Express/Next"

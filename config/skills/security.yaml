@@ -1,4 +1,7 @@
 title: "Security"
+scope: |
+  Finding and fixing vulnerabilities, from repos/ — audits, scanning, OWASP, framework and
+  domain hardening. Security *rules* that always apply live in config/rules/, not here.
 entries:
   - name: "security-review"
     description: "Comprehensive security checklist and patterns for auth, input, secrets, and APIs."
@@ -7,7 +10,7 @@ entries:
     path: "skills/security-review"
   - name: "security-scan"
     description: "Scan .claude config for vulnerabilities and injection risks via AgentShield"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/security-scan"
     path: "skills/security-scan"
   - name: "gateguard"

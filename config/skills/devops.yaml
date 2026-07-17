@@ -1,4 +1,8 @@
 title: "DevOps"
+scope: |
+  Getting code built, shipped, and running from repos/ — CI/CD, containers, orchestration,
+  deploys, git and GitHub operations, and repo/config hygiene. Writing the server belongs in
+  backend; verifying behavior belongs in testing.
 entries:
   - name: "git-workflow"
     description: "Branching, commit conventions, merge vs rebase, and conflict resolution"
@@ -10,6 +14,17 @@ entries:
     installed: true
     source: "repos/skills/skills/misc/git-guardrails-claude-code"
     path: "skills/git-guardrails-claude-code"
+  - name: "config-gc"
+    description: "Periodic ~/.claude cleanup of stale, orphaned, or low-value config"
+    installed: true
+    source: "repos/everything-claude-code/skills/config-gc"
+    path: "skills/config-gc"
+  - name: "production-audit"
+    description: "Local-evidence production readiness audit for shipped apps and pre-launch reviews"
+    installed: true
+    source: "repos/everything-claude-code/skills/production-audit"
+    path: "skills/production-audit"
+
   - name: "deployment-patterns"
     description: "CI/CD pipelines, containerization, health checks, and rollback strategy"
     installed: true
@@ -40,13 +55,3 @@ entries:
     installed: true
     source: "repos/everything-claude-code/skills/repo-scan"
     path: "skills/repo-scan"
-  - name: "config-gc"
-    description: "Periodic ~/.claude cleanup of stale, orphaned, or low-value config"
-    installed: true
-    source: "repos/everything-claude-code/skills/config-gc"
-    path: "skills/config-gc"
-  - name: "production-audit"
-    description: "Local-evidence production readiness audit for shipped apps and pre-launch reviews"
-    installed: true
-    source: "repos/everything-claude-code/skills/production-audit"
-    path: "skills/production-audit"

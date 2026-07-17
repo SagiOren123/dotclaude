@@ -1,4 +1,8 @@
 title: "Universal Rules"
+scope: |
+  The always-on baseline from everything-claude-code — coding style, security, testing,
+  review, workflow, hooks, patterns. Targets rules/ecc/common/. Every row here loads into
+  every session, so a row earns its place by applying regardless of language or stack.
 entries:
   - name: "coding-style.md"
     description: "Immutability, KISS/DRY/YAGNI, file organization, and naming conventions"

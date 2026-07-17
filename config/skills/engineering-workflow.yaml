@@ -1,10 +1,9 @@
 title: "Engineering Workflow"
-intro: |
-  Rows 13+ were folded in from the former `matt-pocock.md` source bucket (skills from
-  `repos/skills/skills/`). Whys for the folded rows are brief functional summaries — refine
-  against each skill's `SKILL.md` when convenient. Skills already tracked in other categories
-  (`tdd`, `migrate-to-shoehorn` → testing; `writing-fragments`, `edit-article` → content-writing;
-  `teach`, `grilling` → productivity) were not duplicated here.
+scope: |
+  The core development loop from repos/ — plan, design, implement, review, debug, verify.
+  The steps you take on any codebase regardless of stack. Language-specific practice lives in
+  the matching *-engineering package; shipping lives in devops; personal habits live in
+  productivity.
 entries:
   - name: "diagnosing-bugs"
     description: "Diagnosis loop for hard bugs and performance regressions."

@@ -1,6 +1,8 @@
 title: "Languages"
-intro: |
-  Picks are the most versatile / generally applicable language skill per ecosystem.
+scope: |
+  One broadly applicable language skill per ecosystem, from repos/ — for languages with no
+  dedicated package. Where a customRepos/*-engineering package exists, that package is the
+  tracker and supersedes the row here.
 entries:
   - name: "python-patterns"
     description: "Pythonic idioms, PEP 8, and type hints for maintainable Python"

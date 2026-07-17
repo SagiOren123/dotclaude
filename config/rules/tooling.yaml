@@ -1,6 +1,8 @@
 title: "Tooling Rules"
-intro: |
-  Only 8 total rules in this category; 5 tracked.
+scope: |
+  Rules about how the agent works rather than what the code looks like — guardrails, agent
+  behavior, and per-tool conventions. Targets flat rules/*.md. Coding standards belong in
+  universal.yaml even when they mention a tool.
 entries:
   - name: "karpathy-guidelines.md"
     description: "Curb common LLM coding failures — think first, stay simple, edit surgically"
