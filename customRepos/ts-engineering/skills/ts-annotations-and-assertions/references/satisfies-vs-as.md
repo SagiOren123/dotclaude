@@ -7,6 +7,7 @@ each does to the checker and to the resulting type.**
 |---|---|---|
 | `const x: T = v` (annotation) | yes | `T` (widened to the annotation) |
 | `const x = v satisfies T` | yes | the **narrow inferred** type of `v` |
+| `const x = v as const satisfies T` | yes | the **frozen, deeply `readonly`** literal type of `v` |
 | `const x = v as T` | **no** | `T` (you asserted it) |
 
 ## Annotation — check and widen
@@ -15,9 +16,17 @@ each does to the checker and to the resulting type.**
 const method: 'GET' | 'POST' = 'GET'; // checked; type is the union, not the literal 'GET'
 ```
 
-Use when you want the value to *be* the annotated type and don't need anything narrower.
+Use when you want the value to *be* the annotated type and don't need anything narrower. An annotation
+is not the weak option — it is the *right* option whenever the widened type is what you actually want:
 
-## `satisfies` — check without widening (the default)
+- a value you will **reassign** to another member of the type (`let status: Status = 'idle'`),
+- an empty or growing **seed** whose element type inference can't see yet (`const xs: Item[] = []`),
+- a plain **contract** where you never touch narrower detail (keys, exact literals) afterwards.
+
+Reach for `satisfies` only when you would otherwise *lose something you need* — read the next section
+for exactly what that something is. Don't cargo-cult `satisfies` onto every literal.
+
+## `satisfies` — check without widening
 
 `satisfies` validates `v` against `T` but leaves `v` with its precise inferred type. You get the
 error-checking of an annotation and keep literal detail:
@@ -37,6 +46,33 @@ config.nope;          // compile error — key doesn't exist (an annotation `: C
 The classic win: `const palette = { primary: '#000', accent: '#f0f' } satisfies Record<string,
 string>` keeps `palette.primary` as a known key while still enforcing the value shape. Annotating with
 `: Record<string, string>` would lose the specific keys.
+
+So the choice between annotation and `satisfies` is not "worse vs better" — it is "do I want the
+widened type or the narrow one?" If you never use the narrow keys/literals, the annotation is simpler
+and reads as the contract; if you do, `satisfies` is the only one that keeps them.
+
+## `as const satisfies` — freeze *and* check the shape
+
+`satisfies` alone still lets a mutable object widen its values (`retries: 3` stays `number`). When you
+want the value **frozen to its literals** *and* checked against a shape — a lookup table you derive
+types from, a closed route/config/event map — combine them. `as const` freezes first, `satisfies`
+then verifies the frozen value fits:
+
+```ts
+type Route = { path: string; auth: boolean };
+
+const ROUTES = {
+  home: { path: '/', auth: false },
+  admin: { path: '/admin', auth: true },
+} as const satisfies Record<string, Route>;
+
+ROUTES.admin.auth;        // literal `true`, not `boolean` (frozen by as const)
+ROUTES.nope;              // compile error — key checked by satisfies
+type RouteName = keyof typeof ROUTES; // 'home' | 'admin'
+```
+
+Order matters: `as const satisfies T`, never `satisfies T as const`. A bare `satisfies` here would
+leave `auth` as `boolean`; a bare `as const` would skip the shape check.
 
 ## `as` — override, verify nothing
 

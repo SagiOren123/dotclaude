@@ -41,7 +41,6 @@ against the reference; do not describe one from memory.
     "esModuleInterop": true,      // smooth CJS/ESM default-import interop
     "skipLibCheck": true,         // do not type-check .d.ts files — big build-time win
     "target": "es2022",           // stable; prefer over "esnext"
-    "allowJs": true,              // permit importing .js
     "resolveJsonModule": true,    // permit importing .json
     "moduleDetection": "force",   // treat every file as a module (no accidental globals)
     "isolatedModules": true,      // reject features unsafe under single-file transpilers
@@ -63,6 +62,7 @@ against the reference; do not describe one from memory.
 | Not transpiling (a bundler/linter does the emit) | `"module": "preserve"`, `"noEmit": true` |
 | Runs in the DOM | `"lib": ["es2022", "dom", "dom.iterable"]` |
 | Does not touch the DOM | `"lib": ["es2022"]` |
+| Imports `.js` source (JS deps, incremental migration) | `"allowJs": true` — **off by default**; a TS-only project should not widen `tsc` to read `.js` |
 
 ## Module flags worth knowing exactly
 

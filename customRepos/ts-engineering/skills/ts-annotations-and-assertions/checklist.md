@@ -2,9 +2,10 @@
 
 Grep the diff for `as `, `!`, `@ts-`, `any`, `{}` — then walk this list:
 
-- [ ] **Tried in order: annotate → `satisfies` → `as`.** `satisfies` used for typed literals whose
-      keys/values you want to keep — including closed event-type / ErrorCode tables
-      (`as const satisfies readonly MyUnion[]`).
+- [ ] **`as` is the last resort, never `satisfies` over annotation reflexively.** Tie-breaker between
+      annotation and `satisfies`: do you use the *narrow* type (specific keys/literals) afterwards? If
+      no → annotation. If yes → `satisfies`. If you also need it frozen → `as const satisfies` (closed
+      event-type / ErrorCode / route tables). A `let` you reassign or an empty seed → annotation.
 - [ ] **No `as` on untrusted input** — external data parsed as `unknown` and schema-validated.
 - [ ] **Every `as` and `!` has a comment** stating what you know that the compiler doesn't.
 - [ ] **No `as any`**; `as unknown as T` only at a genuinely unsound, commented boundary.

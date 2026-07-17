@@ -36,7 +36,6 @@ sheet). This skill is how to assemble one.
     "esModuleInterop": true,
     "skipLibCheck": true,
     "target": "es2022",
-    "allowJs": true,
     "resolveJsonModule": true,
     "moduleDetection": "force",
     "isolatedModules": true,
@@ -54,6 +53,11 @@ sheet). This skill is how to assemble one.
 
 Situational additions (`module`, `lib`, `outDir`/`noEmit`, `declaration`) in
 `references/project-setup.md`.
+
+> **`allowJs` is opt-in, not base.** Pocock's cheat sheet lists `"allowJs": true`, but a TypeScript-only
+> project should leave it off — turning it on makes `tsc` also read `.js`, widening the type-check
+> surface and letting stray JavaScript compile silently. Add `"allowJs": true` only when you actually
+> import `.js` files (incremental migration, JS deps checked in source). Default off.
 
 ## References
 

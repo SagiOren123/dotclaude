@@ -20,6 +20,18 @@ routes.hom; // no error — the annotation widened the keys away
 `satisfies Record<string, string>` would check the values *and* keep `home`/`about` as known keys, so
 `routes.hom` is a compile error. Reach for `satisfies` when you want the check without losing detail.
 
+## `satisfies` where a plain annotation was wanted (cargo-culting)
+
+```ts
+let status = 'idle' satisfies Status; // now can't reassign: type is 'idle', not Status
+status = 'loading';                   // error — 'idle' has no room for other members
+```
+
+`satisfies` keeps the *narrow* type, which is wrong when you need the widened one — a `let` you
+reassign, an empty seed you grow (`const xs = [] satisfies Item[]` infers `never[]`), or a plain
+contract. "`satisfies` over `as`" does not mean "`satisfies` over annotation." Use the annotation when
+you want the value to *be* the type; reach for `satisfies` only to keep detail you'd otherwise lose.
+
 ## `as any` to "make the error go away"
 
 ```ts

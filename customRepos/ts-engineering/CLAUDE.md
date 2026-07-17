@@ -36,9 +36,10 @@ Node service, a CLI, a library, or a browser app.
 
 ## Assertions
 
-- **`satisfies` over `as`.** `satisfies` checks the value against a type *and keeps the narrow
-  inferred type*; `as` overrides the checker and keeps nothing. Reach for `satisfies` first, an
-  annotation second, `as` last.
+- **`as` is the last resort — but "`satisfies` over `as`" is not "`satisfies` over annotation".**
+  Annotate when the value should just *be* `T`; use `satisfies` only when you also need the narrow
+  inferred type (literal keys, exact union member); `as const satisfies` for a frozen table that must
+  match a shape; `as` / `!` last, always commented.
 - **`as` and the non-null `!` are escape hatches.** Each one is you telling the compiler it is wrong.
   Every use needs a comment saying why you know better. **Never `as any`** (and never the double
   `as unknown as T` unless you are writing a genuinely unsound boundary and have said so).

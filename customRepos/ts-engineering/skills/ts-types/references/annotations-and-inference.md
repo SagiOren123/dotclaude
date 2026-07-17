@@ -30,6 +30,24 @@ export function toSlug(input: string): string {
 An annotation that restates the inferred type is noise: `const name: string = user.name` adds nothing
 and has to be maintained.
 
+Two interior cases where annotating the return type pays even when the function is not exported:
+
+- **Recursive functions** — inference cannot resolve a type that refers to itself; annotate the return.
+- **A union you want enforced** — annotate `: SyncResult | null` so a branch that forgets to return a
+  variant is a compile error in the function, instead of inference quietly widening the union.
+
+```ts
+// enforced union: a missing branch fails here, not at the call site
+function classify(n: number): "neg" | "zero" | "pos" {
+  if (n < 0) return "neg";
+  if (n === 0) return "zero";
+  return "pos";
+}
+```
+
+Everywhere else, an explicit return type on an internal helper whose body reads off the type is the
+same noise as restating a local — let `tsc` pick it up.
+
 ## Contextual typing — inference from position
 
 TypeScript infers a value's type from *where it is used*. A callback passed to `arr.map` gets its
