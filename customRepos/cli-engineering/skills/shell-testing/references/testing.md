@@ -147,6 +147,20 @@ setup() {
 }
 ```
 
+### Destructive scripts need overridable roots
+
+A script whose targets are hardcoded `$HOME`-relative paths (`"${HOME}/.config/Foo"`) cannot be tested without mocking `$HOME` (fragile — anything else that reads `$HOME` still hits the real tree) or running `rm -rf` against the developer's files. Neither is acceptable.
+
+Default to the conventional location for normal use, but accept an override so bats can point every destructive call at `$BATS_TEST_TMPDIR`:
+
+```bash
+config_path=${HOME}/.config/JetBrains
+# …
+--config-path) config_path=$2; shift 2 ;;
+```
+
+The suite never touches `$HOME`. Every destructive test passes `--config-path` (and peers) at a throwaway fixture. Any script whose "real" location is a fixed OS/user convention should still take that location as a parameter for this reason alone.
+
 ## Coverage
 
 There is no meaningful line-coverage tool for bash. Coverage here means: every flag exercised, every exit code produced, every error branch reached. Enumerate them from `--help` and from the `case` statement, and check them off.

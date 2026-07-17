@@ -108,6 +108,35 @@ done
 
 Use `--` before user-controlled operands so a file named `-rf` is not read as an option. Prefix relative paths with `./` when passing to a tool that lacks `--`.
 
+## Your `--` does not fix the tools you call
+
+A script that correctly implements Guideline 10 (`--` ends option parsing) can still hand a leading-dash or bare-`-` operand to a child that mishandles it. The two layers are independent; verify both.
+
+**GNU `find` has no reliable `--`.** A path that starts with `-` is parsed as an expression, not a path:
+
+```bash
+# WRONG — find: unknown predicate '-dashdir'
+find -- "$path" -type f
+
+# RIGHT — make the path unambiguous
+find_path=$path
+[[ $find_path == -* ]] && find_path=./$find_path
+find "$find_path" -type f
+```
+
+**`--` does not neutralize the operand `-`.** Many tools (`cat`, `tar`, `grep -f`, …) still treat the exact string `-` as stdin/stdout after option parsing is done:
+
+```bash
+# WRONG — cat -- - reads stdin, even when a file named - exists
+cat -- "$f"
+
+# RIGHT — only the exact string - needs normalizing for cat
+[[ $f == - ]] && f=./-
+cat -- "$f"
+```
+
+Narrower than the `find` fix: `cat` only special-cases bare `-`, not every `-`-prefixed name. Prefer rejecting a bare `-` positional when the slot is a mixed file/dir list; reserve `-` for a single well-defined FILE slot (`-o -`, or one input file) and document `./-` as the escape hatch for a literal file of that name.
+
 ## Validate before anything irreversible
 
 clig.dev: "Validate user input" early; fail before bad things happen.

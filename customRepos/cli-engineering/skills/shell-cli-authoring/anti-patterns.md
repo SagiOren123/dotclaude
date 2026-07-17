@@ -205,3 +205,44 @@ Color codes written to a pipe or a file become literal `\033[31m` garbage. Check
 ## Prompting without checking for a TTY
 
 A prompt in a script run from cron hangs forever, or reads garbage from a redirected stdin. Guard with `[[ -t 0 ]]`, honor `--no-input`, and always provide a flag that supplies the value instead.
+
+## A loop that tolerates per-item failure but exits 0
+
+```bash
+# WRONG — every failure is logged, then the script reports success
+for dir in "$base"/*; do
+    git -C "$dir" pull --ff-only || log_error "failed: $dir"
+done
+# falls off the end → exit 0
+```
+
+Cron, CI, and any caller checking `$?` cannot tell "all succeeded" from "some failed" without scraping stderr. Printing a message is not reporting failure.
+
+```bash
+# RIGHT — accumulate, never reset, exit with it
+failed=0
+for dir in "$base"/*; do
+    if ! git -C "$dir" pull --ff-only; then
+        log_error "failed: $dir"
+        failed=1
+    fi
+done
+exit "$failed"
+```
+
+## `touch` does not truncate
+
+```bash
+# WRONG — updates mtime or creates; leaves existing content alone
+touch -- "$outfile"
+cat -- "$infile" >>"$outfile"   # appends after stale data from a previous run
+```
+
+`touch` is not "make this file empty." Opening for write truncates; attach the redirection to the no-op builtin:
+
+```bash
+# RIGHT — portable truncate-or-create
+: >"$outfile"
+```
+
+Equivalent to `truncate -s 0`, without depending on the `truncate` binary.

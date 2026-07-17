@@ -45,10 +45,12 @@ Note the test is *`--help` recognition*, not "uses `getopts`". Plenty of scripts
 - [ ] Lock via `[[ -e $f ]] || touch "$f"` — not atomic; use `mkdir`
 - [ ] `cd "$x"` without `|| exit`, followed by anything destructive
 - [ ] Missing `--` before user-controlled operands (a file named `-rf`)
+- [ ] Leading-dash or bare `-` operand handed to a child that mishandles it (`find`, `cat`) without `./` normalization
 - [ ] `for f in $(ls)` or any word-splitting over filenames
 
 ## 2. High — the script is wrong
 
+- [ ] A loop that continues after per-item failure but never sets a non-zero exit — callers see success
 - [ ] `if [ $? -eq 0 ]` after a command. Under `set -e` the failure branch is unreachable dead code.
 - [ ] `if cmd; then …; fi` followed by `status=$?` — captures the `if`'s status, always 0
 - [ ] `local x=$(cmd)` — masks the exit status (SC2155)
