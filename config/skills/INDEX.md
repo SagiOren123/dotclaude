@@ -22,9 +22,9 @@ The `installed` field records desired install state, which `/catalog sync` enfor
 | Languages | [languages.yaml](languages.yaml) |
 | Content & Writing | [content-writing.yaml](content-writing.yaml) |
 | Product Management | [product-management.yaml](product-management.yaml) |
-| Shell Scripting | [shell-scripting.yaml](shell-scripting.yaml) |
-| TypeScript | [typescript.yaml](typescript.yaml) |
-| Python | [python.yaml](python.yaml) |
+| Shell / CLI Engineering | [cli-engineering.yaml](cli-engineering.yaml) |
+| TypeScript Engineering | [ts-engineering.yaml](ts-engineering.yaml) |
+| Python Engineering | [python-engineering.yaml](python-engineering.yaml) |
 | Productivity | [productivity.yaml](productivity.yaml) |
 | Engineering Workflow | [engineering-workflow.yaml](engineering-workflow.yaml) |
 | Custom | [custom.yaml](custom.yaml) |
