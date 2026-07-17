@@ -71,15 +71,6 @@ language-core and framework-agnostic — as true in a CLI, a library, a data pip
   `[tool.pytest.ini_options]`. No `setup.py`, no `setup.cfg`, no scattered dotfiles.
 - **`src`-layout** (`src/pkg/…`) so tests run against the installed package, not the working directory.
 
-## Modules & navigation
-
-- **Hard cap: no file under `src/` over 250 lines** (`wc -l`). Soft target ~200. Extracting a 30-line
-  `errors.py` while leaving a 500-line `schema.py` is **not** done — keep splitting the fat file
-  (primitives / objects / combinators / parse).
-- **`__init__.py` re-exports the public API only** — constructors and types callers need, not every
-  implementation class.
-- **README shows one happy-path** including how to read the output type (`Schema[T]` / `assert_type`).
-
 ## Typed libraries / DSLs (schema, codec, builder)
 
 When authoring a typed library (not app glue), also satisfy:
@@ -87,11 +78,12 @@ When authoring a typed library (not app glue), also satisfy:
 1. Precise success type — `Schema[T]` / generic `parse` → `T`, **not** `dict[str, object]` / `Any`
 2. Brands for nominal IDs, proven under mypy
 3. `Result` (Ok/Err) for expected validation failure — do not throw for bad input
-4. Lean public exports + navigable modules (above)
+4. **Split by family, not by triviality; `__init__.py` exports the public API only.**
 5. Type-level tests next to runtime tests (`assert_type`, brand misuse)
 
 See `skills/py-typing/references/builder-dsl.md`, `skills/py-typing/templates/result.py`, and
-`skills/py-idioms/references/naming-and-structure.md`.
+`skills/py-idioms/references/naming-and-structure.md` — which owns the module layout, the `__all__`
+rule, and the done-check.
 
 ## Testing
 

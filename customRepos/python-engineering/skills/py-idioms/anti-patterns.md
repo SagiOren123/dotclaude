@@ -96,7 +96,7 @@ t-strings is exactly this boundary.
 schema.py   # ValidationError, Ok/Err, StringSchema, ObjectSchema, parse, …  ← navigation tax
 ```
 
-Types can be perfect and the package still hard to work in. **Hard cap: 250 lines per `src` file.**
-Extracting `errors.py` while leaving a 400+ line core is not done — split primitives / objects /
-combinators until every file fits. Re-export only the public DSL from `__init__.py`. See
-[`references/naming-and-structure.md`](references/naming-and-structure.md).
+Types can be perfect and the package still hard to work in. Extracting `errors.py` while leaving a
+400+ line core is not done — the leftover is the thing that needed cutting.
+[`references/naming-and-structure.md`](references/naming-and-structure.md) owns the split and the
+export rule.

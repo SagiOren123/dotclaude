@@ -27,11 +27,11 @@ can't make for you. Source: PEP 8 (<https://peps.python.org/pep-0008/>).
   (not the CWD) means the tests exercise what ships. See `py-tooling`.
 - **Many small, cohesive modules** over one large one. Organize by feature/domain, not by kind — a
   `users/` package with its models, store, and service, not a top-level `models.py` holding everything.
-- **Hard size cap: 250 lines per file under `src/`** (soft target ~200). Verify with `wc -l`. Before
-  a file grows past that, split by concern — for a schema/codec DSL prefer
+- **Split by concern before a module sprawls.** For a schema/codec DSL prefer
   `errors` / `result` / `brands` / `primitives` / `objects` / `combinators`, not one `schema.py`.
+  Defer to the project's coding-style rule for an actual line limit.
 - **Anti-pattern:** extract a 30-line `errors.py` and leave a 400+ line god-file. That is not a split —
-  keep cutting the fat file until every `src` module is ≤250.
+  the leftover is the thing that needed cutting. Length is how you notice; family is how you cut.
 - **`__init__.py` is the package's public face.** Re-export the **intended public API** there — the
   constructors and types callers need — and keep implementation classes in submodules. Do **not**
   re-export every private `StringSchema` / helper just because it exists.
@@ -40,7 +40,7 @@ can't make for you. Source: PEP 8 (<https://peps.python.org/pep-0008/>).
 
 Before calling a package finished, ask:
 
-1. Is **every** file under `src/` ≤250 lines?
+1. Is every module cut by family, with no god-file left beside the tiny extracted helpers?
 2. Can a stranger find `ValidationError` / `Result` / the main constructors in ≤3 files?
 3. Does `__all__` list the DSL surface, not the internals?
 4. Does the README show one happy-path example (including how to read the output type)?

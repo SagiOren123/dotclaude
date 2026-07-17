@@ -66,13 +66,30 @@ const ROUTES = {
   admin: { path: '/admin', auth: true },
 } as const satisfies Record<string, Route>;
 
-ROUTES.admin.auth;        // literal `true`, not `boolean` (frozen by as const)
+ROUTES.admin.path;        // literal '/admin', not `string` (frozen by as const)
 ROUTES.nope;              // compile error — key checked by satisfies
 type RouteName = keyof typeof ROUTES; // 'home' | 'admin'
 ```
 
 Order matters: `as const satisfies T`, never `satisfies T as const`. A bare `satisfies` here would
-leave `auth` as `boolean`; a bare `as const` would skip the shape check.
+leave `path` as `string`; a bare `as const` would skip the shape check.
+
+### Which properties a bare `satisfies` actually widens
+
+Not all of them — and the exception surprises people. A fresh literal **survives** when the
+contextual property type is a **union that contains it**, and **widens** when it is a bare
+primitive. `boolean` is `true | false`, so it is a union:
+
+| Property | contextual type | bare `satisfies` | `as const satisfies` |
+|---|---|---|---|
+| `auth: true` | `boolean` (= `true \| false`) | `true` — **kept** | `true` |
+| `path: '/admin'` | `string` | `string` — widened | `'/admin'` |
+| `retries: 3` | `number` | `number` — widened | `3` |
+
+So in `ROUTES` above, `as const` is what buys you the literal `path` and the deep `readonly` — it is
+**not** what keeps `auth` narrow, because `boolean` already does that. Reach for `as const satisfies`
+for the freeze and the string/number literals, not on the assumption that a bare `satisfies` widens
+everything.
 
 ## `as` — override, verify nothing
 

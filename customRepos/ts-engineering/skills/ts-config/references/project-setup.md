@@ -95,9 +95,10 @@ flag set in the wrong file.
 `tsconfig` does not decide folder shape, but a green type-check with an unreadable tree still fails
 review.
 
-- **Hard cap: every file under `src/` ≤ 250 lines** (`wc -l`); soft target ~200.
 - **Anti-pattern:** extract `errors.ts` (25 lines) and leave `schema.ts` / `compose.ts` at 400+.
-  Keep splitting the fat file by **constructor family**:
+  The leftover is the thing that needed cutting — length is how you notice it, family is how you cut
+  it. Defer to the project's coding-style rule for an actual line limit. Split by **constructor
+  family**:
   - `schema.ts` — `Schema`, `Infer`, `Brand`, `InferShape` only
   - `primitives.ts` — string / number / boolean / literal / array
   - `object.ts` — object + unknown-key policy
@@ -105,5 +106,5 @@ review.
   - `errors.ts` / `result.ts` — validation errors + Result helpers
 - **`index.ts` exports the public API only**; implementation details stay unexported or
   `export type`-only where needed.
-- Done check: largest `src` file ≤250; stranger finds `ValidationError`, `Result`, and
-  `string()`/`object()` in ≤3 files; README shows `Infer<typeof schema>` once.
+- Done check: no god-file left beside the tiny extracted helpers; stranger finds `ValidationError`,
+  `Result`, and `string()`/`object()` in ≤3 files; README shows `Infer<typeof schema>` once.

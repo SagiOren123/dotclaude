@@ -103,5 +103,5 @@ Or `NewType` for simple IDs. Prove separation in tests (misuse + `# type: ignore
 
 ## Module split
 
-Keep each of `errors` / `result` / `schema` (ABC) / `primitives` / `objects` / `combinators` ≤250
-lines. See py-idioms naming-and-structure.
+Split into `errors` / `result` / `schema` (ABC) / `primitives` / `objects` / `combinators` — by
+family, so no one module keeps every combinator. See py-idioms naming-and-structure.
