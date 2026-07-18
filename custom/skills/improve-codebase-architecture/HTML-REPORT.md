@@ -1,21 +1,38 @@
 # HTML Report Format
 
-The architectural review is a **self-contained editorial document**, not a dashboard. Save it outside the repo — see [SKILL.md](SKILL.md) step 2 (never a temp dir).
+## Ownership
 
-**Design source of truth:** the polished soft editorial look in `scripts-review-architecture-review-20260716-173309.html` — Plex Sans body, sentence-case titles, soft rounded cards (`1rem`), filled pills, stone light + soft dark via a **circular sun/moon theme toggle**, subtle red/green page wash, red-tinted **before** panels and green-tinted **after** panels. Keep the **editorial craft**: hero framing, multi-paragraph Problem/Solution, Locality/Leverage/Tests Benefits, pasted CLI evidence, mixed diagrams, dark Top recommendation essay.
+This file owns the report's complete presentation contract: visual direction, the exact `<style>` / `<script type="module">` scaffold to copy verbatim, and markup recipes.
 
-**Do not use Tailwind.** Soft stone CSS variables + semantic classes below. No React/DC runtime. No sharp all-mono “terminal paper” chrome, no sticky TOC requirement, no bracketed `[ STRONG ]` labels, no `[ Dark ]` / `[ Light ]` text toggle.
+- [SKILL.md](SKILL.md) owns where to save the file, what content each section must argue, grilling, and revision. Do not restate process here.
+
+Save the finished report outside the repo — see [SKILL.md](SKILL.md) step 2.
+
+## Design contract
+
+The report is a dense soft-stone editorial document, not a sparse dashboard or sharp all-mono terminal page.
+
+- Center `.page-main` independently of the fixed 18rem left rail. Below 1100px, place the rail in normal flow before the report. Do not add a right rail or repeat the legend in the hero.
+- Use a neutral centered stone wash in both themes. Reserve red and green for semantic Before/After content.
+- Use IBM Plex Sans for titles and prose; reserve IBM Plex Mono for eyebrows, labels, tags, chips, inline code, and CLI output. Keep prose to 48rem at `1rem / 1.75`.
+- Use real paragraphs; never force editorial wrapping with `<br>`. Keep inline code and path chips together.
+- Put filled uppercase recommendation tags beneath sentence-case candidate titles.
+- Use an inverted dark recommendation essay and theme-aware tokens for every inline SVG fill, stroke, and label.
+- Keep the circular sun/moon toggle at the top right. Every control needs an accurate accessible name/state, a visible focus ring, and reduced-motion behavior.
+- Do not add Tailwind or a React runtime, bracketed strength labels, text-only theme controls, hard-coded light-only SVG colors, or terminal-paper chrome.
 
 ## Pre-ship checklist
 
-1. Soft light/dark CSS variables + **circular sun/moon** theme toggle that re-inits Mermaid — **no** `cdn.tailwindcss.com`
-2. Filled rounded-full pills: `Strong` / `Worth exploring` / `Speculative` (not bracketed)
-3. Hero framing (`.shell.hero`) + context chips; sentence-case candidate titles (`.cand-title`)
-4. Multi-paragraph Problem/Solution + Locality/Leverage/Tests Benefits
-5. Body = Plex Sans; mono only for labels, chips, code, CLI transcripts
-6. Before/After: `.panel-before` (red tint) / `.panel-after` (green tint); Mermaid edge labels match panel background
-7. Inline SVG diagrams use theme tokens (`var(--shallow-a)`, `var(--svg-ink)`, etc.), not hard-coded light-only hex
-8. `prefers-reduced-motion` respected; theme toggle has `aria-label` and visible `:focus-visible` ring
+Check the design contract above and these mechanical requirements:
+
+1. `<style>` and `<script type="module">` copied from this scaffold **without trimming**
+2. No `cdn.tailwindcss.com`; no invented layout via inline `style=` except `style="margin-top:0"` on `.chip-row` inside `.card-bd`
+3. Page shell present: `#theme-toggle`, `.page` > `.side-chrome` (`.side-nav` + `.side-legend`) + `.page-main`
+4. Every nav `data-nav` matches a section `id`; legend uses two `.legend-card` dropdowns with `aria-expanded` / `aria-controls`
+5. Candidate tags sit under the title via `.tag-row` + `.tag tag-strong|tag-worth|tag-spec` (optional `.tag-danger`)
+6. Before/After uses `.ba` + `.panel-before` / `.panel-after`; Mermaid edge labels match parent panel background after paint
+7. Inline SVG fills/strokes/text use CSS variables (`var(--shallow-a)`, `var(--svg-ink)`, …) — no light-only hex on theme-sensitive nodes
+8. `prefers-reduced-motion` respected (including `.legend-chevron`); theme toggle has `aria-label` and visible `:focus-visible` ring
 
 ## Scaffold
 
@@ -47,8 +64,9 @@ The architectural review is a **self-contained editorial document**, not a dashb
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(1200px 600px at 12% -10%, var(--wash), transparent 60%),
-        radial-gradient(900px 500px at 100% 0%, var(--wash-2), transparent 55%);
+        radial-gradient(900px 560px at 50% 0%, var(--wash), transparent 70%),
+        radial-gradient(1100px 700px at 50% 35%, var(--wash-2), transparent 68%),
+        radial-gradient(900px 520px at 50% 100%, var(--wash-3), transparent 65%);
     }
     header, main, #theme-toggle { position: relative; z-index: 1; }
     ::selection { background: var(--selection); }
@@ -57,8 +75,9 @@ The architectural review is a **self-contained editorial document**, not a dashb
 
     :root, html[data-theme="light"] {
       --page: #f5f5f4;
-      --wash: rgba(254, 242, 242, 0.55);
-      --wash-2: rgba(236, 253, 245, 0.45);
+      --wash: rgba(255, 255, 255, 0.95);
+      --wash-2: rgba(231, 229, 228, 0.75);
+      --wash-3: rgba(214, 211, 209, 0.45);
       --ink: #1c1917;
       --muted: #78716c;
       --body: #44403c;
@@ -104,6 +123,14 @@ The architectural review is a **self-contained editorial document**, not a dashb
       --reco-ink: #e7e5e4;
       --reco-muted: #a8a29e;
       --reco-strong: #fafaf9;
+      --svg-deep-ink: #14532d;
+      --warn: #b91c1c;
+      --reco-code-bg: #292524;
+      --reco-code-ink: #fafaf9;
+      --mermaid-edge-ink: #1c1917;
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --nav-active: #047857;
+      --nav-border: #e7e5e4;
       --link: #047857;
       --selection: #d6d3d1;
       --focus: #059669;
@@ -114,8 +141,9 @@ The architectural review is a **self-contained editorial document**, not a dashb
 
     html[data-theme="dark"] {
       --page: #0c0a09;
-      --wash: rgba(127, 29, 29, 0.18);
-      --wash-2: rgba(5, 46, 28, 0.22);
+      --wash: rgba(41, 37, 36, 0.85);
+      --wash-2: rgba(28, 25, 23, 0.7);
+      --wash-3: rgba(68, 64, 60, 0.28);
       --ink: #fafaf9;
       --muted: #a8a29e;
       --body: #d6d3d1;
@@ -161,6 +189,14 @@ The architectural review is a **self-contained editorial document**, not a dashb
       --reco-ink: #e7e5e4;
       --reco-muted: #78716c;
       --reco-strong: #fafaf9;
+      --svg-deep-ink: #34d399;
+      --warn: #fca5a5;
+      --reco-code-bg: #1c1917;
+      --reco-code-ink: #fafaf9;
+      --mermaid-edge-ink: #fafaf9;
+      --nav-bg: rgba(12, 10, 9, 0.88);
+      --nav-active: #34d399;
+      --nav-border: #292524;
       --link: #34d399;
       --selection: #44403c;
       --focus: #34d399;
@@ -180,18 +216,109 @@ The architectural review is a **self-contained editorial document**, not a dashb
       font-size: clamp(2.35rem, 5vw, 3.1rem); font-weight: 600; letter-spacing: -0.025em;
       margin: 0 0 1.15rem; line-height: 1.08; color: var(--ink);
     }
-    .hero-lead { font-size: 1.125rem; line-height: 1.7; color: var(--muted); max-width: 42rem; margin: 0; }
+    .hero-lead {
+      font-size: 1.125rem; line-height: 1.75; color: var(--muted);
+      max-width: 48rem; margin: 0;
+    }
     .hero-lead strong { color: var(--ink); font-weight: 500; }
     .chip-row { margin-top: 1.65rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .legend { margin: 1.65rem 0 0; font-size: 0.875rem; color: var(--muted); max-width: 42rem; line-height: 1.65; }
+    .side-chrome {
+      position: fixed;
+      left: max(0.75rem, calc(50% - 32rem - 18rem - 0.75rem));
+      top: 5.5rem;
+      z-index: 40;
+      width: 18rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .side-legend {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+      width: 100%;
+    }
+    .legend-card {
+      margin: 0;
+      border: 1px solid var(--nav-border);
+      border-radius: 0.75rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+    .legend-card-toggle {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      width: 100%; padding: 0.65rem 0.85rem;
+      border: 0; background: transparent; color: var(--ink);
+      cursor: pointer;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .legend-card-toggle:hover { background: var(--chip); }
+    .legend-card-toggle .legend-chevron {
+      width: 0.85rem; height: 0.85rem; flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .legend-card[data-open="false"] .legend-chevron { transform: rotate(-90deg); }
+    .legend-card[data-open="false"] .legend-card-body { display: none; }
+    .legend-card-body {
+      padding: 0 0.85rem 0.85rem;
+      border-top: 1px solid var(--nav-border);
+    }
+    .legend-card-body .legend-items { margin-top: 0.65rem; }
+    .legend-items {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      margin: 0; padding: 0; list-style: none;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; line-height: 1.2; color: var(--body);
+      white-space: nowrap;
+    }
+    .legend-desc {
+      white-space: nowrap; color: var(--muted);
+    }
+    .legend-swatch {
+      flex-shrink: 0; width: 1.1rem; height: 1.1rem;
+      border-radius: 0.25rem; border: 1px solid transparent;
+    }
+    .legend-swatch-shallow {
+      border-color: var(--shallow-stroke);
+      background: repeating-linear-gradient(
+        45deg, var(--shallow-a), var(--shallow-a) 3px, var(--shallow-b) 3px, var(--shallow-b) 6px
+      );
+    }
+    .legend-swatch-deep {
+      border-color: var(--deep-stroke);
+      background: linear-gradient(180deg, var(--deep-top), var(--deep-bot));
+    }
+    .legend-item strong {
+      font-weight: 600; color: var(--ink);
+    }
+    .legend-tag {
+      flex-shrink: 0;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.04em;
+    }
     .stack { padding: 0 0 6.5rem; display: flex; flex-direction: column; gap: 2.75rem; }
 
-    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
-    .prose { font-size: 1rem; line-height: 1.7; color: var(--body); max-width: 65ch; }
-    .prose + .prose, .prose p + p { margin-top: 0.85rem; }
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+    .prose {
+      font-size: 1rem; line-height: 1.75; color: var(--body);
+      max-width: 48rem;
+    }
+    .prose + .prose { margin-top: 1rem; }
     .code {
       font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.875em;
-      background: var(--code-bg); padding: 0.12em 0.38em; border-radius: 0.25rem;
+      background: var(--code-bg); color: var(--ink); padding: 0.12em 0.38em; border-radius: 0.25rem;
+      white-space: nowrap;
     }
     .label {
       font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -204,7 +331,7 @@ The architectural review is a **self-contained editorial document**, not a dashb
     }
     .card-hd {
       padding: 2rem 2rem 1.5rem; border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem;
     }
     .card-bd { padding: 1.65rem 2rem 2.15rem; display: flex; flex-direction: column; gap: 1.65rem; }
     .cand-kicker {
@@ -213,22 +340,26 @@ The architectural review is a **self-contained editorial document**, not a dashb
     }
     .cand-title {
       font-size: clamp(1.45rem, 2.5vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em;
-      margin: 0; line-height: 1.22; max-width: 36rem;
+      margin: 0; line-height: 1.28; max-width: 48rem;
     }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start; }
-    .pill {
+    .tag-row {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      margin-top: 0.85rem;
+    }
+    .tag {
       display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: 9999px;
       font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
       white-space: nowrap; flex-shrink: 0;
     }
-    .pill-strong { background: var(--strong-bg); color: var(--strong-fg); }
-    .pill-worth  { background: var(--worth-bg); color: var(--worth-fg); }
-    .pill-spec   { background: var(--spec-bg); color: var(--spec-fg); }
-    .pill-danger { background: var(--danger-bg); color: var(--danger-fg); }
+    .tag-strong { background: var(--strong-bg); color: var(--strong-fg); }
+    .tag-worth  { background: var(--worth-bg); color: var(--worth-fg); }
+    .tag-spec   { background: var(--spec-bg); color: var(--spec-fg); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-fg); }
     .chip {
       display: inline-block; padding: 0.25rem 0.55rem; background: var(--chip);
       border: 1px solid var(--chip-border); border-radius: 0.35rem;
       font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem;
+      white-space: nowrap;
     }
     .ctx {
       display: inline-block; padding: 0.3rem 0.55rem; background: var(--chip);
@@ -273,8 +404,7 @@ The architectural review is a **self-contained editorial document**, not a dashb
       font-family: "IBM Plex Mono", ui-monospace, monospace;
       font-size: 0.65rem; margin: 0.35rem 0 0; color: var(--body);
     }
-    .mass-meta .warn { color: #b91c1c; }
-    html[data-theme="dark"] .mass-meta .warn { color: #fca5a5; }
+    .mass-meta .warn { color: var(--warn); }
     .caller-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
     .caller {
       border: 1px solid var(--caller-stroke); background: var(--card); border-radius: 0.35rem;
@@ -306,7 +436,7 @@ The architectural review is a **self-contained editorial document**, not a dashb
     .deep { background: linear-gradient(180deg, var(--deep-top), var(--deep-bot)); }
     .benefits {
       margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column;
-      gap: 0.6rem; color: var(--body); line-height: 1.65; max-width: 65ch;
+      gap: 0.75rem; color: var(--body); line-height: 1.75; max-width: 48rem;
     }
     .also { border-style: dashed; background: var(--panel); }
     .also-bd { padding: 2rem; }
@@ -324,13 +454,61 @@ The architectural review is a **self-contained editorial document**, not a dashb
       margin: 0 0 1.35rem; color: var(--reco-strong); line-height: 1.25;
     }
     .reco-body {
-      max-width: 42rem; display: flex; flex-direction: column; gap: 1rem;
-      line-height: 1.7; color: var(--reco-ink);
+      max-width: 48rem; display: flex; flex-direction: column; gap: 1rem;
+      line-height: 1.75; color: var(--reco-ink); font-size: 1rem;
     }
     .reco-body p { margin: 0; }
     .reco-body .mono { font-size: 0.9em; color: var(--reco-strong); }
     .reco-body strong { color: var(--reco-strong); }
     .reco-ask { color: var(--reco-muted); font-size: 0.875rem; }
+    .reco .code {
+      background: var(--reco-code-bg); color: var(--reco-code-ink);
+    }
+
+    .page {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .side-nav {
+      width: 100%;
+      padding: 0.85rem 0.9rem;
+      border: 1px solid var(--nav-border);
+      border-radius: 0.75rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex; flex-direction: column; gap: 0.15rem;
+      box-shadow: var(--card-shadow);
+    }
+    .page-main {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      min-width: 0;
+    }
+    .page-main .shell { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
+    .side-nav-label {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--label); margin: 0 0 0.55rem; padding: 0 0.35rem;
+    }
+    .side-nav a {
+      display: block; text-decoration: none; color: var(--muted);
+      font-size: 0.8rem; line-height: 1.35; padding: 0.4rem 0.45rem;
+      border-radius: 0.4rem; border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .side-nav a:hover { color: var(--ink); background: var(--chip); }
+    .side-nav a.is-active {
+      color: var(--nav-active); border-left-color: var(--nav-active);
+      background: var(--chip); font-weight: 500;
+    }
+    .side-nav .nav-num {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.7rem; color: var(--label); margin-right: 0.35rem;
+    }
+    .side-nav a.is-active .nav-num { color: var(--nav-active); }
 
     #theme-toggle {
       position: fixed; top: 1.25rem; right: 1.5rem; z-index: 50;
@@ -348,6 +526,19 @@ The architectural review is a **self-contained editorial document**, not a dashb
     #theme-toggle:active { transform: translateY(0); }
     #theme-toggle svg { width: 1.15rem; height: 1.15rem; display: block; }
 
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .mermaid svg {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 100%;
+      height: auto;
+    }
     .panel-before .mermaid svg,
     .panel-after .mermaid svg,
     .panel .mermaid svg { background: transparent !important; }
@@ -368,108 +559,143 @@ The architectural review is a **self-contained editorial document**, not a dashb
     }
     html[data-theme="dark"] .mermaid .edgeLabel,
     html[data-theme="dark"] .mermaid .edgeLabel span,
-    html[data-theme="dark"] .mermaid .edgeLabel foreignObject div { color: #eee !important; }
+    html[data-theme="dark"] .mermaid .edgeLabel foreignObject div { color: var(--mermaid-edge-ink) !important; }
 
+    @media (max-width: 1100px) {
+      .side-chrome {
+        position: static;
+        left: auto; top: auto;
+        width: auto;
+        margin: 1rem 1.25rem 0;
+      }
+      .side-nav {
+        flex-direction: row; flex-wrap: wrap; gap: 0.25rem;
+        box-shadow: none;
+      }
+      .page-main { padding: 0 1.25rem; }
+      .side-nav-label { width: 100%; margin-bottom: 0.25rem; }
+      .side-nav a { border-left: none; border-bottom: 2px solid transparent; }
+      .side-nav a.is-active { border-left: none; border-bottom-color: var(--nav-active); }
+    }
     @media (max-width: 800px) {
       .ba { grid-template-columns: 1fr; }
       .caller-grid { grid-template-columns: 1fr; }
-      .shell { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .shell { padding-left: 0; padding-right: 0; }
       .hero { padding-top: 3.5rem; }
       #theme-toggle { top: 0.85rem; right: 0.85rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       body, #theme-toggle { transition: none; }
       #theme-toggle:hover { transform: none; }
+      .legend-card-toggle .legend-chevron { transition: none; }
     }
   </style>
 </head>
 <body>
   <button type="button" id="theme-toggle" aria-label="Toggle theme"></button>
 
-  <header class="shell hero">
-    <p class="hero-eyebrow">Architecture review</p>
-    <h1 class="hero-title">{{repo}}</h1>
-    <p class="hero-lead">…framing paragraph…</p>
-    <div class="chip-row">
-      <span class="ctx">…</span>
+  <div class="page">
+    <aside class="side-chrome" aria-label="Page controls">
+      <nav class="side-nav" aria-label="On this page">
+        <p class="side-nav-label">On this page</p>
+        <a href="#top" data-nav="top"><span class="nav-num">↑</span>Overview</a>
+        <a href="#c01" data-nav="c01"><span class="nav-num">01</span>Candidate title</a>
+        <a href="#also" data-nav="also"><span class="nav-num">·</span>Also noted</a>
+        <a href="#reco" data-nav="reco"><span class="nav-num">★</span>Recommendation</a>
+      </nav>
+
+      <div class="side-legend" aria-label="Legends">
+        <div class="legend-card" data-legend="tags" data-open="true">
+          <button type="button" class="legend-card-toggle" aria-expanded="true" aria-controls="legend-tags">
+            <span>Tags</span>
+            <svg class="legend-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="legend-tags" class="legend-card-body">
+            <ul class="legend-items">
+              <li class="legend-item"><span class="tag tag-strong legend-tag">Strong</span><span class="legend-desc">clear, high-leverage fix</span></li>
+              <li class="legend-item"><span class="tag tag-worth legend-tag">Worth exploring</span><span class="legend-desc">needs judgment</span></li>
+              <li class="legend-item"><span class="tag tag-spec legend-tag">Speculative</span><span class="legend-desc">hypothesis, not locked</span></li>
+              <li class="legend-item"><span class="tag tag-danger legend-tag">Reproduced</span><span class="legend-desc">verified live</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="legend-card" data-legend="diagrams" data-open="true">
+          <button type="button" class="legend-card-toggle" aria-expanded="true" aria-controls="legend-diagrams">
+            <span>Diagrams</span>
+            <svg class="legend-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="legend-diagrams" class="legend-card-body">
+            <ul class="legend-items">
+              <li class="legend-item"><span class="legend-swatch legend-swatch-shallow" aria-hidden="true"></span><span class="legend-desc"><strong>Hatched red</strong> — shallow</span></li>
+              <li class="legend-item"><span class="legend-swatch legend-swatch-deep" aria-hidden="true"></span><span class="legend-desc"><strong>Solid green</strong> — deep module</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="page-main">
+      <header id="top" class="shell hero">
+        <p class="hero-eyebrow">Architecture review</p>
+        <h1 class="hero-title">{{repo}}</h1>
+        <p class="hero-lead">…framing paragraph…</p>
+        <div class="chip-row"><span class="ctx">…context…</span></div>
+      </header>
+
+      <main class="shell stack">
+        <section id="c01" class="card">
+          <div class="card-hd">
+            <div>
+              <p class="cand-kicker">Candidate 01</p>
+              <h2 class="cand-title">…sentence-case title…</h2>
+              <div class="tag-row">
+                <span class="tag tag-strong">Strong</span>
+                <span class="tag tag-danger">Reproduced</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-bd">
+            <div>
+              <h3 class="label">Files</h3>
+              <div class="chip-row" style="margin-top:0;"><span class="chip">path:lines</span></div>
+            </div>
+            <div>
+              <h3 class="label">Problem</h3>
+              <p class="prose">…complete paragraph…</p>
+              <p class="prose">…next idea as a real paragraph, not a forced line break…</p>
+              <div class="callout-red">
+                <h4>⚠ Reproduced …</h4>
+                <p>…setup…</p>
+                <pre class="cli">$ …actual pasted output…</pre>
+              </div>
+            </div>
+            <div><h3 class="label">Solution</h3><p class="prose">…</p></div>
+            <div>
+              <h3 class="label">Before / After</h3>
+              <div class="ba">
+                <div class="panel panel-before"><p class="panel-kicker">BEFORE — …</p><div class="mermaid">graph TD …</div><p class="panel-cap">…</p></div>
+                <div class="panel panel-after"><p class="panel-kicker">AFTER — …</p><div class="mermaid">graph TD …</div><p class="panel-cap">…</p></div>
+              </div>
+            </div>
+            <div>
+              <h3 class="label">Benefits</h3>
+              <ul class="benefits"><li><strong>Locality:</strong> …</li><li><strong>Leverage:</strong> …</li><li><strong>Tests:</strong> …</li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="also" class="card also">
+          <div class="also-bd"><p class="hero-eyebrow">Also noted, not a candidate</p><h2 class="also-title">…</h2><ul class="benefits">…</ul></div>
+        </section>
+
+        <section id="reco" class="reco">
+          <p class="reco-eyebrow">Top recommendation</p>
+          <h2 class="reco-title">…</h2>
+          <div class="reco-body"><p>…essay…</p><p class="reco-ask">Which of these would you like to explore?</p></div>
+        </section>
+      </main>
     </div>
-    <p class="legend">Legend: hatched red mass = shallow; solid green mass = deep module.</p>
-  </header>
-
-  <main class="shell stack">
-    <section id="c01" class="card">
-      <div class="card-hd">
-        <div>
-          <p class="cand-kicker">Candidate 01</p>
-          <h2 class="cand-title">…sentence-case title…</h2>
-        </div>
-        <div class="pill-row">
-          <span class="pill pill-strong">Strong</span>
-        </div>
-      </div>
-      <div class="card-bd">
-        <div>
-          <h3 class="label">Files</h3>
-          <div class="chip-row" style="margin-top:0;">
-            <span class="chip">path:lines</span>
-          </div>
-        </div>
-        <div>
-          <h3 class="label">Problem</h3>
-          <p class="prose">…</p>
-          <div class="callout-red">
-            <h4>⚠ Reproduced …</h4>
-            <p>…</p>
-            <pre class="cli">$ …</pre>
-          </div>
-        </div>
-        <div>
-          <h3 class="label">Solution</h3>
-          <p class="prose">…</p>
-        </div>
-        <div>
-          <h3 class="label">Before / After</h3>
-          <div class="ba">
-            <div class="panel panel-before">
-              <p class="panel-kicker">BEFORE — …</p>
-              <div class="mermaid">graph TD …</div>
-              <p class="panel-cap">…caption…</p>
-            </div>
-            <div class="panel panel-after">
-              <p class="panel-kicker">AFTER — …</p>
-              <div class="mermaid">graph TD …</div>
-              <p class="panel-cap">…caption…</p>
-            </div>
-          </div>
-        </div>
-        <div>
-          <h3 class="label">Benefits</h3>
-          <ul class="benefits">
-            <li><strong>Locality:</strong> …</li>
-            <li><strong>Leverage:</strong> …</li>
-            <li><strong>Tests:</strong> …</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="card also">
-      <div class="also-bd">
-        <p class="hero-eyebrow" style="margin-bottom:0.75rem;">Also noted, not a candidate</p>
-        <h2 class="also-title">…</h2>
-        <ul class="benefits">…</ul>
-      </div>
-    </section>
-
-    <section id="reco" class="reco">
-      <p class="reco-eyebrow">Top recommendation</p>
-      <h2 class="reco-title">…</h2>
-      <div class="reco-body">
-        <p>…</p>
-        <p class="reco-ask">Which of these would you like to explore?</p>
-      </div>
-    </section>
-  </main>
+  </div>
 
 <script type="module">
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
@@ -482,20 +708,22 @@ The architectural review is a **self-contained editorial document**, not a dashb
       return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
     }
 
-    /** Theme-aware fills: red ≈ callout, green ≈ deep mass / its border. */
+    /** Theme-aware fills: red ≈ callout, green ≈ deep mass / its border.
+     *  Use `.+` (not a character-class with \\n) — literal newlines inside `/…/`
+     *  are a SyntaxError and kill the whole module (theme toggle included). */
     function themedSource(src, dark) {
       if (!dark) {
         return src
-          .replace(/style A fill:[^\n]+/g, "style A fill:#fecaca,color:#7f1d1d,stroke:#fca5a5")
-          .replace(/style B fill:[^\n]+/g, "style B fill:#fecaca,color:#7f1d1d,stroke:#fca5a5")
-          .replace(/style C fill:[^\n]+/g, "style C fill:#fecaca,color:#7f1d1d,stroke:#fca5a5")
-          .replace(/style M fill:[^\n]+/g, "style M fill:#86efac,color:#14532d,stroke:#059669,stroke-width:3px");
+          .replace(/style A fill:.+/g, "style A fill:#fecaca,color:#7f1d1d,stroke:#fca5a5")
+          .replace(/style B fill:.+/g, "style B fill:#fecaca,color:#7f1d1d,stroke:#fca5a5")
+          .replace(/style C fill:.+/g, "style C fill:#fecaca,color:#7f1d1d,stroke:#fca5a5")
+          .replace(/style M fill:.+/g, "style M fill:#86efac,color:#14532d,stroke:#059669,stroke-width:3px");
       }
       return src
-        .replace(/style A fill:[^\n]+/g, "style A fill:#7f1d1d,color:#eee,stroke:#fca5a5")
-        .replace(/style B fill:[^\n]+/g, "style B fill:#7f1d1d,color:#eee,stroke:#fca5a5")
-        .replace(/style C fill:[^\n]+/g, "style C fill:#7f1d1d,color:#eee,stroke:#fca5a5")
-        .replace(/style M fill:[^\n]+/g, "style M fill:#14532d,color:#eee,stroke:#059669,stroke-width:3px");
+        .replace(/style A fill:.+/g, "style A fill:#7f1d1d,color:#eee,stroke:#fca5a5")
+        .replace(/style B fill:.+/g, "style B fill:#7f1d1d,color:#eee,stroke:#fca5a5")
+        .replace(/style C fill:.+/g, "style C fill:#7f1d1d,color:#eee,stroke:#fca5a5")
+        .replace(/style M fill:.+/g, "style M fill:#14532d,color:#34d399,stroke:#059669,stroke-width:3px");
     }
 
     async function paintMermaid() {
@@ -549,7 +777,7 @@ The architectural review is a **self-contained editorial document**, not a dashb
         });
         n.querySelectorAll(".edgeLabel span, .edgeLabel foreignObject div").forEach((el) => {
           el.style.backgroundColor = bg;
-          if (dark) el.style.color = "#eee";
+          el.style.color = getComputedStyle(root).getPropertyValue("--mermaid-edge-ink").trim() || (dark ? "#fafaf9" : "#1c1917");
         });
       }
     }
@@ -568,7 +796,6 @@ The architectural review is a **self-contained editorial document**, not a dashb
     const saved = localStorage.getItem(key);
     if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
     syncBtn();
-    await paintMermaid();
 
     btn.addEventListener("click", async () => {
       const next = theme() === "dark" ? "light" : "dark";
@@ -577,6 +804,58 @@ The architectural review is a **self-contained editorial document**, not a dashb
       syncBtn();
       await paintMermaid();
     });
+
+    document.querySelectorAll(".legend-card").forEach((card) => {
+      const legendBtn = card.querySelector(".legend-card-toggle");
+      const legendKey = "architecture-review-legend-" + card.dataset.legend;
+      function setOpen(open) {
+        card.dataset.open = open ? "true" : "false";
+        legendBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        localStorage.setItem(legendKey, open ? "open" : "closed");
+      }
+      setOpen(localStorage.getItem(legendKey) !== "closed");
+      legendBtn.addEventListener("click", () => setOpen(card.dataset.open !== "true"));
+    });
+
+    await paintMermaid();
+
+    const navLinks = [...document.querySelectorAll(".side-nav a[data-nav]")];
+    const sections = navLinks
+      .map((a) => document.getElementById(a.dataset.nav))
+      .filter(Boolean);
+
+    function setActiveNav(id) {
+      navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.nav === id));
+    }
+
+    /* Pick the last section whose top has crossed a line near the top of the
+       viewport. Ratio-based IntersectionObserver skips tall sections (c01)
+       because a short next section can claim a higher intersectionRatio first. */
+    function activeFromScroll() {
+      const line = window.scrollY + Math.min(140, window.innerHeight * 0.22);
+      let current = sections[0]?.id ?? "top";
+      for (const s of sections) {
+        const top = s.getBoundingClientRect().top + window.scrollY;
+        if (top <= line) current = s.id;
+        else break;
+      }
+      setActiveNav(current);
+    }
+
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          activeFromScroll();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+    activeFromScroll();
   </script>
 </body>
 </html>
@@ -584,28 +863,32 @@ The architectural review is a **self-contained editorial document**, not a dashb
 
 ## Layout & markup rules
 
-Use the scaffold classes. **Do not** add Tailwind, inline `max-width`/`padding` on header/main, or bracketed strength labels. The only permitted inline style is `style="margin-top:0"` on `.chip-row` inside `.card-bd`.
+Use only the scaffold classes below. The only permitted inline style is `style="margin-top:0"` on `.chip-row` inside `.card-bd`.
 
 ### Page shell
 
-| Region | Markup |
-|---|---|
-| Theme toggle | `<button type="button" id="theme-toggle" aria-label="Toggle theme"></button>` |
-| Hero | `<header class="shell hero">` |
-| Main stack | `<main class="shell stack">` |
+- `#theme-toggle`: top-right control (script injects the icon).
+- `.page`: full-width wrapper.
+- `.side-chrome`: left rail containing `.side-nav` and `.side-legend`.
+- `.side-nav`: links to Overview, every candidate, Also noted, and Recommendation; each target must have a stable `id` and each link a matching `data-nav`.
+- `.side-legend`: two independent `.legend-card` dropdowns, `Tags` and `Diagrams`; preserve `aria-expanded`, `aria-controls`, and localStorage state.
+- `.page-main`: report column; `.hero` and `.stack` sit inside it.
 
-Hero children: `.hero-eyebrow` (uppercase mono kicker) → `.hero-title` (repo name, sentence case) → `.hero-lead` (framing paragraph; `<strong>` for depth/seams/locality/leverage) → `.chip-row` of `.ctx` chips (missing CONTEXT.md, test counts, etc.) → `.legend` (hatched red / solid green key).
+Hero children: `.hero-eyebrow` → `.hero-title` → `.hero-lead` → `.chip-row` of `.ctx` chips. Do not put the legend in the hero markup.
 
 ### Candidate card
 
-```
-<section class="card">
+```html
+<section id="c01" class="card">
   <div class="card-hd">
     <div>
       <p class="cand-kicker">Candidate 01</p>
       <h2 class="cand-title">Sentence-case title</h2>
+      <div class="tag-row">
+        <span class="tag tag-strong">Strong</span>
+        <span class="tag tag-danger">Reproduced</span>
+      </div>
     </div>
-    <div class="pill-row">…pills…</div>
   </div>
   <div class="card-bd">
     <div><h3 class="label">Files</h3>…</div>
@@ -615,14 +898,12 @@ Hero children: `.hero-eyebrow` (uppercase mono kicker) → `.hero-title` (repo n
 </section>
 ```
 
-| Pill class | When |
-|---|---|
-| `.pill-strong` | Strong recommendation |
-| `.pill-worth` | Worth exploring |
-| `.pill-spec` | Speculative / rejected trap |
-| `.pill-danger` | Reproduced data loss (optional second pill on Strong cards) |
+- `.tag-strong`: strong recommendation.
+- `.tag-worth`: worth exploring.
+- `.tag-spec`: speculative or deliberately rejected trap.
+- `.tag-danger`: reproduced defect; optional second tag on Strong cards.
 
-Body copy: `.prose` paragraphs. Inline identifiers: `<span class="code">`. Section eyebrows: `<h3 class="label">`.
+Body copy: one or more `<p class="prose">` at idea boundaries. Inline identifiers: `<span class="code">`. Section eyebrows: `<h3 class="label">`.
 
 ### Evidence callouts
 
@@ -652,8 +933,8 @@ Body copy: `.prose` paragraphs. Inline identifiers: `<span class="code">`. Secti
 </div>
 ```
 
-- **Before / temptation** → always `.panel-before` (red tint)
-- **After / leave-it** → always `.panel-after` (green tint; kicker color via `--after-ink`)
+- **Before / temptation** → always `.panel-before`
+- **After / leave-it** → always `.panel-after`
 - Captions → `.panel-cap` under the diagram, not inside it
 
 ### Diagram patterns (mix across candidates)
@@ -703,9 +984,9 @@ graph TD
 ### Also noted & recommendation
 
 ```html
-<section class="card also">
+<section id="also" class="card also">
   <div class="also-bd">
-    <p class="hero-eyebrow" style="margin-bottom:0.75rem;">Also noted, not a candidate</p>
+    <p class="hero-eyebrow">Also noted, not a candidate</p>
     <h2 class="also-title">…</h2>
     <ul class="benefits">…</ul>
   </div>
@@ -721,24 +1002,12 @@ graph TD
 </section>
 ```
 
-In `.reco-body`, code spans use `<span class="mono">`; emphasis on order uses `<strong>`.
+In `.reco-body`, code spans use `<span class="code">`; emphasis on order uses `<strong>`.
 
-## Mermaid & diagrams
+## Mermaid & diagrams (scaffold behavior)
 
 - Store source in `data-src` on first paint; re-run `paintMermaid()` on theme toggle
 - Light fills: shallow nodes `#fecaca` / `#7f1d1d`; deep module `#86efac` / `#14532d`
-- Dark fills: shallow `#7f1d1d`; deep `#14532d` — see `themedSource()` in scaffold script
-- `edgeLabelBackground: transparent`; after render, set edge-label rect/span background to the parent `.panel` computed `backgroundColor` so labels like `echo ===== $f =====` blend into the panel tint
-- Inline SVG: use `var(--shallow-a)`, `var(--svg-ink)`, `var(--neutral-fill)`, etc. — never light-only hex on elements that must read in dark mode
-
-## Content premises
-
-Unchanged: deletion test; comments ≠ code; line-count ≠ depth; reproduce + paste CLI; Benefits = Locality / Leverage / Tests; chrome without density fails.
-
-## Tone
-
-Glossary: **module**, **interface**, **implementation**, **depth**, **deep**, **shallow**, **seam**, **adapter**, **leverage**, **locality**.
-
-## Revision
-
-SKILL.md step 4 revises in place. Strike wrong claims; correction callout beside them.
+- Dark fills: shallow `#7f1d1d`; deep `#14532d` — see `themedSource()` in the scaffold script
+- `edgeLabelBackground: transparent`; after render, set edge-label rect/span background to the parent `.panel` computed `backgroundColor`
+- Inline SVG: `var(--shallow-a)`, `var(--svg-ink)`, `var(--neutral-fill)`, etc.

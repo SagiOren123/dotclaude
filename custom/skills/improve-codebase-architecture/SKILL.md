@@ -24,7 +24,7 @@ Hold these while exploring and while writing — they are the difference between
 5. **The interface is the test surface.** Say how tests improve through the new interface (Locality / Leverage / Tests) — not "easier to maintain."
 6. **Verify before you write.** A false premise wastes the reader in the most expensive way: by sounding right.
 
-The HTML report must match [HTML-REPORT.md](HTML-REPORT.md) end-to-end: copy its scaffold CSS and script verbatim, then fill content using **only** the semantic classes defined there. Soft stone editorial UI — Plex Sans body, mono chrome, circular sun/moon toggle, red `.panel-before` / green `.panel-after`, filled pills, `.shell` layout. Failure modes: Tailwind, inline layout styles, `[ Dark ]` text toggle, bracketed `[ STRONG ]`, sparse one-line cards, sharp all-mono terminal chrome.
+[HTML-REPORT.md](HTML-REPORT.md) owns the complete presentation contract: visual direction, scaffold CSS/JS (copy verbatim), and semantic markup recipes. This file owns the **review process**: explore → write report content → grill → revise.
 
 ## Process
 
@@ -69,56 +69,23 @@ Do **not** write to `$TMPDIR` or `/tmp`. They are cleared on reboot, and a repor
 
 Open it — `xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows — and tell them the absolute path. (Skip open when the user says there is no display; still print the path.)
 
-Follow [HTML-REPORT.md](HTML-REPORT.md) end-to-end — scaffold, pre-ship checklist, and **markup rules**. Copy the `<style>` block and `<script type="module">` from the scaffold **without trimming**. Build the page from semantic classes only; do not invent layout with inline `style=` except `chip-row` with `margin-top:0` inside card bodies.
+Build the HTML from [HTML-REPORT.md](HTML-REPORT.md): follow its design contract, copy `<style>` and `<script type="module">` verbatim, and use its markup recipes and pre-ship checklist. Do not invent classes or layout chrome here.
 
-**Page skeleton** (in order):
-
-1. `<button id="theme-toggle" aria-label="Toggle theme">` — empty; script injects sun/moon SVG
-2. `<header class="shell hero">` — `.hero-eyebrow`, `.hero-title`, `.hero-lead`, `.chip-row` of `.ctx` chips, `.legend`
-3. `<main class="shell stack">` — candidate `.card` sections, optional `.card.also`, closing `.reco`
-
-**Each candidate** — `<section class="card">`:
-
-- `.card-hd`: left block = `.cand-kicker` + `.cand-title`; right = `.pill-row` with `.pill pill-strong|pill-worth|pill-spec` (add `.pill-danger` when reproduced data loss)
-- `.card-bd` sections, each wrapped in `<div>`, labelled with `<h3 class="label">`:
-  - **Files** — `<div class="chip-row" style="margin-top:0;">` of `.chip` path:line chips
-  - **Problem** — one or more `<p class="prose">`; reproduced defects in `.callout-red` with `<h4>⚠ …</h4>`, `<p>`, and `<pre class="cli">` pasted output
-  - **Solution** — `<p class="prose">` naming the module and narrow interface (or deletion-test rejection)
-  - **Before / After** — `<div class="ba">` with two panels (see below)
-  - **Benefits** — `<ul class="benefits">` with `<strong>Locality:</strong>`, `<strong>Leverage:</strong>`, `<strong>Tests:</strong>` items
-
-**Before / After panels** — always side by side in `.ba`:
-
-- Shallow / defect / temptation side: `<div class="panel panel-before">` + `<p class="panel-kicker">BEFORE — …</p>` or `TEMPTATION — …`
-- Deep / target / leave-it side: `<div class="panel panel-after">` + `<p class="panel-kicker">AFTER — …</p>` or `LEAVE IT — …`
-- Caption under diagram: `<p class="panel-cap">` (muted on before, body color on after — handled by CSS)
-- **Mix diagram styles** across candidates; do not use only Mermaid:
-  - **Mermaid** — `<div class="mermaid">` inside the tinted panel; shallow nodes `style A/B/C fill:#fecaca,color:#7f1d1d,stroke:#fca5a5`; deep module `style M fill:#86efac,color:#14532d,stroke:#059669,stroke-width:3px`
-  - **Stacked shallow mass** — `.diagram-col` of `.mass.shallow` blocks with `.mass-title` + `.mass-meta` (use `.warn` span for divergences)
-  - **Deep core stack** — `.diagram-flow` with `.caller-grid` / `.caller`, `.flow-arrow`, `.walk-lip`, `.walk-core.deep`
-  - **Inline SVG** — `class="diagram-svg"`; fills/strokes via `var(--shallow-a)`, `var(--svg-ink)`, `var(--neutral-fill)`, etc.
-
-**Also noted** — `<section class="card also"><div class="also-bd">` with `.hero-eyebrow`, `.also-title`, `.benefits` list.
-
-**Top recommendation** — `<section id="reco" class="reco">` with `.reco-eyebrow`, `.reco-title`, `.reco-body` paragraphs (use `.mono` for code in reco), close with `<p class="reco-ask">Which of these would you like to explore?</p>`.
-
-Be visual **and** prose-complete — chrome without density fails. Run the HTML-REPORT pre-ship checklist before saving.
-
-For each candidate, render a full card:
+**Content each candidate must carry** (markup shape lives in HTML-REPORT.md):
 
 - **Files** — path chips with line ranges where it helps
-- **Problem** — full paragraphs; concrete friction, not a slogan
+- **Problem** — full paragraphs; concrete friction, not a slogan. Reproduced defects include pasted CLI output in the evidence callout.
 - **Solution** — full paragraphs; name the module and the narrow interface (or argue the deletion-test rejection)
 - **Benefits** — Locality / Leverage / Tests as real sentences
-- **Before / After** — side-by-side tinted panels, mixed diagram styles, `.panel-cap` under each
-- **Recommendation strength** — filled pills: `Strong`, `Worth exploring`, `Speculative`
+- **Before / After** — side-by-side panels; mix diagram styles across candidates (Mermaid, stacked mass, deep core, inline SVG)
+- **Recommendation strength** — tag the card `Strong`, `Worth exploring`, or `Speculative`; add `Reproduced` when a defect was verified live
 
 Also include, when relevant:
 
-- An **Also noted, not a candidate** dashed card for deletion-test failures / out-of-scope flags
+- An **Also noted, not a candidate** card for deletion-test failures / out-of-scope flags
 - At least one Speculative card when the obvious line-count extraction is a trap — reject it on the page so it stays rejected
 
-End with a **Top recommendation** essay in `.reco`: which candidate first, why (prefer reproduced defects), and a suggested order when candidates chain.
+End with a **Top recommendation** essay: which candidate first, why (prefer reproduced defects), and a suggested order when candidates chain. Close by asking which candidate to explore.
 
 **Use CONTEXT.md vocabulary for the domain, and the `/codebase-design` vocabulary for the architecture.** If `CONTEXT.md` defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service." If CONTEXT.md / ADRs are absent, say so in header chips; invent no parallel glossary.
 
