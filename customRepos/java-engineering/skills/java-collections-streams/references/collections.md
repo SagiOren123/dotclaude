@@ -12,7 +12,7 @@
 | Key → value | `HashMap` | The default `Map`. |
 | Key → value, insertion-ordered | `LinkedHashMap` | Also an LRU cache, via `removeEldestEntry`. |
 | Key → value, sorted / range queries | `TreeMap` | `headMap`, `tailMap`, `floorKey`. |
-| Concurrent access | `ConcurrentHashMap` | See `../../java-concurrency/`. |
+| Concurrent access | `ConcurrentHashMap` | See `../~/gitClones/dotclaude/customRepos/java-engineering/skills/java-concurrency/`. |
 | Enum keys | `EnumMap` / `EnumSet` | An array underneath. Faster and smaller than a `HashMap` — use them. |
 
 ## Interface in the signature, implementation in the constructor
@@ -122,7 +122,7 @@ map.get(key);          // null — the object is in the map, in the bucket for "
 ```
 
 Keys are immutable. This is the strongest reason to use a `record` as a map key — and the reason a
-record with a mutable component (see `../../java-modern-idioms/references/records.md`) is a bug.
+record with a mutable component (see `../~/gitClones/dotclaude/customRepos/java-engineering/skills/java-modern-idioms/references/records.md`) is a bug.
 
 ## Sequenced collections (Java 21+)
 

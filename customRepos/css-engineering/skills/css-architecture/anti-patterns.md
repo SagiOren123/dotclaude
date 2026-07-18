@@ -122,4 +122,4 @@ your override dies silently. Import the library into a `vendor` layer and overri
 .input  { border-radius: 8px; }      /* three places to change, and one will be missed */
 ```
 
-`var(--radius-md)`. See `../css-design-tokens/`.
+`var(--radius-md)`. See `~/gitClones/dotclaude/customRepos/css-engineering/skills/css-design-tokens/`.

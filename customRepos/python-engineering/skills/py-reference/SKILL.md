@@ -5,7 +5,7 @@ description: Canonical reference for the Python language, type system, and toolc
 
 # Python Standards Reference
 
-The rules are in `../../CLAUDE.md`. This is the shared foundation for `py-idioms`, `py-typing`,
+The rules are in `~/gitClones/dotclaude/customRepos/python-engineering/CLAUDE.md`. This is the shared foundation for `py-idioms`, `py-typing`,
 `py-data-modeling`, `py-tooling`, and `py-testing`. Those skills duplicate the short checklist they
 need; this is where the full text and the source citations live.
 

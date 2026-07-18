@@ -135,7 +135,7 @@ The `cancelQueries` line is the one people miss: without it, a refetch that was 
 after your optimistic write and clobbers it.
 
 For a purely local optimistic display tied to an Action, React's own `useOptimistic` is simpler — see
-`../react-forms/`.
+`~/gitClones/dotclaude/customRepos/react-engineering/skills/react-forms/`.
 
 ## Do not copy the cache into state
 

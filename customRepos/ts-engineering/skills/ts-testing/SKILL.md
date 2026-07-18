@@ -9,7 +9,7 @@ Produces two kinds of coverage that back each other up: runtime tests that a val
 **type-level** tests that the *types* are right — so refactoring a generic or a derived type fails a
 test in your repo rather than surprising a consumer downstream.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../ts-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/ts-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-reference/`. This skill is
 how to apply them.
 
 ## Two layers

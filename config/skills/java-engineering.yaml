@@ -1,0 +1,33 @@
+title: "Java Engineering"
+scope: |
+  Every skill sourced from customRepos/java-engineering, whatever its topic. The package is
+  the tracker: modern idioms, API design, collections/streams, concurrency, and
+  errors/nullability. Java skills sourced from repos/ are not filed here — they go to a
+  topical tracker, and this package supersedes them. Spring-specific skills live in the
+  separate spring-engineering package.
+entries:
+  - name: "java-modern-idioms"
+    description: "Modern Java (25 LTS) — records, sealed interfaces, pattern-matching switch, text blocks, var"
+    installed: false
+    source: "customRepos/java-engineering/skills/java-modern-idioms"
+    path: "skills/java-modern-idioms"
+  - name: "java-api-design"
+    description: "Class and API design — immutability, minimal visibility, static factories, equals/hashCode/Comparable"
+    installed: false
+    source: "customRepos/java-engineering/skills/java-api-design"
+    path: "skills/java-api-design"
+  - name: "java-collections-streams"
+    description: "Collections and streams — interface types, immutable constants, Collectors, gatherers, defensive copies"
+    installed: false
+    source: "customRepos/java-engineering/skills/java-collections-streams"
+    path: "skills/java-collections-streams"
+  - name: "java-concurrency"
+    description: "Concurrency — virtual threads, one-thread-per-task, scoped values, guarding shared state"
+    installed: false
+    source: "customRepos/java-engineering/skills/java-concurrency"
+    path: "skills/java-concurrency"
+  - name: "java-errors-nullability"
+    description: "Errors and absence — specific exceptions, narrow catches, try-with-resources, Optional as return, no null"
+    installed: false
+    source: "customRepos/java-engineering/skills/java-errors-nullability"
+    path: "skills/java-errors-nullability"

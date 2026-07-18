@@ -126,4 +126,4 @@ the entire value.
 ## Secrets, in a GitOps world
 
 Git holds no secret values. It holds a **reference** — an `ExternalSecret` pointing at Vault, or a
-`SealedSecret` that only the in-cluster controller can decrypt. See `../../k8s-security/references/secrets.md`.
+`SealedSecret` that only the in-cluster controller can decrypt. See `../~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-security/references/secrets.md`.

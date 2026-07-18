@@ -8,7 +8,7 @@ description: Write React hooks to a consistent standard — effects only for syn
 Produces components that re-render for reasons you can name: no effect that should have been a render,
 no state that should have been a derivation, and no dependency array that lies about what it reads.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/react-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 
@@ -34,7 +34,7 @@ The single highest-value question in a React review. An effect is right for the 
 |---|---|
 | Computing a filtered/sorted/derived value into state | Compute it during render |
 | Resetting state when a prop changes | Give the component a `key` |
-| Fetching data | A caching library — see `../react-state-and-data/` |
+| Fetching data | A caching library — see `~/gitClones/dotclaude/customRepos/react-engineering/skills/react-state-and-data/` |
 | Running code because the user clicked | Put it in the `onClick` handler |
 | Notifying a parent when state changes | Call the parent's callback in the same handler that set the state |
 | Subscribing to a store, an event, a socket | **An effect** (with cleanup) |

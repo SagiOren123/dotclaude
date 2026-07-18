@@ -91,4 +91,4 @@ type Good = { age?: number };           // missing key is fine
 
 When `optional(number())` means "key may be absent," `InferShape` must remap to `?:`, not a required
 `T | undefined` property. See ts-generics `InferShape` in
-`../ts-generics-and-transforms/references/mapped-and-conditional.md`.
+`~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-generics-and-transforms/references/mapped-and-conditional.md`.

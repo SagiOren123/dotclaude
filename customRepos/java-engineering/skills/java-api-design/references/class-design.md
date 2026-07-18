@@ -45,7 +45,7 @@ The recipe: `final` class, `final` private fields, no setters, all state at cons
 copies of any mutable component in and out, and every "change" returning a new instance.
 
 Most of the time in modern Java, the recipe is one word: **make it a `record`** (see
-`../../java-modern-idioms/references/records.md`). Write the class by hand only when you need hidden
+`../~/gitClones/dotclaude/customRepos/java-engineering/skills/java-modern-idioms/references/records.md`). Write the class by hand only when you need hidden
 state, a non-component-based `equals`, or lazy computation.
 
 ## Static factories over constructors

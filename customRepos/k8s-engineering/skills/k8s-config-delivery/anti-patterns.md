@@ -67,7 +67,7 @@ postgresql:
     password: supersecret     # committed to git
 ```
 
-It is a file in git. See `../k8s-security/references/secrets.md`.
+It is a file in git. See `~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-security/references/secrets.md`.
 
 ## Templating YAML with `sed` or `envsubst`
 

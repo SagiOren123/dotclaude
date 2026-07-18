@@ -9,7 +9,7 @@ Produces two kinds of coverage that back each other up: runtime tests that a val
 **type check run as part of the suite** so that a change to a public type breaks the build in your repo
 rather than surprising a consumer downstream.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../py-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/python-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/python-engineering/skills/py-reference/`. This skill is
 how to apply them.
 
 ## Two layers

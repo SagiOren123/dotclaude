@@ -85,7 +85,7 @@ fetch(url, { signal: controller.signal }) /* ... */;
 return () => controller.abort();
 ```
 
-Better: a caching library. See `../react-state-and-data/`.
+Better: a caching library. See `~/gitClones/dotclaude/customRepos/react-engineering/skills/react-state-and-data/`.
 
 ## The effect that reacts to a click
 
@@ -179,4 +179,4 @@ const label = useMemo(() => `${count} items`, [count]);
 ```
 
 With React Compiler on, this is noise: it is already memoized, more precisely than this. Each hand-written
-memo is a dependency array to get wrong. See `../react-performance/`.
+memo is a dependency array to get wrong. See `~/gitClones/dotclaude/customRepos/react-engineering/skills/react-performance/`.

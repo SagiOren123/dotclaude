@@ -36,7 +36,7 @@ Always include the reason. A bare `@ts-expect-error` is a mystery to the next re
    Suppress at the call, link the upstream issue, and delete it when the fix lands (which
    `@ts-expect-error` forces).
 3. **You are testing a type error on purpose** — in tests, `@ts-expect-error` *is* the assertion that
-   a misuse is rejected. See `../../ts-testing/references/type-level.md`.
+   a misuse is rejected. See `../~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-testing/references/type-level.md`.
 
 ## When it is NOT legitimate
 

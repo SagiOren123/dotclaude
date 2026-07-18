@@ -1,6 +1,6 @@
 # Strictness
 
-The full flag-by-flag table is in `../../ts-reference/references/tsconfig.md`. This is the applied
+The full flag-by-flag table is in `../~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-reference/references/tsconfig.md`. This is the applied
 version: what to turn on and why it earns its place.
 
 ## `strict: true` is the floor, not the ceiling
@@ -42,4 +42,4 @@ method that never runs.
 Turning off `strictNullChecks` or adding `"noImplicitAny": false` to "fix" a wave of errors trades a
 visible problem for an invisible one. The errors are the flag finding bugs. Fix them, or suppress the
 specific line with `@ts-expect-error` and a reason (see
-`../../ts-annotations-and-assertions/references/error-suppression.md`) — never lower the whole config.
+`../~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-annotations-and-assertions/references/error-suppression.md`) — never lower the whole config.

@@ -34,7 +34,7 @@ because the update that keeps them in sync will eventually be forgotten.
 | A value that changes but must **not** re-render (a timer id, the previous value, a DOM node) | `useRef` |
 | Several values that change together, by well-defined transitions | `useReducer` |
 | A value computable from other values | **Nothing** — derive it during render |
-| Data owned by the server | A caching library — see `../react-state-and-data/` |
+| Data owned by the server | A caching library — see `~/gitClones/dotclaude/customRepos/react-engineering/skills/react-state-and-data/` |
 | A subscription to an external store | `useSyncExternalStore` — see `custom-hooks.md` |
 
 A `ref` is an escape hatch from rendering: writing to `ref.current` does **not** re-render, and reading

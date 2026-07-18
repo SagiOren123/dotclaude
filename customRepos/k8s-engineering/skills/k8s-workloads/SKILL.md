@@ -8,7 +8,7 @@ description: Define Kubernetes workloads to a consistent standard — resource r
 Produces workloads that survive the things that actually happen: a node drain, a slow start, a
 dependency blip, a memory spike, and a rollout at 3pm on a Friday.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/k8s-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

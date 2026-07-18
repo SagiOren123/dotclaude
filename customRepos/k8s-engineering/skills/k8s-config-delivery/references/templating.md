@@ -135,4 +135,4 @@ it does not, and then a stray `$` in a password corrupts a manifest and you appl
 **Do not copy the whole manifest set per environment.** The environments *will* drift, and you will find
 out during an incident, when production turns out to have a setting staging never had.
 
-**Do not put secrets in `values.yaml`.** It is a file in git. See `../../k8s-security/references/secrets.md`.
+**Do not put secrets in `values.yaml`.** It is a file in git. See `../~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-security/references/secrets.md`.

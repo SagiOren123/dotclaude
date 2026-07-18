@@ -1,0 +1,37 @@
+title: "Go Engineering"
+scope: |
+  Every skill sourced from customRepos/go-engineering, whatever its topic. The package is
+  the tracker: idioms, errors, concurrency, testing, tooling, and the standards reference.
+  Go skills sourced from repos/ (e.g. golang-patterns) are not filed here — they go to a
+  topical tracker, and this package supersedes them.
+entries:
+  - name: "go-reference"
+    description: "Authoritative lookup for the Go language, stdlib, and toolchain — spec, Effective Go, review guides"
+    installed: false
+    source: "customRepos/go-engineering/skills/go-reference"
+    path: "skills/go-reference"
+  - name: "go-idioms"
+    description: "Write Go that reads as Go — the idioms a Go reviewer expects."
+    installed: false
+    source: "customRepos/go-engineering/skills/go-idioms"
+    path: "skills/go-idioms"
+  - name: "go-errors"
+    description: "Handle Go errors to a consistent standard — %w wrapping, errors.Is/As, handle once."
+    installed: false
+    source: "customRepos/go-engineering/skills/go-errors"
+    path: "skills/go-errors"
+  - name: "go-concurrency"
+    description: "Concurrency that passes the race detector — goroutine lifetimes, context, channels, sync."
+    installed: false
+    source: "customRepos/go-engineering/skills/go-concurrency"
+    path: "skills/go-concurrency"
+  - name: "go-tooling"
+    description: "Set up a Go project on modules, gofmt/vet, and golangci-lint with a size-appropriate layout"
+    installed: false
+    source: "customRepos/go-engineering/skills/go-tooling"
+    path: "skills/go-tooling"
+  - name: "go-testing"
+    description: "Table-driven subtests, t.Parallel, and the race detector run as part of the suite"
+    installed: false
+    source: "customRepos/go-engineering/skills/go-testing"
+    path: "skills/go-testing"

@@ -8,7 +8,7 @@ description: Configure Kubernetes networking to a consistent standard — Gatewa
 Produces a cluster where traffic goes where you said and nowhere else: routing on a standard that is
 still being developed, and a network that denies by default instead of trusting everything inside it.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/k8s-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

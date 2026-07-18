@@ -145,6 +145,6 @@ Read `flex: <grow> <shrink> <basis>`. Most confusion here is someone writing `fl
 
 **`position: absolute` for layout.** It removes the element from flow, so nothing responds to it. It is
 for overlays, badges, and things genuinely layered on top — and even then, anchor positioning is now
-usually the better tool (`../../css-interaction/`).
+usually the better tool (`../~/gitClones/dotclaude/customRepos/css-engineering/skills/css-interaction/`).
 
 **Clearfix, negative-margin gutters, `nth-child` margin resets.** All replaced by `gap`.

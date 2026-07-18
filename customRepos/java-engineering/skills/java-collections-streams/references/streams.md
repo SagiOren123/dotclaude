@@ -145,7 +145,7 @@ Three things are true at once, and all three surprise people:
    `LinkedList` and `Stream.iterate` do not. A lambda that touches shared mutable state is a race.
 
 Blocking I/O in a parallel stream is the worst case: it holds a common-pool thread while doing nothing.
-That work belongs on a virtual thread — see `../../java-concurrency/`.
+That work belongs on a virtual thread — see `../~/gitClones/dotclaude/customRepos/java-engineering/skills/java-concurrency/`.
 
 ## Do not mutate from inside a pipeline
 

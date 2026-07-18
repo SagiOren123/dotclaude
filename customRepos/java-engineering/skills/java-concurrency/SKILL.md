@@ -8,7 +8,7 @@ description: Write concurrent Java to a consistent standard — virtual threads 
 Produces concurrency whose failure modes you can name: tasks that are cheap to block, state that is
 guarded or immutable rather than hopefully-fine, and cancellation that actually cancels.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/java-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

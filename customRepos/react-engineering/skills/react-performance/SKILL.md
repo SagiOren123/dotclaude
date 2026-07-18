@@ -8,7 +8,7 @@ description: Make a React app fast to a consistent standard — React Compiler f
 Produces speed you can attribute: the compiler handles memoization, re-renders are fixed where they
 originate, and every optimization was preceded by a measurement.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/react-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

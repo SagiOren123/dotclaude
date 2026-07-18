@@ -102,7 +102,7 @@ same job without forcing layout:
 - `IntersectionObserver` — is it visible? (instead of comparing `getBoundingClientRect()` on scroll)
 - `ResizeObserver` — did it change size? (instead of measuring on resize)
 - **Scroll-driven animations** — do the animation entirely in CSS, on the compositor. See
-  `../../css-interaction/references/animation.md`.
+  `../~/gitClones/dotclaude/customRepos/css-engineering/skills/css-interaction/references/animation.md`.
 
 ## Transform, not layout, for movement
 

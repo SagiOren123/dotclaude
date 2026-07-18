@@ -9,7 +9,7 @@ Produces a surface you can live with: the smallest public API that does the job,
 be, and contracts (`equals`, `hashCode`, `compareTo`) that hold under the collections and sorts the
 JDK will put them through.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/java-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

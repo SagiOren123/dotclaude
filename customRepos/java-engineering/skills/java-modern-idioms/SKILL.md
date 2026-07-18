@@ -9,7 +9,7 @@ Produces Java that a compiler can check rather than a reviewer: data is a `recor
 `sealed interface`, and the `switch` over them is exhaustive — so adding a variant breaks the build at
 every site that must handle it.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them to the language.
+The rules are in `~/gitClones/dotclaude/customRepos/java-engineering/CLAUDE.md`. This skill is how to apply them to the language.
 
 ## Start here
 

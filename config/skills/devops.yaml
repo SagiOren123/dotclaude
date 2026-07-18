@@ -42,7 +42,8 @@ entries:
     path: "skills/opensource-pipeline"
   - name: "kubernetes-patterns"
     description: "Kubernetes workloads, RBAC, probes, autoscaling, and kubectl debugging"
-    installed: true
+    # superseded by customRepos/k8s-engineering (workloads, networking, security, config, troubleshooting)
+    installed: false
     source: "repos/everything-claude-code/skills/kubernetes-patterns"
     path: "skills/kubernetes-patterns"
   - name: "github-ops"

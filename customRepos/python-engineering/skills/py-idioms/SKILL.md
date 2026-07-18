@@ -9,7 +9,7 @@ Produces code a Python reviewer reads without friction: the exception is specifi
 `with`, the transform is a comprehension, the path is a `Path`, and the names follow PEP 8 so `ruff`
 never has to argue with you.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../py-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/python-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/python-engineering/skills/py-reference/`. This skill is
 how to apply them.
 
 ## Start here

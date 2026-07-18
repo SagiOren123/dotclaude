@@ -8,7 +8,7 @@ description: Wire Spring beans and configuration to a consistent standard — co
 Produces wiring that a reader can follow and a test can construct: constructor injection, one bean one
 responsibility, configuration bound to typed records, secrets kept out of the source tree.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them to beans and config.
+The rules are in `~/gitClones/dotclaude/customRepos/spring-engineering/CLAUDE.md`. This skill is how to apply them to beans and config.
 
 ## Start here
 

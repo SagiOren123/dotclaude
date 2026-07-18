@@ -110,4 +110,4 @@ An inferred `let` widens: `let x = 'GET'` is `string`, not `'GET'`. A `const` pr
 `const x = 'GET'` is `'GET'`. But `const obj = { method: 'GET' }` widens `method` to `string` again,
 because the object is mutable. **`as const`** freezes the whole literal to its narrowest, deeply
 `readonly` form — the tool for config objects, discriminant tables, and tuples. Full treatment:
-`../../ts-annotations-and-assertions/references/satisfies-vs-as.md`.
+`../~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-annotations-and-assertions/references/satisfies-vs-as.md`.

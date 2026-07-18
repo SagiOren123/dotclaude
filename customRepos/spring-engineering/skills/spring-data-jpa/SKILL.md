@@ -9,7 +9,7 @@ Produces a persistence layer that does not surprise you in production: associati
 query you wrote is the query that runs, transactions wrap the service method, and entities never
 escape to the web layer.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them to persistence.
+The rules are in `~/gitClones/dotclaude/customRepos/spring-engineering/CLAUDE.md`. This skill is how to apply them to persistence.
 
 ## Start here
 

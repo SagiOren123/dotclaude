@@ -8,7 +8,7 @@ description: Build CSS layouts to a consistent standard — grid for two dimensi
 Produces layouts that respond to the space they are actually in, hold up in a language that reads
 right-to-left, and do not fall apart between the breakpoints someone happened to pick.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/css-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

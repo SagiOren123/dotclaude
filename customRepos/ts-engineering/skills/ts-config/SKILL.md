@@ -8,8 +8,8 @@ description: Write a tsconfig.json to a consistent standard — strict on plus t
 Produces a `tsconfig.json` that makes the compiler as strict as the language allows and leaves nothing
 load-bearing to a default: strictness on, modules set explicitly, emit predictable.
 
-The rules are in `../../CLAUDE.md`. The authoritative flag reference is
-`../ts-reference/references/tsconfig.md` (sourced from the TSConfig Reference and Pocock's cheat
+The rules are in `~/gitClones/dotclaude/customRepos/ts-engineering/CLAUDE.md`. The authoritative flag reference is
+`~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-reference/references/tsconfig.md` (sourced from the TSConfig Reference and Pocock's cheat
 sheet). This skill is how to assemble one.
 
 ## Start here

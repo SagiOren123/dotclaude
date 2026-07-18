@@ -9,7 +9,7 @@ Produces code where the type checker stays **on**: `satisfies` and annotations d
 `!` appear only where you can explain why the compiler is wrong, and every suppression is the kind
 that fails loudly when the underlying bug is fixed.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../ts-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/ts-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-reference/`. This skill is
 how to apply them.
 
 ## The one decision, in order

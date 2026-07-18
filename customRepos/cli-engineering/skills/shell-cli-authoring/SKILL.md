@@ -7,7 +7,7 @@ description: Write a new shell script or CLI tool to a consistent standard — s
 
 Produces a complete, conforming script: strict mode, quoted, argument parsing with a long form for every flag, `-h`/`--help` and `--version`, data on stdout and messages on stderr, `sysexits.h` exit codes.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../shell-cli-reference/`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/cli-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-cli-reference/`. This skill is how to apply them.
 
 ## Start here
 

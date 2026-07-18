@@ -8,7 +8,7 @@ description: Manage state and data in a client-side React app to a consistent st
 Produces an app with one owner per piece of state: the server owns server data, the URL owns what a link
 should reproduce, and React owns only what is genuinely ephemeral.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/react-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

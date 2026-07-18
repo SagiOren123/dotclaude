@@ -109,7 +109,7 @@ for pages:
 This is what `vw` should have been for components. A card in a narrow sidebar and the same card in a wide
 main column get correctly-sized type, with no breakpoints and no knowledge of the page.
 
-See `../../css-layout/references/container-queries.md`.
+See `../~/gitClones/dotclaude/customRepos/css-engineering/skills/css-layout/references/container-queries.md`.
 
 ## Do not use `clamp()` for everything
 

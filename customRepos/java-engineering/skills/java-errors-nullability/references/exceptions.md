@@ -82,7 +82,7 @@ A `catch` block that cannot do any of those things is a place where information 
 `catch (Exception e)` also catches:
 
 - **`InterruptedException`** — the cancellation signal. Swallowing it hangs your shutdown (see
-  `../../java-concurrency/references/shared-state.md`).
+  `../~/gitClones/dotclaude/customRepos/java-engineering/skills/java-concurrency/references/shared-state.md`).
 - **`NullPointerException`, `ClassCastException`, `IllegalStateException`** — your own bugs, now
   silently converted into a log line and a fallback value, so the bug ships.
 

@@ -87,7 +87,7 @@ will report exit 0 no matter what traps the script installs. `SIGTERM` is not ig
 }
 ```
 
-Test the observable effect instead — that cleanup ran, that the temp file is gone — rather than the exit status of an untestable signal. `../shell-cli-authoring/tests/lib.bats` does exactly this, and says why in a comment.
+Test the observable effect instead — that cleanup ran, that the temp file is gone — rather than the exit status of an untestable signal. `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-cli-authoring/tests/lib.bats` does exactly this, and says why in a comment.
 
 Note also that bash **defers `SIGINT` until the foreground child completes**. A test that signals a script sleeping for 5 seconds waits 5 seconds.
 
@@ -136,7 +136,7 @@ Do not "fix" a characterization test to match new behavior without deciding, del
 
 ## Never execute an unreviewed script, even to test it
 
-A script that does not handle `--help` ignores it and runs. `script --help` under a test harness will do whatever the script does — including `rm -rf`. Read it first. See `../shell-script-review/`.
+A script that does not handle `--help` ignores it and runs. `script --help` under a test harness will do whatever the script does — including `rm -rf`. Read it first. See `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-script-review/`.
 
 Run tests against a fixture directory, never against real data:
 

@@ -8,7 +8,7 @@ description: Diagnose a broken Kubernetes workload to a consistent standard — 
 Produces a diagnosis rather than a guess: the pod's status names the failure class, the events say why,
 and the logs are the *last* place you look, not the first.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/k8s-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

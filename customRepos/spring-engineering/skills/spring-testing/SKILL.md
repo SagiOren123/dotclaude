@@ -8,7 +8,7 @@ description: Test a Spring Boot application to a consistent standard — the nar
 Produces tests that pin behavior and survive refactors: a slice per objective, real collaborators
 mocked with `@MockitoBean`, the database real via Testcontainers, assertions on observable outcomes.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them. Parts of it are adapted from the
+The rules are in `~/gitClones/dotclaude/customRepos/spring-engineering/CLAUDE.md`. This skill is how to apply them. Parts of it are adapted from the
 Apache-2.0 `spring-ai-community/spring-testing-skills` — see the package `NOTICE`.
 
 ## Start here

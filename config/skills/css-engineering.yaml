@@ -1,0 +1,32 @@
+title: "CSS Engineering"
+scope: |
+  Every skill sourced from customRepos/css-engineering, whatever its topic. The package is
+  the tracker: architecture, design tokens, layout, interaction, and performance. CSS skills
+  sourced from repos/ are not filed here — they go to a topical tracker, and this package
+  supersedes them.
+entries:
+  - name: "css-architecture"
+    description: "Structure a stylesheet — cascade layers, flat selectors, shallow nesting, @scope, :has()"
+    installed: false
+    source: "customRepos/css-engineering/skills/css-architecture"
+    path: "skills/css-architecture"
+  - name: "css-design-tokens"
+    description: "Design token system — custom properties, @property, oklch/color-mix, light-dark(), clamp()"
+    installed: false
+    source: "customRepos/css-engineering/skills/css-design-tokens"
+    path: "skills/css-design-tokens"
+  - name: "css-layout"
+    description: "Layouts — grid/flex, container queries, subgrid, intrinsic sizing, logical properties"
+    installed: false
+    source: "customRepos/css-engineering/skills/css-layout"
+    path: "skills/css-layout"
+  - name: "css-interaction"
+    description: "Animation and interaction — compositor-only motion, view transitions, popover/dialog, reduced-motion"
+    installed: false
+    source: "customRepos/css-engineering/skills/css-interaction"
+    path: "skills/css-interaction"
+  - name: "css-performance"
+    description: "Fast CSS — contain/content-visibility, layout-shift prevention, font loading, lean delivery"
+    installed: false
+    source: "customRepos/css-engineering/skills/css-performance"
+    path: "skills/css-performance"

@@ -64,7 +64,7 @@ The usual causes:
   dependency it refuses to start without.
 - **A failing liveness probe with no startup probe.** The app is slow to boot, liveness fails before it is
   ready, the container is killed, and it never gets far enough. **A CrashLoopBackOff on a perfectly
-  healthy application** — see `../../k8s-workloads/references/probes.md`.
+  healthy application** — see `../~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-workloads/references/probes.md`.
 - **The entrypoint exits immediately.** Exit code 0 plus restarts means the command ran and finished — a
   container is not a VM, and if the process exits, the container is over.
 - **OOMKill on startup** — check the exit code.
@@ -105,7 +105,7 @@ The node ran out of memory or disk, and the kubelet started killing pods to save
 order: **BestEffort first**, then Burstable, then Guaranteed.
 
 So an evicted pod is often telling you two things: the node is under pressure, *and* your pod had no
-resource requests (see `../../k8s-workloads/references/resources.md`).
+resource requests (see `../~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-workloads/references/resources.md`).
 
 `DiskPressure` is usually image sprawl or a pod writing to an `emptyDir` or a log file without bound.
 

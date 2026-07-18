@@ -11,7 +11,7 @@ entries:
     path: "skills/python-patterns"
   - name: "golang-patterns"
     description: "Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications."
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/golang-patterns"
     path: "skills/golang-patterns"
   - name: "rust-patterns"

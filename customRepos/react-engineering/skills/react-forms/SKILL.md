@@ -9,7 +9,7 @@ Produces forms whose state you did not hand-roll: pending, error, and success co
 validation rules and the TypeScript types come from one schema, and every error is announced rather than
 merely coloured.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/react-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

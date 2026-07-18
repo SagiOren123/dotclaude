@@ -9,7 +9,7 @@ Produces one filter chain that denies by default, authenticates the way the serv
 (token or session), and authorizes both at the URL and the method. No deprecated adapter, no plaintext
 password, no accidentally-open endpoint.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/spring-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

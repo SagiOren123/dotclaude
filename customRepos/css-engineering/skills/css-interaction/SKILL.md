@@ -8,7 +8,7 @@ description: Build interactive and animated CSS to a consistent standard — com
 Produces motion that runs on the compositor, overlays the browser positions for you, and animation that
 disappears when the user has asked for it to.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/css-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

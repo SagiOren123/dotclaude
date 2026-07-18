@@ -8,7 +8,7 @@ description: Make CSS fast to a consistent standard — eliminate render-blockin
 Produces pages that paint quickly and do not jump: no render-blocking beyond the critical path, offscreen
 work skipped entirely, and every element that arrives late having had its space reserved in advance.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/css-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

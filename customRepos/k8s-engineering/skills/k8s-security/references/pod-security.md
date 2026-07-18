@@ -127,7 +127,7 @@ to pivot with — no `curl` to pull down the next stage, no `sh` to run it. It a
 the CVE surface dramatically.
 
 The trade is that debugging is harder — no `kubectl exec` into a shell that does not exist. That is what
-ephemeral debug containers are for (see `../../k8s-troubleshooting/`), and it is a good trade.
+ephemeral debug containers are for (see `../~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-troubleshooting/`), and it is a good trade.
 
 Set `USER` in the Dockerfile as well as `runAsUser` in the manifest: `runAsNonRoot: true` will refuse to
 start an image whose configured user is root, and the two together mean neither layer can be forgotten.

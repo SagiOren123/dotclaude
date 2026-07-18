@@ -98,7 +98,7 @@ Two bugs. The common ForkJoinPool is JVM-wide, so a blocking HTTP call in there 
 parallel stream in the process. And parallelism has a break-even — under ~10k elements of cheap work,
 the splitting and merging cost more than they save.
 
-Blocking I/O over a collection is a virtual-thread job (see `../java-concurrency/`), not a parallel
+Blocking I/O over a collection is a virtual-thread job (see `~/gitClones/dotclaude/customRepos/java-engineering/skills/java-concurrency/`), not a parallel
 stream.
 
 ## `Collectors.summingDouble` on money

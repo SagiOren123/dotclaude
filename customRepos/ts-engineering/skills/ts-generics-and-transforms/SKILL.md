@@ -8,7 +8,7 @@ description: Write TypeScript generics and derived types to a consistent standar
 Produces types with **one source of truth**: a generic that infers what the caller passes, and a
 derived type that changes automatically when the thing it is derived from changes.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../ts-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/ts-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-reference/`. This skill is
 how to apply them.
 
 ## Two jobs, one principle

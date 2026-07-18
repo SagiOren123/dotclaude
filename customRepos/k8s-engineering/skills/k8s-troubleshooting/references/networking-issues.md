@@ -72,7 +72,7 @@ kubectl logs -n kube-system -l k8s-app=kube-dns
 **The most common cause of sudden total DNS failure in a namespace is a default-deny egress
 NetworkPolicy with no DNS exception.** Pods cannot reach CoreDNS, so nothing resolves, and every call
 fails in a way that looks nothing like a policy problem. See
-`../../k8s-networking/references/network-policy.md`.
+`../~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-networking/references/network-policy.md`.
 
 ## Is a NetworkPolicy dropping it?
 

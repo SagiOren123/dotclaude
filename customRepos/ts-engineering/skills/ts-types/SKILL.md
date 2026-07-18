@@ -8,7 +8,7 @@ description: Write TypeScript types to a consistent standard — prefer inferenc
 Produces types you can trust at a glance: no `any` leaking checks off, no state whose fields can
 contradict each other, no annotation that just repeats what inference already knew.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../ts-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/ts-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-reference/`. This skill is
 how to apply them.
 
 ## Start here

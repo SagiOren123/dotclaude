@@ -8,7 +8,7 @@ description: Structure a stylesheet to a consistent standard — cascade layers 
 Produces a stylesheet where the winner of any conflict is a decision you made in one place, not an
 accident of specificity — and where the answer to "why isn't this applying?" takes seconds.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/css-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

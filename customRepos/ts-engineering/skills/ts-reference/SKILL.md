@@ -5,7 +5,7 @@ description: Canonical reference for TypeScript language and configuration — t
 
 # TypeScript Standards Reference
 
-The rules are in `../../CLAUDE.md`. This is the shared foundation for `ts-types`,
+The rules are in `~/gitClones/dotclaude/customRepos/ts-engineering/CLAUDE.md`. This is the shared foundation for `ts-types`,
 `ts-generics-and-transforms`, `ts-annotations-and-assertions`, `ts-config`, and `ts-testing`. Those
 skills duplicate the short checklist they need; this is where the full text and the source citations
 live.

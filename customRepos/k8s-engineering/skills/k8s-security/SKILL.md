@@ -8,7 +8,7 @@ description: Secure Kubernetes workloads to a consistent standard — Pod Securi
 Produces workloads that are unprivileged by default and namespaces that will not admit anything else —
 so a compromised container is a contained one.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/k8s-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

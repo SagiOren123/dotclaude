@@ -25,6 +25,12 @@ The `installed` field records desired install state, which `/catalog sync` enfor
 | Shell / CLI Engineering | [cli-engineering.yaml](cli-engineering.yaml) |
 | TypeScript Engineering | [ts-engineering.yaml](ts-engineering.yaml) |
 | Python Engineering | [python-engineering.yaml](python-engineering.yaml) |
+| Go Engineering | [go-engineering.yaml](go-engineering.yaml) |
+| Java Engineering | [java-engineering.yaml](java-engineering.yaml) |
+| Spring Engineering | [spring-engineering.yaml](spring-engineering.yaml) |
+| React Engineering | [react-engineering.yaml](react-engineering.yaml) |
+| CSS Engineering | [css-engineering.yaml](css-engineering.yaml) |
+| Kubernetes Engineering | [k8s-engineering.yaml](k8s-engineering.yaml) |
 | Productivity | [productivity.yaml](productivity.yaml) |
 | Engineering Workflow | [engineering-workflow.yaml](engineering-workflow.yaml) |
 | Custom | [custom.yaml](custom.yaml) |
@@ -51,5 +57,11 @@ Where candidates for these picks are sourced from, if you want to browse beyond 
 | cli-engineering | `customRepos/cli-engineering/skills/` | 5 shell/CLI skills — authoring, review, docs, testing, standards reference |
 | ts-engineering | `customRepos/ts-engineering/skills/` | 6 TypeScript language & type-system skills — reference, types, generics, assertions, config, testing |
 | python-engineering | `customRepos/python-engineering/skills/` | 6 Python language & standards skills — reference, idioms, typing, data-modeling, tooling, testing |
+| go-engineering | `customRepos/go-engineering/skills/` | 6 Go language & standards skills — reference, idioms, errors, concurrency, tooling, testing |
+| java-engineering | `customRepos/java-engineering/skills/` | 5 Java language-core skills — modern idioms, API design, collections/streams, concurrency, errors/nullability |
+| spring-engineering | `customRepos/spring-engineering/skills/` | 5 Spring Boot skills — DI/config, REST API, Data JPA, security, testing |
+| react-engineering | `customRepos/react-engineering/skills/` | 5 React skills — components, hooks, state/data, forms, performance |
+| css-engineering | `customRepos/css-engineering/skills/` | 5 CSS skills — architecture, design tokens, layout, interaction, performance |
+| k8s-engineering | `customRepos/k8s-engineering/skills/` | 5 Kubernetes skills — workloads, networking, security, config/delivery, troubleshooting |
 
 Note: `repos/firecrawl/` is *not* a skill source in this clone — it's the core Firecrawl product monorepo with empty placeholder stub dirs (`firecrawl-cli-skills/`, `firecrawl-skills/`) pointing at separate, uncloned sibling repos. Any `firecrawl:*` skills in use come from an installed plugin elsewhere, unrelated to this checkout.

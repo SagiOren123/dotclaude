@@ -9,7 +9,7 @@ Produces models you can trust at a glance: fields that can't contradict each oth
 variants you can `match` exhaustively, and external input validated once at the edge into a type the
 rest of the code can rely on.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../py-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/python-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/python-engineering/skills/py-reference/`. This skill is
 how to apply them.
 
 ## Start here

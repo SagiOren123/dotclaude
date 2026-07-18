@@ -56,5 +56,5 @@ transforms, used with template-literal types.
 
 `Readonly<T>` and `Partial<T>` are **shallow**. `Readonly<{ a: { b: number } }>` still lets you
 write `x.a.b = 1`. For deep versions you write a recursive mapped type (see
-`../../ts-generics-and-transforms/references/mapped-and-conditional.md`) or use `as const` on the
+`../~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-generics-and-transforms/references/mapped-and-conditional.md`) or use `as const` on the
 value.

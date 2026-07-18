@@ -8,7 +8,7 @@ description: Write React components to a consistent standard — pure render, co
 Produces components with an API you can read from the call site: pure render, composition instead of a
 prop for every variation, and markup a screen reader can navigate.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/react-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

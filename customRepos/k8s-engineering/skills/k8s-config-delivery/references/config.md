@@ -114,7 +114,7 @@ Files:
 - required for anything structured (a whole YAML config, a certificate).
 
 For **non-secret** config, environment variables plus the hashed-name rollout are fine and simple. For
-**secrets**, always files (see `../../k8s-security/references/secrets.md`).
+**secrets**, always files (see `../~/gitClones/dotclaude/customRepos/k8s-engineering/skills/k8s-security/references/secrets.md`).
 
 ## Validate the values
 

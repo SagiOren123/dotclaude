@@ -8,7 +8,7 @@ description: Build a design token system in CSS to a consistent standard — cus
 Produces a system where every value has one home: change a token, and the change lands everywhere it
 should and nowhere it should not.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/css-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

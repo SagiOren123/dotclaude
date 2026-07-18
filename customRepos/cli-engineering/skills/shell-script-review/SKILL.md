@@ -5,7 +5,7 @@ description: Review, audit, check, or fix an existing shell script. Produces a f
 
 # Shell Script Review
 
-Produces a findings report, ordered by consequence. The rules are in `../../CLAUDE.md`; the authority is in `../shell-cli-reference/`; how to *write* a conforming script is in `../shell-cli-authoring/`.
+Produces a findings report, ordered by consequence. The rules are in `~/gitClones/dotclaude/customRepos/cli-engineering/CLAUDE.md`; the authority is in `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-cli-reference/`; how to *write* a conforming script is in `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-cli-authoring/`.
 
 ## NEVER execute an unreviewed script
 
@@ -133,4 +133,4 @@ When asked to fix as well as review:
 - Fix Critical and High. Ask before restructuring for Medium.
 - Change only what the finding names. Do not reformat the file as a side effect — run `shfmt` as its own commit.
 - Re-run the tools after each fix.
-- If the script has no tests, the fix is unverified. Say so, or add one — see `../shell-testing/`.
+- If the script has no tests, the fix is unverified. Say so, or add one — see `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-testing/`.

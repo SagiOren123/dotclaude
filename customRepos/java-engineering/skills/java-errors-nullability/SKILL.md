@@ -9,7 +9,7 @@ Produces failures you can act on: an exception that names what went wrong and ca
 you need to investigate, a resource that closes even when the body throws, and an absence that the
 type system announces rather than a `NullPointerException` three frames deep.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/java-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

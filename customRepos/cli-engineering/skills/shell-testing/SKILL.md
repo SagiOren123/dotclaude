@@ -16,7 +16,7 @@ grep -qE '(--help|-h\))' script || echo 'DOES NOT HANDLE --help — do not execu
 grep -nE '\brm\b|\bmv\b|\bsed -i\b|\bdd\b|\btruncate\b' script
 ```
 
-Run tests against a fixture in `$BATS_TEST_TMPDIR`, never against real data. See `../shell-script-review/`.
+Run tests against a fixture in `$BATS_TEST_TMPDIR`, never against real data. See `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-script-review/`.
 
 ## Test the contract first
 
@@ -85,4 +85,4 @@ Wire them with `../../tooling/pre-commit-config.yaml`, or with the Claude Code h
 
 `references/testing.md` — what to test, both frameworks in depth, the bats and shellspec gotchas, characterization testing, coverage.
 
-A real suite lives at `../shell-cli-authoring/tests/lib.bats`: 19 tests, including the `SIGTERM` workaround and a comment explaining why the `SIGINT` case is deliberately absent.
+A real suite lives at `~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-cli-authoring/tests/lib.bats`: 19 tests, including the `SIGTERM` workaround and a comment explaining why the `SIGINT` case is deliberately absent.

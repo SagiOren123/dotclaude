@@ -7,7 +7,7 @@ description: Write a Spring MVC REST controller and its request/response types t
 
 Produces a thin controller and the types around it: binds and validates the request, delegates to a service, maps the result to a DTO. Errors become `ProblemDetail` in one advice; collections are paged; versions use the framework's strategy.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them to the web layer.
+The rules are in `~/gitClones/dotclaude/customRepos/spring-engineering/CLAUDE.md`. This skill is how to apply them to the web layer.
 
 ## Start here
 

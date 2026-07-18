@@ -1,0 +1,32 @@
+title: "React Engineering"
+scope: |
+  Every skill sourced from customRepos/react-engineering, whatever its topic. The package is
+  the tracker: components, hooks, state/data, forms, and performance. React skills sourced
+  from repos/ (e.g. react-patterns, react-performance) are not filed here — they go to a
+  topical tracker, and this package supersedes them (the react-performance names collide).
+entries:
+  - name: "react-components"
+    description: "Components — pure render, composition over boolean props, ref as prop, stable keys, a11y markup"
+    installed: false
+    source: "customRepos/react-engineering/skills/react-components"
+    path: "skills/react-components"
+  - name: "react-hooks"
+    description: "Hooks — effects only for external sync, derived over stored, complete deps, useEffectEvent, custom hooks"
+    installed: false
+    source: "customRepos/react-engineering/skills/react-hooks"
+    path: "skills/react-hooks"
+  - name: "react-state-and-data"
+    description: "State and data — server state in a cache lib, URL for filters, minimal lifting, store only when it hurts"
+    installed: false
+    source: "customRepos/react-engineering/skills/react-state-and-data"
+    path: "skills/react-state-and-data"
+  - name: "react-forms"
+    description: "Forms — Actions/useActionState, useFormStatus, useOptimistic, Zod as source of truth, accessible errors"
+    installed: false
+    source: "customRepos/react-engineering/skills/react-forms"
+    path: "skills/react-forms"
+  - name: "react-performance"
+    description: "Performance — React Compiler over manual memo, fix at the cause, virtualization, code splitting, profiling"
+    installed: false
+    source: "customRepos/react-engineering/skills/react-performance"
+    path: "skills/react-performance"

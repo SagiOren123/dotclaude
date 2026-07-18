@@ -105,6 +105,6 @@ Pair with the intrinsic `Uppercase`/`Lowercase`/`Capitalize`/`Uncapitalize`.
 ## Stop when a utility already does it
 
 These are powerful and, past a point, unreadable. Before hand-writing a mapped/conditional type,
-check `../../ts-reference/references/utility-types.md`: if `Pick`/`Omit`/`Partial`/`Record`/
+check `../~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-reference/references/utility-types.md`: if `Pick`/`Omit`/`Partial`/`Record`/
 `Exclude`/`Extract`/`ReturnType` expresses it, use that. Reserve the hand-written transform for the
 shape no utility covers — and add a comment when the type gets clever.

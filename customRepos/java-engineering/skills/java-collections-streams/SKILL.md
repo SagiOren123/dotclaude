@@ -9,7 +9,7 @@ Produces pipelines that say what they compute and collections that cannot be mut
 interface types in signatures, immutable constants, a stream where there is a transformation and a loop
 where there is a side effect.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/java-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

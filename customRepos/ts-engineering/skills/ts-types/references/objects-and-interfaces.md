@@ -33,7 +33,7 @@ type Point = readonly [number, number];               // tuple — must be `type
 ## Optional and readonly
 
 - `name?: string` means the property may be **absent**. Under `exactOptionalPropertyTypes` that is
-  distinct from `name: string | undefined` (present but undefined) — see `../../ts-config/`.
+  distinct from `name: string | undefined` (present but undefined) — see `../~/gitClones/dotclaude/customRepos/ts-engineering/skills/ts-config/`.
 - `readonly` prevents reassignment of that property (shallow). `ReadonlyArray<T>` / `readonly T[]`
   for arrays you hand out and do not want mutated.
 

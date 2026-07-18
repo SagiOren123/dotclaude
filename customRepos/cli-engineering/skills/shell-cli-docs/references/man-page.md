@@ -1,6 +1,6 @@
 # Man Pages
 
-The canonical section order and numbering live in `../../shell-cli-reference/references/man-pages.md`, transcribed from the locally installed `man 7 man-pages`. This file is how to produce one.
+The canonical section order and numbering live in `../~/gitClones/dotclaude/customRepos/cli-engineering/skills/shell-cli-reference/references/man-pages.md`, transcribed from the locally installed `man 7 man-pages`. This file is how to produce one.
 
 ## `--help` is not optional, and a man page does not replace it
 

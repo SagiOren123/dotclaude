@@ -8,7 +8,7 @@ description: Manage Kubernetes configuration and delivery to a consistent standa
 Produces a cluster whose state is the repository's state: no undocumented `kubectl edit`, no drift, and a
 config change that actually reaches the running process.
 
-The rules are in `../../CLAUDE.md`. This skill is how to apply them.
+The rules are in `~/gitClones/dotclaude/customRepos/k8s-engineering/CLAUDE.md`. This skill is how to apply them.
 
 ## Start here
 

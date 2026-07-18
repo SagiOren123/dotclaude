@@ -9,7 +9,7 @@ Produces a project that a fresh checkout can reproduce and CI can gate: `uv sync
 environment, `ruff` lints and formats, `mypy --strict` type-checks, `pytest` tests — one tool per job,
 one config file.
 
-The rules are in `../../CLAUDE.md`. The authority behind them is in `../py-reference/`. This skill is
+The rules are in `~/gitClones/dotclaude/customRepos/python-engineering/CLAUDE.md`. The authority behind them is in `~/gitClones/dotclaude/customRepos/python-engineering/skills/py-reference/`. This skill is
 how to apply them.
 
 ## Start here
