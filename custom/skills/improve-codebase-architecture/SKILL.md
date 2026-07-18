@@ -21,7 +21,7 @@ Hold these while exploring and while writing — they are the difference between
 2. **Shared comments are not shared code.** Read every call site before claiming duplication; divergence decides whether an extraction would be deep or shallow.
 3. **Line-count duplication is not a deepening signal.** Near-identical CLI preambles usually fail the deletion test (flag-spec DSL ≈ the case statements). Surface that trap as Speculative / rejected-on-purpose when it tempts, so it stays rejected.
 4. **A reproduced defect outranks a clean extraction of working code.** If deepening fixes data loss or a real asymmetry, that candidate goes first.
-5. **The interface is the test surface.** Say how tests improve through the new interface (Locality / Leverage / Tests) — not "easier to maintain."
+5. **The interface is the test surface.** Judge Locality / Leverage / Tests deeply when verifying — then express each as a ≤6-word Win, not "easier to maintain."
 6. **Verify before you write.** A false premise wastes the reader in the most expensive way: by sounding right.
 
 [HTML-REPORT.md](HTML-REPORT.md) owns the complete presentation contract: visual direction, scaffold CSS/JS (copy verbatim), and semantic markup recipes. This file owns the **review process**: explore → write report content → grill → revise.
@@ -29,6 +29,11 @@ Hold these while exploring and while writing — they are the difference between
 ## Process
 
 ### 1. Explore
+
+**Scope before you scan — YAGNI.** Deepening a module pays off by making future changes to it easier, so put extra weight on the parts of the codebase that have recently changed. Decide *where* to look before you look:
+
+- If the user named a direction — a module, a subsystem, a pain point — take it, and skip the inference below.
+- Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots — the files and areas that keep coming up — and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
 Read the project's domain glossary (`CONTEXT.md`) and any ADRs in the area you're touching first. Also open project convention docs the repo already ships (e.g. `learning.md`, contributor guides) — missing them is a review miss, not optional flavour.
 
@@ -71,31 +76,38 @@ Open it — `xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` o
 
 Build the HTML from [HTML-REPORT.md](HTML-REPORT.md): follow its design contract, copy `<style>` and `<script type="module">` verbatim, and use its markup recipes and pre-ship checklist. Do not invent classes or layout chrome here.
 
-**Content each candidate must carry** (markup shape lives in HTML-REPORT.md):
+**Content each candidate must carry** (markup shape lives in HTML-REPORT.md). Verify thoroughly (step 1), then write complete Problem/Solution prose — enough to decide, not an essay. Section order inside each card is fixed:
 
 - **Files** — path chips with line ranges where it helps
-- **Problem** — full paragraphs; concrete friction, not a slogan. Reproduced defects include pasted CLI output in the evidence callout.
-- **Solution** — full paragraphs; name the module and the narrow interface (or argue the deletion-test rejection)
-- **Benefits** — Locality / Leverage / Tests as real sentences
-- **Before / After** — side-by-side panels; mix diagram styles across candidates (Mermaid, stacked mass, deep core, inline SVG)
+- **Problem** — 2–4 sentences. Give the complete picture: the friction, where it bites, and why it matters (data loss, asymmetry, test pain). Concrete, not a slogan; not a wall of prose.
+- **Evidence** (only when `Reproduced`) — under Problem: a short callout with pasted CLI output; no interpretation essay
+- **Solution** — 2–4 sentences. Name the module and its narrow interface, say what moves behind the seam, and how the deletion test passes (or argue the rejection).
+- **Before / After** — side-by-side panels that confirm the prose; mix diagram styles across candidates (Mermaid, stacked mass, deep core, inline SVG). If a diagram needs a paragraph to be understood, redraw it.
+- **Wins** — bullets, ≤6 words each, in glossary terms (e.g. "Tests hit one interface"). Never "easier to maintain" or "cleaner code."
 - **Recommendation strength** — tag the card `Strong`, `Worth exploring`, or `Speculative`; add `Reproduced` when a defect was verified live
+- **Dependency category** — second badge on every candidate: `in-process`, `local-substitutable`, `ports & adapters`, or `mock`
+- **ADR callout** (only when conflicting) — one amber line under Problem, e.g. _"contradicts ADR-0007 — but worth reopening because…"_
 
 Also include, when relevant:
 
-- An **Also noted, not a candidate** card for deletion-test failures / out-of-scope flags
-- At least one Speculative card when the obvious line-count extraction is a trap — reject it on the page so it stays rejected
+- An **Also noted, not a candidate** card for deletion-test failures / out-of-scope flags — title + a few short bullets, not a write-up
+- A Speculative card **only when** an obvious line-count extraction genuinely tempts — reject it on the page so it stays rejected. Skip the card when nothing tempts; do not invent a ceremony trap.
 
-End with a **Top recommendation** essay: which candidate first, why (prefer reproduced defects), and a suggested order when candidates chain. Close by asking which candidate to explore.
+No introduction paragraph in the hero — repo, date, context chips, then straight into candidates.
+
+End with a **Top recommendation**: candidate name as an anchor link to its card, one sentence on why (prefer reproduced defects), optional order if candidates chain, and ask which to explore. Not an essay.
 
 **Use CONTEXT.md vocabulary for the domain, and the `/codebase-design` vocabulary for the architecture.** If `CONTEXT.md` defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service." If CONTEXT.md / ADRs are absent, say so in header chips; invent no parallel glossary.
 
-**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly in the card. Don't list every theoretical refactor an ADR forbids.
+**Tone lock** — use exactly: module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality. Never substitute: component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module). No hedging or throat-clearing.
+
+**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it with the one-line amber callout above. Don't list every theoretical refactor an ADR forbids.
 
 Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, run the `/grilling` skill to walk the design tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, run the `/grilling` skill to walk the decision tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
 Side effects happen inline as decisions crystallize — run the `/domain-modeling` skill to keep the domain model current as you go:
 

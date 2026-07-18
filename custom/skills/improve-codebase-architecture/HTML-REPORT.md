@@ -4,22 +4,24 @@
 
 This file owns the report's complete presentation contract: visual direction, the exact `<style>` / `<script type="module">` scaffold to copy verbatim, and markup recipes.
 
-- [SKILL.md](SKILL.md) owns where to save the file, what content each section must argue, grilling, and revision. Do not restate process here.
+- [SKILL.md](SKILL.md) owns where to save the file, what content each section must carry, grilling, and revision. Do not restate process here.
 
 Save the finished report outside the repo — see [SKILL.md](SKILL.md) step 2.
 
 ## Design contract
 
-The report is a dense soft-stone editorial document, not a sparse dashboard or sharp all-mono terminal page.
+The report is a dense soft-stone editorial brief: Problem and Solution first, then diagrams that confirm them. Not a dashboard, not a terminal page, not a slogan deck or an essay.
 
 - Center `.page-main` independently of the fixed 18rem left rail. Below 1100px, place the rail in normal flow before the report. Do not add a right rail or repeat the legend in the hero.
 - Use a neutral centered stone wash in both themes. Reserve red and green for semantic Before/After content.
 - Use IBM Plex Sans for titles and prose; reserve IBM Plex Mono for eyebrows, labels, tags, chips, inline code, and CLI output. Keep prose to 48rem at `1rem / 1.75`.
-- Use real paragraphs; never force editorial wrapping with `<br>`. Keep inline code and path chips together.
-- Put filled uppercase recommendation tags beneath sentence-case candidate titles.
-- Use an inverted dark recommendation essay and theme-aware tokens for every inline SVG fill, stroke, and label.
+- Candidate body order is fixed: **Files → Problem (with evidence when Reproduced) → Solution → Before / After → Wins**.
+- **2–4 sentences** each for Problem and Solution (the complete picture — friction, where it bites, why it matters — not a slogan and not an essay); **≤6-word** Win bullets. Never force wrapping with `<br>`. Keep inline code and path chips together.
+- Put filled uppercase recommendation tags **and** a dependency-category `.tag-dep` beneath sentence-case candidate titles.
+- No introduction paragraph — hero is eyebrow + title + context chips only; straight into candidates.
+- Use an inverted dark recommendation block (candidate title links to its card, one sentence why, not an essay) and theme-aware tokens for every inline SVG fill, stroke, and label.
 - Keep the circular sun/moon toggle at the top right. Every control needs an accurate accessible name/state, a visible focus ring, and reduced-motion behavior.
-- Do not add Tailwind or a React runtime, bracketed strength labels, text-only theme controls, hard-coded light-only SVG colors, or terminal-paper chrome.
+- Do not add Tailwind, a React runtime, or any CDN CSS/JS beyond the fonts + Mermaid already in the scaffold — reports are persistent offline artifacts. Also ban bracketed strength labels, text-only theme controls, hard-coded light-only SVG colors, and terminal-paper chrome.
 
 ## Pre-ship checklist
 
@@ -29,10 +31,11 @@ Check the design contract above and these mechanical requirements:
 2. No `cdn.tailwindcss.com`; no invented layout via inline `style=` except `style="margin-top:0"` on `.chip-row` inside `.card-bd`
 3. Page shell present: `#theme-toggle`, `.page` > `.side-chrome` (`.side-nav` + `.side-legend`) + `.page-main`
 4. Every nav `data-nav` matches a section `id`; legend uses two `.legend-card` dropdowns with `aria-expanded` / `aria-controls`
-5. Candidate tags sit under the title via `.tag-row` + `.tag tag-strong|tag-worth|tag-spec` (optional `.tag-danger`)
-6. Before/After uses `.ba` + `.panel-before` / `.panel-after`; Mermaid edge labels match parent panel background after paint
+5. Candidate tags sit under the title via `.tag-row` + `.tag tag-strong|tag-worth|tag-spec` + `.tag-dep` (optional `.tag-danger`); ADR conflicts use `.callout-amber`
+6. Before/After uses `.ba` + `.panel-before` / `.panel-after`; Mermaid edge labels match parent panel background after paint; colored Mermaid nodes use IDs `A`/`B`/`C` (shallow) and `M` (deep) so `themedSource()` recolors them
 7. Inline SVG fills/strokes/text use CSS variables (`var(--shallow-a)`, `var(--svg-ink)`, …) — no light-only hex on theme-sensitive nodes
 8. `prefers-reduced-motion` respected (including `.legend-chevron`); theme toggle has `aria-label` and visible `:focus-visible` ring
+9. Hero has no framing paragraph; `#reco` title is an `<a href="#cNN">` to the chosen candidate
 
 ## Scaffold
 
@@ -101,10 +104,17 @@ Check the design contract above and these mechanical requirements:
       --spec-fg: #ffffff;
       --danger-bg: #dc2626;
       --danger-fg: #ffffff;
+      --dep-bg: #f5f5f4;
+      --dep-fg: #44403c;
+      --dep-border: #d6d3d1;
       --callout-red-bg: #fef2f2;
       --callout-red-border: #fca5a5;
       --callout-red-title: #7f1d1d;
       --callout-red-text: #7f1d1d;
+      --callout-amber-bg: #fffbeb;
+      --callout-amber-border: #fcd34d;
+      --callout-amber-title: #92400e;
+      --callout-amber-text: #78350f;
       --cli-bg: #ffffff;
       --cli-border: #fecaca;
       --shallow-a: #fecaca;
@@ -167,10 +177,17 @@ Check the design contract above and these mechanical requirements:
       --spec-fg: #fafaf9;
       --danger-bg: #f87171;
       --danger-fg: #450a0a;
+      --dep-bg: #292524;
+      --dep-fg: #d6d3d1;
+      --dep-border: #57534e;
       --callout-red-bg: #1c0a0a;
       --callout-red-border: #7f1d1d;
       --callout-red-title: #fecaca;
       --callout-red-text: #fca5a5;
+      --callout-amber-bg: #1c1408;
+      --callout-amber-border: #a16207;
+      --callout-amber-title: #fcd34d;
+      --callout-amber-text: #fbbf24;
       --cli-bg: #0c0a09;
       --cli-border: #7f1d1d;
       --shallow-a: #3f1d1d;
@@ -216,11 +233,6 @@ Check the design contract above and these mechanical requirements:
       font-size: clamp(2.35rem, 5vw, 3.1rem); font-weight: 600; letter-spacing: -0.025em;
       margin: 0 0 1.15rem; line-height: 1.08; color: var(--ink);
     }
-    .hero-lead {
-      font-size: 1.125rem; line-height: 1.75; color: var(--muted);
-      max-width: 48rem; margin: 0;
-    }
-    .hero-lead strong { color: var(--ink); font-weight: 500; }
     .chip-row { margin-top: 1.65rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .side-chrome {
       position: fixed;
@@ -304,7 +316,12 @@ Check the design contract above and these mechanical requirements:
       font-size: 0.58rem;
       letter-spacing: 0.04em;
     }
-    .stack { padding: 0 0 6.5rem; display: flex; flex-direction: column; gap: 2.75rem; }
+    .stack {
+      padding: 0 0 min(70vh, 32rem);
+      display: flex; flex-direction: column; gap: 2.75rem;
+    }
+    .stack > [id] { scroll-margin-top: 1.25rem; }
+    .hero { scroll-margin-top: 1.25rem; }
 
     .mono {
       font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -355,6 +372,9 @@ Check the design contract above and these mechanical requirements:
     .tag-worth  { background: var(--worth-bg); color: var(--worth-fg); }
     .tag-spec   { background: var(--spec-bg); color: var(--spec-fg); }
     .tag-danger { background: var(--danger-bg); color: var(--danger-fg); }
+    .tag-dep {
+      background: var(--dep-bg); color: var(--dep-fg); border: 1px solid var(--dep-border);
+    }
     .chip {
       display: inline-block; padding: 0.25rem 0.55rem; background: var(--chip);
       border: 1px solid var(--chip-border); border-radius: 0.35rem;
@@ -373,6 +393,14 @@ Check the design contract above and these mechanical requirements:
     .callout-red h4 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--callout-red-title); }
     .callout-red p { margin: 0; font-size: 0.9rem; line-height: 1.65; color: var(--callout-red-text); }
     .callout-red p + p { margin-top: 0.75rem; }
+    .callout-amber {
+      margin-top: 1rem; border-radius: 0.75rem; border: 2px solid var(--callout-amber-border);
+      background: var(--callout-amber-bg); padding: 0.85rem 1.1rem;
+    }
+    .callout-amber p {
+      margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--callout-amber-text);
+    }
+    .callout-amber strong { color: var(--callout-amber-title); font-weight: 600; }
     pre.cli {
       margin: 0.75rem 0 0; padding: 1rem 1.1rem; overflow-x: auto; border-radius: 0.5rem;
       border: 1px solid var(--cli-border); background: var(--cli-bg);
@@ -453,11 +481,17 @@ Check the design contract above and these mechanical requirements:
       font-size: clamp(1.45rem, 2.5vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em;
       margin: 0 0 1.35rem; color: var(--reco-strong); line-height: 1.25;
     }
+    .reco-title a {
+      color: inherit; text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+    .reco-title a:hover { opacity: 0.88; }
     .reco-body {
       max-width: 48rem; display: flex; flex-direction: column; gap: 1rem;
       line-height: 1.75; color: var(--reco-ink); font-size: 1rem;
     }
     .reco-body p { margin: 0; }
+    .reco-body a { color: var(--after-ink); }
     .reco-body .mono { font-size: 0.9em; color: var(--reco-strong); }
     .reco-body strong { color: var(--reco-strong); }
     .reco-ask { color: var(--reco-muted); font-size: 0.875rem; }
@@ -616,6 +650,7 @@ Check the design contract above and these mechanical requirements:
               <li class="legend-item"><span class="tag tag-worth legend-tag">Worth exploring</span><span class="legend-desc">needs judgment</span></li>
               <li class="legend-item"><span class="tag tag-spec legend-tag">Speculative</span><span class="legend-desc">hypothesis, not locked</span></li>
               <li class="legend-item"><span class="tag tag-danger legend-tag">Reproduced</span><span class="legend-desc">verified live</span></li>
+              <li class="legend-item"><span class="tag tag-dep legend-tag">ports &amp; adapters</span><span class="legend-desc">dependency category</span></li>
             </ul>
           </div>
         </div>
@@ -636,10 +671,9 @@ Check the design contract above and these mechanical requirements:
 
     <div class="page-main">
       <header id="top" class="shell hero">
-        <p class="hero-eyebrow">Architecture review</p>
+        <p class="hero-eyebrow">Architecture review · {{date}}</p>
         <h1 class="hero-title">{{repo}}</h1>
-        <p class="hero-lead">…framing paragraph…</p>
-        <div class="chip-row"><span class="ctx">…context…</span></div>
+        <div class="chip-row"><span class="ctx">CONTEXT.md</span><span class="ctx">no ADRs</span></div>
       </header>
 
       <main class="shell stack">
@@ -650,6 +684,7 @@ Check the design contract above and these mechanical requirements:
               <h2 class="cand-title">…sentence-case title…</h2>
               <div class="tag-row">
                 <span class="tag tag-strong">Strong</span>
+                <span class="tag tag-dep">ports &amp; adapters</span>
                 <span class="tag tag-danger">Reproduced</span>
               </div>
             </div>
@@ -661,15 +696,16 @@ Check the design contract above and these mechanical requirements:
             </div>
             <div>
               <h3 class="label">Problem</h3>
-              <p class="prose">…complete paragraph…</p>
-              <p class="prose">…next idea as a real paragraph, not a forced line break…</p>
+              <p class="prose">2–4 sentences: friction, where it bites, why it matters.</p>
               <div class="callout-red">
-                <h4>⚠ Reproduced …</h4>
-                <p>…setup…</p>
+                <h4>⚠ Reproduced — …</h4>
                 <pre class="cli">$ …actual pasted output…</pre>
               </div>
+              <div class="callout-amber">
+                <p><strong>contradicts ADR-0007</strong> — but worth reopening because…</p>
+              </div>
             </div>
-            <div><h3 class="label">Solution</h3><p class="prose">…</p></div>
+            <div><h3 class="label">Solution</h3><p class="prose">2–4 sentences: module, narrow interface, deletion-test pass.</p></div>
             <div>
               <h3 class="label">Before / After</h3>
               <div class="ba">
@@ -678,8 +714,8 @@ Check the design contract above and these mechanical requirements:
               </div>
             </div>
             <div>
-              <h3 class="label">Benefits</h3>
-              <ul class="benefits"><li><strong>Locality:</strong> …</li><li><strong>Leverage:</strong> …</li><li><strong>Tests:</strong> …</li></ul>
+              <h3 class="label">Wins</h3>
+              <ul class="benefits"><li>Tests hit one interface</li><li>Pricing stops leaking</li><li>Delete 4 shallow wrappers</li></ul>
             </div>
           </div>
         </section>
@@ -690,8 +726,8 @@ Check the design contract above and these mechanical requirements:
 
         <section id="reco" class="reco">
           <p class="reco-eyebrow">Top recommendation</p>
-          <h2 class="reco-title">…</h2>
-          <div class="reco-body"><p>…essay…</p><p class="reco-ask">Which of these would you like to explore?</p></div>
+          <h2 class="reco-title"><a href="#c01">…candidate title…</a></h2>
+          <div class="reco-body"><p>One sentence why (prefer reproduced defects).</p><p class="reco-ask">Which of these would you like to explore?</p></div>
         </section>
       </main>
     </div>
@@ -828,10 +864,25 @@ Check the design contract above and these mechanical requirements:
       navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.nav === id));
     }
 
+    /* Click should light the target immediately — short trailing sections
+       (#also, #reco) often cannot scroll their top past the spy line, so the
+       scroll handler alone would never activate them. */
+    navLinks.forEach((a) => {
+      a.addEventListener("click", () => setActiveNav(a.dataset.nav));
+    });
+
     /* Pick the last section whose top has crossed a line near the top of the
        viewport. Ratio-based IntersectionObserver skips tall sections (c01)
-       because a short next section can claim a higher intersectionRatio first. */
+       because a short next section can claim a higher intersectionRatio first.
+       Near document end, force the last nav target so #also / #reco are not
+       skipped when the page cannot scroll their tops to the spy line. */
     function activeFromScroll() {
+      const viewBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (viewBottom >= docHeight - 8) {
+        setActiveNav(sections[sections.length - 1]?.id ?? "top");
+        return;
+      }
       const line = window.scrollY + Math.min(140, window.innerHeight * 0.22);
       let current = sections[0]?.id ?? "top";
       for (const s of sections) {
@@ -872,9 +923,9 @@ Use only the scaffold classes below. The only permitted inline style is `style="
 - `.side-chrome`: left rail containing `.side-nav` and `.side-legend`.
 - `.side-nav`: links to Overview, every candidate, Also noted, and Recommendation; each target must have a stable `id` and each link a matching `data-nav`.
 - `.side-legend`: two independent `.legend-card` dropdowns, `Tags` and `Diagrams`; preserve `aria-expanded`, `aria-controls`, and localStorage state.
-- `.page-main`: report column; `.hero` and `.stack` sit inside it.
+- `.page-main`: report column; `.hero` and `.stack` sit inside it. `.stack` keeps large bottom padding so short trailing sections (`#also`, `#reco`) can scroll to the nav spy line.
 
-Hero children: `.hero-eyebrow` → `.hero-title` → `.hero-lead` → `.chip-row` of `.ctx` chips. Do not put the legend in the hero markup.
+Hero children: `.hero-eyebrow` (include date) → `.hero-title` → `.chip-row` of `.ctx` chips. **No `.hero-lead` / intro paragraph.** Do not put the legend in the hero markup.
 
 ### Candidate card
 
@@ -886,33 +937,49 @@ Hero children: `.hero-eyebrow` → `.hero-title` → `.hero-lead` → `.chip-row
       <h2 class="cand-title">Sentence-case title</h2>
       <div class="tag-row">
         <span class="tag tag-strong">Strong</span>
+        <span class="tag tag-dep">ports &amp; adapters</span>
         <span class="tag tag-danger">Reproduced</span>
       </div>
     </div>
   </div>
   <div class="card-bd">
     <div><h3 class="label">Files</h3>…</div>
-    <div><h3 class="label">Problem</h3>…</div>
-    …
+    <div><h3 class="label">Problem</h3>…<!-- optional callout-red / callout-amber --></div>
+    <div><h3 class="label">Solution</h3>…</div>
+    <div><h3 class="label">Before / After</h3>…</div>
+    <div><h3 class="label">Wins</h3>…</div>
   </div>
 </section>
 ```
 
+Keep that section order. Do not put Before / After above Problem / Solution.
+
 - `.tag-strong`: strong recommendation.
 - `.tag-worth`: worth exploring.
-- `.tag-spec`: speculative or deliberately rejected trap.
-- `.tag-danger`: reproduced defect; optional second tag on Strong cards.
+- `.tag-spec`: speculative, or a deliberately rejected line-count trap — include only when that trap genuinely tempts (see SKILL.md); never invent a ceremony card.
+- `.tag-danger`: reproduced defect; optional on Strong cards.
+- `.tag-dep`: required dependency category — one of `in-process`, `local-substitutable`, `ports & adapters`, `mock`.
 
-Body copy: one or more `<p class="prose">` at idea boundaries. Inline identifiers: `<span class="code">`. Section eyebrows: `<h3 class="label">`.
+Body copy: Problem / Solution each carry 2–4 sentences — use one `<p class="prose">` (or two at an idea boundary) to give the complete picture without drifting into an essay. Label Wins (not Benefits): `<ul class="benefits"><li>…</li></ul>` with ≤6 words per item, glossary terms only. Inline identifiers: `<span class="code">`. Section eyebrows: `<h3 class="label">`. Diagrams confirm the prose; if a diagram needs a paragraph to land, redraw the diagram.
 
 ### Evidence callouts
 
+Only on `Reproduced` cards. Heading + pasted CLI; skip setup/interpretation paragraphs.
+
 ```html
 <div class="callout-red">
-  <h4>⚠ Reproduced data loss — …</h4>
-  <p>…setup…</p>
+  <h4>⚠ Reproduced — …</h4>
   <pre class="cli">$ actual pasted terminal output</pre>
-  <p>…interpretation if needed…</p>
+</div>
+```
+
+### ADR callouts
+
+One line when a candidate conflicts with an ADR worth reopening:
+
+```html
+<div class="callout-amber">
+  <p><strong>contradicts ADR-0007</strong> — but worth reopening because…</p>
 </div>
 ```
 
@@ -941,10 +1008,19 @@ Body copy: one or more `<p class="prose">` at idea boundaries. Inline identifier
 
 **1. Mermaid** (seam / module graphs):
 
+**Node-ID convention (required).** `themedSource()` recolors nodes by their ID letter, not by the `style` you write, so the ID decides the theme-aware color:
+
+- **Shallow nodes → `A`, `B`, `C`** (repainted red in both themes)
+- **Deep module → `M`** (repainted green)
+- **Any other ID → neutral** (no theme-aware repaint — never give it a hardcoded shallow/deep `style`, it won't recolor on toggle)
+
+Give shallow nodes IDs `A`/`B`/`C` and the single deep module ID `M`. Do not style a deep module on `C` (it will paint red) or use ad-hoc IDs like `P`/`L`/`S` for colored nodes (they stay light-only in dark mode). Use neutral IDs (`Y`, `D`, `R`, …) only for uncolored nodes.
+
 ```html
 <div class="mermaid">
 graph TD
-  A[writer] -->|"edge label"| F[(artifact)]
+  A[writer] -->|"edge label"| M[deep module]
+  M --> D[(artifact)]
   style A fill:#fecaca,color:#7f1d1d,stroke:#fca5a5
   style M fill:#86efac,color:#14532d,stroke:#059669,stroke-width:3px
 </div>
@@ -983,6 +1059,8 @@ graph TD
 
 ### Also noted & recommendation
 
+Also-noted: title + short bullets only. Recommendation: linked candidate title, one why-sentence, ask — no essay.
+
 ```html
 <section id="also" class="card also">
   <div class="also-bd">
@@ -994,19 +1072,39 @@ graph TD
 
 <section id="reco" class="reco">
   <p class="reco-eyebrow">Top recommendation</p>
-  <h2 class="reco-title">…</h2>
+  <h2 class="reco-title"><a href="#c01">…candidate title…</a></h2>
   <div class="reco-body">
-    <p>…essay…</p>
+    <p>One sentence why (prefer reproduced defects).</p>
     <p class="reco-ask">Which of these would you like to explore?</p>
   </div>
 </section>
 ```
 
-In `.reco-body`, code spans use `<span class="code">`; emphasis on order uses `<strong>`.
+In `.reco-body`, code spans use `<span class="code">`.
+
+## Tone
+
+Plain English, concise — architectural nouns and verbs come straight from `/codebase-design`. Concision is not an excuse to drift.
+
+**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
+
+**Never substitute:** component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module).
+
+**Phrasings that fit:**
+
+- "Order intake module is shallow — interface nearly matches the implementation."
+- "Pricing leaks across the seam."
+- "Deepen: one interface, one place to test."
+- "Two adapters justify the seam: HTTP in prod, in-memory in tests."
+
+**Wins** are ≤6-word glossary gains: *"bugs concentrate here"*, *"one interface, N callers"*, *"tests hit one seam"*. Don't write *"easier to maintain"* or *"cleaner code"*.
+
+No hedging, no throat-clearing, no "it's worth noting that…". If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it.
 
 ## Mermaid & diagrams (scaffold behavior)
 
 - Store source in `data-src` on first paint; re-run `paintMermaid()` on theme toggle
+- `themedSource()` rewrites `style A|B|C` (shallow) and `style M` (deep) **by node ID** — only those four IDs are theme-aware. Give colored nodes those IDs; see the node-ID convention above.
 - Light fills: shallow nodes `#fecaca` / `#7f1d1d`; deep module `#86efac` / `#14532d`
 - Dark fills: shallow `#7f1d1d`; deep `#14532d` — see `themedSource()` in the scaffold script
 - `edgeLabelBackground: transparent`; after render, set edge-label rect/span background to the parent `.panel` computed `backgroundColor`
