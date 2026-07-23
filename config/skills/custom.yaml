@@ -62,6 +62,11 @@ entries:
     installed: true
     source: "custom/skills/zoom-out"
     path: "skills/zoom-out"
+  - name: "receipts"
+    description: "Audit a named corpus so every claim shows its receipts — backed and stated once"
+    installed: true
+    source: "custom/skills/receipts"
+    path: "skills/receipts"
   - name: "caveman"
     description: "Ultra-compressed replies — roughly 75% fewer tokens, full technical accuracy"
     installed: false
