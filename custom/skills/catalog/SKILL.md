@@ -39,7 +39,8 @@ Output lines:
 + skills/foo          # installed/overwritten
 - skills/bar          # removed
 ! skills/baz (source missing: …)                    # fix the row's source
-! skills/qux (unsafe path|source)                   # row escapes its root — fix the row
+! skills/../qux (unsafe path)                       # path escapes ~/.claude — fix the row
+! skills/quux (unsafe source)                       # source escapes the repo — fix the row
 ! config/skills/x.yaml (unreadable: …)              # whole file skipped — fix the YAML
 installed=N  removed=M  missing=K  unsafe=K  tracker-errors=K
 ```

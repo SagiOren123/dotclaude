@@ -4,12 +4,8 @@ Curated tracker per category — the source of truth for what's worth installing
 
 ## `installed` field
 
-The `installed` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
-
-| Value | Meaning |
-|---|---|
-| `true` | Should be present in `~/.claude/rules/` (sync installs it) |
-| `false` | Should not be installed (sync leaves it out) |
+Records desired install state, which sync enforces against `~/.claude/`. What sync does with each
+value is specified once, in [`custom/skills/catalog/SKILL.md`](../../custom/skills/catalog/SKILL.md).
 
 | Category | File |
 |---|---|
@@ -22,16 +18,23 @@ The `installed` field records desired install state, which `/catalog sync` enfor
 
 ## Workspace Source Projects
 
-Where candidates for these picks are sourced from, if you want to browse beyond the curated list:
+Where candidates for these picks are sourced from, if you want to browse beyond the curated list.
+`repos/*` rows carry no counts — they are external clones that change on every pull, so count them
+when you need one. Rule files are `.md` or `.mdc`, and a dir may also hold a README or an `assets/`
+subdir, so exclude those:
+
+```bash
+find <path> -maxdepth 1 -type f -name '*.md*' ! -name 'README*' | wc -l
+```
 
 | Project | Path | What it contains |
 |---|---|---|
-| ECC common | `repos/everything-claude-code/rules/common/` | 10 universal rules for all projects |
-| ECC languages | `repos/everything-claude-code/rules/<lang>/` | 12 language dirs × 5 rules each |
-| ECC web | `repos/everything-claude-code/rules/web/` | 7 web/frontend-specific rules |
-| ECC .claude/rules | `repos/everything-claude-code/.claude/rules/` | 2 project-local guardrail rules |
-| ECC .cursor/rules | `repos/everything-claude-code/.cursor/rules/` | 45 Cursor IDE rule files (not currently tracked in picks) |
-| WebGPU .cursor/rules | `repos/webgpu-claude-skill/.cursor/rules/` | 5 WebGPU Cursor rules (not currently tracked in picks) |
-| OMC templates | `repos/oh-my-claudecode/templates/rules/` | 6 reusable rule templates |
-| Remotion | `repos/everything-claude-code/skills/remotion-video-creation/rules/` | 27 Remotion domain rules |
+| ECC common | `repos/everything-claude-code/rules/common/` | Universal rules for all projects |
+| ECC languages | `repos/everything-claude-code/rules/<lang>/` | One dir per language, a handful of rules each |
+| ECC web | `repos/everything-claude-code/rules/web/` | Web/frontend-specific rules |
+| ECC .claude/rules | `repos/everything-claude-code/.claude/rules/` | Project-local guardrail rules |
+| ECC .cursor/rules | `repos/everything-claude-code/.cursor/rules/` | Cursor IDE rule files (not currently tracked in picks) |
+| WebGPU .cursor/rules | `repos/webgpu-claude-skill/.cursor/rules/` | WebGPU Cursor rules (not currently tracked in picks) |
+| OMC templates | `repos/oh-my-claudecode/templates/rules/` | Reusable rule templates |
+| Remotion | `repos/everything-claude-code/skills/remotion-video-creation/rules/` | Remotion domain rules |
 | custom | `custom/rules/` | User-authored custom rules |

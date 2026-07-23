@@ -8,16 +8,12 @@ See [`CLAUDE.md`](CLAUDE.md) for the workspace directory layout.
 
 ## Catalog
 
-Skills and rules are tracked in `config/skills/*.yaml` and `config/rules/*.yaml` with an `installed` field (`true` / `false`) recording the desired state that sync enforces. The `catalog` skill syncs `~/.claude/` against these picks — see [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md) for the commands.
+Skills and rules are tracked in `config/skills/*.yaml` and `config/rules/*.yaml` with an `installed` field. The `catalog` skill syncs `~/.claude/` against those picks — see [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md) for what each value means and how to run it.
 
 ## Repos
 
-External repos are listed in [`REPOS.md`](REPOS.md) with clone commands. Clone into `repos/`:
-
-```bash
-cd repos && git clone <url>
-```
+External repos are listed in [`REPOS.md`](REPOS.md), with the clone commands to place them under `repos/`.
 
 ## Custom items
 
-User-authored skills and rules live in `custom/` and are installed by the `catalog` skill. The maintained inventories are [`config/skills/custom.yaml`](config/skills/custom.yaml) and [`config/rules/custom.yaml`](config/rules/custom.yaml).
+User-authored skills and rules live in `custom/` and are installed by the `catalog` skill — see [`CLAUDE.md`](CLAUDE.md) for how they are filed. The maintained inventories are [`config/skills/custom.yaml`](config/skills/custom.yaml) and [`config/rules/custom.yaml`](config/rules/custom.yaml).

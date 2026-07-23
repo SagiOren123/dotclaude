@@ -7,30 +7,7 @@ Personal Claude Code configuration catalog — curated YAML tracker for skills a
 | Skills picks | [skills/INDEX.md](skills/INDEX.md) |
 | Rules picks | [rules/INDEX.md](rules/INDEX.md) |
 
-## Quick Links
-
-### Skills tracker
-- [AI Agents](skills/ai-agents.yaml)
-- [Frontend](skills/frontend.yaml)
-- [Backend](skills/backend.yaml)
-- [Testing](skills/testing.yaml)
-- [Security](skills/security.yaml)
-- [DevOps](skills/devops.yaml)
-- [Languages](skills/languages.yaml)
-- [Content & Writing](skills/content-writing.yaml)
-- [Product Management](skills/product-management.yaml)
-- [Productivity](skills/productivity.yaml)
-- [Engineering Workflow](skills/engineering-workflow.yaml)
-- [Custom](skills/custom.yaml)
-- [Agent Orchestration & Self-Improvement (cross-cutting)](skills/agent-orchestration.yaml)
-
-### Rules tracker
-- [Universal](rules/universal.yaml)
-- [Languages](rules/languages.yaml)
-- [Web](rules/web.yaml)
-- [Tooling](rules/tooling.yaml)
-- [Domain-Specific](rules/domain-specific.yaml)
-- [Custom](rules/custom.yaml)
+The two INDEX files above carry the full per-category tracker lists; this file does not repeat them.
 
 ## Catalog Management
 

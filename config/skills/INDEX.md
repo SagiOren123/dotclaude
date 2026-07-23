@@ -4,12 +4,8 @@ Curated tracker per category — the source of truth for what's worth loading an
 
 ## `installed` field
 
-The `installed` field records desired install state, which `/catalog sync` enforces against `~/.claude/`.
-
-| Value | Meaning |
-|---|---|
-| `true` | Should be present in `~/.claude/skills/` (sync installs it) |
-| `false` | Should not be installed (sync leaves it out) |
+Records desired install state, which sync enforces against `~/.claude/`. What sync does with each
+value is specified once, in [`custom/skills/catalog/SKILL.md`](../../custom/skills/catalog/SKILL.md).
 
 | Category | File |
 |---|---|
@@ -38,19 +34,21 @@ The `installed` field records desired install state, which `/catalog sync` enfor
 
 ## Workspace Source Projects
 
-Where candidates for these picks are sourced from, if you want to browse beyond the curated list:
+Where candidates for these picks are sourced from, if you want to browse beyond the curated list.
+`repos/*` rows carry no counts — they are external clones that change on every pull, so count them
+when you need one: `ls -1d <path>/*/ | wc -l`.
 
 | Project | Path | What it contains |
 |---|---|---|
-| ECC | `repos/everything-claude-code/skills/` | 277 skills across all domains |
+| ECC | `repos/everything-claude-code/skills/` | Skills across all domains |
 | skills | `repos/skills/skills/` | Matt Pocock engineering & productivity skills |
-| oh-my-claudecode | `repos/oh-my-claudecode/` | 40 multi-agent orchestration & workflow skills |
-| compound-engineering | `repos/compound-engineering-plugin/skills/` | 29 CE workflow skills |
-| CLI-Anything | `repos/CLI-Anything/skills/` | 50+ desktop/CLI tool skills |
+| oh-my-claudecode | `repos/oh-my-claudecode/` | Multi-agent orchestration & workflow skills |
+| compound-engineering | `repos/compound-engineering-plugin/skills/` | CE workflow skills |
+| CLI-Anything | `repos/CLI-Anything/skills/` | Desktop/CLI tool skills |
 | pm-skills | `repos/pm-skills/` | Product management skills |
 | impeccable | `repos/impeccable/` | Frontend design skill |
-| taste-skill | `repos/taste-skill/` | 12 visual taste / design direction skills |
-| ui-ux-pro-max | `repos/ui-ux-pro-max-skill/` | 7 UI/UX depth skills |
+| taste-skill | `repos/taste-skill/` | Visual taste / design direction skills |
+| ui-ux-pro-max | `repos/ui-ux-pro-max-skill/` | UI/UX depth skills |
 | webgpu | `repos/webgpu-claude-skill/` | WebGPU patterns |
 | best-practices | `repos/best-practices/` | Engineering kernel |
 | custom | `custom/skills/` | User-authored custom skills |
