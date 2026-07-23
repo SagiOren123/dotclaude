@@ -19,7 +19,7 @@ Run before calling the interaction layer done.
 
 ## Reduced motion
 
-- [ ] A `prefers-reduced-motion: reduce` block exists and covers animation, transition, and `scroll-behavior`
+- [ ] A `prefers-reduced-motion: reduce` block exists and covers animation, transition, and `scroll-behavior` (`css-architecture/assets/reset.css` ships one, view transitions included)
 - [ ] It uses `0.01ms`, not `none` (a zero-duration animation never fires `animationend`, hanging any JS awaiting it)
 - [ ] View transitions are disabled under reduced motion
 - [ ] The app is fully usable with reduced motion emulated in DevTools
@@ -40,6 +40,6 @@ Run before calling the interaction layer done.
 
 ## States
 
-- [ ] `:focus-visible` is styled everywhere; no bare `outline: none`
+- [ ] `:focus-visible` is styled everywhere; no bare `outline: none` (`css-architecture/assets/reset.css` supplies the floor — style it properly on top)
 - [ ] No affordance is hover-only — `:focus-within` (or always-visible on touch) as well
 - [ ] Hover, focus, active, and disabled states are all designed, not defaults

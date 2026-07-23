@@ -21,7 +21,9 @@ The rules are in `~/gitClones/dotclaude/customRepos/css-engineering/CLAUDE.md`. 
    as brittle as they always were. `references/nesting-and-scope.md`.
 4. **Name for meaning, not appearance.** `.card--featured`, never `.blue-border-lg`. The day the
    featured card turns green, one of those names is a lie. `references/organization.md`.
-5. **Check `anti-patterns.md`**, then run `checklist.md`.
+5. **Start the reset from `assets/reset.css`.** It is written to be copied in whole and imported with
+   `layer(reset)` — do not rewrite one from memory. `references/organization.md`.
+6. **Check `anti-patterns.md`**, then run `checklist.md`.
 
 ## The one line that runs the cascade
 
@@ -49,6 +51,7 @@ Consequences worth internalizing:
 | `references/layers-and-cascade.md` | `@layer`, specificity, `:where()`/`:is()`, `!important`, how conflicts actually resolve |
 | `references/nesting-and-scope.md` | Native nesting and its `&` rules, `@scope`, `:has()`, component isolation |
 | `references/organization.md` | File layout, naming, BEM vs utilities vs CSS Modules, when each earns its place |
+| `assets/reset.css` | The reset itself — copy it in, import it with `layer(reset)` |
 
 ## The three most often broken
 
@@ -75,6 +78,7 @@ npx stylelint "src/**/*.css"
 grep -rn "!important" src --include=*.css    # each one must be justified, or converted to a layer
 grep -rnE "#[a-zA-Z-]+\s*\{" src --include=*.css     # id selectors: specificity 100, unbeatable by a class
 grep -rc "&" src --include=*.css | sort -t: -k2 -rn | head    # the deepest-nested files: inspect them
+grep -rnE ":(where|is)\([^)]*::" src --include=*.css    # pseudo-element inside :where()/:is(): matches nothing
 ```
 
 In DevTools, the Styles pane shows the layer each rule came from and strikes through the losers. If you

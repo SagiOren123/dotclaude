@@ -35,7 +35,7 @@ Run before calling the layout done.
 
 ## Media
 
-- [ ] `img { max-inline-size: 100%; block-size: auto; }` is in the reset
+- [ ] `img { max-inline-size: 100%; block-size: auto; }` is in the reset (`css-architecture/assets/reset.css` has it)
 - [ ] Images filling a fixed box use `object-fit: cover`
 - [ ] Media has `aspect-ratio` (or `width`/`height` attributes) so nothing shifts as it loads
 - [ ] No horizontal scrollbar at any width

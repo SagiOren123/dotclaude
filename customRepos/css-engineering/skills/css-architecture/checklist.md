@@ -7,7 +7,7 @@ Run before calling the stylesheet done.
 - [ ] A single `@layer` order line sits at the very top of the entry stylesheet, before any layer is populated
 - [ ] Every rule is inside a layer (an unlayered rule beats all of them)
 - [ ] Third-party CSS is imported into an early layer, and overridden with plain classes
-- [ ] No `!important` outside a utility class or a deliberate override of an inline style you do not control
+- [ ] No `!important` outside a utility class, a deliberate override of an inline style you do not control, or an accessibility floor that honours a user preference (the `prefers-reduced-motion` reset)
 - [ ] No id selector is used for styling
 - [ ] Resets and base defaults use `:where()` so any class overrides them effortlessly
 

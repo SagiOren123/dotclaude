@@ -104,6 +104,18 @@ is something every component has to out-specify.
 Both also shorten selector lists, and — unlike a comma-separated list — they are *forgiving*: one
 unsupported selector inside `:is()` does not invalidate the whole rule.
 
+**Forgiving cuts both ways, and pseudo-elements are the trap.** A pseudo-element is not legal inside
+`:is()` or `:where()` — and rather than erroring, the argument is dropped silently. The rule still
+parses, and now matches less than you wrote, or nothing at all:
+
+```css
+:where(*, *::before, *::after) { box-sizing: border-box; }   /* the pseudo-elements are dropped */
+:where(::view-transition-old(*)) { animation: none; }        /* matches nothing, at all */
+```
+
+Never wrap a selector naming a pseudo-element. There is no cost to leaving it plain — `::before` is
+0-0-1 and beats nothing.
+
 ## Keep specificity flat
 
 | Selector | Specificity | Verdict |
@@ -122,5 +134,8 @@ The whole hierarchy is avoidable. One class per component part, in a layer.
 - In a **utility** class whose entire purpose is to override (`.sr-only`, `.hidden`).
 - In a **user** stylesheet or an accessibility override.
 - To override an inline style you do not control (a third-party widget).
+- In an **accessibility floor** that honours a user preference (the `prefers-reduced-motion`
+  reset) — `!important` inverts layer order, so only an early-layer important declaration can
+  beat a later layer's transition.
 
 Everywhere else it is a symptom, and the cure is a layer.

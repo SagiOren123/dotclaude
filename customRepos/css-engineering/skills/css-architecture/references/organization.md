@@ -5,7 +5,7 @@
 ```
 styles/
 ├── main.css              # the @layer order line, and the imports. Nothing else.
-├── reset.css             # @layer reset
+├── reset.css             # @layer reset — start from `assets/reset.css`
 ├── tokens.css            # @layer tokens — every custom property, on :root
 ├── base.css              # @layer base — element defaults (html, body, headings, links)
 ├── layout/               # @layer layout — page-level structure
@@ -31,6 +31,25 @@ styles/
 One file per component, named for the component. The point is that a developer looking for the card's
 styles finds them in `card.css` and nowhere else — no "misc.css", no "overrides.css", no
 "fixes-2024.css". A file whose name does not say what is in it becomes the place everything goes to die.
+
+`reset.css` is UA normalization plus the cross-browser floors every project wants anyway — the rules
+you would be annoyed to have to write again (`box-sizing`, fluid media, `scrollbar-gutter`, a
+`:focus-visible` outline). The test is whether a project would ever want it *off*: if the answer is
+plausibly yes, it is a design decision and belongs in `base.css`, along with anything referencing a
+token:
+
+```css
+/* base.css */
+:where(body) {
+  min-block-size: 100svb;
+  line-height: 1.5;
+  isolation: isolate; /* or your framework's mount node */
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+```
 
 ## Name the role, never the appearance
 

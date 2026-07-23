@@ -17,7 +17,7 @@ enhancement; never as the mechanism a navigation depends on.
 ## The cascade is the architecture
 
 - **Layers, not specificity wars.** Declare `@layer reset, base, tokens, layout, components, utilities;` once, at the top, and the order of your layers decides everything. A later layer wins regardless of specificity.
-- **Never `!important`** to win a fight you can win with a layer. (`!important` is legitimate in a utility layer and in user overrides — nowhere else.)
+- **Never `!important`** to win a fight you can win with a layer. (`!important` is legitimate in a utility layer, in user overrides, and in an accessibility floor that honours a user preference such as `prefers-reduced-motion` — nowhere else.)
 - **Keep specificity flat.** One class. `#id` selectors and long descendant chains are how a stylesheet becomes unmaintainable.
 - Selectors describe *what a thing is*, not what it looks like: `.card`, not `.mt-4-blue`.
 
