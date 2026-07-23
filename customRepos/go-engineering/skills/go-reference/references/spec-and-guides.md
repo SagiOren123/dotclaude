@@ -53,7 +53,9 @@ Authoritative for *the expanded rationale* behind the review comments — the sa
 examples and the "why." Its three tiers (Style Guide / Style Decisions / Best Practices) are useful when
 a reviewer and an author disagree on a judgment call; cite the relevant decision.
 
-## Version facts (verified 2026-07)
+## Version facts — what landed where
+
+These do not change. Once a feature has landed in a release, that release is a permanent fact.
 
 | Feature | Landed | Note |
 |---|---|---|
@@ -62,7 +64,20 @@ a reviewer and an author disagree on a judgment call; cite the relevant decision
 | Range-over-func iterators + `iter` package | **1.23** | `func(func() bool)`, `func(func(K) bool)`, `func(func(K,V) bool)`; `slices`/`maps` iterator funcs |
 | `tool` directive in `go.mod`, `go tool`, `go get -tool` | **1.24** | replaces the `tools.go` blank-import hack |
 | Generic type aliases | **1.24** | a type alias may be parameterized |
-| Latest stable | **1.26** | released Feb 2026 (1.26.5, 2026-07); Green Tea GC on by default |
 
-Do not state a "landed in version X" claim without checking it against go.dev/doc/go1.NN — the release
-notes are the source, and the version pages are stable URLs.
+Verified against go.dev/doc/go1.NN, 2026-07. Do not state a "landed in version X" claim without checking
+it against that page — the release notes are the source, and the version pages are stable URLs.
+
+## The current release — perishable, check it rather than cite it
+
+Everything above is permanent; **this is not.** A "latest stable" written into a file goes stale on the
+next release with nothing to signal it, so treat the number below as a snapshot and prefer the local
+answer:
+
+```bash
+go version                       # what this machine actually runs
+```
+
+As of **2026-07**: latest stable **1.26** (1.26.0 released 2026-02-10; 1.26.5, 2026-07-07), with the
+Green Tea GC on by default — "previously available as an experiment in Go 1.25, is now enabled by
+default" (go.dev/doc/go1.26). Current releases and dates: go.dev/doc/devel/release.

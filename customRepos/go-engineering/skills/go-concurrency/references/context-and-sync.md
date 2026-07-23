@@ -121,5 +121,5 @@ For the general case a plain `map` under a `Mutex` is simpler and usually faster
 - It only sees code paths that execute, so its value depends on tests actually exercising the concurrent
   paths (multiple goroutines, real contention). Write a test that hammers the shared state from several
   goroutines.
-- Run it in CI as its own lane (it costs 2–10× time/memory). A concurrent package without a `-race` CI
-  run is untested where it matters most.
+- Run it in CI as its own lane (it costs roughly 5–10× memory and 2–20× time). A concurrent package
+  without a `-race` CI run is untested where it matters most.

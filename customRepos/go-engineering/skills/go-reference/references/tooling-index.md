@@ -43,8 +43,8 @@ against go.dev (2026-07).
 - **`go test -race ./...`** instruments memory accesses and reports data races at runtime. A reported
   race is undefined behavior, not a style note.
 - It only finds races on code paths that actually execute, so it is only as good as the test coverage of
-  concurrent paths. Run it in CI; it roughly 2–10× the time and memory, which is why it is a separate
-  lane, not the default local build.
+  concurrent paths. Run it in CI; it costs roughly **5–10× the memory and 2–20× the time**, which is why
+  it is a separate lane, not the default local build.
 
 ## What the bundle does *not* cover
 

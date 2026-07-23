@@ -11,7 +11,8 @@ true in a CLI, a library, a data pipeline, or a service.
 - **Go 1.26** (current stable line, released Feb 2026) recommended; **1.22 is the floor** — that is where the loop variable
   became per-iteration (`for i := range xs { go f(i) }` is now safe) and where `for range n` over an
   integer landed. Write 1.22+ code; gate anything newer (range-over-func iterators are 1.23,
-  `go tool` is 1.24) behind a version note.
+  `go tool` is 1.24) behind a version note. Every version fact above is sourced in
+  `skills/go-reference/references/spec-and-guides.md` — change it there, not here.
 - **`gofmt` output is the house style, full stop.** Not a preference, not negotiable, no per-project
   overrides. Code that is not `gofmt`-clean does not merge. Run `gofmt -l .` (or `goimports`); a
   non-empty listing is a failure.

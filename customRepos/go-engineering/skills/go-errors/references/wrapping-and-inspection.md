@@ -14,8 +14,8 @@ if err != nil {
 context that says *where* and *what* — the operation and its key inputs — so the final message reads as a
 trail: `store.Load 42: query users: connection refused`.
 
-**One `%w` per `Errorf`** historically; multiple `%w` verbs (joining several causes) are supported and
-produce a multi-error like `errors.Join`.
+**One `%w` per `Errorf`** before 1.20; since **1.20** multiple `%w` verbs (joining several causes) are
+supported and produce a multi-error like `errors.Join`.
 
 ## `%v` deliberately hides the cause
 
