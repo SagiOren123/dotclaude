@@ -1,6 +1,6 @@
 # Rules Catalog
 
-Curated tracker per category — the source of truth for what's worth installing and what's actually installed in `~/.claude/rules/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every rule that exists upstream. The `path` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
+Curated tracker per category — the source of truth for what's worth installing and the desired install state for `~/.claude/rules/` (enforced by sync). Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every rule that exists upstream. The `path` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
 
 ## `installed` field
 
@@ -34,7 +34,7 @@ find <path> -maxdepth 1 -type f -name '*.md*' ! -name 'README*' | wc -l
 | ECC web | `repos/everything-claude-code/rules/web/` | Web/frontend-specific rules |
 | ECC .claude/rules | `repos/everything-claude-code/.claude/rules/` | Project-local guardrail rules |
 | ECC .cursor/rules | `repos/everything-claude-code/.cursor/rules/` | Cursor IDE rule files (not currently tracked in picks) |
-| WebGPU .cursor/rules | `repos/webgpu-claude-skill/.cursor/rules/` | WebGPU Cursor rules (not currently tracked in picks) |
+| WebGPU .cursor/rules | `repos/webgpu-claude-skill/.cursor/rules/` | WebGPU Cursor rules — tracked in [`domain-specific.yaml`](domain-specific.yaml) (currently `installed: false`) |
 | OMC templates | `repos/oh-my-claudecode/templates/rules/` | Reusable rule templates |
 | Remotion | `repos/everything-claude-code/skills/remotion-video-creation/rules/` | Remotion domain rules |
 | custom | `custom/rules/` | User-authored custom rules |

@@ -1,6 +1,6 @@
 # Skills Catalog
 
-Curated tracker per category — the source of truth for what's worth loading and what's actually installed in `~/.claude/skills/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every skill that exists upstream.
+Curated tracker per category — the source of truth for what's worth loading and the desired install state for `~/.claude/skills/` (enforced by sync). Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every skill that exists upstream.
 
 ## `installed` field
 
@@ -62,4 +62,4 @@ when you need one: `ls -1d <path>/*/ | wc -l`.
 | css-engineering | `customRepos/css-engineering/skills/` | 5 CSS skills — architecture, design tokens, layout, interaction, performance |
 | k8s-engineering | `customRepos/k8s-engineering/skills/` | 5 Kubernetes skills — workloads, networking, security, config/delivery, troubleshooting |
 
-Note: `repos/firecrawl/` is *not* a skill source in this clone — it's the core Firecrawl product monorepo with empty placeholder stub dirs (`firecrawl-cli-skills/`, `firecrawl-skills/`) pointing at separate, uncloned sibling repos. Any `firecrawl:*` skills in use come from an installed plugin elsewhere, unrelated to this checkout.
+Note: `repos/firecrawl/` is *not* a skill source in this clone — it's the core Firecrawl product monorepo with stub dirs (`firecrawl-cli-skills/`, `firecrawl-skills/`; README only) pointing at separate, uncloned sibling repos. Any `firecrawl:*` skills in use come from an installed plugin elsewhere, unrelated to this checkout.

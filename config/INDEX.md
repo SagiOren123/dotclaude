@@ -1,6 +1,6 @@
 # config
 
-Personal Claude Code configuration catalog — curated YAML tracker for skills and rules, tracked with an `installed` field against what's actually present in `~/.claude/`.
+Personal Claude Code configuration catalog — curated YAML trackers for skills and rules. Sync behaviour: [`custom/skills/catalog/SKILL.md`](../custom/skills/catalog/SKILL.md).
 
 | Section | Path |
 |---|---|
@@ -8,7 +8,3 @@ Personal Claude Code configuration catalog — curated YAML tracker for skills a
 | Rules picks | [rules/INDEX.md](rules/INDEX.md) |
 
 The two INDEX files above carry the full per-category tracker lists; this file does not repeat them.
-
-## Catalog Management
-
-Use the `catalog` skill to sync `~/.claude/` with the catalog — see [`custom/skills/catalog/SKILL.md`](../custom/skills/catalog/SKILL.md) for the commands.
