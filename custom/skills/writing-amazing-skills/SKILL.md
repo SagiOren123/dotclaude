@@ -1,6 +1,6 @@
 ---
 name: writing-amazing-skills
-description: Write skills that keep you in control — Pocock voice and stance. For craft-only predictability, see writing-great-skills.
+description: Write skills that keep you in control — Pocock voice and stance. For predictability without the control stance, see writing-great-skills.
 disable-model-invocation: true
 ---
 

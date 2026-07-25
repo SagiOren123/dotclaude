@@ -82,3 +82,8 @@ entries:
     installed: true
     source: "custom/agents/minimalist.md"
     path: "agents/minimalist.md"
+  - name: "writing-amazing-skills"
+    description: "Write skills that keep you in control — Pocock voice and stance"
+    installed: true
+    source: "custom/skills/writing-amazing-skills"
+    path: "skills/writing-amazing-skills"
