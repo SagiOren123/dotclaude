@@ -2,19 +2,25 @@
 
 The domain model for this skill. Two root virtues sit side by side: **Predictability** (the agent runs the same _process_ every time) and **Control** (the human still owns the work). Every term below is a lever on one or both. Disclosed reference for [`writing-amazing-skills`](SKILL.md).
 
-Terms group by axis: **Stance** (ideology), **Invocation**, **Information Hierarchy**, **Steering**, **Pruning**. Each **failure mode** lives beside the lever that cures it.
+Terms group by axis: **Root Virtues**, **Stance** (ideology), **Invocation**, **Information Hierarchy**, **Steering**, **Pruning**. Each **failure mode** lives beside the lever that cures it.
 
 **Bold terms** in any definition are themselves defined here; find them by their heading.
 
-## Stance
-
-Why a skill exists for a real engineer — not only how it is structured.
-
-### Control
+## Control
 
 The human remains the authority over goals, trade-offs, and when to ship. A skill is a lever in their hand, not a process that replaces them. **Cognitive load** is the price of that agency; spend it where judgment matters. The opposite failure is **process capture**.
 
 _Avoid_: autonomy-first, agent-owned workflow, autopilot
+
+## Predictability
+
+The degree to which a skill makes the agent behave the same _way_ on every run — the same process, not the same output (a brainstorming skill should _predictably_ diverge; its tokens vary, its behaviour doesn't). The craft root virtue; **control** is its stance twin — cost and maintainability are symptoms of predictability, not rivals to it.
+
+_Avoid_: consistency, reliability, robustness, output-determinism
+
+## Stance
+
+Why a skill exists for a real engineer — not only how it is structured.
 
 ### Composable
 
@@ -50,25 +56,13 @@ _Avoid_: preference (too soft), option
 
 Something the environment can answer — filesystem layout, test output, tracker state, cited primary source. The agent looks it up; asking the human for a fact is a failure of **legwork**.
 
-_Avoid_: question, unknown
-
-### Tight
-
-A feedback signal that is fast, deterministic, and sharp enough to steer — the loop goes **red** on the real symptom. Spend disproportionate effort building and tightening loops before theorising. A leading word that collapses "fast / deterministic / low-overhead / agent-runnable."
-
-_Avoid_: quick check, sanity test (underspecified)
+_Avoid_: assumption, guess
 
 ### Process Capture
 
 _Failure mode._ The skill set starts owning the human's workflow: mandatory chains, no escape hatches, decisions absorbed by the agent, "just trust the process." The ideology failure symmetric to craft failures like **sprawl**. Cure: split toward **composable** levers, restore **decision** checkpoints, delete steps that exist only to keep the agent in charge.
 
 _Avoid_: over-process, ceremony, bureaucracy
-
-## Predictability
-
-The degree to which a skill makes the agent behave the same _way_ on every run — the same process, not the same output (a brainstorming skill should _predictably_ diverge; its tokens vary, its behaviour doesn't). The craft root virtue; **control** is its stance twin — cost and maintainability are symptoms of predictability, not rivals to it.
-
-_Avoid_: consistency, reliability, robustness, output-determinism
 
 ## Invocation
 
@@ -191,6 +185,12 @@ _Avoid_: path, case, fork
 A compact pretrained concept the agent thinks with (_seam_, _tight_, _grill_, _tracer bullet_). Repeat the token, never the essay. Serves **predictability** in execution and invocation, and builds **shared language**. Prefer existing words; coined words pay definition tokens.
 
 _Avoid_: keyword, term, motif
+
+### Tight
+
+A feedback signal that is fast, deterministic, and sharp enough to steer — the loop goes **red** on the real symptom. Spend disproportionate effort building and tightening loops before theorising. A leading word that collapses "fast / deterministic / low-overhead / agent-runnable."
+
+_Avoid_: quick check, sanity test (underspecified)
 
 ### Completion Criterion
 
