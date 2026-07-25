@@ -1,7 +1,6 @@
 ---
 name: sniff-detective
 description: Read-only code sniff detective. Sniffs out waste, dead code, over-abstraction, duplicated logic, and careless errors — reports only, never edits. Use proactively after writing or modifying code, when reviewing diffs, or when asked to slim down, declutter, or deslop.
-model: sonnet
 tools: [Read, Grep, Glob, Bash]
 ---
 

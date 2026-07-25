@@ -77,3 +77,8 @@ entries:
     installed: true
     source: "custom/agents/sniff-detective.md"
     path: "agents/sniff-detective.md"
+  - name: "minimalist"
+    description: "Sufficiency lens — minimum required for the goal; minimal arch that still works; reports only"
+    installed: true
+    source: "custom/agents/minimalist.md"
+    path: "agents/minimalist.md"
