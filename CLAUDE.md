@@ -6,7 +6,7 @@ Personal Claude Code workspace.
 |---|---|
 | `repos/` | External git-tracked Claude Code plugin/skill repos — all gitignored; see `repos/CLAUDE.md` for per-project commands. Clone list: [`REPOS.md`](REPOS.md). |
 | `config/` | Personal catalog: curated YAML trackers for skills and rules. Sync: [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md). |
-| `custom/` | User-authored custom skills and rules — canonical source for catalog installs; plus `custom/reference/` for idea/reference docs that are neither |
+| `custom/` | User-authored custom skills, rules, and agents — canonical source for catalog installs; plus `custom/reference/` for idea/reference docs that are neither |
 | `customRepos/` | Locally authored, self-contained packages — see **Custom Package** in [`CONTEXT.md`](CONTEXT.md). Git-tracked (unlike `repos/`). |
 | `research/` | Dated research into how the catalog itself should evolve — findings, sources, and standard proposals; some applied into `config/`, some not |
 

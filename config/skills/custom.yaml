@@ -1,6 +1,6 @@
 title: "Custom Skills"
 scope: |
-  Every skill sourced from `custom/` is tracked here, whatever its topic — locally authored, adopted from a repo that dropped it, or a copy taken so it could be modified. Filing by source rather than by topic keeps one home per custom skill; splitting them across topical trackers is what previously produced a duplicate row.
+  Every skill or agent sourced from `custom/` is tracked here, whatever its topic — locally authored, adopted from a repo that dropped it, or a copy taken so it could be modified. Filing by source rather than by topic keeps one home per custom item; splitting them across topical trackers is what previously produced a duplicate row.
 entries:
   - name: "catalog"
     description: "Sync ~/.claude against the YAML trackers by flipping installed"
@@ -72,3 +72,8 @@ entries:
     installed: false
     source: "custom/skills/caveman"
     path: "skills/caveman"
+  - name: "sniff-detective"
+    description: "Read-only sniff detective — waste, dead code, mistakes; not LOC golf; reports only"
+    installed: true
+    source: "custom/agents/sniff-detective.md"
+    path: "agents/sniff-detective.md"
