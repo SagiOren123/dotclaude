@@ -73,17 +73,17 @@ entries:
     source: "custom/skills/caveman"
     path: "skills/caveman"
   - name: "sniff-detective"
-    description: "Read-only sniff detective — waste, dead code, mistakes; not LOC golf; reports only"
+    description: "Waste hunt — existing dead code/ceremony/mistakes; reports only (not sufficiency redesign)"
     installed: true
     source: "custom/agents/sniff-detective.md"
     path: "agents/sniff-detective.md"
   - name: "minimalist"
-    description: "Sufficiency lens — minimum required for the goal; minimal arch that still works; reports only"
+    description: "Sufficiency — enough for the goal; minimal arch that still works; reports only (not waste cleanup)"
     installed: true
     source: "custom/agents/minimalist.md"
     path: "agents/minimalist.md"
   - name: "writing-amazing-skills"
-    description: "Write skills that keep you in control — Pocock voice and stance"
+    description: "Write and edit skills — the stance that keeps them under your control, and the craft that gives them their shape"
     installed: true
     source: "custom/skills/writing-amazing-skills"
     path: "skills/writing-amazing-skills"
