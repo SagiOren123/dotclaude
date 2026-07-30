@@ -37,6 +37,11 @@ entries:
     installed: false
     source: "custom/skills/sharpening-wording"
     path: "skills/sharpening-wording"
+  - name: "mermaid-diagrams"
+    description: "Evidence-traced Mermaid diagrams picked by subject shape"
+    installed: true
+    source: "custom/skills/mermaid-diagrams"
+    path: "skills/mermaid-diagrams"
   - name: "refactoring-pass"
     description: "Fowler-style small-step, behavior-preserving structural change"
     installed: true
