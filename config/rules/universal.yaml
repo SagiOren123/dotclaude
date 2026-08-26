@@ -31,17 +31,17 @@ entries:
     path: "rules/ecc/common/agents.md"
   - name: "code-review.md"
     description: "Review triggers, severity levels, and the approval criteria"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/rules/common/code-review.md"
     path: "rules/ecc/common/code-review.md"
   - name: "hooks.md"
     description: "PreToolUse/PostToolUse/Stop hooks and TodoWrite practice"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/rules/common/hooks.md"
     path: "rules/ecc/common/hooks.md"
   - name: "patterns.md"
     description: "Skeleton projects, repository pattern, and API response envelopes"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/rules/common/patterns.md"
     path: "rules/ecc/common/patterns.md"
   - name: "performance.md"
