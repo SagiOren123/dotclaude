@@ -22,3 +22,8 @@ entries:
     installed: true
     source: "custom/rules/git-workflow.md"
     path: "rules/git-workflow.md"
+  - name: "single-source-of-truth.md"
+    description: "One meaning, one place — edit the canonical source; treat restatements as caches"
+    installed: true
+    source: "custom/rules/single-source-of-truth.md"
+    path: "rules/single-source-of-truth.md"
