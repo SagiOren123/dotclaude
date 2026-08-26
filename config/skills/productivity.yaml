@@ -15,19 +15,19 @@ entries:
     installed: true
     source: "repos/skills/skills/productivity/handoff"
     path: "skills/handoff"
-  - name: "writing-great-skills"
-    description: "Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable."
+  - name: "writing-for-agents"
+    description: "Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable."
     installed: true
-    source: "repos/skills/skills/productivity/writing-great-skills"
-    path: "skills/writing-great-skills"
+    source: "repos/skills/skills/productivity/writing-for-agents"
+    path: "skills/writing-for-agents"
   - name: "search-first"
     description: "Search for existing tools and libraries before writing custom code"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/search-first"
     path: "skills/search-first"
   - name: "ck"
     description: "Per-project memory that auto-loads context and tracks sessions with git activity"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/ck"
     path: "skills/ck"
   - name: "teach"
@@ -55,6 +55,18 @@ entries:
     installed: true
     source: "repos/skills/skills/productivity/grilling"
     path: "skills/grilling"
+  - name: "to-questionnaire"
+    description: "Turn a decision you cannot fully answer into a questionnaire for someone else to fill in."
+    installed: true
+    source: "repos/skills/skills/productivity/to-questionnaire"
+    path: "skills/to-questionnaire"
+  - name: "wait-what"
+    description: "Stop and re-pitch the last message when it did not land — Simplified Technical English plus repo ubiquitous language."
+    installed: true
+    source: "repos/skills/skills/productivity/wait-what"
+    path: "skills/wait-what"
+
+  # deferred / in-progress / renamed away
   - name: "claude-handoff"
     description: "Hand the current conversation off to a fresh background agent that picks up the work immediately."
     installed: false
@@ -65,3 +77,8 @@ entries:
     installed: false
     source: "repos/skills/skills/in-progress/loop-me"
     path: "skills/loop-me"
+  - name: "writing-great-skills"
+    description: "Renamed upstream to writing-for-agents — kept so sync removes the old install path."
+    installed: false
+    source: "repos/skills/skills/productivity/writing-for-agents"
+    path: "skills/writing-great-skills"

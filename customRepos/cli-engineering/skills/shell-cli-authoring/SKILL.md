@@ -1,6 +1,6 @@
 ---
 name: shell-cli-authoring
-description: Write a new shell script or CLI tool to a consistent standard — strict mode, quoted expansions, getopts or while/case argument parsing, mandatory -h/--help and --version, stdout-for-data/stderr-for-messages, sysexits exit codes, NO_COLOR and TTY handling, safe temp files and locks. Use when asked to write, create, build, or scaffold a shell script, a bash CLI, an installer, a wrapper, a backup script, or a cron/systemd job. Also use when adding flags, help text, or argument parsing to an existing script.
+description: Write a shell/CLI to standard — strict mode, getopts, --help/--version, sysexits. Use when writing or scaffolding a bash CLI, installer, wrapper, or adding flags/help.
 ---
 
 # Shell / CLI Authoring

@@ -6,33 +6,32 @@ scope: |
 entries:
   - name: "git-workflow"
     description: "Branching, commit conventions, merge vs rebase, and conflict resolution"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/git-workflow"
     path: "skills/git-workflow"
   - name: "git-guardrails-claude-code"
     description: "Hooks that block destructive git commands before they execute"
-    installed: true
+    installed: false
     source: "repos/skills/skills/misc/git-guardrails-claude-code"
     path: "skills/git-guardrails-claude-code"
   - name: "config-gc"
     description: "Periodic ~/.claude cleanup of stale, orphaned, or low-value config"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/config-gc"
     path: "skills/config-gc"
   - name: "production-audit"
     description: "Local-evidence production readiness audit for shipped apps and pre-launch reviews"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/production-audit"
     path: "skills/production-audit"
-
   - name: "deployment-patterns"
     description: "CI/CD pipelines, containerization, health checks, and rollback strategy"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/deployment-patterns"
     path: "skills/deployment-patterns"
   - name: "docker-patterns"
     description: "Docker and Compose for local dev, container security, and networking"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/docker-patterns"
     path: "skills/docker-patterns"
   - name: "opensource-pipeline"
@@ -48,11 +47,11 @@ entries:
     path: "skills/kubernetes-patterns"
   - name: "github-ops"
     description: "Issue triage, PR management, CI, and releases via the gh CLI"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/github-ops"
     path: "skills/github-ops"
   - name: "repo-scan"
     description: "Audit every source file, detect vendored libraries, verdict per module"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/repo-scan"
     path: "skills/repo-scan"

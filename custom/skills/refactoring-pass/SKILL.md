@@ -1,11 +1,6 @@
 ---
 name: refactoring-pass
-description: |
-  Refactoring discipline distilled from Fowler — small-step, behavior-preserving structural
-  change. Use for a refactoring pass, cleanup before/after a feature or bug fix, or when
-  structural friction (duplication, long functions, tangled conditionals) blocks the current
-  change. If tests are weak or missing, use legacy-code-changes first. Do NOT trigger for
-  greenfield code with no existing structure to preserve.
+description: Fowler-style refactoring — small-step, behavior-preserving. Use for a refactoring pass, cleanup around a change, or structural friction; use legacy-code-changes first if tests are weak.
 ---
 
 # OBEY Refactoring by Martin Fowler

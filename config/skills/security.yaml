@@ -5,7 +5,7 @@ scope: |
 entries:
   - name: "security-review"
     description: "Comprehensive security checklist and patterns for auth, input, secrets, and APIs."
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/security-review"
     path: "skills/security-review"
   - name: "security-scan"

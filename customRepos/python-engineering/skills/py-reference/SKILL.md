@@ -1,6 +1,6 @@
 ---
 name: py-reference
-description: Canonical reference for the Python language, type system, and toolchain — docs.python.org, the load-bearing PEPs, the typing spec, the reach-for-first stdlib, and the uv/ruff/mypy/pyright option refs. A lookup surface the other Python skills cite rather than a workflow. Use when you need the exact, authoritative wording of a Python rule: what a PEP specifies, how a typing construct behaves, which stdlib module owns a job, or what a tool's option does.
+description: Authoritative Python lookup — docs, PEPs, typing spec, stdlib, uv/ruff/mypy. Use when you need exact wording of a PEP, typing construct, stdlib module, or tool option.
 ---
 
 # Python Standards Reference

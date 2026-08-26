@@ -34,11 +34,6 @@ entries:
     installed: false
     source: "repos/skills/skills/in-progress/writing-fragments"
     path: "skills/writing-fragments"
-  - name: "edit-article"
-    description: "Edit and improve articles by restructuring sections, improving clarity, and tightening prose."
-    installed: false
-    source: "repos/skills/skills/personal/edit-article"
-    path: "skills/edit-article"
   - name: "content-engine"
     description: "Platform-native content systems for X, LinkedIn, TikTok, YouTube, and newsletters"
     installed: false
@@ -54,3 +49,10 @@ entries:
     installed: false
     source: "repos/everything-claude-code/skills/video-editing"
     path: "skills/video-editing"
+
+  # deferred — upstream deleted personal/ bucket
+  - name: "edit-article"
+    description: "Edit and improve articles by restructuring sections, improving clarity, and tightening prose."
+    installed: false
+    source: "repos/skills/skills/personal/edit-article"
+    path: "skills/edit-article"

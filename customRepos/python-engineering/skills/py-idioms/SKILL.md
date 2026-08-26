@@ -1,6 +1,6 @@
 ---
 name: py-idioms
-description: Write Python that reads as Python — the idioms a Python reviewer expects. Use when asked to make code more Pythonic, choose between EAFP and LBYL or fix exception handling, replace a loop with a comprehension or a lazy generator, manage a file/lock/connection with a context manager, reach for pathlib over os.path, use match for structural dispatch, apply f-strings/t-strings, or name and lay out a module per PEP 8.
+description: Pythonic idioms a reviewer expects — EAFP, comprehensions, pathlib, context managers. Use when making code more Pythonic, fixing exceptions, or PEP 8 layout.
 ---
 
 # Python Idioms

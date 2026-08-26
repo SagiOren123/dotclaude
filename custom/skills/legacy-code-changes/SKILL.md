@@ -1,10 +1,6 @@
 ---
 name: legacy-code-changes
-description: |
-  Legacy-code discipline distilled from Feathers — gain control (characterization tests, seams)
-  before improving design. Use when changing code whose behavior is unclear, tests are weak or
-  missing, or hidden dependencies block a seam. Do NOT trigger once trustworthy tests and clean
-  seams exist — use refactoring-pass instead.
+description: Feathers-style legacy changes — characterization tests and seams before redesign. Use when behavior is unclear, tests are weak/missing, or seams are blocked; use refactoring-pass once tests exist.
 ---
 
 # OBEY Working Effectively with Legacy Code by Michael Feathers

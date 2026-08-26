@@ -1,6 +1,6 @@
 ---
 name: ts-types
-description: Write TypeScript types to a consistent standard — prefer inference and annotate only at boundaries, use unknown instead of any at untyped edges, model data as discriminated unions so illegal states are unrepresentable, narrow before use, and choose interface vs type deliberately. Use when asked to type a value, function, or object, add or fix a type annotation, remove an any, turn a set of booleans into a union, narrow an unknown, pick between interface and type, or apply a utility type like Partial/Pick/Omit/Record.
+description: TypeScript types to standard — infer by default, unknown at edges, illegal states unrepresentable. Use when typing values/functions, removing any, modeling unions, or applying utility types.
 ---
 
 # TypeScript Types

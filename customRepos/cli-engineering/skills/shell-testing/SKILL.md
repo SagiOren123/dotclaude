@@ -1,6 +1,6 @@
 ---
 name: shell-testing
-description: Test a shell script. Produces a test strategy plus generated bats-core or ShellSpec tests covering the CLI interface contract (--help, --version, unknown options, stdout vs stderr, exit codes), the data path, edge cases (spaces, newlines, leading hyphens, empty strings), and error branches. Use when asked to test a bash script, write bats tests, write shellspec tests, add test coverage to a script, or check that a script behaves correctly.
+description: bats-core or ShellSpec tests for a script's CLI contract and data path. Use when testing a bash script, writing bats/shellspec, or adding script coverage.
 ---
 
 # Shell Testing

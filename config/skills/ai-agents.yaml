@@ -49,8 +49,3 @@ entries:
     installed: true
     source: "repos/oh-my-claudecode/skills/autopilot"
     path: "skills/autopilot"
-  - name: "ultrawork"
-    description: "Parallel execution engine for high-throughput task completion."
-    installed: true
-    source: "repos/oh-my-claudecode/skills/ultrawork"
-    path: "skills/ultrawork"

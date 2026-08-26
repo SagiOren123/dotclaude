@@ -1,6 +1,6 @@
 ---
 name: shell-script-review
-description: Review, audit, check, or fix an existing shell script. Produces a findings report covering ShellCheck results, correctness bugs that ShellCheck misses, security (secrets, eval, temp-file races, locks), CLI/clig.dev conformance (--help, --version, stdout vs stderr, exit codes), portability, and maintainability. Use when asked to review a bash script, audit a shell script, find bugs in a script, check a script against standards, or make an existing script conform.
+description: Audit an existing shell script — ShellCheck, security, clig.dev, portability. Use when reviewing, auditing, or fixing a bash script against standards.
 ---
 
 # Shell Script Review

@@ -1,6 +1,6 @@
 ---
 name: shell-cli-docs
-description: Write a man page, a README, or usage documentation for a shell script or CLI tool. Produces a man(1) page via scdoc or pandoc with the canonical man-pages(7) section order (NAME, SYNOPSIS, DESCRIPTION, OPTIONS, EXIT STATUS, ENVIRONMENT, FILES, BUGS, EXAMPLES, SEE ALSO), plus README and usage docs. Use when asked to document a script, write a man page, write a README for a CLI tool, or add usage documentation.
+description: Man page, README, or usage docs for a CLI. Use when documenting a script, writing a man page, or adding CLI usage docs.
 ---
 
 # Shell / CLI Documentation

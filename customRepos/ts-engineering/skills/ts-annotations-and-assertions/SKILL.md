@@ -1,6 +1,6 @@
 ---
 name: ts-annotations-and-assertions
-description: Use TypeScript's assertion and annotation tools correctly — satisfies to check a value while keeping its narrow type, annotations for contracts, as and the non-null ! only as commented escape hatches, @ts-expect-error over @ts-ignore, and never @ts-nocheck or as any. Use when choosing between satisfies, as, and an annotation, silencing a type error, casting a value, using as const, or explaining a surprising excess-property, fresh-vs-stale-object, empty-object-type, or type-vs-value error.
+description: satisfies vs annotation vs as — escape hatches used deliberately. Use when choosing satisfies/as/annotation, silencing errors, as const, or odd excess-property errors.
 ---
 
 # Annotations and Assertions

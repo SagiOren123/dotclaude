@@ -1,6 +1,6 @@
 ---
 name: py-data-modeling
-description: Model data so illegal states are unrepresentable and validate external input at the boundary. Use when asked to design a dataclass or model, replace a dict or a pile of booleans with a real type, prevent contradictory states with a union of variants, model an enum, choose between dataclass/NamedTuple/TypedDict/pydantic, or validate external data at an edge.
+description: Model data so illegal states are unrepresentable; validate at boundaries. Use when designing dataclasses/models, replacing dict/bool piles, or validating external input.
 ---
 
 # Python Data Modeling

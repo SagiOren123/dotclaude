@@ -1,11 +1,6 @@
 ---
 name: cold-warm-review
-description: |
-  Cold + warm dual review before shipping a non-trivial diff — a feature, doc, skill/rule, or
-  refactor. A no-context COLD reviewer (re-derives from spec + diff, verifies every fact) and a
-  full-context WARM reviewer (intent, delivery, voice, overreach) run in parallel; findings merge
-  by severity and stop for approval. Use when the user asks to review a change before shipping,
-  wants a second set of eyes on a diff, or names a cold or warm review.
+description: Cold + warm dual review before shipping a non-trivial change. Use when reviewing a diff before ship, wanting a second set of eyes, or naming cold or warm review.
 ---
 
 # Cold + Warm Dual Review

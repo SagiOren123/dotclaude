@@ -6,7 +6,7 @@ scope: |
 entries:
   - name: "frontend-patterns"
     description: "Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices."
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/frontend-patterns"
     path: "skills/frontend-patterns"
   - name: "accessibility"
@@ -16,12 +16,12 @@ entries:
     path: "skills/accessibility"
   - name: "impeccable"
     description: "Design, critique, and polish frontend interfaces — UX, hierarchy, a11y, motion"
-    installed: true
-    source: "repos/impeccable/skill"
+    installed: false
+    source: "repos/impeccable/.claude/skills/impeccable"
     path: "skills/impeccable"
   - name: "design-system"
     description: "Generate or audit design systems, check visual consistency, and review styling PRs."
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/design-system"
     path: "skills/design-system"
   - name: "liquid-glass-design"
@@ -48,11 +48,11 @@ entries:
     path: "skills/motion-foundations"
   - name: "taste-skill"
     description: "Anti-slop frontend for landing pages and redesigns that avoid looking templated"
-    installed: true
+    installed: false
     source: "repos/taste-skill/skills/taste-skill"
     path: "skills/taste-skill"
   - name: "ui-ux-pro-max-skill"
     description: "Searchable UI/UX database — styles, palettes, fonts, and motion across 22 stacks"
-    installed: true
+    installed: false
     source: "repos/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max"
     path: "skills/ui-ux-pro-max-skill"

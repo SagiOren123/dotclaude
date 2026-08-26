@@ -1,6 +1,6 @@
 ---
 name: ts-reference
-description: Canonical reference for TypeScript language and configuration — the TypeScript Handbook, the TSConfig reference, the built-in utility types, and a chapter index into Total TypeScript (Matt Pocock). This is a lookup surface cited by the other TypeScript skills rather than a workflow. Use when you need the exact, authoritative wording of a TypeScript rule: what a compiler flag does, the signature of a built-in utility type, how a Handbook feature behaves, or which chapter covers a concept.
+description: Authoritative TS lookup — Handbook, TSConfig, utility types, Total TypeScript index. Use when you need exact wording of a flag, utility, or Handbook feature.
 ---
 
 # TypeScript Standards Reference

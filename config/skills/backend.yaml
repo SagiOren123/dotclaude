@@ -6,17 +6,17 @@ scope: |
 entries:
   - name: "backend-patterns"
     description: "Backend architecture, API design, and server-side practice for Node/Express/Next"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/backend-patterns"
     path: "skills/backend-patterns"
   - name: "api-design"
     description: "REST design — resource naming, status codes, pagination, versioning, rate limits"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/api-design"
     path: "skills/api-design"
   - name: "hexagonal-architecture"
     description: "Ports and adapters with clear domain boundaries and testable use cases"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/hexagonal-architecture"
     path: "skills/hexagonal-architecture"
   - name: "database-migrations"

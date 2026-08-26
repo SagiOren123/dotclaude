@@ -1,6 +1,6 @@
 ---
 name: catalog
-description: Sync personal skill and rules catalog. Use when user wants to sync ~/.claude with the YAML catalog, install or remove skills/rules by flipping installed, or fix catalog drift. Triggers on "sync skills", "sync catalog", "catalog sync", "update catalog".
+description: Sync ~/.claude skills/rules from the YAML catalog. Use for sync skills, sync catalog, catalog sync, update catalog, flipping installed, or fixing drift.
 ---
 
 # Catalog Manager

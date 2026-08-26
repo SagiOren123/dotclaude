@@ -1,6 +1,6 @@
 ---
 name: ts-testing
-description: Test TypeScript code at both the value level and the type level — runtime tests with Vitest (AAA structure), and type-level assertions with expectTypeOf, @ts-expect-error, and tsd/expect-type so a public type change breaks a test instead of a consumer. Use when asked to test typed code, write type-level tests, assert that a type is what you expect, verify that a misuse is rejected, add expectTypeOf assertions, choose between Vitest expectTypeOf and tsd, or test a generic/utility/derived type.
+description: Vitest runtime tests plus type-level assertions (expectTypeOf, tsd). Use when testing typed code, writing type-level tests, or verifying a type misuse is rejected.
 ---
 
 # TypeScript Testing

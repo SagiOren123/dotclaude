@@ -1,6 +1,6 @@
 ---
 name: ts-config
-description: Write a tsconfig.json to a consistent standard — strict on plus the flags strict does not imply (noUncheckedIndexedAccess, noImplicitOverride), module and moduleResolution set explicitly (nodenext for Node, preserve for a bundler), verbatimModuleSyntax and isolatedModules for predictable emit, and the recommended base from Matt Pocock's cheat sheet. Use when asked to create or fix a tsconfig, turn on strict mode, choose module/moduleResolution, set up a new TypeScript project, configure tsc as a type-checker vs a bundler, or decide between erasable syntax and enums/namespaces.
+description: Write tsconfig to standard — strict plus flags strict omits, explicit module settings. Use when creating or fixing tsconfig, enabling strict, choosing moduleResolution, or setting up a TS project.
 ---
 
 # TypeScript Config

@@ -57,14 +57,9 @@ entries:
     path: "skills/dynamic-workflow-mode"
   - name: "agentic-os"
     description: "Persistent multi-agent OS on Claude Code — kernel, specialists, file-based memory"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/agentic-os"
     path: "skills/agentic-os"
-  - name: "learner"
-    description: "Extract a learned skill from the current conversation."
-    installed: true
-    source: "repos/oh-my-claudecode/skills/learner"
-    path: "skills/learner"
   - name: "self-improve"
     description: "Autonomous evolutionary code improvement engine with tournament selection."
     installed: false

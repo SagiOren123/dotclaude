@@ -1,6 +1,6 @@
 ---
 name: shell-cli-reference
-description: Canonical reference for command-line interface standards — clig.dev, GNU Coding Standards, POSIX Utility Syntax Guidelines, sysexits.h exit codes, and man-pages(7) section conventions. This is a lookup surface cited by the other shell skills rather than a workflow. Use when you need the exact, authoritative wording of a CLI convention: what --help and --version must do, the standard flag-name table, POSIX guidelines 1-14, which exit code to return, or the canonical man page section order.
+description: Authoritative CLI standards lookup — clig.dev, GNU, POSIX, sysexits, man-pages. Use when you need exact wording of --help/--version, flags, exit codes, or man section order.
 ---
 
 # CLI Standards Reference

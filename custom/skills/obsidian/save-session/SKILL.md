@@ -1,6 +1,6 @@
 ---
 name: save-session
-description: Write a session summary + full conversation log to the Obsidian vault. Use when the user says "save session", "log session", or at the end of any session where code was changed, decisions were made, or configuration was modified.
+description: Write a session summary and conversation log to the Obsidian vault. Use for save session, log session, or end of sessions with code, decisions, or config changes.
 ---
 
 Write a session entry to the Obsidian vault at `~/gitClones/codex/Claude/Sessions/YYYY-MM-DD.md`.

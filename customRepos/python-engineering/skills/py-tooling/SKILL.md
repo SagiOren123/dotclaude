@@ -1,6 +1,6 @@
 ---
 name: py-tooling
-description: Set up a Python project on the modern Astral toolchain — uv, ruff, and mypy --strict, configured in pyproject.toml with a src layout. Use when asked to start or configure a Python project, set up uv/ruff/mypy, write or fix pyproject.toml, choose or tune lint rules, configure strict type checking, replace black/isort/flake8/pip, or lay out packages and tests.
+description: Python project on uv, ruff, mypy --strict with src layout. Use when starting/configuring a project, writing pyproject.toml, or replacing black/isort/flake8.
 ---
 
 # Python Tooling

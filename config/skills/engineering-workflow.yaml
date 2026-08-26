@@ -108,7 +108,7 @@ entries:
   - name: "wizard"
     description: "Generate a bash wizard that walks a human through a manual procedure"
     installed: true
-    source: "repos/skills/skills/in-progress/wizard"
+    source: "repos/skills/skills/engineering/wizard"
     path: "skills/wizard"
   - name: "scaffold-exercises"
     description: "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting."
@@ -120,3 +120,10 @@ entries:
     installed: true
     source: "repos/skills/skills/misc/setup-pre-commit"
     path: "skills/setup-pre-commit"
+
+  # in-progress / not graduated
+  - name: "setup-ts-deep-modules"
+    description: "Wire dependency-cruiser so each TypeScript package is a deep module behind entry-point files"
+    installed: false
+    source: "repos/skills/skills/in-progress/setup-ts-deep-modules"
+    path: "skills/setup-ts-deep-modules"

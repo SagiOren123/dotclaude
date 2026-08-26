@@ -19,12 +19,12 @@ entries:
     path: "skills/obsidian-syntax"
   - name: "obsidian-vault"
     description: "Search, create, and manage notes in the Obsidian vault with wikilinks and index notes."
-    installed: true
+    installed: false
     source: "custom/skills/obsidian/obsidian-vault"
     path: "skills/obsidian-vault"
   - name: "obsidian-todo"
     description: "Create and edit vault todo notes on the Templates/Todo.md schema"
-    installed: true
+    installed: false
     source: "custom/skills/obsidian/obsidian-todo"
     path: "skills/obsidian-todo"
   - name: "save-session"
@@ -64,12 +64,12 @@ entries:
     path: "skills/improve-codebase-architecture"
   - name: "zoom-out"
     description: "Tell the agent to zoom out and give broader context or a higher-level perspective"
-    installed: true
+    installed: false
     source: "custom/skills/zoom-out"
     path: "skills/zoom-out"
   - name: "receipts"
     description: "Audit a named corpus so every claim shows its receipts — backed and stated once"
-    installed: true
+    installed: false
     source: "custom/skills/receipts"
     path: "skills/receipts"
   - name: "caveman"
@@ -92,3 +92,8 @@ entries:
     installed: true
     source: "custom/skills/writing-amazing-skills"
     path: "skills/writing-amazing-skills"
+  - name: "trip-planner"
+    description: "Plan a trip — interview, parallel Haiku research agents, then a self-contained responsive HTML itinerary with legs, hikes and booking deadlines"
+    installed: false
+    source: "custom/skills/trip-planner"
+    path: "skills/trip-planner"
