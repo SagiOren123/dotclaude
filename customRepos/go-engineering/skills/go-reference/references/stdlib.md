@@ -1,7 +1,7 @@
 # Standard library — reach for these first
 
 The packages a Go author binds to before writing a helper or adding a dependency. Contracts are on
-pkg.go.dev; `go doc <pkg>.<sym>` is the local copy. Since-versions verified against go.dev (2026-07).
+pkg.go.dev; `go doc <pkg>.<sym>` is the local copy. Since-versions verified against go.dev (2026-08).
 
 ## Errors — `errors`, `fmt`
 
@@ -55,8 +55,13 @@ pkg.go.dev; `go doc <pkg>.<sym>` is the local copy. Since-versions verified agai
   transport reuse the keep-alive connection — a body left partially read pins and eventually leaks a
   connection.
 - **`encoding/json`**: `Marshal`/`Unmarshal`, struct tags (``json:"name,omitempty"``). Decode into a
-  typed struct at the boundary, not `map[string]any`. `json/v2` is arriving — check the release notes for
-  its status on your version before adopting.
+  typed struct at the boundary, not `map[string]any`. Since **1.27** the v1 package is backed by
+  **`encoding/json/v2`** for faster unmarshal; error message text may differ. New code on 1.27+ can use
+  the v2 API (`encoding/json/v2`, `encoding/json/jsontext`) directly — stricter defaults (no invalid UTF-8,
+  no duplicate object keys). Opt out of the v2 backend with `GOEXPERIMENT=nojsonv2` at build time if needed.
+- **`uuid`** (1.27+): native UUID generation and parsing — prefer over a third-party package for new code.
+- **`crypto/mldsa`** (1.27+): ML-DSA post-quantum signatures (FIPS 204); `crypto/x509` and `crypto/tls`
+  integrate it.
 
 ## Time — `time`
 

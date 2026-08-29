@@ -1,7 +1,7 @@
 # The spec, Effective Go, and the review guides
 
 The four documents a Go claim traces to, and which one owns which question. Verified against go.dev
-(2026-07).
+(2026-08).
 
 ## The Go Programming Language Specification — go.dev/ref/spec
 
@@ -64,8 +64,19 @@ These do not change. Once a feature has landed in a release, that release is a p
 | Range-over-func iterators + `iter` package | **1.23** | `func(func() bool)`, `func(func(K) bool)`, `func(func(K,V) bool)`; `slices`/`maps` iterator funcs |
 | `tool` directive in `go.mod`, `go tool`, `go get -tool` | **1.24** | replaces the `tools.go` blank-import hack |
 | Generic type aliases | **1.24** | a type alias may be parameterized |
+| `testing.B.Loop()` benchmark loop | **1.24** | replaces `for i := 0; i < b.N; i++` — prevents the compiler from optimizing away the body |
+| `sync.WaitGroup.Go` | **1.25** | `Add`/`defer Done` in one call |
+| `runtime/pprof` goroutineleak profile (experiment) | **1.26** | detects permanently blocked goroutines; GA in 1.27 |
+| Generic methods on types | **1.27** | a method may declare its own type parameters; interface methods cannot |
+| Struct literal keys as field selectors | **1.27** | any valid field selector, not only top-level field names |
+| Generalized function type inference | **1.27** | applies wherever a generic function is assigned/converted to a matching function type |
+| `encoding/json/v2`, `encoding/json/jsontext` | **1.27** | v2 API + low-level streaming; v1 is backed by v2 for faster unmarshal |
+| `uuid` package | **1.27** | native UUID generate/parse |
+| `crypto/mldsa` (ML-DSA, FIPS 204) | **1.27** | post-quantum signatures; integrated with `crypto/x509` and `crypto/tls` |
+| `go mod tidy` require-block consolidation | **1.27** | modules with `go 1.27+` get at most two `require` blocks (direct + indirect) |
+| `go test` `stdversion` vet check (default) | **1.27** | flags stdlib symbols too new for the module's `go` directive |
 
-Verified against go.dev/doc/go1.NN, 2026-07. Do not state a "landed in version X" claim without checking
+Verified against go.dev/doc/go1.NN, 2026-08. Do not state a "landed in version X" claim without checking
 it against that page — the release notes are the source, and the version pages are stable URLs.
 
 ## The current release — perishable, check it rather than cite it
@@ -78,6 +89,6 @@ answer:
 go version                       # what this machine actually runs
 ```
 
-As of **2026-07**: latest stable **1.26** (1.26.0 released 2026-02-10; 1.26.5, 2026-07-07), with the
-Green Tea GC on by default — "previously available as an experiment in Go 1.25, is now enabled by
-default" (go.dev/doc/go1.26). Current releases and dates: go.dev/doc/devel/release.
+As of **2026-08**: latest stable **1.27** (1.27.0 released 2026-08-19), with generic methods, size-specialized
+small-allocation (~1% throughput gain on allocation-heavy workloads), and the goroutineleak profile GA in
+`runtime/pprof` (go.dev/doc/go1.27). Current releases and dates: go.dev/doc/devel/release.

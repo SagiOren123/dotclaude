@@ -8,7 +8,7 @@ true in a CLI, a library, a data pipeline, or a service.
 
 ## Baseline
 
-- **Go 1.26** (current stable line, released Feb 2026) recommended; **1.22 is the floor** — that is where the loop variable
+- **Go 1.27** (current stable line, released Aug 2026) recommended; **1.22 is the floor** — that is where the loop variable
   became per-iteration (`for i := range xs { go f(i) }` is now safe) and where `for range n` over an
   integer landed. Write 1.22+ code; gate anything newer (range-over-func iterators are 1.23,
   `go tool` is 1.24) behind a version note. Every version fact above is sourced in

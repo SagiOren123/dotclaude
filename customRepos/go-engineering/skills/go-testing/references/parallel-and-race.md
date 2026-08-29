@@ -1,7 +1,7 @@
 # Parallelism and the race detector
 
 Source: the `testing` package docs and the race detector guide (go.dev/doc/articles/race_detector),
-verified 2026-07.
+verified 2026-08.
 
 ## `t.Parallel()`
 
@@ -58,6 +58,12 @@ func TestCounterConcurrent(t *testing.T) {
 
 Run `-race` in CI as its own lane (roughly 5–10× memory, 2–20× time). A concurrent package without a
 `-race` run is untested where it matters most.
+
+## Goroutine leak profile (1.27+)
+
+The **`goroutineleak`** profile (`runtime/pprof`, `/debug/pprof/goroutineleak`) complements `-race`: it
+finds goroutines permanently blocked on synchronization primitives. Not a substitute for `-race` (races are
+undefined behavior); useful when debugging hangs or suspected leaks. See `go-reference/references/tooling-index.md`.
 
 ## Flakiness — hunt it, don't tolerate it
 

@@ -1,7 +1,7 @@
 # Goroutines and their lifetimes
 
 Source: Effective Go, the `sync`/`golang.org/x/sync` docs, and go.dev/blog concurrency posts, verified
-2026-07.
+2026-08.
 
 ## The rule: never start a goroutine you cannot stop or join
 
@@ -89,6 +89,12 @@ func db() *DB {
 
 `sync.OnceFunc`/`OnceValue` (1.21+) are the newer, cleaner forms. Use these instead of a
 double-checked-locking hand-roll.
+
+## Goroutine leak profile (1.27+)
+
+Beyond `-race`, the **`goroutineleak`** profile in `runtime/pprof` (GA in 1.27) reports goroutines
+permanently blocked on channels, mutexes, etc. Use it in profiling/debugging alongside `go.uber.org/goleak`
+in tests — see `go-reference/references/tooling-index.md`.
 
 ## Leaks show up in tests
 

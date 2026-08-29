@@ -47,7 +47,7 @@ skill is how to apply them.
 
 | File | Covers |
 |---|---|
-| `references/modules-and-deps.md` | `go mod init/tidy/why`, the `go` directive, `go get`, `tool` directives (1.24), vendoring, dependency hygiene |
+| `references/modules-and-deps.md` | `go mod init/tidy/why`, the `go` directive, `go get`, `tool` directives (1.24), `tidy` require consolidation (1.27), vendoring, dependency hygiene |
 | `references/format-and-lint.md` | `gofmt`/`goimports`, `go vet`, `golangci-lint` config, the high-signal linters, pre-commit/CI wiring |
 | `references/project-layout.md` | Flat vs `cmd/`/`internal/`/`pkg/`, package boundaries, `main` package, `doc.go`, when to split |
 

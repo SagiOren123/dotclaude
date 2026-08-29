@@ -1,19 +1,25 @@
 # Toolchain — what each tool owns
 
 The commands and their canonical references. Each owns a different job; know the boundary. Verified
-against go.dev (2026-07).
+against go.dev (2026-08).
 
 ## `go` — the build/test/module driver (go.dev/cmd/go)
 
 - **`go build ./...`** — compile everything; the first gate. **`go run .`** — build-and-run (cached
   since 1.24).
 - **`go test ./...`** — run tests; **runs a subset of `go vet` first**, so a bad printf verb fails the
-  test. `-race`, `-run`, `-bench`, `-fuzz`, `-cover` are the flags that matter (see `go-testing`).
-- **`go mod tidy`** — reconcile `go.mod`/`go.sum` with the actual imports; run before every commit.
+  test. Since **1.27**, the **`stdversion`** vet check runs by default — flags stdlib symbols too new for
+  the module's `go` directive. `-race`, `-run`, `-bench`, `-fuzz`, `-cover` are the flags that matter (see
+  `go-testing`).
+- **`go mod tidy`** — reconcile `go.mod`/`go.sum` with the actual imports; run before every commit. On
+  **1.27+** modules, consolidates duplicate `require` blocks into at most two (direct + indirect).
   **`go mod download`**, **`go mod verify`**, **`go mod why`**.
 - **`go get`** — add/upgrade a dependency; **`go get -tool`** (1.24) adds a `tool` directive.
   **`go tool`** (1.24) runs a module's tracked tools.
-- **`go doc <pkg> <sym>`** — the local package docs; the offline pkg.go.dev.
+- **`go doc <pkg> <sym>`** — the local package docs; the offline pkg.go.dev. **`go doc pkg@version`** (1.27)
+  queries a specific module version; **`-ex`** lists executable examples.
+- **`go fix`** — applies modernizers; 1.27 adds `atomictypes`, `embedlit`, `slicesbackward`, `unsafefuncs`;
+  renames `waitgroup` → `waitgroupgo`.
 
 ## `gofmt` / `goimports` — formatting (go.dev/cmd/gofmt)
 
@@ -45,6 +51,13 @@ against go.dev (2026-07).
 - It only finds races on code paths that actually execute, so it is only as good as the test coverage of
   concurrent paths. Run it in CI; it costs roughly **5–10× the memory and 2–20× the time**, which is why
   it is a separate lane, not the default local build.
+
+## Goroutine leak profile — `runtime/pprof` (1.27+)
+
+- **`goroutineleak`** profile type (GA in 1.27; experiment in 1.26) reports goroutines permanently
+  blocked on channels, mutexes, etc. Available via `runtime/pprof` and `/debug/pprof/goroutineleak`.
+- Complements `-race`: races are undefined behavior; leaks are goroutines that can never make progress.
+  Not exhaustive — globals and reachable primitives can hide leaks.
 
 ## What the bundle does *not* cover
 

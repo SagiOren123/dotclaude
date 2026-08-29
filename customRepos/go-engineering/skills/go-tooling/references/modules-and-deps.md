@@ -1,6 +1,6 @@
 # Modules and dependencies
 
-Source: go.dev/ref/mod, the `go` command docs, and the 1.24 release notes, verified 2026-07.
+Source: go.dev/ref/mod, the `go` command docs, and the 1.24–1.27 release notes, verified 2026-08.
 
 ## Initialize
 
@@ -38,7 +38,8 @@ tool github.com/x/linter       // 1.24: tracked dev tool, run via `go tool linte
 go mod tidy      # add missing requires, drop unused, sync go.sum
 ```
 
-Run before every commit. `go.sum` records cryptographic hashes of each dependency for verification —
+Run before every commit. On modules with **`go 1.27` or later**, `tidy` also consolidates duplicate
+`require` blocks into the standard two-block layout (direct + indirect). `go.sum` records cryptographic hashes of each dependency for verification —
 `go mod verify` checks them, `go mod download` fetches them. A `go.mod`/`go.sum` diff after `tidy` in CI
 means someone committed an inconsistent module.
 

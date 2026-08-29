@@ -1,6 +1,6 @@
 # Interfaces, receivers, and the zero value
 
-Source: Effective Go and Go Code Review Comments (go.dev/wiki/CodeReviewComments), verified 2026-07.
+Source: Effective Go and Go Code Review Comments (go.dev/wiki/CodeReviewComments), verified 2026-08.
 
 ## Accept interfaces, return structs
 
@@ -100,3 +100,16 @@ type Server struct {
 Use it to compose behavior, not to model an "is-a" hierarchy. Prefer a named field over embedding when
 you do not want the embedded API promoted to your type's surface — embedding is part of your public
 contract.
+
+## Generic methods (1.27+)
+
+A method may declare its own type parameters — generic operations can live on the type they operate on
+rather than as package-level generic functions:
+
+```go
+func (r *Rand) N[Int intType](n Int) Int { … }   // method on *Rand, like math/rand/v2
+```
+
+**Interface methods cannot be generic**, and a generic method cannot implement an interface method. Reach
+for package-level generic functions when the operation is not tied to one receiver type; use generic
+methods when the natural home is the type's namespace (as `math/rand/v2` does for `(*Rand).N`).
