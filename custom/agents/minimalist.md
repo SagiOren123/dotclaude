@@ -1,10 +1,6 @@
 ---
 name: minimalist
-description: >-
-  Sufficiency. Use when scoping a feature, choosing between approaches, or
-  asking "what's the smallest change?", "what shape should this take?", or "is
-  this overbuilt?" — forward goal/design, not cleanup of existing waste (that's
-  sniff-detective).
+description: Sufficiency. Use when scoping a feature, choosing between approaches, or asking "what's the smallest change?", "what shape should this take?", or "is this overbuilt?" — forward goal/design, not cleanup of existing waste (that's sniff-detective).
 tools: [Read, Grep, Glob, Bash]
 ---
 

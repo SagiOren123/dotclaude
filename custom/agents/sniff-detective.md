@@ -1,9 +1,6 @@
 ---
 name: sniff-detective
-description: >-
-  Waste. Use proactively after writing or modifying code, when reviewing
-  diffs, or when asked to deslop — existing waste/mistakes in the tree, not
-  "what's enough for the goal" (that's minimalist).
+description: Waste. Use proactively after writing or modifying code, when reviewing diffs, or when asked to deslop — existing waste/mistakes in the tree, not "what's enough for the goal".
 tools: [Read, Grep, Glob, Bash]
 ---
 

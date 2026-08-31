@@ -9,6 +9,7 @@ git clone https://github.com/karpathy/autoresearch.git
 git clone https://github.com/VoltAgent/awesome-design-md.git
 git clone https://github.com/AgriciDaniel/best-practices.git
 git clone https://github.com/ciembor/agent-rules-books.git
+git clone https://github.com/addyosmani/agent-skills.git
 git clone https://github.com/HKUDS/CLI-Anything.git
 git clone https://github.com/EveryInc/compound-engineering-plugin.git
 git clone https://github.com/affaan-m/everything-claude-code.git
