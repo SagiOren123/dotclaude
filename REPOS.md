@@ -21,8 +21,8 @@ git clone --depth=1 https://github.com/mattpocock/skills.git
 git clone --depth=1 https://github.com/Leonxlnx/taste-skill.git
 git clone --depth=1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
 git clone --depth=1 https://github.com/dgreenheck/webgpu-claude-skill.git
-
+git clone --depth=1 https://github.com/tjboudreaux/cc-thinking-skills.git
 git clone --depth=1 https://github.com/tt-a1i/archify.git
+git clone --depth=1 https://github.com/colbymchenry/codegraph.git
 git clone --depth=1 https://github.com/Graphify-Labs/graphify.git
-git clone --depth=1 https://github.com/zvec-ai/zvec-grep.git
 ```

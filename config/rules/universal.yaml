@@ -11,17 +11,17 @@ entries:
     path: "rules/ecc/common/coding-style.md"
   - name: "security.md"
     description: "Mandatory pre-commit security checks and secret management"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/rules/common/security.md"
     path: "rules/ecc/common/security.md"
   - name: "testing.md"
     description: "80% coverage minimum, TDD workflow, and AAA test structure"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/rules/common/testing.md"
     path: "rules/ecc/common/testing.md"
   - name: "development-workflow.md"
     description: "Research, plan, TDD, review, then commit — the full feature pipeline"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/rules/common/development-workflow.md"
     path: "rules/ecc/common/development-workflow.md"
   - name: "agents.md"
