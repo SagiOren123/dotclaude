@@ -27,3 +27,8 @@ entries:
     installed: true
     source: "custom/rules/single-source-of-truth.md"
     path: "rules/single-source-of-truth.md"
+  - name: "engineering-discipline.md"
+    description: "Think before coding, minimum code, surgical changes, verifiable goals, immutability, file size"
+    installed: true
+    source: "custom/rules/engineering-discipline.md"
+    path: "rules/engineering-discipline.md"

@@ -6,7 +6,7 @@ scope: |
 entries:
   - name: "coding-style.md"
     description: "Immutability, KISS/DRY/YAGNI, file organization, and naming conventions"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/rules/common/coding-style.md"
     path: "rules/ecc/common/coding-style.md"
   - name: "security.md"
