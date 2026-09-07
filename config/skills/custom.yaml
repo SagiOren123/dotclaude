@@ -97,3 +97,8 @@ entries:
     installed: false
     source: "custom/skills/trip-planner"
     path: "skills/trip-planner"
+  - name: "if-i-could-start-over"
+    description: "Greenfield-hindsight triage — sort a codebase into Keep, Discard, Simplify, Do-differently, then re-evaluate against an unanchored second read"
+    installed: true
+    source: "custom/skills/if-i-could-start-over"
+    path: "skills/if-i-could-start-over"
