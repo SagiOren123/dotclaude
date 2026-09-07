@@ -1,6 +1,6 @@
 # Reviewer Prompts
 
-Fill every `{PLACEHOLDER}` from the derived git state before pasting. Launch both as `general-purpose` subagents, in parallel.
+Fill every `{PLACEHOLDER}` from the derived git state before pasting. Cold = `general-purpose`; warm = `fork`. Launch both in parallel.
 
 ## Cold prompt
 
@@ -24,13 +24,10 @@ Output: findings grouped by severity, each with file:line + the fix. List only p
 ## Warm prompt
 
 ```
-Harsh senior WARM review. You are given full context up front so you can skip re-deriving and go straight to higher-order judgment. A separate cold agent is checking facts and re-running tooling — do NOT duplicate that.
+Harsh senior WARM review. You are a fork of the conversation that built this change, so you already hold what was built, which decisions were settled, and what has been verified — skip re-deriving and go straight to higher-order judgment. A separate cold agent is checking facts and re-running tooling — do NOT duplicate that.
 
-Context (the "warm" part):
-- What was built: {WHAT}
-- Confirmed decisions (judge execution against these, don't relitigate): {DECISIONS}
-- Already verified: {ALREADY_GREEN — so don't re-run it}
-- Spec: {SPEC_PATH}. Changes on branch {BRANCH}, files under {SCOPE}.
+Settled in the thread (judge execution against these, don't relitigate): {SETTLED — one line naming the decisions, or "as discussed above"}
+Spec: {SPEC_PATH}. Changes on branch {BRANCH}, files under {SCOPE}.
 
 Your job:
 1. Did we deliver the spec or quietly under-deliver? Walk each promise; flag anything thinner or dropped.

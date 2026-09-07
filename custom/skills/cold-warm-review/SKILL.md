@@ -10,7 +10,7 @@ Two reviewers cover different blind spots. Run both in parallel, merge, stop for
 - **Cold** = no context. Gets only the spec + the diff and re-derives everything. Catches what looks obviously-fine-to-you but isn't; independently verifies every factual claim. Unbiased, slower, can miss intent.
 - **Warm** = full context. Gets the decisions and rationale so it skips re-derivation and goes straight to higher-order judgment: did we deliver the plan, what's missing, voice/consistency, overreach.
 
-Fork subagents (true context inheritance) aren't available here, so both reviewers launch as `general-purpose` and "warm" means pasting the context in — spell out the decisions and what's already green; there's nothing to inherit.
+Cold launches as `general-purpose` (starts empty). Warm launches as `fork` — it inherits this conversation, so it already holds the decisions and what's green; its prompt only has to name them, not restate them.
 
 ## Procedure
 
@@ -22,7 +22,7 @@ Fork subagents (true context inheritance) aren't available here, so both reviewe
    - `SPEC_PATH` = the plan/spec/issue driving the change. Ask only if you cannot infer it from the conversation or a `plans/` file.
    - `REFERENCE` = a sibling file/pattern the change should match, or `n/a`.
 
-2. **Launch both reviewers in parallel** as `general-purpose` subagents (background; you're notified on completion), using the two prompts in [reference.md](reference.md). Fill their placeholders from step 1; the WARM prompt also needs `WHAT` (what was built), `DECISIONS` (confirmed choices to judge against, not relitigate), and `ALREADY_GREEN` (what's already verified, so it isn't re-run).
+2. **Launch both reviewers in parallel** in one message (background; you're notified on completion) — cold as `subagent_type: "general-purpose"`, warm as `subagent_type: "fork"` — using the two prompts in [reference.md](reference.md). Fill the cold placeholders from step 1. The warm prompt needs only `SPEC_PATH`, `BRANCH`, `SCOPE`, `REFERENCE`, plus a one-line pointer to which decisions in the thread are settled — the fork already has the context.
 
 3. **Merge findings** — place every finding from both reports, collapse duplicates, group by severity (CRITICAL / HIGH / MEDIUM / LOW), each with `file:line` + the fix; tag which reviewer raised it. On a contradiction between them, cold's primary-source check wins on facts, warm wins on intent.
 

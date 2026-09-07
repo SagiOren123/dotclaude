@@ -7,11 +7,6 @@ entries:
     installed: false
     source: "custom/rules/deprecated/obsidian-session-log.md"
     path: "rules/obsidian-session-log.md"
-  - name: "skill-catalog-ref.md"
-    description: "Where the personal skill and rule catalogs live"
-    installed: false
-    source: "custom/rules/skill-catalog-ref.md"
-    path: "rules/skill-catalog-ref.md"
   - name: "information-report.md"
     description: "Be extremely concise in chat replies; excludes code and commit messages"
     installed: true

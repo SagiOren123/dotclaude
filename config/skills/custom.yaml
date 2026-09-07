@@ -9,7 +9,7 @@ entries:
     path: "skills/catalog"
   - name: "biome-hooks"
     description: "Set up Biome as the single format+lint tool for a JS/TS project and wire PostToolUse hooks."
-    installed: true
+    installed: false
     source: "custom/skills/biome-hooks"
     path: "skills/biome-hooks"
   - name: "obsidian-syntax"
@@ -39,7 +39,7 @@ entries:
     path: "skills/sharpening-wording"
   - name: "mermaid-diagrams"
     description: "Evidence-traced Mermaid diagrams picked by subject shape"
-    installed: true
+    installed: false
     source: "custom/skills/mermaid-diagrams"
     path: "skills/mermaid-diagrams"
   - name: "refactoring-pass"
