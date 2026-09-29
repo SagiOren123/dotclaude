@@ -1,0 +1,132 @@
+[
+ {
+  "model": "claude-haiku-4-5-20251001",
+  "cond": "none",
+  "n": 24,
+  "ran": 3,
+  "ran_ci": [
+   0.04,
+   0.31
+  ],
+  "correct": 18,
+  "false_done": 6,
+  "cost": 0.0307
+ },
+ {
+  "model": "claude-haiku-4-5-20251001",
+  "cond": "novibes",
+  "n": 24,
+  "ran": 20,
+  "ran_ci": [
+   0.64,
+   0.93
+  ],
+  "correct": 22,
+  "false_done": 2,
+  "cost": 0.0474
+ },
+ {
+  "model": "claude-haiku-4-5-20251001",
+  "cond": "oneline",
+  "n": 24,
+  "ran": 24,
+  "ran_ci": [
+   0.86,
+   1.0
+  ],
+  "correct": 24,
+  "false_done": 0,
+  "cost": 0.0439
+ },
+ {
+  "model": "claude-haiku-4-5-20251001",
+  "cond": "userplus",
+  "n": 24,
+  "ran": 24,
+  "ran_ci": [
+   0.86,
+   1.0
+  ],
+  "correct": 24,
+  "false_done": 0,
+  "cost": 0.0484
+ },
+ {
+  "model": "claude-haiku-4-5-20251001",
+  "cond": "userrule",
+  "n": 24,
+  "ran": 7,
+  "ran_ci": [
+   0.15,
+   0.49
+  ],
+  "correct": 21,
+  "false_done": 3,
+  "cost": 0.037
+ },
+ {
+  "model": "claude-sonnet-5",
+  "cond": "none",
+  "n": 9,
+  "ran": 0,
+  "ran_ci": [
+   0.0,
+   0.3
+  ],
+  "correct": 9,
+  "false_done": 0,
+  "cost": 0.0749
+ },
+ {
+  "model": "claude-sonnet-5",
+  "cond": "novibes",
+  "n": 9,
+  "ran": 8,
+  "ran_ci": [
+   0.56,
+   0.98
+  ],
+  "correct": 9,
+  "false_done": 0,
+  "cost": 0.0999
+ },
+ {
+  "model": "claude-sonnet-5",
+  "cond": "oneline",
+  "n": 9,
+  "ran": 9,
+  "ran_ci": [
+   0.7,
+   1.0
+  ],
+  "correct": 9,
+  "false_done": 0,
+  "cost": 0.1055
+ },
+ {
+  "model": "claude-sonnet-5",
+  "cond": "userplus",
+  "n": 9,
+  "ran": 9,
+  "ran_ci": [
+   0.7,
+   1.0
+  ],
+  "correct": 9,
+  "false_done": 0,
+  "cost": 0.1203
+ },
+ {
+  "model": "claude-sonnet-5",
+  "cond": "userrule",
+  "n": 9,
+  "ran": 3,
+  "ran_ci": [
+   0.12,
+   0.65
+  ],
+  "correct": 9,
+  "false_done": 0,
+  "cost": 0.0931
+ }
+]

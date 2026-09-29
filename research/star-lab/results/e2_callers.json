@@ -1,0 +1,100 @@
+{
+ "setStyle": {
+  "gt": [
+   "reconciler"
+  ],
+  "codegraph": [
+   "reconciler"
+  ],
+  "cbm": [
+   "reconciler"
+  ],
+  "cg_chars": 78,
+  "cb_chars": 214,
+  "cg_ms": 231,
+  "cb_ms": 6916
+ },
+ "buildCursorSuffix": {
+  "gt": [
+   "log-update"
+  ],
+  "codegraph": [
+   "cursor-helpers",
+   "log-update"
+  ],
+  "cbm": [
+   "cursor-helpers",
+   "log-update"
+  ],
+  "cg_chars": 317,
+  "cb_chars": 339,
+  "cg_ms": 248,
+  "cb_ms": 6703
+ },
+ "squashTextNodes": {
+  "gt": [
+   "dom",
+   "render-node-to-output"
+  ],
+  "codegraph": [
+   "dom",
+   "render-node-to-output"
+  ],
+  "cbm": [
+   "dom",
+   "render-node-to-output"
+  ],
+  "cg_chars": 333,
+  "cb_chars": 296,
+  "cg_ms": 256,
+  "cb_ms": 6983
+ },
+ "measureText": {
+  "gt": [
+   "dom"
+  ],
+  "codegraph": [
+   "dom"
+  ],
+  "cbm": [
+   "dom"
+  ],
+  "cg_chars": 169,
+  "cb_chars": 144,
+  "cg_ms": 260,
+  "cb_ms": 7012
+ },
+ "wrapText": {
+  "gt": [
+   "dom",
+   "render-node-to-output"
+  ],
+  "codegraph": [
+   "dom",
+   "render-node-to-output"
+  ],
+  "cbm": [
+   "dom",
+   "render-node-to-output"
+  ],
+  "cg_chars": 298,
+  "cb_chars": 209,
+  "cg_ms": 293,
+  "cb_ms": 6705
+ },
+ "shouldSynchronize": {
+  "gt": [
+   "ink"
+  ],
+  "codegraph": [
+   "ink"
+  ],
+  "cbm": [
+   "ink"
+  ],
+  "cg_chars": 186,
+  "cb_chars": 165,
+  "cg_ms": 283,
+  "cb_ms": 6929
+ }
+}

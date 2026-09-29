@@ -1,0 +1,126 @@
+{
+ "01_report.docx": {
+  "anydoc": {
+   "text": "6/6",
+   "cells_present": "15/15",
+   "cells_in_table": "15/15",
+   "reading_order": null,
+   "ms": 638,
+   "chars": 392
+  },
+  "markitdown": {
+   "text": "6/6",
+   "cells_present": "15/15",
+   "cells_in_table": "15/15",
+   "reading_order": null,
+   "ms": 5259,
+   "chars": 401
+  }
+ },
+ "02_costs.docx": {
+  "anydoc": {
+   "text": "3/3",
+   "cells_present": "12/12",
+   "cells_in_table": "12/12",
+   "reading_order": null,
+   "ms": 64,
+   "chars": 253
+  },
+  "markitdown": {
+   "text": "3/3",
+   "cells_present": "12/12",
+   "cells_in_table": "12/12",
+   "reading_order": null,
+   "ms": 1167,
+   "chars": 262
+  }
+ },
+ "03_table.pdf": {
+  "anydoc": {
+   "text": "3/3",
+   "cells_present": "15/15",
+   "cells_in_table": "15/15",
+   "reading_order": null,
+   "ms": 50,
+   "chars": 234
+  },
+  "markitdown": {
+   "text": "3/3",
+   "cells_present": "15/15",
+   "cells_in_table": "0/15",
+   "reading_order": null,
+   "ms": 1422,
+   "chars": 215
+  },
+  "pypdf": {
+   "text": "3/3",
+   "cells_present": "15/15",
+   "cells_in_table": "0/15",
+   "reading_order": null,
+   "ms": 143,
+   "chars": 197
+  }
+ },
+ "04_twocol.pdf": {
+  "anydoc": {
+   "text": "2/3",
+   "cells_present": "0/0",
+   "cells_in_table": "0/0",
+   "reading_order": false,
+   "ms": 55,
+   "chars": 2540
+  },
+  "markitdown": {
+   "text": "2/3",
+   "cells_present": "0/0",
+   "cells_in_table": "0/0",
+   "reading_order": false,
+   "ms": 1129,
+   "chars": 2538
+  },
+  "pypdf": {
+   "text": "2/3",
+   "cells_present": "0/0",
+   "cells_in_table": "0/0",
+   "reading_order": false,
+   "ms": 148,
+   "chars": 2536
+  }
+ },
+ "05_sheet.xlsx": {
+  "anydoc": {
+   "text": "2/2",
+   "cells_present": "27/27",
+   "cells_in_table": "27/27",
+   "reading_order": null,
+   "ms": 47,
+   "chars": 295
+  },
+  "markitdown": {
+   "text": "2/2",
+   "cells_present": "27/27",
+   "cells_in_table": "27/27",
+   "reading_order": null,
+   "ms": 1047,
+   "chars": 293
+  }
+ },
+ "06_slides.pptx": {
+  "anydoc": {
+   "text": "4/4",
+   "cells_present": "15/15",
+   "cells_in_table": "15/15",
+   "reading_order": null,
+   "ms": 50,
+   "chars": 240
+  },
+  "markitdown": {
+   "text": "4/4",
+   "cells_present": "15/15",
+   "cells_in_table": "15/15",
+   "reading_order": null,
+   "ms": 962,
+   "chars": 280
+  }
+ }
+}

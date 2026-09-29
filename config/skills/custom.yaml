@@ -104,3 +104,8 @@ entries:
     installed: true
     source: "custom/skills/if-i-could-start-over"
     path: "skills/if-i-could-start-over"
+  - name: "github-top-starred-repos-scan"
+    description: "Sweep GitHub by stars and topics, then judge every hit against what you already star, clone and wrote by hand"
+    installed: false
+    source: "custom/skills/github-top-starred-repos-scan"
+    path: "skills/github-top-starred-repos-scan"

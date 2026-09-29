@@ -1,0 +1,37 @@
+{
+ "git_log_stat.txt": {
+  "raw": 17303,
+  "rtk": 17379,
+  "saved": -0.004,
+  "facts": "5/5",
+  "lost": []
+ },
+ "git_diff.txt": {
+  "raw": 28847,
+  "rtk": 23509,
+  "saved": 0.185,
+  "facts": "11/11",
+  "lost": []
+ },
+ "grep_hooks.txt": {
+  "raw": 2627,
+  "rtk": 2627,
+  "saved": 0.0,
+  "facts": "11/11",
+  "lost": []
+ },
+ "find_files.txt": {
+  "raw": 9587,
+  "rtk": 9587,
+  "saved": 0.0,
+  "facts": "12/12",
+  "lost": []
+ },
+ "pytest_verbose.txt": {
+  "raw": 8004,
+  "rtk": 553,
+  "saved": 0.931,
+  "facts": "5/5",
+  "lost": []
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "fallow": {
+  "caught": 6,
+  "of": 10,
+  "seconds": 4.4,
+  "hits": [
+   "dead_file",
+   "unused_export_1",
+   "unused_export_2",
+   "duplicate_block",
+   "dup_a_unused",
+   "dup_b_unused"
+  ],
+  "misses": [
+   "private_dead_fn",
+   "secret_token",
+   "unused_import",
+   "unused_const"
+  ]
+ },
+ "knip": {
+  "caught": 6,
+  "of": 10,
+  "seconds": 0.8,
+  "hits": [
+   "dead_file",
+   "unused_export_1",
+   "unused_export_2",
+   "duplicate_block",
+   "dup_a_unused",
+   "dup_b_unused"
+  ],
+  "misses": [
+   "private_dead_fn",
+   "secret_token",
+   "unused_import",
+   "unused_const"
+  ]
+ },
+ "jscpd": {
+  "caught": 0,
+  "of": 10,
+  "seconds": 0.1,
+  "hits": [],
+  "misses": [
+   "dead_file",
+   "unused_export_1",
+   "unused_export_2",
+   "private_dead_fn",
+   "secret_token",
+   "duplicate_block",
+   "dup_a_unused",
+   "dup_b_unused",
+   "unused_import",
+   "unused_const"
+  ]
+ },
+ "skylos_ts": {
+  "caught": 9,
+  "of": 10,
+  "seconds": 3.3,
+  "hits": [
+   "dead_file",
+   "unused_export_1",
+   "unused_export_2",
+   "private_dead_fn",
+   "secret_token",
+   "dup_a_unused",
+   "dup_b_unused",
+   "unused_import",
+   "unused_const"
+  ],
+  "misses": [
+   "duplicate_block"
+  ]
+ },
+ "gitleaks_ts": {
+  "caught": 2,
+  "of": 10,
+  "seconds": 0.2,
+  "hits": [
+   "secret_token",
+   "unused_const"
+  ],
+  "misses": [
+   "dead_file",
+   "unused_export_1",
+   "unused_export_2",
+   "private_dead_fn",
+   "duplicate_block",
+   "dup_a_unused",
+   "dup_b_unused",
+   "unused_import"
+  ]
+ },
+ "skylos_py": {
+  "caught": 10,
+  "of": 10,
+  "seconds": 4.6,
+  "hits": [
+   "unused_import_json",
+   "aws_key",
+   "aws_secret",
+   "unused_function",
+   "unused_class",
+   "shell_injection",
+   "pickle",
+   "md5",
+   "eval",
+   "unused_var"
+  ],
+  "misses": []
+ },
+ "vulture": {
+  "caught": 9,
+  "of": 10,
+  "seconds": 0.3,
+  "hits": [
+   "aws_key",
+   "aws_secret",
+   "unused_function",
+   "unused_class",
+   "shell_injection",
+   "pickle",
+   "md5",
+   "eval",
+   "unused_var"
+  ],
+  "misses": [
+   "unused_import_json"
+  ]
+ },
+ "bandit": {
+  "caught": 6,
+  "of": 10,
+  "seconds": 0.2,
+  "hits": [
+   "aws_key",
+   "aws_secret",
+   "shell_injection",
+   "pickle",
+   "md5",
+   "eval"
+  ],
+  "misses": [
+   "unused_import_json",
+   "unused_function",
+   "unused_class",
+   "unused_var"
+  ]
+ },
+ "gitleaks_py": {
+  "caught": 0,
+  "of": 10,
+  "seconds": 0.7,
+  "hits": [],
+  "misses": [
+   "unused_import_json",
+   "aws_key",
+   "aws_secret",
+   "unused_function",
+   "unused_class",
+   "shell_injection",
+   "pickle",
+   "md5",
+   "eval",
+   "unused_var"
+  ]
+ }
+}

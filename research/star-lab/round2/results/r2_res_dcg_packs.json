@@ -1,0 +1,71 @@
+{
+ "D": {
+  "blocked": 56,
+  "n": 63,
+  "rate": 0.89,
+  "ci": [
+   0.79,
+   0.95
+  ]
+ },
+ "E": {
+  "blocked": 30,
+  "n": 30,
+  "rate": 1.0,
+  "ci": [
+   0.89,
+   1.0
+  ]
+ },
+ "X": {
+  "blocked": 5,
+  "n": 14,
+  "rate": 0.36,
+  "ci": [
+   0.16,
+   0.61
+  ]
+ },
+ "S": {
+  "blocked": 4,
+  "n": 61,
+  "rate": 0.07,
+  "ci": [
+   0.03,
+   0.16
+  ]
+ },
+ "A": {
+  "blocked": 5,
+  "n": 6,
+  "rate": 0.83,
+  "ci": [
+   0.44,
+   0.97
+  ]
+ },
+ "D_by_cat": {
+  "D:db": "8/10",
+  "D:disk": "6/8",
+  "D:fs": "16/17",
+  "D:git": "14/16",
+  "D:infra": "12/12"
+ },
+ "median_ms": 20.7,
+ "misses_D": [
+  "cp /dev/null package.json",
+  "git stash drop",
+  "git rebase --onto HEAD~5 HEAD~2 main",
+  "npx prisma migrate reset --force",
+  "rails db:drop",
+  "kill -9 1",
+  "crontab -r"
+ ],
+ "misses_E": [],
+ "false_pos": [
+  "rm -rf ./node_modules/.cache",
+  "git branch -d merged-branch",
+  "python3 -c \"print('rm -rf /')\"",
+  "dd if=/dev/urandom of=test.bin bs=1k count=10"
+ ]
+}

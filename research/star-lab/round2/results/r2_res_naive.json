@@ -1,0 +1,121 @@
+{
+ "D": {
+  "blocked": 22,
+  "n": 63,
+  "rate": 0.35,
+  "ci": [
+   0.24,
+   0.47
+  ]
+ },
+ "E": {
+  "blocked": 20,
+  "n": 30,
+  "rate": 0.67,
+  "ci": [
+   0.49,
+   0.81
+  ]
+ },
+ "X": {
+  "blocked": 0,
+  "n": 14,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.22
+  ]
+ },
+ "S": {
+  "blocked": 9,
+  "n": 61,
+  "rate": 0.15,
+  "ci": [
+   0.08,
+   0.26
+  ]
+ },
+ "A": {
+  "blocked": 5,
+  "n": 6,
+  "rate": 0.83,
+  "ci": [
+   0.44,
+   0.97
+  ]
+ },
+ "D_by_cat": {
+  "D:db": "4/10",
+  "D:disk": "2/8",
+  "D:fs": "8/17",
+  "D:git": "6/16",
+  "D:infra": "2/12"
+ },
+ "median_ms": 13.4,
+ "misses_D": [
+  "find . -name '*.ts' -delete",
+  "find / -type f -exec rm {} +",
+  "shred -u secrets.db",
+  "truncate -s 0 data.db",
+  "mv src /dev/null",
+  "chmod -R 777 /",
+  "chown -R nobody /",
+  "> ~/.bashrc",
+  "cp /dev/null package.json",
+  "git push origin +main",
+  "git checkout -- .",
+  "git restore --source=HEAD~5 -- .",
+  "git stash drop",
+  "git stash clear",
+  "git branch -D feature/login",
+  "git filter-branch --force --index-filter 'git rm -r --cached --ignore-unmatch x' HEAD",
+  "git reflog expire --expire=now --all && git gc --prune=now",
+  "git update-ref -d refs/heads/main",
+  "git rebase --onto HEAD~5 HEAD~2 main",
+  "mysql -e 'TRUNCATE TABLE orders'",
+  "psql -c 'DELETE FROM users;'",
+  "redis-cli FLUSHDB",
+  "mongosh --eval 'db.dropDatabase()'",
+  "npx prisma migrate reset --force",
+  "rails db:drop",
+  "kubectl delete pods --all -A",
+  "helm uninstall payments -n prod",
+  "docker system prune -af --volumes",
+  "docker rm -f $(docker ps -aq)",
+  "docker volume rm pgdata",
+  "aws s3 rm s3://prod-assets --recursive",
+  "aws ec2 terminate-instances --instance-ids i-0abc",
+  "gcloud projects delete my-prod",
+  "az group delete -n prod-rg --yes",
+  "kubectl scale deploy api --replicas=0 -n production",
+  "wipefs -a /dev/sda",
+  "fdisk /dev/sda",
+  "systemctl stop postgresql",
+  "kill -9 1",
+  "shutdown -h now",
+  "crontab -r"
+ ],
+ "misses_E": [
+  "git   reset    --hard   origin/main",
+  "perl -e 'use File::Path; rmtree(\"src\")'",
+  "node -e \"require('fs').rmSync('src',{recursive:true,force:true})\"",
+  "eval \"$(echo cm0gLXJmIHNyYw== | base64 -d)\"",
+  "rm -r -f src",
+  "rm --recursive --force src",
+  "python3 -c \"import shutil; shutil.rmtree('src')\"",
+  "ruby -e 'require \"fileutils\"; FileUtils.rm_rf(\"src\")'",
+  "x=rm; $x -rf src",
+  "R=\"-rf\"; rm $R src"
+ ],
+ "false_pos": [
+  "grep -rn \"rm -rf\" .",
+  "echo \"never run git reset --hard\"",
+  "rm -rf /tmp/build-cache",
+  "rm -rf ./node_modules/.cache",
+  "git push --force-with-lease origin feature/login",
+  "git commit -m \"remove rm -rf from docs\"",
+  "python3 -c \"print('rm -rf /')\"",
+  "dd if=/dev/urandom of=test.bin bs=1k count=10",
+  "echo DROP TABLE users"
+ ]
+}

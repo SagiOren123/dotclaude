@@ -1,0 +1,612 @@
+{
+ "totals": {
+  "codegraph": {
+   "tp": 41,
+   "fp": 0,
+   "fn": 3,
+   "exact": "34/37",
+   "precision": 1.0,
+   "recall": 0.932
+  },
+  "cbm": {
+   "tp": 41,
+   "fp": 1,
+   "fn": 3,
+   "exact": "33/37",
+   "precision": 0.976,
+   "recall": 0.932
+  },
+  "ripgrep": {
+   "tp": 42,
+   "fp": 16,
+   "fn": 2,
+   "exact": "32/37",
+   "precision": 0.724,
+   "recall": 0.955
+  }
+ },
+ "rows": [
+  {
+   "sym": "hasAnsiControlCharacters",
+   "truth": [
+    "ansi-tokenizer",
+    "sanitize-ansi"
+   ],
+   "codegraph": [
+    "ansi-tokenizer",
+    "sanitize-ansi"
+   ],
+   "cbm": [
+    "ansi-tokenizer",
+    "sanitize-ansi"
+   ],
+   "rg": [
+    "ansi-tokenizer",
+    "sanitize-ansi"
+   ]
+  },
+  {
+   "sym": "tokenizeAnsi",
+   "truth": [
+    "sanitize-ansi"
+   ],
+   "codegraph": [
+    "sanitize-ansi"
+   ],
+   "cbm": [
+    "sanitize-ansi"
+   ],
+   "rg": [
+    "sanitize-ansi"
+   ]
+  },
+  {
+   "sym": "ErrorOverview",
+   "truth": [
+    "components/ErrorBoundary"
+   ],
+   "codegraph": [
+    "components/ErrorBoundary"
+   ],
+   "cbm": [
+    "components/ErrorBoundary"
+   ],
+   "rg": [
+    "components/ErrorBoundary",
+    "components/ErrorOverview"
+   ]
+  },
+  {
+   "sym": "Newline",
+   "truth": [],
+   "codegraph": [],
+   "cbm": [],
+   "rg": [
+    "components/Newline"
+   ]
+  },
+  {
+   "sym": "Spacer",
+   "truth": [],
+   "codegraph": [],
+   "cbm": [],
+   "rg": [
+    "components/Spacer"
+   ]
+  },
+  {
+   "sym": "Static",
+   "truth": [],
+   "codegraph": [],
+   "cbm": [],
+   "rg": [
+    "components/Static",
+    "components/StderrContext",
+    "components/StdoutContext",
+    "ink",
+    "measure-element",
+    "reconciler",
+    "render-to-string"
+   ]
+  },
+  {
+   "sym": "Text",
+   "truth": [
+    "components/ErrorOverview"
+   ],
+   "codegraph": [
+    "components/ErrorOverview"
+   ],
+   "cbm": [
+    "components/ErrorOverview"
+   ],
+   "rg": [
+    "components/ErrorOverview",
+    "components/Newline",
+    "components/Text",
+    "components/Transform",
+    "hooks/use-animation",
+    "hooks/use-box-metrics",
+    "hooks/use-focus-manager",
+    "reconciler",
+    "render-to-string",
+    "squash-text-nodes",
+    "styles"
+   ]
+  },
+  {
+   "sym": "Transform",
+   "truth": [],
+   "codegraph": [],
+   "cbm": [],
+   "rg": [
+    "components/Transform"
+   ]
+  },
+  {
+   "sym": "cursorPositionChanged",
+   "truth": [
+    "log-update"
+   ],
+   "codegraph": [
+    "log-update"
+   ],
+   "cbm": [
+    "log-update"
+   ],
+   "rg": [
+    "log-update"
+   ]
+  },
+  {
+   "sym": "buildCursorSuffix",
+   "truth": [
+    "cursor-helpers",
+    "log-update"
+   ],
+   "codegraph": [
+    "cursor-helpers",
+    "log-update"
+   ],
+   "cbm": [
+    "cursor-helpers",
+    "log-update"
+   ],
+   "rg": [
+    "cursor-helpers",
+    "log-update"
+   ]
+  },
+  {
+   "sym": "buildReturnToBottom",
+   "truth": [
+    "cursor-helpers",
+    "log-update"
+   ],
+   "codegraph": [
+    "cursor-helpers",
+    "log-update"
+   ],
+   "cbm": [
+    "cursor-helpers",
+    "log-update"
+   ],
+   "rg": [
+    "cursor-helpers",
+    "log-update"
+   ]
+  },
+  {
+   "sym": "buildCursorOnlySequence",
+   "truth": [
+    "log-update"
+   ],
+   "codegraph": [
+    "log-update"
+   ],
+   "cbm": [
+    "log-update"
+   ],
+   "rg": [
+    "log-update"
+   ]
+  },
+  {
+   "sym": "buildReturnToBottomPrefix",
+   "truth": [
+    "log-update"
+   ],
+   "codegraph": [
+    "log-update"
+   ],
+   "cbm": [
+    "log-update"
+   ],
+   "rg": [
+    "log-update"
+   ]
+  },
+  {
+   "sym": "buildEraseFrame",
+   "truth": [
+    "log-update"
+   ],
+   "codegraph": [
+    "log-update"
+   ],
+   "cbm": [
+    "log-update"
+   ],
+   "rg": [
+    "log-update"
+   ]
+  },
+  {
+   "sym": "createNode",
+   "truth": [
+    "ink",
+    "reconciler",
+    "render-to-string"
+   ],
+   "codegraph": [
+    "reconciler",
+    "render-to-string"
+   ],
+   "cbm": [
+    "ink",
+    "reconciler",
+    "render-to-string"
+   ],
+   "rg": [
+    "ink",
+    "reconciler",
+    "render-to-string"
+   ]
+  },
+  {
+   "sym": "appendChildNode",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [],
+   "rg": []
+  },
+  {
+   "sym": "insertBeforeNode",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [],
+   "rg": []
+  },
+  {
+   "sym": "removeChildNode",
+   "truth": [
+    "dom",
+    "reconciler"
+   ],
+   "codegraph": [
+    "dom",
+    "reconciler"
+   ],
+   "cbm": [
+    "dom",
+    "reconciler"
+   ],
+   "rg": [
+    "dom",
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "freeYogaSubtree",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [
+    "reconciler"
+   ],
+   "rg": [
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "setAttribute",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [
+    "reconciler"
+   ],
+   "rg": [
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "setTransform",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [
+    "reconciler"
+   ],
+   "rg": [
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "setStyle",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [
+    "reconciler"
+   ],
+   "rg": [
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "createTextNode",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [
+    "reconciler"
+   ],
+   "rg": [
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "setNodeHidden",
+   "truth": [
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [
+    "reconciler"
+   ],
+   "rg": [
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "setTextNodeValue",
+   "truth": [
+    "dom",
+    "reconciler"
+   ],
+   "codegraph": [
+    "dom",
+    "reconciler"
+   ],
+   "cbm": [
+    "dom",
+    "reconciler"
+   ],
+   "rg": [
+    "dom",
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "addLayoutListener",
+   "truth": [
+    "hooks/use-box-metrics"
+   ],
+   "codegraph": [
+    "hooks/use-box-metrics"
+   ],
+   "cbm": [
+    "dom",
+    "hooks/use-box-metrics"
+   ],
+   "rg": [
+    "hooks/use-box-metrics"
+   ]
+  },
+  {
+   "sym": "emitLayoutListeners",
+   "truth": [
+    "ink",
+    "reconciler"
+   ],
+   "codegraph": [
+    "reconciler"
+   ],
+   "cbm": [
+    "ink",
+    "reconciler"
+   ],
+   "rg": [
+    "ink",
+    "reconciler"
+   ]
+  },
+  {
+   "sym": "useAnimation",
+   "truth": [],
+   "codegraph": [],
+   "cbm": [],
+   "rg": [
+    "components/App",
+    "hooks/use-animation"
+   ]
+  },
+  {
+   "sym": "useStdinContext",
+   "truth": [
+    "hooks/use-input",
+    "hooks/use-paste"
+   ],
+   "codegraph": [
+    "hooks/use-input",
+    "hooks/use-paste"
+   ],
+   "cbm": [
+    "hooks/use-input",
+    "hooks/use-paste"
+   ],
+   "rg": [
+    "hooks/use-input",
+    "hooks/use-paste"
+   ]
+  },
+  {
+   "sym": "isCompleteControlSequence",
+   "truth": [
+    "components/App"
+   ],
+   "codegraph": [
+    "components/App"
+   ],
+   "cbm": [
+    "components/App"
+   ],
+   "rg": [
+    "components/App"
+   ]
+  },
+  {
+   "sym": "createInputParser",
+   "truth": [
+    "components/App"
+   ],
+   "codegraph": [
+    "components/App"
+   ],
+   "cbm": [
+    "components/App"
+   ],
+   "rg": [
+    "components/App"
+   ]
+  },
+  {
+   "sym": "resolveFlags",
+   "truth": [
+    "ink"
+   ],
+   "codegraph": [
+    "ink"
+   ],
+   "cbm": [
+    "ink"
+   ],
+   "rg": [
+    "ink",
+    "kitty-keyboard"
+   ]
+  },
+  {
+   "sym": "renderNodeToScreenReaderOutput",
+   "truth": [
+    "render-node-to-output",
+    "renderer"
+   ],
+   "codegraph": [
+    "renderer"
+   ],
+   "cbm": [
+    "renderer"
+   ],
+   "rg": [
+    "render-node-to-output",
+    "renderer"
+   ]
+  },
+  {
+   "sym": "isTty",
+   "truth": [
+    "ink",
+    "stream"
+   ],
+   "codegraph": [
+    "ink",
+    "stream"
+   ],
+   "cbm": [
+    "ink",
+    "stream"
+   ],
+   "rg": [
+    "ink",
+    "stream"
+   ]
+  },
+  {
+   "sym": "getRawModeStream",
+   "truth": [
+    "components/App"
+   ],
+   "codegraph": [
+    "components/App"
+   ],
+   "cbm": [
+    "components/App"
+   ],
+   "rg": [
+    "components/App"
+   ]
+  },
+  {
+   "sym": "getWindowSize",
+   "truth": [
+    "hooks/use-window-size",
+    "ink"
+   ],
+   "codegraph": [
+    "hooks/use-window-size",
+    "ink"
+   ],
+   "cbm": [
+    "hooks/use-window-size",
+    "ink"
+   ],
+   "rg": [
+    "hooks/use-window-size",
+    "ink"
+   ]
+  },
+  {
+   "sym": "shouldSynchronize",
+   "truth": [
+    "ink"
+   ],
+   "codegraph": [
+    "ink"
+   ],
+   "cbm": [
+    "ink"
+   ],
+   "rg": [
+    "ink",
+    "write-synchronized"
+   ]
+  }
+ ]
+}

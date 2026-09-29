@@ -1,0 +1,50 @@
+{
+ "api_json.json": {
+  "orig": 23873,
+  "comp": 10605,
+  "ratio": 0.556,
+  "facts": "6/6",
+  "lost": [],
+  "sec": 0.61
+ },
+ "find_files.txt": {
+  "orig": 9587,
+  "comp": 9587,
+  "ratio": 0.0,
+  "facts": "12/12",
+  "lost": [],
+  "sec": 0.01
+ },
+ "git_diff.txt": {
+  "orig": 28847,
+  "comp": 28519,
+  "ratio": 0.011,
+  "facts": "11/11",
+  "lost": [],
+  "sec": 0.03
+ },
+ "git_log_stat.txt": {
+  "orig": 17303,
+  "comp": 17303,
+  "ratio": 0.0,
+  "facts": "5/5",
+  "lost": [],
+  "sec": 0.01
+ },
+ "grep_hooks.txt": {
+  "orig": 2627,
+  "comp": 1993,
+  "ratio": 0.241,
+  "facts": "11/11",
+  "lost": [],
+  "sec": 0.01
+ },
+ "pytest_verbose.txt": {
+  "orig": 8042,
+  "comp": 8042,
+  "ratio": 0.0,
+  "facts": "5/5",
+  "lost": [],
+  "sec": 0.01
+ }
+}
