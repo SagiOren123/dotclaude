@@ -1,11 +1,6 @@
 # Rules Catalog
 
-Curated tracker per category — the source of truth for what's worth installing and the desired install state for `~/.claude/rules/` (enforced by sync). Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every rule that exists upstream. The `path` prefix (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, `rules/<file>`) determines where each rule lands under `~/.claude/rules/`.
-
-## `installed` field
-
-Records desired install state, which sync enforces against `~/.claude/`. What sync does with each
-value is specified once, in [`custom/skills/catalog/SKILL.md`](../../custom/skills/catalog/SKILL.md).
+Curated tracker per category — the source of truth for what's worth installing into `~/.claude/rules/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`). What sync does with `installed` is specified once, in [`custom/skills/catalog/SKILL.md`](../../custom/skills/catalog/SKILL.md). `path` is the target under `~/.claude/` (`rules/ecc/<lang>`, `rules/ecc/<dir>/<file>`, or `rules/<file>`).
 
 | Category | File |
 |---|---|

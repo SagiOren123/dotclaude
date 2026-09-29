@@ -1,9 +1,7 @@
 title: "React Engineering"
 scope: |
-  Every skill sourced from customRepos/react-engineering, whatever its topic. The package is
-  the tracker: components, hooks, state/data, forms, and performance. React skills sourced
-  from repos/ (e.g. react-patterns, react-performance) are not filed here — they go to a
-  topical tracker, and this package supersedes them (the react-performance names collide).
+  Every skill sourced from customRepos/react-engineering. React skills sourced from
+  repos/ (e.g. react-patterns) are filed in a topical tracker.
 entries:
   - name: "react-components"
     description: "Components — pure render, composition over boolean props, ref as prop, stable keys, a11y markup"

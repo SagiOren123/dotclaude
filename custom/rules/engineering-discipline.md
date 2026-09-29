@@ -29,6 +29,23 @@ Before implementing:
 - Introduce an abstraction when the repetition is real, not speculative.
 - If you write 200 lines and it could be 50, rewrite it.
 
+**Before writing new code, stop at the first rung that holds:**
+
+1. Does this need to exist? → no: skip it.
+2. Already in this codebase? → reuse it, don't rewrite it.
+3. Stdlib, or the language itself? → use it.
+4. Native platform feature (browser, OS, shell, filesystem)? → use it.
+5. Already-installed dependency? → use it.
+6. Only then: write the minimum that works.
+
+Run the ladder *after* understanding the problem, not instead of it — read the code the
+change touches and trace the real flow before picking a rung. Lazy about the solution,
+never about reading.
+
+Landing on a lower rung never justifies dropping the §5 boundary guards, error handling,
+security, or accessibility. The code ends up small because it is necessary, not golfed —
+one clever line can be worse than eight obvious ones.
+
 Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
 ## 3. Surgical Changes

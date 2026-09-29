@@ -1,11 +1,6 @@
 # Skills Catalog
 
-Curated tracker per category — the source of truth for what's worth loading and the desired install state for `~/.claude/skills/` (enforced by sync). Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`), not a full listing of every skill that exists upstream.
-
-## `installed` field
-
-Records desired install state, which sync enforces against `~/.claude/`. What sync does with each
-value is specified once, in [`custom/skills/catalog/SKILL.md`](../../custom/skills/catalog/SKILL.md).
+Curated tracker per category — the source of truth for what's worth loading into `~/.claude/`. Each file is a YAML tracker: a top-level `entries:` list of rows (`name`, optional `description`, `installed`, `source`, `path`). What sync does with `installed` is specified once, in [`custom/skills/catalog/SKILL.md`](../../custom/skills/catalog/SKILL.md).
 
 | Category | File |
 |---|---|

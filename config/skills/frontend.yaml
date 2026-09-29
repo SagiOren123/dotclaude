@@ -31,16 +31,9 @@ entries:
     path: "skills/liquid-glass-design"
   - name: "react-patterns"
     description: "React 18/19 hooks discipline, server/client boundaries, Suspense, and a11y"
-    # react-performance (ECC) removed — customRepos/react-engineering owns skills/react-patterns
     installed: false
     source: "repos/everything-claude-code/skills/react-patterns"
     path: "skills/react-patterns"
-  - name: "react-performance"
-    description: "70+ React and Next.js performance rules across eight priority categories"
-      # react-performance (ECC) removed — customRepos/react-engineering owns skills/react-performance
-    installed: false
-    source: "repos/everything-claude-code/skills/react-performance"
-    path: "skills/react-performance"
   - name: "motion-foundations"
     description: "Motion tokens, springs, and a11y/SSR safety for motion/react — the base layer"
     installed: false

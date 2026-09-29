@@ -1,0 +1,45 @@
+title: "Claude marketplace plugins"
+scope: |
+  enabledPlugins wishlist for ~/.claude/settings.json. installed:true → enabled in settings sync.
+  When prefer:cursor on a matching config/cursor/plugins.yaml row, keep Claude copy false.
+plugins:
+  - name: "frontend-design@claude-plugins-official"
+    installed: false
+  - name: "superpowers@claude-plugins-official"
+    installed: false
+  - name: "github@claude-plugins-official"
+    installed: false
+  - name: "claude-code-setup@claude-plugins-official"
+    installed: false
+  - name: "code-review@claude-plugins-official"
+    installed: false
+  - name: "skill-creator@claude-plugins-official"
+    installed: false
+  - name: "playwright@claude-plugins-official"
+    installed: false
+  - name: "figma@claude-plugins-official"
+    installed: false
+  - name: "claude-md-management@claude-plugins-official"
+    installed: false
+  - name: "typescript-lsp@claude-plugins-official"
+    installed: false
+  - name: "commit-commands@claude-plugins-official"
+    installed: false
+  - name: "gopls-lsp@claude-plugins-official"
+    installed: false
+  - name: "context7@claude-plugins-official"
+    installed: false
+  - name: "code-simplifier@claude-plugins-official"
+    installed: false
+  - name: "pr-review-toolkit@claude-plugins-official"
+    installed: false
+  - name: "remember@claude-plugins-official"
+    installed: false
+  - name: "learning-output-style@claude-plugins-official"
+    installed: true
+  - name: "firecrawl@claude-plugins-official"
+    installed: false
+  - name: "pyright-lsp@claude-plugins-official"
+    installed: false
+  - name: "hookify@claude-plugins-official"
+    installed: true

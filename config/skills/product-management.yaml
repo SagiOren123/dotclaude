@@ -2,7 +2,6 @@ title: "Product Management"
 scope: |
   Deciding what to build, from repos/ — discovery, specs, tickets, strategy, go-to-market.
   Stops at the point code starts; implementation planning is engineering-workflow.
-  Nothing here is currently installed; the rows are a record of what was evaluated.
 entries:
   - name: "pm-execution"
     description: "PRDs, OKRs, roadmaps, sprints, pre-mortems, user stories, and prioritization"

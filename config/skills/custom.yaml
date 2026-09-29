@@ -5,8 +5,8 @@ entries:
   - name: "catalog"
     description: "Sync ~/.claude against the YAML trackers by flipping installed"
     installed: true
-    source: "custom/skills/catalog"
-    path: "skills/catalog"
+    source: "custom/skills/catalog/SKILL.md"
+    path: "skills/catalog/SKILL.md"
   - name: "biome-hooks"
     description: "Set up Biome as the single format+lint tool for a JS/TS project and wire PostToolUse hooks."
     installed: false
@@ -82,11 +82,13 @@ entries:
     installed: true
     source: "custom/agents/sniff-detective.md"
     path: "agents/sniff-detective.md"
+    homes: [claude, cursor]
   - name: "minimalist"
     description: "Sufficiency — enough for the goal; minimal arch that still works; reports only (not waste cleanup)"
     installed: true
     source: "custom/agents/minimalist.md"
     path: "agents/minimalist.md"
+    homes: [claude, cursor]
   - name: "writing-amazing-skills"
     description: "Write and edit skills — the stance that keeps them under your control, and the craft that gives them their shape"
     installed: true

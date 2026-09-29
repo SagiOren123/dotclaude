@@ -1,4 +1,4 @@
 .cursor/hooks/state/
 repos/*
-
+arxiv-papers/pdfs/*
 AGENTS.md

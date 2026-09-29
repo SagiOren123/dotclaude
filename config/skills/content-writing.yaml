@@ -50,9 +50,3 @@ entries:
     source: "repos/everything-claude-code/skills/video-editing"
     path: "skills/video-editing"
 
-  # deferred — upstream deleted personal/ bucket
-  - name: "edit-article"
-    description: "Edit and improve articles by restructuring sections, improving clarity, and tightening prose."
-    installed: false
-    source: "repos/skills/skills/personal/edit-article"
-    path: "skills/edit-article"

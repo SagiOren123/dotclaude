@@ -1,0 +1,40 @@
+title: "Cursor marketplace plugins"
+scope: |
+  Plugin wishlist — installed:true means you want this plugin enabled in Cursor.
+  Catalog sync reports cache presence under ~/.cursor/plugins/cache/cursor-public/<name>/.
+  Toggle plugins in Cursor UI.
+plugins:
+  - name: "agent-compatibility"
+    installed: true
+  - name: "continual-learning"
+    installed: true
+  - name: "cursor-team-kit"
+    installed: true
+  - name: "docs-canvas"
+    installed: true
+  - name: "figma"
+    installed: true
+  - name: "firecrawl"
+    installed: true
+  - name: "gsap-skills"
+    installed: true
+  - name: "higgsfield"
+    installed: true
+  - name: "lovable"
+    installed: true
+  - name: "mongodb-atlas"
+    installed: true
+  - name: "pr-review-canvas"
+    installed: true
+  - name: "pr-review-toolkit"
+    installed: true
+  - name: "project-artifact"
+    installed: true
+  - name: "react-doctor"
+    installed: true
+  - name: "slack"
+    installed: true
+  - name: "thermos"
+    installed: true
+  - name: "tldraw"
+    installed: true

@@ -25,11 +25,6 @@ entries:
     installed: false
     source: "repos/oh-my-claudecode/skills/team"
     path: "skills/team"
-  - name: "sciomc"
-    description: "Orchestrate parallel scientist agents for comprehensive analysis with AUTO mode."
-    installed: false
-    source: "repos/oh-my-claudecode/skills/sciomc"
-    path: "skills/sciomc"
   - name: "council"
     description: "Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls."
     installed: true
@@ -75,8 +70,3 @@ entries:
     installed: true
     source: "repos/oh-my-claudecode/skills/autoresearch"
     path: "skills/autoresearch"
-  - name: "writer-memory"
-    description: "Agentic memory system for writers - track characters, relationships, scenes, and themes."
-    installed: false
-    source: "repos/oh-my-claudecode/skills/writer-memory"
-    path: "skills/writer-memory"

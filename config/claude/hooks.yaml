@@ -1,0 +1,17 @@
+title: "Claude hooks"
+scope: |
+  Hook scripts copied into ~/.claude/hooks/. The catalog copies the script only —
+  it does not touch the settings.json hooks block, so wiring a script to a
+  lifecycle event stays a separate manual edit. installed:true just puts the file
+  in place.
+entries:
+  - name: "skill-telemetry.sh"
+    description: "PostToolUse hook appending one JSONL row per Skill invocation, to measure which skills actually fire"
+    installed: true
+    source: "custom/hooks/skill-telemetry.sh"
+    path: "hooks/skill-telemetry.sh"
+  - name: "ssot-guard.sh"
+    description: "PreToolUse hook warning when a catalog-deployed copy under ~/.claude is edited instead of its source in this repo"
+    installed: false
+    source: "custom/hooks/ssot-guard.sh"
+    path: "hooks/ssot-guard.sh"

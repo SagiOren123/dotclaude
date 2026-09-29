@@ -1,0 +1,8 @@
+title: "Cursor hooks"
+scope: "Hooks installed to ~/.cursor/hooks.json — overwrites on sync."
+entries:
+  - name: "hooks"
+    description: "Cursor hooks"
+    installed: true
+    source: "custom/cursor/hooks.json"
+    path: "hooks.json"
