@@ -39,12 +39,6 @@ when you need one: `ls -1d <path>/*/ | wc -l`.
 | skills | `repos/skills/skills/` | Matt Pocock engineering & productivity skills |
 | oh-my-claudecode | `repos/oh-my-claudecode/` | Multi-agent orchestration & workflow skills |
 | compound-engineering | `repos/compound-engineering-plugin/skills/` | CE workflow skills |
-| CLI-Anything | `repos/CLI-Anything/skills/` | Desktop/CLI tool skills |
-| pm-skills | `repos/pm-skills/` | Product management skills |
-| impeccable | `repos/impeccable/` | Frontend design skill |
-| taste-skill | `repos/taste-skill/` | Visual taste / design direction skills |
-| ui-ux-pro-max | `repos/ui-ux-pro-max-skill/` | UI/UX depth skills |
-| webgpu | `repos/webgpu-claude-skill/` | WebGPU patterns |
 | best-practices | `repos/best-practices/` | Engineering kernel |
 | custom | `custom/skills/` | User-authored custom skills |
 | cli-engineering | `customRepos/cli-engineering/skills/` | 5 shell/CLI skills — authoring, review, docs, testing, standards reference |
@@ -56,5 +50,3 @@ when you need one: `ls -1d <path>/*/ | wc -l`.
 | react-engineering | `customRepos/react-engineering/skills/` | 5 React skills — components, hooks, state/data, forms, performance |
 | css-engineering | `customRepos/css-engineering/skills/` | 5 CSS skills — architecture, design tokens, layout, interaction, performance |
 | k8s-engineering | `customRepos/k8s-engineering/skills/` | 5 Kubernetes skills — workloads, networking, security, config/delivery, troubleshooting |
-
-Note: `repos/firecrawl/` is *not* a skill source in this clone — it's the core Firecrawl product monorepo with stub dirs (`firecrawl-cli-skills/`, `firecrawl-skills/`; README only) pointing at separate, uncloned sibling repos. Any `firecrawl:*` skills in use come from an installed plugin elsewhere, unrelated to this checkout.

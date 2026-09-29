@@ -6,12 +6,12 @@ scope: |
 entries:
   - name: "tdd-workflow"
     description: "Enforce TDD with 80%+ coverage across unit, integration, and E2E"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/tdd-workflow"
     path: "skills/tdd-workflow"
   - name: "e2e-testing"
     description: "Playwright E2E — Page Object Model, CI integration, and flaky test strategy"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/e2e-testing"
     path: "skills/e2e-testing"
   - name: "ai-regression-testing"
@@ -41,12 +41,12 @@ entries:
     path: "skills/gan-style-harness"
   - name: "tdd"
     description: "The red-green-refactor loop, and what makes a test worth keeping"
-    installed: true
+    installed: false
     source: "repos/skills/skills/engineering/tdd"
     path: "skills/tdd"
   - name: "migrate-to-shoehorn"
     description: "Migrate test files from `as` type assertions to @total-typescript/shoehorn."
-    installed: true
+    installed: false
     source: "repos/skills/skills/misc/migrate-to-shoehorn"
     path: "skills/migrate-to-shoehorn"
   - name: "benchmark-optimization-loop"

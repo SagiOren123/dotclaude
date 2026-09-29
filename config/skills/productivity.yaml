@@ -17,7 +17,7 @@ entries:
     path: "skills/handoff"
   - name: "writing-for-agents"
     description: "Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable."
-    installed: true
+    installed: false
     source: "repos/skills/skills/productivity/writing-for-agents"
     path: "skills/writing-for-agents"
   - name: "search-first"
@@ -37,17 +37,17 @@ entries:
     path: "skills/teach"
   - name: "remember"
     description: "Review reusable project knowledge and decide what belongs in project memory, notepad, or durable docs."
-    installed: true
+    installed: false
     source: "repos/oh-my-claudecode/skills/remember"
     path: "skills/remember"
   - name: "research-ops"
     description: "Evidence-first current-state research workflow for ECC."
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/research-ops"
     path: "skills/research-ops"
   - name: "knowledge-ops"
     description: "Ingest, sync, and search a knowledge base across files, MCP memory, and vectors"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/knowledge-ops"
     path: "skills/knowledge-ops"
   - name: "grilling"

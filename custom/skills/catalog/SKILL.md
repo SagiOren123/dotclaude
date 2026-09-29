@@ -84,6 +84,13 @@ with neither `config/skills` nor `config/rules`.
 
 Do **not** invent install/remove/diff/refresh/audit/status subcommands — the tool only syncs.
 
+## Skill index vs activation
+
+`installed: true` puts the skill in the agent's retrieve set (name + description).
+It does **not** mean the full body should load every turn — progressive disclosure
+still applies, and a retrieved skill may still be the wrong activation for this state.
+Prefer `installed: false` for skills that should never enter the index.
+
 ## How resolution works
 
 Every copy-tracker row is one flat entry:

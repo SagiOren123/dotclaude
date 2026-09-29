@@ -19,13 +19,3 @@ entries:
     installed: false
     source: "repos/everything-claude-code/skills/remotion-video-creation/rules/timing.md"
     path: "rules/timing.md"
-  - name: "webgpu-threejs-tsl.mdc"
-    description: "Three.js WebGPU entry point — renderer setup, node materials, TSL syntax"
-    installed: false
-    source: "repos/webgpu-claude-skill/.cursor/rules/webgpu-threejs-tsl.mdc"
-    path: "rules/webgpu-threejs-tsl.mdc"
-  - name: "compute-shaders.mdc"
-    description: "TSL compute passes — instanced buffers, particles, atomics, barriers"
-    installed: false
-    source: "repos/webgpu-claude-skill/.cursor/rules/compute-shaders.mdc"
-    path: "rules/compute-shaders.mdc"

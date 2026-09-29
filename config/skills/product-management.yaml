@@ -3,53 +3,13 @@ scope: |
   Deciding what to build, from repos/ — discovery, specs, tickets, strategy, go-to-market.
   Stops at the point code starts; implementation planning is engineering-workflow.
 entries:
-  - name: "pm-execution"
-    description: "PRDs, OKRs, roadmaps, sprints, pre-mortems, user stories, and prioritization"
-    installed: false
-    source: "repos/pm-skills/pm-execution"
-    path: "skills/pm-execution"
-  - name: "pm-product-discovery"
-    description: "Ideation, experiments, assumption testing, and customer interview synthesis"
-    installed: false
-    source: "repos/pm-skills/pm-product-discovery"
-    path: "skills/pm-product-discovery"
   - name: "to-spec"
     description: "Turn the current conversation into a spec on the issue tracker"
     installed: true
     source: "repos/skills/skills/engineering/to-spec"
     path: "skills/to-spec"
-  - name: "pm-product-strategy"
-    description: "Vision, lean/business model canvas, SWOT, PESTLE, pricing, and monetization"
-    installed: false
-    source: "repos/pm-skills/pm-product-strategy"
-    path: "skills/pm-product-strategy"
   - name: "to-tickets"
     description: "Break a plan into tracer-bullet tickets with declared blocking edges"
     installed: true
     source: "repos/skills/skills/engineering/to-tickets"
     path: "skills/to-tickets"
-  - name: "pm-go-to-market"
-    description: "GTM strategy, growth loops, beachhead segments, and ideal customer profiles"
-    installed: false
-    source: "repos/pm-skills/pm-go-to-market"
-    path: "skills/pm-go-to-market"
-  - name: "pm-marketing-growth"
-    description: "Positioning, value props, North Star metrics, and product naming"
-    installed: false
-    source: "repos/pm-skills/pm-marketing-growth"
-    path: "skills/pm-marketing-growth"
-  - name: "pm-market-research"
-    description: "User personas, market segmentation and sizing, and competitive analysis"
-    installed: false
-    source: "repos/pm-skills/pm-market-research"
-    path: "skills/pm-market-research"
-  - name: "pm-data-analytics"
-    description: "SQL generation, cohort analysis, and A/B test analysis for PMs"
-    installed: false
-    source: "repos/pm-skills/pm-data-analytics"
-    path: "skills/pm-data-analytics"
-  - name: "pm-toolkit"
-    description: "PM utilities — resume review, NDA drafting, privacy policy, grammar check"
-    installed: false
-    source: "repos/pm-skills/pm-toolkit"
-    path: "skills/pm-toolkit"

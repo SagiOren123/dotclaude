@@ -12,12 +12,12 @@ entries:
     path: "skills/team-agent-orchestration"
   - name: "claude-devfleet"
     description: "Dispatch parallel agents across isolated worktrees and read their reports"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/claude-devfleet"
     path: "skills/claude-devfleet"
   - name: "team-builder"
     description: "Interactive agent picker for composing and dispatching parallel teams."
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/team-builder"
     path: "skills/team-builder"
   - name: "team"
@@ -47,7 +47,7 @@ entries:
     path: "skills/ralplan"
   - name: "dynamic-workflow-mode"
     description: "Task-local harnesses, eval gates, and reusable skill extraction"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/dynamic-workflow-mode"
     path: "skills/dynamic-workflow-mode"
   - name: "agentic-os"
@@ -62,11 +62,11 @@ entries:
     path: "skills/self-improve"
   - name: "continuous-learning-v2"
     description: "Instinct-based learning from sessions, scored and evolved into skills"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/continuous-learning-v2"
     path: "skills/continuous-learning-v2"
   - name: "autoresearch"
     description: "Stateful single-mission improvement loop with an evaluator contract and decision logs"
-    installed: true
+    installed: false
     source: "repos/oh-my-claudecode/skills/autoresearch"
     path: "skills/autoresearch"

@@ -44,17 +44,17 @@ entries:
     path: "skills/mermaid-diagrams"
   - name: "refactoring-pass"
     description: "Fowler-style small-step, behavior-preserving structural change"
-    installed: true
+    installed: false
     source: "custom/skills/refactoring-pass"
     path: "skills/refactoring-pass"
   - name: "legacy-code-changes"
     description: "Legacy-code discipline distilled from Feathers — gain control (characterization tests, seams) before improving design."
-    installed: true
+    installed: false
     source: "custom/skills/legacy-code-changes"
     path: "skills/legacy-code-changes"
   - name: "cold-warm-review"
     description: "Parallel cold and warm review of a diff before shipping, merged by severity"
-    installed: true
+    installed: false
     source: "custom/skills/cold-warm-review"
     path: "skills/cold-warm-review"
   - name: "improve-codebase-architecture"
@@ -106,6 +106,6 @@ entries:
     path: "skills/if-i-could-start-over"
   - name: "github-top-starred-repos-scan"
     description: "Sweep GitHub by stars and topics, then judge every hit against what you already star, clone and wrote by hand"
-    installed: false
+    installed: true
     source: "custom/skills/github-top-starred-repos-scan"
     path: "skills/github-top-starred-repos-scan"

@@ -48,6 +48,7 @@ Give it an **escape hatch**: the condition under which the agent abandons the sk
 - **Reviewing or editing an existing skill** → [REVIEW.md](REVIEW.md)
 - **Shaping it — invocation, hierarchy, splitting, pruning, leading words** → [CRAFT.md](CRAFT.md)
 - **Drafting the prose either way** → [VOICE.md](VOICE.md)
+- **Frontmatter fields and the format contract** → the [Agent Skills spec](https://github.com/agentskills/agentskills)
 
 The writing and reviewing branches end on the same bar. This skill writes files under `custom/skills/` and nothing else — except step 7 of the writing branch, which dry-runs the skill under construction and therefore inherits whatever blast radius *that* skill has. Gate it there.
 

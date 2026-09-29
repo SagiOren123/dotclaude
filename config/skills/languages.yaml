@@ -6,7 +6,7 @@ scope: |
 entries:
   - name: "python-patterns"
     description: "Pythonic idioms, PEP 8, and type hints for maintainable Python"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/python-patterns"
     path: "skills/python-patterns"
   - name: "golang-patterns"

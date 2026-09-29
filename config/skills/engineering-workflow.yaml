@@ -7,22 +7,22 @@ scope: |
 entries:
   - name: "diagnosing-bugs"
     description: "Diagnosis loop for hard bugs and performance regressions."
-    installed: true
+    installed: false
     source: "repos/skills/skills/engineering/diagnosing-bugs"
     path: "skills/diagnosing-bugs"
   - name: "architecture-decision-records"
     description: "Capture decisions as structured ADRs with context and alternatives"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/architecture-decision-records"
     path: "skills/architecture-decision-records"
   - name: "codebase-onboarding"
     description: "Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo"
-    installed: true
+    installed: false
     source: "repos/everything-claude-code/skills/codebase-onboarding"
     path: "skills/codebase-onboarding"
   - name: "best-practices"
     description: "The six-cut kernel — read, write, verify — and its ten-checkpoint loop"
-    installed: true
+    installed: false
     source: "repos/best-practices"
     path: "skills/best-practices"
   - name: "verify"
@@ -47,7 +47,7 @@ entries:
     path: "skills/orch-add-feature"
   - name: "triage"
     description: "Move issues and external PRs through triage roles into agent-ready briefs"
-    installed: true
+    installed: false
     source: "repos/skills/skills/engineering/triage"
     path: "skills/triage"
   - name: "prototype"
@@ -62,7 +62,7 @@ entries:
     path: "skills/grill-with-docs"
   - name: "setup-matt-pocock-skills"
     description: "One-time repo setup for the engineering skills — tracker, labels, doc layout"
-    installed: true
+    installed: false
     source: "repos/skills/skills/engineering/setup-matt-pocock-skills"
     path: "skills/setup-matt-pocock-skills"
   - name: "code-review"
@@ -97,7 +97,7 @@ entries:
     path: "skills/research"
   - name: "resolving-merge-conflicts"
     description: "Use when you need to resolve an in-progress git merge/rebase conflict."
-    installed: true
+    installed: false
     source: "repos/skills/skills/engineering/resolving-merge-conflicts"
     path: "skills/resolving-merge-conflicts"
   - name: "wayfinder"
@@ -107,17 +107,17 @@ entries:
     path: "skills/wayfinder"
   - name: "wizard"
     description: "Generate a bash wizard that walks a human through a manual procedure"
-    installed: true
+    installed: false
     source: "repos/skills/skills/engineering/wizard"
     path: "skills/wizard"
   - name: "scaffold-exercises"
     description: "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting."
-    installed: true
+    installed: false
     source: "repos/skills/skills/misc/scaffold-exercises"
     path: "skills/scaffold-exercises"
   - name: "setup-pre-commit"
     description: "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
-    installed: true
+    installed: false
     source: "repos/skills/skills/misc/setup-pre-commit"
     path: "skills/setup-pre-commit"
 

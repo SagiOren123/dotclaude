@@ -5,4 +5,4 @@ Claude plugin wishlist. Sync details: [`catalog/SKILL.md`](../../custom/skills/c
 | Tracker | Applies to |
 |---|---|
 | [plugins.yaml](plugins.yaml) | `~/.claude/settings.json` → `enabledPlugins` |
-| [hooks.yaml](hooks.yaml) | `~/.claude/hooks/` (script files only; settings.json wiring is manual) |
+| [hooks.yaml](hooks.yaml) | `~/.claude/hooks/` — not synced; copy and settings.json wiring are manual |

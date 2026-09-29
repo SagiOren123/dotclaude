@@ -12,6 +12,11 @@ entries:
     installed: true
     source: "custom/rules/information-report.md"
     path: "rules/information-report.md"
+  - name: "failure-evidence.md"
+    description: "Evidence contract after tool failure — no false success"
+    installed: true
+    source: "custom/rules/failure-evidence.md"
+    path: "rules/failure-evidence.md"
   - name: "git-workflow.md"
     description: "Conventional commit format and the PR workflow"
     installed: true

@@ -14,11 +14,6 @@ entries:
     installed: false
     source: "repos/everything-claude-code/skills/accessibility"
     path: "skills/accessibility"
-  - name: "impeccable"
-    description: "Design, critique, and polish frontend interfaces — UX, hierarchy, a11y, motion"
-    installed: false
-    source: "repos/impeccable/.claude/skills/impeccable"
-    path: "skills/impeccable"
   - name: "design-system"
     description: "Generate or audit design systems, check visual consistency, and review styling PRs."
     installed: false
@@ -39,13 +34,3 @@ entries:
     installed: false
     source: "repos/everything-claude-code/skills/motion-foundations"
     path: "skills/motion-foundations"
-  - name: "taste-skill"
-    description: "Anti-slop frontend for landing pages and redesigns that avoid looking templated"
-    installed: false
-    source: "repos/taste-skill/skills/taste-skill"
-    path: "skills/taste-skill"
-  - name: "ui-ux-pro-max-skill"
-    description: "Searchable UI/UX database — styles, palettes, fonts, and motion across 22 stacks"
-    installed: false
-    source: "repos/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max"
-    path: "skills/ui-ux-pro-max-skill"

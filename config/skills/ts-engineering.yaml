@@ -6,7 +6,7 @@ scope: |
 entries:
   - name: "ts-reference"
     description: "Authoritative lookup for TS language, tsconfig flags, and utility types"
-    installed: true
+    installed: false
     source: "customRepos/ts-engineering/skills/ts-reference"
     path: "skills/ts-reference"
   - name: "ts-types"
@@ -16,7 +16,7 @@ entries:
     path: "skills/ts-types"
   - name: "ts-generics-and-transforms"
     description: "Generic functions with the right constraints, and types derived from types"
-    installed: true
+    installed: false
     source: "customRepos/ts-engineering/skills/ts-generics-and-transforms"
     path: "skills/ts-generics-and-transforms"
   - name: "ts-annotations-and-assertions"

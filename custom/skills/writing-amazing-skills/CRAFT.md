@@ -25,6 +25,17 @@ A model-invoked description does two jobs: say what the skill is, and list the *
 - **One trigger per branch.** Synonyms renaming a single branch are duplication: "build features using TDD … asks for test-first development" is one branch written twice.
 - **Cut identity already in the body.** Triggers, plus any "when another skill needs…" reach clause. Nothing else.
 
+## When not to load
+
+A retrieved skill can still be the wrong move this turn (cost, conflict, negative transfer).
+Put a **When not to use** block near the top of the body for model-invoked skills:
+
+- States where loading hurts or is redundant.
+- "Abstain if …" conditions the agent can check without the full procedure.
+
+The frontmatter `description` is for *retrieval*. Abstain guidance is for *activation*.
+`installed: false` removes both; body abstain keeps the skill available but teaches restraint.
+
 ## Information hierarchy
 
 A skill is **steps** and **reference**, mixed freely. The decision is which, and how far down each sits:
@@ -44,6 +55,16 @@ Push too little down and the top bloats; push too much and you hide what the age
 Make each one _checkable_ — can the agent tell done from not-done? — and where it matters, _exhaustive_: "every modified model accounted for", not "produce a change list". A demanding criterion drives **legwork**, the digging the agent does inside the work. A vague one invites premature completion.
 
 This is where craft and stance meet: the stance's five quotable checks are completion criteria that happen to be about control.
+
+## Revising against capabilities
+
+When editing a skill from a failed run, don't only patch the last transcript.
+
+1. List the **capabilities** the skill must cover (recurring requirements across tasks).
+2. Mark which capability the failure hit.
+3. Revise that capability with matched evidence; leave unrelated sections alone.
+
+Before flipping a new or LLM-authored skill to `installed: true`, re-run it once on a real task in this environment — plausible prose is not lift.
 
 ## When to split
 

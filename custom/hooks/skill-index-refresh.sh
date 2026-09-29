@@ -16,7 +16,7 @@
 # a parse failure or an unreadable skills dir degrades to silence rather than
 # taking the session down with it.
 #
-# Wiring (the catalog copies this file but never touches settings.json):
+# Wiring (catalog sync neither copies this file nor touches settings.json):
 #
 #   "SessionStart": [{ "matcher": "compact",
 #     "hooks": [{ "type": "command", "command": "~/.claude/hooks/skill-index-refresh.sh" }] }]
