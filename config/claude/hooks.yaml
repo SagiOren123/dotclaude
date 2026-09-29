@@ -15,3 +15,8 @@ entries:
     installed: false
     source: "custom/hooks/ssot-guard.sh"
     path: "hooks/ssot-guard.sh"
+  - name: "skill-index-refresh.sh"
+    description: "SessionStart(compact) hook re-emitting the model-invocable skill listing, which compaction does not restore"
+    installed: false
+    source: "custom/hooks/skill-index-refresh.sh"
+    path: "hooks/skill-index-refresh.sh"
