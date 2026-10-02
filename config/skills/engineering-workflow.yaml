@@ -95,11 +95,6 @@ entries:
     installed: true
     source: "repos/skills/skills/engineering/research"
     path: "skills/research"
-  - name: "resolving-merge-conflicts"
-    description: "Use when you need to resolve an in-progress git merge/rebase conflict."
-    installed: false
-    source: "repos/skills/skills/engineering/resolving-merge-conflicts"
-    path: "skills/resolving-merge-conflicts"
   - name: "wayfinder"
     description: "Map oversized work as decision tickets and resolve them one at a time"
     installed: true

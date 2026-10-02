@@ -4,16 +4,11 @@ scope: |
   behavior, and per-tool conventions. Targets flat rules/*.md. Coding standards belong in
   universal.yaml even when they mention a tool.
 entries:
-  - name: "karpathy-guidelines.md"
-    description: "Curb common LLM coding failures — think first, stay simple, edit surgically"
-    installed: false
-    source: "repos/oh-my-claudecode/templates/rules/karpathy-guidelines.md"
-    path: "rules/karpathy-guidelines.md"
   - name: "everything-claude-code-guardrails.md"
     description: "Guardrails against role, identity, and project-rule overrides"
     installed: false
-    source: "repos/everything-claude-code/.claude/rules/everything-claude-code-guardrails.md"
-    path: "rules/everything-claude-code-guardrails.md"
+    source: "repos/everything-claude-code/.claude/rules/ecc-guardrails.md"
+    path: "rules/ecc-guardrails.md"
   - name: "security.md"
     description: "Pre-commit security checklist and secret management"
     installed: false
