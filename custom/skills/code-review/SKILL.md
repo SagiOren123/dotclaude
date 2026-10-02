@@ -1,11 +1,6 @@
 ---
 name: code-review
-description: >-
-  Review a diff against a fixed point. Hunt for inputs that break it, and
-  judge whether each decision is the right change or a patch the current
-  codebase already has a better answer for. Use to review a branch, work in
-  progress, "review since X", or as the quality gate another skill calls.
-  Not for GitHub merge decisions (pr-review) or proving tests pass (verify).
+description: "Review a diff against a fixed point. Hunt for inputs that break it, and judge whether each decision is the right change or a patch the current codebase already has a better answer for. Use to review a branch, work in progress, "review since X", or as the quality gate another skill calls. Not for GitHub merge decisions (pr-review) or proving tests pass (verify)."
 ---
 
 # Code review

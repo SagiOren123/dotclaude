@@ -1,10 +1,6 @@
 ---
 name: static-performance
-description: >-
-  High-confidence static performance analysis: material hot-path costs with
-  execution evidence, a scaling cost model, and a concrete cheaper form. Use for
-  static performance review, optimization audit, or candidates before profiling.
-  Not for profilers, benchmarks, sniff/waste, or generic code review.
+description: "High-confidence static performance analysis: material hot-path costs with execution evidence, a scaling cost model, and a concrete cheaper form. Use for static performance review, optimization audit, or candidates before profiling. Not for profilers, benchmarks, sniff/waste, or generic code review."
 argument-hint: "[surface | path | omit for current diff]"
 ---
 
@@ -93,9 +89,9 @@ Kill if cold, bounded trivial, already batched, required, immaterial, alternativ
 
 ### 5. Rank and report
 
-**P0** — unbounded growth, missing backpressure, blocking shared workers / event-loop, starvation, retry amplification, severe concurrency/resource hazard.  
-**P1** — O(n²)+, N+1, repeated full aggregate/sort, multiplicative remote work, excessive data movement.  
-**P2** — material hot-path churn/copy/parse (needs strong hot evidence).  
+**P0** — unbounded growth, missing backpressure, blocking shared workers / event-loop, starvation, retry amplification, severe concurrency/resource hazard.
+**P1** — O(n²)+, N+1, repeated full aggregate/sort, multiplicative remote work, excessive data movement.
+**P2** — material hot-path churn/copy/parse (needs strong hot evidence).
 No P3. Cap **7** findings; prefer fewer.
 
 ```markdown

@@ -1,10 +1,6 @@
 ---
 name: pr-review
-description: >-
-  Decide whether a GitHub PR can merge: full review of the diff plus CI,
-  description, review threads, and scope, ending in one verdict with reasons.
-  Use to review a PR, gate a merge, or answer "is this ready?". Drafts review
-  comments; posts only when asked.
+description:  "Decide whether a GitHub PR can merge: full review of the diff plus CI, description, review threads, and scope, ending in one verdict with reasons. Use to review a PR, gate a merge, or answer "is this ready?". Drafts review comments; posts only when asked."
 disable-model-invocation: true
 ---
 
