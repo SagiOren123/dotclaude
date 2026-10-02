@@ -1,6 +1,6 @@
 # OBEY Working Effectively with Legacy Code by Michael Feathers
 
-Full unabridged rule set. Source: [agent-rules-books/working-effectively-with-legacy-code](https://github.com/ciembor/agent-rules-books/tree/master/working-effectively-with-legacy-code), `full` release version. `SKILL.md` in this directory carries the `mini` version for everyday use — read this only for deep audits or when the mini version doesn't resolve an edge case.
+Full unabridged rule set. Source: [agent-rules-books/working-effectively-with-legacy-code](https://github.com/ciembor/agent-rules-books/tree/main/working-effectively-with-legacy-code), `full` release version. `SKILL.md` in this directory carries the `mini` version for everyday use — read this only for deep audits or when the mini version doesn't resolve an edge case.
 
 ## Purpose
 

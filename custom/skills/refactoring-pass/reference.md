@@ -1,6 +1,6 @@
 # OBEY Refactoring by Martin Fowler
 
-Full unabridged rule set. Source: [agent-rules-books/refactoring](https://github.com/ciembor/agent-rules-books/tree/master/refactoring), `full` release version. `SKILL.md` in this directory carries the `mini` version for everyday use — read this only for deep audits or when the mini version doesn't resolve an edge case.
+Full unabridged rule set. Source: [agent-rules-books/refactoring](https://github.com/ciembor/agent-rules-books/tree/main/refactoring), `full` release version. `SKILL.md` in this directory carries the `mini` version for everyday use — read this only for deep audits or when the mini version doesn't resolve an edge case.
 
 ## Purpose
 

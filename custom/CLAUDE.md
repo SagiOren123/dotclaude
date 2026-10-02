@@ -3,6 +3,12 @@
 - Arch Linux, 64-bit.
 - Shell is **fish** — env vars go in `~/.config/fish/config.fish`, not `.bashrc`/`.profile`.
 
+# CLI tools
+
+- Prefer `rg` over `grep` for content search.
+- Prefer `fd` over `find` for file discovery.
+- Prefer non-interactive, machine-readable output.
+
 # Code intelligence: codegraph vs graphify
 
 Default to **codegraph** for code questions. Reach for **graphify** only when the

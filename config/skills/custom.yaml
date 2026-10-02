@@ -52,6 +52,11 @@ entries:
     installed: false
     source: "custom/skills/legacy-code-changes"
     path: "skills/legacy-code-changes"
+  - name: "clean-code"
+    description: "Critical Uncle Bob — SOLID/boundaries/smells without cargo-cult"
+    installed: true
+    source: "custom/skills/clean-code"
+    path: "skills/clean-code"
   - name: "cold-warm-review"
     description: "Parallel cold and warm review of a diff before shipping, merged by severity"
     installed: false
@@ -109,3 +114,8 @@ entries:
     installed: true
     source: "custom/skills/github-top-starred-repos-scan"
     path: "skills/github-top-starred-repos-scan"
+  - name: "static-performance"
+    description: "Static hot-path cost with evidence, scaling, and a cheaper form"
+    installed: true
+    source: "custom/skills/static-performance"
+    path: "skills/static-performance"

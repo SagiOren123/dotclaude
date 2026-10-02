@@ -49,4 +49,8 @@ entries:
     installed: false
     source: "repos/everything-claude-code/skills/video-editing"
     path: "skills/video-editing"
-
+  - name: "humanizer"
+    description: "Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says"
+    installed: true
+    source: "repos/humanizer"
+    path: "skills/humanizer"
