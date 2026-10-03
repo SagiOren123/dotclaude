@@ -1,1 +1,0 @@
-Never claim a task is done without running the relevant tests and citing the command and its result.

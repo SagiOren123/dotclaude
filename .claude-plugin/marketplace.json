@@ -1,0 +1,14 @@
+{
+  "name": "dotclaude",
+  "description": "Local plugins from the dotclaude workspace",
+  "owner": {
+    "name": "shokolit123"
+  },
+  "plugins": [
+    {
+      "name": "prompt",
+      "source": "./config/plugins/prompt",
+      "description": "Prompt library: /prompt:<name> [input]"
+    }
+  ]
+}

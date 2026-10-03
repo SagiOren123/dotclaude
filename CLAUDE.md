@@ -1,30 +1,22 @@
 # dotclaude
 
-Personal Claude Code workspace.
+Personal Claude Code setup. The folder an item sits in decides whether it is installed.
 
-| Directory | What it is |
+| Path | What it is |
 |---|---|
-| `repos/` | External git-tracked Claude Code plugin/skill repos — all gitignored; see `repos/CLAUDE.md` for per-project commands. Clone list: [`REPOS.md`](REPOS.md). |
-| `config/` | Personal catalog: curated YAML trackers for skills and rules. Sync: [`custom/skills/catalog/SKILL.md`](custom/skills/catalog/SKILL.md). |
-| `custom/` | User-authored custom skills, rules, and agents — canonical source for catalog installs; plus `custom/reference/` for idea/reference docs that are neither |
-| `customRepos/` | Locally authored, self-contained packages — see **Custom Package** in [`CONTEXT.md`](CONTEXT.md). Git-tracked (unlike `repos/`). |
-| `research/` | Dated research into how the catalog itself should evolve — findings, sources, and standard proposals; some applied into `config/`, some not |
+| `config/` | The installed set. `./sync.sh` symlinks it into `~/.claude`. Catalog: [`config/index.md`](config/index.md) |
+| `archive/` | The bookshelf: same layout, never installed. Catalog: [`archive/index.md`](archive/index.md) |
+| `sync.sh` | Links `config/` into `~/.claude`, prunes links whose target left `config/`, reinstalls local plugins. `./sync.sh --help` |
+| `config/plugins/` | Local plugins, served by the `dotclaude` marketplace ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)) |
+| `repos/` | Gitignored upstream clones that `config/` and `archive/` vendor from. Clone list: [`REPOS.md`](REPOS.md) |
 
-## Custom items
+## Working here
 
-Skills and rules live in `custom/` for any of three reasons: authored here, adopted after the upstream repo dropped them, or copied out of a repo so they could be modified. Whichever the reason, `custom/` is the canonical source for their catalog installs — to change one, edit it under `custom/` and sync; never edit the copy in `~/.claude/`.
-
-**A row's tracker is decided by its `source`, not its topic.** Every row sourced from `custom/` belongs in the custom inventory below, even when a topical tracker looks like a better fit — a custom skill with two plausible homes is how the same row once got listed twice. Sync now reports such a pair as a duplicate and installs neither, but the filing rule is what keeps it from happening. [`custom/skills/catalog/tooling/catalog.test.ts`](custom/skills/catalog/tooling/catalog.test.ts) enforces that filing both ways (`custom/` sources only in `custom.yaml`, and `custom.yaml` only `custom/` sources). Topical trackers carry `repos/` and `customRepos/` sources only — a convention, not covered by that test.
-
-The maintained inventories (the source of truth — keep these current, don't duplicate the lists here):
-
-- Skills → [`config/skills/custom.yaml`](config/skills/custom.yaml)
-- Rules → [`config/rules/custom.yaml`](config/rules/custom.yaml)
-
-Not tracked in the catalog:
-
-| Item | Type | Source |
-|---|---|---|
-| `CLAUDE.md` | global user memory | `custom/CLAUDE.md` — copy of `~/.claude/CLAUDE.md` (env, codegraph/graphify routing) |
-| `statusline.sh` | script | `custom/statusline/statusline.sh` — symlinked from `~/.claude/statusline.sh` |
-| `llm-wiki.md` | reference doc | `custom/reference/llm-wiki.md` — a pattern to share with an agent, not a skill to install |
+- **Install / uninstall** = move the item (or a whole package folder) between `config/` and `archive/` at the same relative path, update both `index.md` rows, then run `./sync.sh`. Nothing else installs anything.
+- **Edit in this repo.** `~/.claude/skills/<name>` etc. are symlinks here, so either path edits the same file. Local plugins are the exception: they run from a cached copy, so re-run `./sync.sh` after editing one.
+- **`index.md` is the only catalog.** Every item in `config/` or `archive/` has exactly one row: name, type, path, source, one-line description. Add, move or delete the row in the same change as the file.
+- **Sources.** `own` means written here. A `repos/` source is a vendored copy at a recorded commit: refresh it by copying from the clone; if you edit it, change its source to `own (from <repo>)`. Upstream licenses: `config/LICENSES/`, `archive/LICENSES/`.
+- **Packages** (`config/skills/<pkg>/`, e.g. `python-engineering`) install flat with no prefix and refer to their sibling skills by name. Move a package as one unit, or the name references break.
+- **Skills:** keep the frontmatter `description` short but keep its trigger keywords. Behavior that should always apply belongs in `config/rules/`, not in a skill.
+- **Links:** inside installable files, refer to another skill by its name ("the `py-reference` skill"), never by a repo path. A relative path breaks once the file is read through `~/.claude/`.
+- **Not managed here:** codegraph, graphify and archify (each installed by its own setup guide), marketplace plugins (managed in Claude Code), and `~/.claude/skills/synced/` (claude.ai account skills). See the External tools section of [`config/index.md`](config/index.md).

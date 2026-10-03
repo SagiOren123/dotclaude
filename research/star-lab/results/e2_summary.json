@@ -1,7 +1,0 @@
-{"repo":"vadimdemedes/ink (65 src files, 9.9k LOC TS)",
- "index":{"codegraph":{"seconds":1.7,"nodes":2640,"edges":9343,"telemetry":"on by default (anonymous, opt-out)"},
-          "codebase-memory-mcp":{"seconds":9.9,"nodes":1789,"edges":5474,"build":"3m43s from source, 298MB binary, embeds its own model"},
-          "zvec-grep":{"status":"blocked: needs Hugging Face model download (egress denied) or a remote embedding API key"}},
- "structural_callers_6q":{"codegraph":"6/6 exact (file level), ~0.25s/CLI call","codebase-memory-mcp":"6/6 exact, ~7s/CLI call cold (MCP server mode would be warm)","note":"both caught an in-file caller (buildCursorOnlySequence) that my grep ground truth missed"},
- "semantic_2q":{"resize":{"codegraph_explore":"hit: Ink.resized + synthesized dynamic link 'resize' event @ink.tsx:380; missed useWindowSize; 24KB output","cbm_semantic":"miss: top results were test fixtures","cbm_bm25":"miss: top 20 all tests/examples","cbm_search_code":"hit (grep-like)"},
-                "keypress":{"codegraph_explore":"hit: input-parser.ts, parse-keypress.ts; 21KB","cbm_semantic":"hit: parseKeypress, input-parser push"}}}

@@ -1,0 +1,113 @@
+/* The reset. Import into the reset layer — do not wrap it here:
+     @import url("reset.css") layer(reset);
+
+   Selectors are wrapped in :where() so they carry zero specificity. Inside a
+   layer that is already redundant; it is here so the file still behaves as a
+   floor when someone imports it unlayered. The one !important is deliberate —
+   see the comment at the bottom.
+
+   The exception is any selector naming a pseudo-element. A pseudo-element is
+   illegal inside :where(), and because :where() is *forgiving* it is dropped
+   silently rather than erroring — the rule then parses fine and matches
+   nothing. Those selectors stay unwrapped below, and lose nothing by it:
+   they are 0-0-0 or 0-0-1 already. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(*) {
+  margin: 0;
+}
+
+:where(html) {
+  /* Only mobile engines that inflate text act on this at all. Safari
+     implements the prefixed form only, Chrome takes either, and Firefox
+     does not implement it on desktop — so both spellings, and no harm
+     where it is ignored. stylelint flags the prefix; keep it. */
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* Reserve the scrollbar's space always, so a page that grows past one
+     viewport does not shift everything sideways when it does. */
+  scrollbar-gutter: stable;
+}
+
+:where(img, picture, video, canvas, svg) {
+  display: block;
+  max-inline-size: 100%;
+
+  /* Required alongside max-inline-size: without it, media carrying width and
+     height attributes keeps the attribute's height and distorts. */
+  block-size: auto;
+}
+
+:where(input, button, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button) {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:where(p, h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: break-word;
+}
+
+:where(table) {
+  border-collapse: collapse;
+}
+
+:where(textarea:not([rows])) {
+  min-block-size: 10em;
+}
+
+/* An anchor target lands clear of whatever is stuck to the top of the page.
+   ex units, so the gap tracks the font rather than a fixed pixel count —
+   replace with your header's height token if you have one. */
+:where(:target) {
+  scroll-margin-block-start: 5ex;
+}
+
+/* The floor, not the design. Style this properly in your base layer — but
+   never remove it and leave nothing behind. */
+:where(:focus-visible) {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+/* The one sanctioned `!important` in this file. `!important` inverts layer
+   order, so an important declaration in the earliest layer beats every later
+   one — which is the only way this floor survives a component's transition.
+   It honours a user preference, which is the exception css-rules allows.
+   Per-animation handling of prefers-reduced-motion is still required; this is
+   the floor, not the plan.
+
+   `0.01ms` and not `none`: a zero-duration animation never fires its
+   `animationend` event, and any JavaScript awaiting that event hangs forever.
+   This completes instantly *and* fires. Do not "simplify" it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* View transition animations live outside the document tree, so the
+     universal selector above never reaches them. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
