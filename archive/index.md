@@ -94,6 +94,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 |---|---|---|---|---|
 | ck | skill | [`skills/ck`](skills/ck) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/ck` @ ef648e01 | Per-project memory that auto-loads context and tracks sessions with git activity |
 | claude-handoff | skill | [`skills/claude-handoff`](skills/claude-handoff) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/claude-handoff` @ d81f3a1 | Hand the current conversation off to a fresh background agent that picks up the work immediately. |
+| github-top-starred-repos-scan | skill | [`skills/github-top-starred-repos-scan`](skills/github-top-starred-repos-scan) | own | Sweep GitHub by stars and topics, then judge every hit against what you already star, clone and wrote by hand |
 | knowledge-ops | skill | [`skills/knowledge-ops`](skills/knowledge-ops) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/knowledge-ops` @ ef648e01 | Ingest, sync, and search a knowledge base across files, MCP memory, and vectors |
 | obsidian-syntax | skill | [`skills/obsidian-syntax`](skills/obsidian-syntax) | own | Write and audit Obsidian Flavored Markdown — wikilinks, embeds, callouts, tags |
 | obsidian-todo | skill | [`skills/obsidian-todo`](skills/obsidian-todo) | own | Create and edit vault todo notes on the Templates/Todo.md schema |
