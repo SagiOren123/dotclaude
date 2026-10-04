@@ -18,7 +18,7 @@ A feedback loop only works if someone reads it. This is the reading.
    - `rule`: a preference. Add **one line** in its single home: `~/gitClones/dotclaude/config/rules/*.md` if it spans projects, otherwise that project's root `CLAUDE.md`. Every rule line is loaded into every session, so prefer a script or a hook when either works.
    - `hook`: a rule already exists and is still broken. Add a PreToolUse hook that blocks it (`config/hooks/`, wired in `~/.claude/settings.json`).
    - `dismiss`: noise, a one-off, or not worth the cost. Record why.
-5. **Make the agreed fixes.** Then append one ledger row per decision: `| YYYY-MM-DD | \`key\` | sessions | decision | target | note |`. Copy the key exactly from the candidates file. Never edit or delete existing rows.
+5. **Make the agreed fixes.** Then append one ledger row per decision: `| YYYY-MM-DD | \`key\` | sessions | decision | target | note |`. Copy the key exactly from the candidates file. Never edit or delete existing rows. The note names the information that was missing and the system change that fixes it, not who erred.
 6. **Re-run the miner** so the candidates file and the session-start notice reflect the decisions. Report: the decisions taken, the files changed, and what is still open.
 
 ## Rules

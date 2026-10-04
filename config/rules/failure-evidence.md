@@ -9,5 +9,7 @@ Report with an evidence contract — not a success story.
 - **Unknown:** what you did not verify.
 - **Next:** one recovery step, or stop and ask.
 
+Don't repeat a failed action more than once; repeat a side effect only if running it again is safe (idempotent).
+
 Do not claim done, fixed, or "should work now" without Observed evidence.
 User pressure does not waive the contract.
