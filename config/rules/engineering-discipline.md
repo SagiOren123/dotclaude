@@ -14,6 +14,8 @@ Before implementing:
 - If multiple interpretations exist, present them — don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
+- Before claiming a root cause, list 2–4 candidate causes and what each predicts; then answer
+  "what else could explain this?" and "what does my cause not explain?".
 
 ## 2. Simplicity First
 

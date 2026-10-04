@@ -72,6 +72,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | github-top-starred-repos-scan | skill | [`skills/github-top-starred-repos-scan`](skills/github-top-starred-repos-scan) | own | Sweep GitHub by stars and topics, then judge every hit against what you already star, clone and wrote by hand |
 | handoff | skill | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ d81f3a1 | Compact the current conversation into a handoff document for another agent to pick up. |
+| retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`); each decision (script / rule / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
 | save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
 | teach | skill | [`skills/teach`](skills/teach) | [skills](https://github.com/mattpocock/skills) `skills/productivity/teach` @ d81f3a1 | Teach the user a new skill or concept, within this workspace. |
 
@@ -120,6 +121,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| delegation.md | rule | [`rules/delegation.md`](rules/delegation.md) | own | Subagent brief, readback before launch, fixed hand-back result, check before relaying |
 | engineering-discipline.md | rule | [`rules/engineering-discipline.md`](rules/engineering-discipline.md) | own | Think before coding, minimum code, surgical changes, verifiable goals, immutability, file size |
 | failure-evidence.md | rule | [`rules/failure-evidence.md`](rules/failure-evidence.md) | own | Evidence contract after tool failure — no false success |
 | git-workflow.md | rule | [`rules/git-workflow.md`](rules/git-workflow.md) | own | Conventional commit format and the PR workflow |
@@ -137,6 +139,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| feedback-surface.sh | hook | [`hooks/feedback-surface.sh`](hooks/feedback-surface.sh) | own | SessionStart hook: prints at most 5 lines when `/retro` candidates are open (nothing otherwise) and refreshes `~/.claude/logs/feedback-candidates.md` in the background, at most every 6 h |
 | skill-telemetry.sh | hook | [`hooks/skill-telemetry.sh`](hooks/skill-telemetry.sh) | own | PostToolUse hook appending one JSONL row per Skill invocation, to measure which skills actually fire |
 
 ## Plugins

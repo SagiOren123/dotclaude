@@ -1,0 +1,16 @@
+# Feedback ledger
+
+Append-only. One row per decision taken in `/retro`. Never edit or delete a row: to change a decision, append a new row for the same key (the last row wins). The miner (`config/skills/retro/scripts/feedback-mine`) reads this file and reports any decided key that comes back after its date.
+
+- **Key:** exactly as `feedback-mine` prints it, e.g. `pipe: uvx ruff -> uvx mypy`, `fail: grep -> head`, `script: …`, or `correction: <theme>` for a group of user corrections.
+- **Decision:** what was done about it:
+  - `script`: a repeated command or snippet became a script; Target is its path.
+  - `rule`: a preference became one rule line in its single home: `config/rules/*.md` if it spans projects, otherwise that project's root `CLAUDE.md`. Target is the file.
+  - `hook`: a rule kept being broken, so a PreToolUse hook now blocks it. Target is the hook.
+  - `dismiss`: not worth acting on; Note says why.
+- The rule, script or hook itself lives at Target. This file only records the decision; it does not restate the fix.
+
+Design and evidence: `assay/research/2026-10-04-mistake-log/`.
+
+| Date | Key | Sessions | Decision | Target | Note |
+|---|---|---|---|---|---|

@@ -10,3 +10,4 @@ Its job:
 1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
 2. Write the findings to a single Markdown file, citing each claim's source.
 3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.
+4. Keep it reproducible: before any fetch, write down the question and plan with a timestamp, and log every fetch (URL, time, result) and search query as you go. If the repo has a research contract (e.g. `research/CONTRACT.md`), follow it and run its check before reporting done.

@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Mine Claude Code transcripts for repeated failures, repeated commands and user corrections.
+
+Reads ~/.claude/projects/*/*.jsonl (the transcripts are the event log; nothing new is
+captured). Prints a Markdown candidates report: keys seen in >= --min-sessions distinct
+sessions that have no decision in the ledger yet, recent correction prompts, and a
+recurrence check for every decided key. Bash commands are reduced to a redacted shape
+(program + subcommand), so no arguments or paths appear.
+
+Design and evidence: assay/research/2026-10-04-mistake-log/.
+"""
+
+import argparse
+import functools
+import json
+import re
+import shlex
+import shutil
+import sys
+from collections import defaultdict
+from collections.abc import Iterator
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+VERSION = "feedback-mine 0.1"
+EX_USAGE, EX_NOINPUT = 64, 66
+
+CORRECTION = re.compile(
+    r"^\s*(no\b|nope\b|don'?t\b|do not\b|stop\b|wrong\b|that'?s (wrong|not)|not what|why did you|"
+    r"undo\b|revert\b|you (forgot|missed|didn'?t)|again\b|i said\b|i told you)",
+    re.IGNORECASE,
+)
+SUBCMD = {"git", "gh", "npm", "pnpm", "uv", "uvx", "cargo", "docker", "systemctl", "pacman", "go", "claude", "make"}
+SKIP_PREFIX = {"sudo", "env", "time", "timeout", "nice", "xargs", "for", "do", "done", "if", "then", "else", "fi",
+               "while", "case", "esac", "!", "{", "}"}  # fmt: skip
+TRIVIAL = {"head", "tail", "ls", "cat", "echo", "wc", "sed", "grep", "rg", "sort", "uniq", "cut", "tr", "awk",
+           "find", "fd", "printf", "true", "date", "stat", "file", "which", "pwd", "du", "jq", "column",
+           "sleep", "mkdir", "chmod", "cp", "mv", "rm", "touch", "ln", "test", "export", "source"}  # fmt: skip
+OPS = {"&&", "||", ";", "|", "&", ";;", "|&", "(", ")"}
+PROG = re.compile(r"^[A-Za-z0-9._+-]{1,40}$")
+HEREDOC = re.compile(r"<<-?\s*['\"]?([A-Za-z_]\w*)['\"]?")
+INLINE = re.compile(r"\b(python3?|node|bash|sh)\s+(-c\s|-\s*<<|<<)")
+LEDGER_ROW = re.compile(r"^\|\s*(\d{4}-\d\d-\d\d)\s*\|\s*`([^`]+)`\s*\|[^|]*\|\s*([a-z]+)")
+
+
+@functools.cache
+def is_program(name: str) -> bool:
+    return shutil.which(name) is not None or name in {"cd", "export", "source", "test"}
+
+
+def strip_heredocs(cmd: str) -> str:
+    out, lines, i = [], cmd.split("\n"), 0
+    while i < len(lines):
+        out.append(lines[i])
+        m = HEREDOC.search(lines[i])
+        i += 1
+        if m:
+            while i < len(lines) and lines[i].strip() != m.group(1):
+                i += 1
+            i += 1
+    return "\n".join(out)
+
+
+def shape(cmd: str) -> list[str]:
+    """Program [+ subcommand] of each pipeline segment; arguments and paths are dropped."""
+    lex = shlex.shlex(strip_heredocs(cmd).replace("\n", " ; "), posix=True, punctuation_chars=True)
+    lex.whitespace_split = True
+    try:
+        toks = list(lex)
+    except ValueError:
+        return []
+    segs: list[list[str]] = [[]]
+    skip = False
+    for tok in toks:
+        if skip:
+            skip = False
+        elif ("<" in tok or ">" in tok) and set(tok) <= set("<>&"):
+            skip = not tok.endswith("&")  # the redirect target is a path
+        elif tok in OPS or set(tok) <= set("&|;()"):
+            segs.append([])
+        else:
+            segs[-1].append(tok)
+    out = []
+    for seg in segs:
+        while seg and (seg[0] in SKIP_PREFIX or re.match(r"^[A-Z_][A-Z0-9_]*=", seg[0])):
+            seg = seg[1:]
+        if not seg:
+            continue
+        prog = Path(seg[0]).name
+        if prog == "cd" or not PROG.match(prog) or not is_program(prog):
+            continue
+        sub = seg[1] if len(seg) > 1 and prog in SUBCMD and PROG.match(seg[1]) and seg[1][0] != "-" else ""
+        out.append(f"{prog} {sub}".strip())
+    return out
+
+
+def substantive(sh: list[str]) -> list[str]:
+    """Pipeline stages that do work: viewers like tail/head/grep only trim output, so they are dropped."""
+    core = [x for x in sh if x not in TRIVIAL]
+    return [x for i, x in enumerate(core) if i == 0 or x != core[i - 1]]
+
+
+def records(path: Path) -> Iterator[dict[str, object]]:
+    with path.open(errors="ignore") as fh:
+        for line in fh:
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict):
+                yield obj
+
+
+def prompt_text(o: dict[str, object]) -> str | None:
+    """Text the user typed, or None for tool results and injected entries."""
+    if o.get("type") != "user" or o.get("isMeta") or "toolUseResult" in o:
+        return None
+    msg = o.get("message")
+    content = msg.get("content") if isinstance(msg, dict) else None
+    if isinstance(content, list):
+        if any(isinstance(c, dict) and c.get("type") == "tool_result" for c in content):
+            return None
+        content = " ".join(str(c.get("text", "")) for c in content if isinstance(c, dict) and c.get("type") == "text")
+    if not isinstance(content, str) or not content.strip() or content.lstrip().startswith(("<", "[Request")):
+        return None
+    return content
+
+
+class Mined:
+    def __init__(self) -> None:
+        self.sessions: dict[str, set[str]] = defaultdict(set)  # key -> session ids
+        self.last_seen: dict[str, dict[str, str]] = defaultdict(dict)  # key -> session -> last date
+        self.corrections: list[tuple[str, str, str]] = []  # (date, project, excerpt)
+        self.n_sessions = 0
+
+    def add(self, key: str, sess: str, day: str) -> None:
+        self.sessions[key].add(sess)
+        self.last_seen[key][sess] = max(day, self.last_seen[key].get(sess, ""))
+
+
+def script_key(body: str) -> str | None:
+    toks = sorted(set(re.findall(r"[A-Za-z_][A-Za-z0-9_.]{3,}", body)))
+    return "script: " + ",".join(toks[:6]) if len(toks) >= 15 else None
+
+
+def mine(root: Path, since: str) -> Mined:
+    m = Mined()
+    for f in sorted(root.glob("*/*.jsonl")):
+        sess, project, seen = f.stem, f.parent.name, False
+        pending: dict[object, list[str]] = {}
+        for o in records(f):
+            day = str(o.get("timestamp", ""))[:10]
+            if not day or day < since:
+                continue
+            seen = True
+            if (text := prompt_text(o)) is not None and CORRECTION.search(text):
+                m.corrections.append((day, project, " ".join(text.split())[:100]))
+            msg = o.get("message")
+            content = msg.get("content") if isinstance(msg, dict) else None
+            for c in content if isinstance(content, list) else []:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("type") == "tool_use" and c.get("name") == "Bash":
+                    cmd = str((c.get("input") or {}).get("command", ""))
+                    sh = shape(cmd)
+                    pending[c.get("id")] = sh
+                    if len(core := substantive(sh)) >= 2:
+                        m.add("pipe: " + " -> ".join(core), sess, day)
+                    if INLINE.search(cmd) and (k := script_key(cmd)):
+                        m.add(k, sess, day)
+                elif c.get("type") == "tool_result" and c.get("is_error"):
+                    if failed := pending.get(c.get("tool_use_id")):
+                        m.add("fail: " + " -> ".join(failed), sess, day)
+        m.n_sessions += seen
+    return m
+
+
+def today() -> date:
+    """UTC date: transcript timestamps are UTC."""
+    return datetime.now(UTC).date()
+
+
+def read_ledger(path: Path) -> dict[str, tuple[str, str]]:
+    """key -> (decision date, decision). The ledger is append-only; the last row for a key wins."""
+    decided: dict[str, tuple[str, str]] = {}
+    try:
+        for line in path.read_text().splitlines():
+            if row := LEDGER_ROW.match(line):
+                decided[row.group(2)] = (row.group(1), row.group(3))
+    except FileNotFoundError:
+        pass
+    return decided
+
+
+def report(m: Mined, decided: dict[str, tuple[str, str]], since: str, min_s: int, ledger: Path) -> str:
+    open_keys = sorted(
+        ((len(s), k) for k, s in m.sessions.items() if len(s) >= min_s and k not in decided), reverse=True
+    )
+    corr_sessions = len({p for _, p, _ in m.corrections})
+    n_open = len(open_keys) + (1 if corr_sessions >= 2 else 0)
+    out = [
+        "# Feedback candidates",
+        "",
+        (
+            f"Generated by `feedback-mine` on {today()}; do not edit. Window: {since} onward, "
+            f"{m.n_sessions} sessions. Ledger: `{ledger}`."
+        ),
+        "",
+        f"OPEN: {n_open}",
+        "",
+        f"## Repeats in >= {min_s} sessions, not yet decided",
+        "",
+        "| Key | Sessions |",
+        "|---|---|",
+        *[f"| `{k}` | {n} |" for n, k in open_keys[:30]],
+        "",
+        f"## Correction prompts ({len(m.corrections)} in {corr_sessions} projects; group by theme in /retro)",
+        "",
+        *[f"- {d} `{p[-40:]}`: {t}" for d, p, t in sorted(m.corrections)[-20:]],
+        "",
+        "## Recurrence after a decision",
+        "",
+        "| Key | Decided | Decision | Sessions since |",
+        "|---|---|---|---|",
+    ]
+    for key, (day, decision) in sorted(decided.items()):
+        after = sum(1 for d in m.last_seen.get(key, {}).values() if d > day)
+        out.append(f"| `{key}` | {day} | {decision} | {after}{' ⚠' if after and decision != 'dismiss' else ''} |")
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    home = Path.home() / ".claude"
+    ap = argparse.ArgumentParser(prog="feedback-mine", description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--root", type=Path, default=home / "projects", help="transcript root (default: %(default)s)")
+    ap.add_argument("--ledger", type=Path, default=Path.home() / "gitClones/dotclaude/feedback/LEDGER.md")
+    ap.add_argument("--days", type=int, default=60, help="look back this many days (default: %(default)s)")
+    ap.add_argument("--min-sessions", type=int, default=3, help="rule-of-three threshold (default: %(default)s)")
+    ap.add_argument("-o", "--output", type=Path, help="write the report here instead of stdout")
+    ap.add_argument("--version", action="version", version=VERSION)
+    a = ap.parse_args()
+    if not a.root.is_dir():
+        print(f"feedback-mine: no transcript root: {a.root}", file=sys.stderr)
+        return EX_NOINPUT
+    since = str(today() - timedelta(days=a.days))
+    text = report(mine(a.root, since), read_ledger(a.ledger), since, a.min_sessions, a.ledger)
+    if a.output:
+        a.output.parent.mkdir(parents=True, exist_ok=True)
+        tmp = a.output.with_suffix(".tmp")
+        tmp.write_text(text)
+        tmp.replace(a.output)  # atomic: the SessionStart hook never reads a half-written file
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as e:
+        sys.exit(EX_USAGE if e.code == 2 else e.code)
