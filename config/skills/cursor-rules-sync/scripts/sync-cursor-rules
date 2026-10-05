@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+readonly PROGNAME='sync-cursor-rules'
+readonly VERSION='1.0.0'
+readonly INVOKED_AS="${0##*/}"
+
+readonly EX_USAGE=64
+readonly EX_NOINPUT=66
+readonly RULES_DIR="$HOME/.claude/rules"
+
+usage() {
+    cat <<EOF
+Usage: $INVOKED_AS [PROJECT]
+
+Copy $RULES_DIR/*.md into PROJECT/.cursor/rules/*.mdc with alwaysApply: true.
+PROJECT defaults to the current directory.
+
+Options:
+  -h, --help     display this help and exit
+  -V, --version  output version information and exit
+EOF
+}
+
+case "${1-}" in
+    -h | --help)
+        usage
+        exit 0
+        ;;
+    -V | --version)
+        printf '%s %s\n' "$PROGNAME" "$VERSION"
+        exit 0
+        ;;
+esac
+
+if [[ $# -gt 1 ]]; then
+    usage >&2
+    exit "$EX_USAGE"
+fi
+
+project="${1:-.}"
+
+if [[ ! -d $project ]]; then
+    printf '%s: not a directory: %s\n' "$INVOKED_AS" "$project" >&2
+    exit "$EX_USAGE"
+fi
+
+if ! compgen -G "$RULES_DIR/*.md" >/dev/null; then
+    printf '%s: no rules in %s\n' "$INVOKED_AS" "$RULES_DIR" >&2
+    exit "$EX_NOINPUT"
+fi
+
+[[ $project == /* ]] || project=./$project
+cd -- "$project"
+
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+
+for rule in "$RULES_DIR"/*.md; do
+    name=${rule##*/}
+    name=${name%.md}
+    {
+        printf -- '---\ndescription: %s\nglobs:\nalwaysApply: true\n---\n\n' "$name"
+        cat "$rule"
+    } >"$tmp/$name.mdc"
+done
+
+mkdir -p .cursor/rules
+cp -v -- "$tmp"/*.mdc .cursor/rules/ >&2
