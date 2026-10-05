@@ -66,4 +66,5 @@ for rule in "$RULES_DIR"/*.md; do
 done
 
 mkdir -p .cursor/rules
-cp -v -- "$tmp"/*.mdc .cursor/rules/ >&2
+cp -- "$tmp"/*.mdc .cursor/rules/
+printf 'synced %s to %s/.cursor/rules\n' "$RULES_DIR" "$PWD" >&2
