@@ -41,7 +41,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| best-practices | skill | [`skills/best-practices`](skills/best-practices) | [best-practices](https://github.com/AgriciDaniel/best-practices) `.` @ 03b6b34 | The six-cut kernel — read, write, verify — and its ten-checkpoint loop |
 | codebase-onboarding | skill | [`skills/codebase-onboarding`](skills/codebase-onboarding) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/codebase-onboarding` @ ef648e01 | Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo |
 | diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ d81f3a1 | Diagnosis loop for hard bugs and performance regressions. |
 | lfg | skill | [`skills/lfg`](skills/lfg) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/lfg` @ 9af474a7 | Hands-off pipeline: plan, implement, review, commit, push, open a PR, watch CI |
