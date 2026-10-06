@@ -14,3 +14,5 @@ Design and evidence: `assay/research/2026-10-04-mistake-log/`.
 
 | Date | Key | Sessions | Decision | Target | Note |
 |---|---|---|---|---|---|
+| 2026-10-05 | `correction: revert` | ~8 | rule | `config/rules/engineering-discipline.md` §1 | Excerpts: "stop stop stop, revert all", "no no no no revert these", "no no revert those u modified", "revert" ×3. Missing: the user's agreed scope before wide edits; readback existed only for subagents (`delegation.md`). Fix: one-line readback before long/wide inline work. |
+| 2026-10-05 | `correction: stop` | 4 | rule | `config/rules/engineering-discipline.md` §1 | Excerpts: "stop all", "stop stop , hold ur horses please review me the @research/…", "dont do it now add a tsk" (asked for a task, agent started a full research run). Same missing info and same line as `correction: revert`. |
