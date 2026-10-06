@@ -3,7 +3,7 @@ name: clean-code
 description: "Critical Uncle Bob — SOLID, Clean Code smells, and Clean Architecture boundaries without cargo-cult. Use for Uncle Bob, Robert C. Martin, SOLID, Clean Code, or Clean Architecture judgment; use refactoring-pass for Fowler moves and legacy-code-changes when tests/seams are the blocker."
 ---
 
-# OBEY Clean Code & Clean Architecture by Robert C. Martin (critical)
+# Clean Code & Clean Architecture by Robert C. Martin (critical reading)
 
 ## Primary bias to correct
 

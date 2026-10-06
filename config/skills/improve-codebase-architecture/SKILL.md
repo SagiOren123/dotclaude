@@ -37,7 +37,7 @@ Hold these while exploring and while writing — they are the difference between
 
 Read the project's domain glossary (`CONTEXT.md`) and any ADRs in the area you're touching first. Also open project convention docs the repo already ships (e.g. `learning.md`, contributor guides) — missing them is a review miss, not optional flavour.
 
-Then use the Agent tool with `subagent_type=Explore` to walk the codebase. Don't follow rigid heuristics — explore organically and note where you experience friction:
+Then walk the codebase: read it directly, or use the Agent tool with `subagent_type=Explore` when the scope is too wide to read in a handful of calls. Don't follow rigid heuristics — explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow** — interface nearly as complex as the implementation?

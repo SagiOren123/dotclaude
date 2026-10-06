@@ -10,10 +10,11 @@ These principles bias toward caution over speed — for trivial tasks, use judgm
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
 
 Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
+- State your assumptions explicitly.
 - If multiple interpretations exist, present them — don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- Make routine calls yourself. Stop and ask only when readings would lead to materially different work,
+  when you can't continue without me, or before anything destructive or outside this repo; otherwise keep going.
 - Before long or wide work done inline (a research run, edits across many files or the config),
   read the task back in one line and wait for go — as `delegation.md` does for subagents.
 - Before claiming a root cause, list 2–4 candidate causes and what each predicts; then answer
