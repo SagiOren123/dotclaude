@@ -52,7 +52,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | setup-ts-deep-modules | skill | [`skills/setup-ts-deep-modules`](skills/setup-ts-deep-modules) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/setup-ts-deep-modules` @ d81f3a1 | Wire dependency-cruiser so each TypeScript package is a deep module behind entry-point files |
 | triage | skill | [`skills/triage`](skills/triage) | [skills](https://github.com/mattpocock/skills) `skills/engineering/triage` @ d81f3a1 | Move issues and external PRs through triage roles into agent-ready briefs |
 | wizard | skill | [`skills/wizard`](skills/wizard) | [skills](https://github.com/mattpocock/skills) `skills/engineering/wizard` @ d81f3a1 | Generate a bash wizard that walks a human through a manual procedure |
-| writing-for-agents | skill | [`skills/writing-for-agents`](skills/writing-for-agents) | [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1 | Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable. |
 | writing-great-skills | skill | [`skills/writing-great-skills`](skills/writing-great-skills) | [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1 | Renamed upstream to writing-for-agents — kept so sync removes the old install path. |
 | zoom-out | skill | [`skills/zoom-out`](skills/zoom-out) | own | Tell the agent to zoom out and give broader context or a higher-level perspective |
 
