@@ -8,6 +8,7 @@
 - Prefer `rg` over `grep` for content search.
 - Prefer `fd` over `find` for file discovery.
 - Prefer non-interactive, machine-readable output.
+- Files over ~20KB: locate with `rg -n` first, then Read only that range (`offset`/`limit`).
 
 # Code intelligence: codegraph vs graphify
 

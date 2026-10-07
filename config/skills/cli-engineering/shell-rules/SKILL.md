@@ -26,7 +26,7 @@ Non-negotiables for any shell script or CLI tool. These are defaults, not overri
 
 - Every tool supports `-h`/`--help` **and** `--version`. Both are mandatory (GNU Coding Standards).
 - Every flag has a long form. Reserve single letters for common options.
-- `--version` prints a **constant** canonical name — never `$(basename "$0")`.
+- Three separate constants: `readonly PROGNAME='name'` and `readonly VERSION='x.y.z'` for `--version`; `readonly INVOKED_AS="${0##*/}"` for usage and errors.
 - Prefer flags to positional arguments. Operands are inputs; outputs go to `-o`/`--output`.
 - `--` ends option parsing. `-` means stdin/stdout wherever a file is accepted.
 - Confirm before destructive actions. Support `--dry-run` and `--force` where relevant.
