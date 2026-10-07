@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$CLAUDE_PROJECT_DIR/customRepos/cli-engineering/tooling/hooks/shellcheck-hook",
+            "command": "$HOME/gitClones/dotclaude/config/skills/cli-engineering/tooling/hooks/shellcheck-hook",
             "timeout": 30
           }
         ]

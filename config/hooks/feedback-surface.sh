@@ -15,7 +15,7 @@ MAX_AGE_MIN=360 # refresh at most every 6 hours
 
 # Refresh in the background, detached from this hook's stdout so startup never waits.
 if [[ -x "$MINER" ]] && [[ ! -f "$CANDIDATES" || -n "$(find "$CANDIDATES" -mmin +"$MAX_AGE_MIN" 2>/dev/null)" ]]; then
-  setsid "$MINER" -o "$CANDIDATES" </dev/null >/dev/null 2>&1 &
+    setsid "$MINER" -o "$CANDIDATES" </dev/null >/dev/null 2>&1 &
 fi
 
 [[ -f "$CANDIDATES" ]] || exit 0

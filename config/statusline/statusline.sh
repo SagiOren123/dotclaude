@@ -8,20 +8,29 @@ TOTAL=$(echo "$input" | jq -r '.context_window.context_window_size // 0')
 PCT=$(echo "$input" | jq -r '.context_window.used_percentage // 0' | cut -d. -f1)
 DUR_MS=$(echo "$input" | jq -r '.cost.total_duration_ms // 0')
 
-CYAN='\033[36m'; GREEN='\033[32m'; YELLOW='\033[33m'; BLUE='\033[34m'
-BOLD_YELLOW='\033[1;33m'; BOLD_RED='\033[1;31m'; Z='\033[0m'
+CYAN='\033[36m'
+GREEN='\033[32m'
+YELLOW='\033[33m'
+BLUE='\033[34m'
+BOLD_YELLOW='\033[1;33m'
+BOLD_RED='\033[1;31m'
+Z='\033[0m'
 
-CTX_C=$BOLD_YELLOW; [ "$PCT" -ge 90 ] && CTX_C=$BOLD_RED
+CTX_C=$BOLD_YELLOW
+[ "$PCT" -ge 90 ] && CTX_C=$BOLD_RED
 
-HOURS=$((DUR_MS / 3600000)); MINS=$(((DUR_MS % 3600000) / 60000)); SECS=$(((DUR_MS % 60000) / 1000))
-DUR_S="${MINS}m ${SECS}s"; [ "$HOURS" -gt 0 ] && DUR_S="${HOURS}h ${DUR_S}"
+HOURS=$((DUR_MS / 3600000))
+MINS=$(((DUR_MS % 3600000) / 60000))
+SECS=$(((DUR_MS % 60000) / 1000))
+DUR_S="${MINS}m ${SECS}s"
+[ "$HOURS" -gt 0 ] && DUR_S="${HOURS}h ${DUR_S}"
 TIME=$(date +%H:%M:%S)
 
 # PS1-derived prompt: [\u@\h \W]
 PS1_PART="[$(whoami)@$(hostname -s) $(basename "$DIR")]"
 
 GIT_S=""
-if git -C "$DIR" rev-parse --git-dir > /dev/null 2>&1; then
+if git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1; then
     BRANCH=$(git -C "$DIR" branch --show-current 2>/dev/null)
     STAGED=$(git -C "$DIR" diff --cached --numstat 2>/dev/null | wc -l | tr -d ' ')
     MODIFIED=$(git -C "$DIR" diff --numstat 2>/dev/null | wc -l | tr -d ' ')
@@ -54,9 +63,9 @@ fmt_reset() {
     elif [ "$diff" -lt 3600 ]; then
         echo "$((diff / 60))m"
     elif [ "$diff" -lt 86400 ]; then
-        echo "$((diff / 3600))h $(( (diff % 3600) / 60 ))m"
+        echo "$((diff / 3600))h $(((diff % 3600) / 60))m"
     else
-        echo "$((diff / 86400))d $(( (diff % 86400) / 3600 ))h"
+        echo "$((diff / 86400))d $(((diff % 86400) / 3600))h"
     fi
 }
 

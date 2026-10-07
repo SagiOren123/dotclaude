@@ -1,0 +1,39 @@
+# Lint staged scripts before commit. Setup: `pre-commit install`.
+# Local hooks only: uses the system shellcheck/shfmt and uvx, no network fetch.
+# archive/ is never installed, so it is not linted.
+exclude: ^(archive|repos)/
+
+repos:
+  - repo: local
+    hooks:
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck -x
+        language: system
+        types: [shell]
+        exclude: '(_spec\.sh|\.bats)$'
+
+      - id: shfmt
+        name: shfmt
+        entry: shfmt -i 4 -ci -d
+        language: system
+        types: [shell]
+        exclude: '(_spec\.sh|\.bats)$'
+
+      - id: ruff
+        name: ruff check
+        entry: uvx ruff check --line-length 120
+        language: system
+        types: [python]
+
+      - id: ruff-format
+        name: ruff format
+        entry: uvx ruff format --check --line-length 120
+        language: system
+        types: [python]
+
+      - id: mypy
+        name: mypy --strict
+        entry: uvx mypy --strict --scripts-are-modules
+        language: system
+        types: [python]

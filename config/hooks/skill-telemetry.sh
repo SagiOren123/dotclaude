@@ -22,6 +22,6 @@ jq -c --arg ts "$(date -Is)" '{
   args:    ((.tool_input.args // "") | tostring | .[0:120]),
   cwd:     (.cwd // ""),
   session: (.session_id // "")
-}' >> "$LOG" 2>/dev/null
+}' >>"$LOG" 2>/dev/null
 
 exit 0
