@@ -2,6 +2,8 @@
 
 Full unabridged rule set. Distilled from Clean Code, Clean Architecture, and SOLID as commonly taught by Robert C. Martin, then filtered for cargo-cult failure modes. `SKILL.md` in this directory carries the mini version for everyday use — read this only for deep audits or when the mini version does not resolve an edge case.
 
+Additions from Martin's *Clean Code* collection, *Clean Architecture* and *Agile Software Development* (components, boundary detail, error handling, design smells): page-cited evidence in assay `research/2026-10-07-programming-books/digests/`.
+
 ## Purpose
 
 Apply Uncle Bob's vocabulary to improve **ownership**, **boundaries**, and **changeability**.
@@ -77,6 +79,8 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 - Arguments `SHOULD` be few and meaningful; flag bags, boolean behavior switches, and output parameters.
 - Prefer guard clauses and early returns when they reveal the main path; do not ban `else` on principle.
 - Side effects `SHOULD` be obvious from name or type; do not hide I/O in getters or "helpers".
+- One word per concept across the codebase; a name that needs a comment has not revealed its intent.
+- State machines: check every event in every state. Missing abnormal transitions are a common logic flaw.
 
 ---
 
@@ -87,14 +91,21 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 - **Does not mean**: one method per type, or infinite tiny classes.
 - Split when unrelated axes of change tangle (e.g. persistence policy mixed with pricing rules).
 - Merge when artificial splits force shotgun edits for one concept.
+- A class or module `SHOULD` be describable in about 25 words without "if", "and", "or" or "but"; if not, it does too much.
+- A reason to change is an **actor**: the group of people who request changes. Code shared by two actors breaks one when the other's change lands; merge conflicts between teams in one file are the same symptom.
+- Before removing duplication, check it is **true**: every change to one copy forces the same change to the other. Copies that change at different rates for different actors are accidental duplication and stay separate.
 
 ### Open/Closed (OCP)
 - Extend at a **real** variation point already evidenced by change history or clear product variation.
 - `MUST NOT` invent strategy/plugin hooks for imagined futures (speculative generality).
+- Take the first bullet: write for no change; when a kind of change actually arrives, add the abstraction that protects against that kind only.
+- Point dependencies at what you protect: if A must be protected from changes in B, B depends on A.
+- Let code back into a pattern as needs appear; stop as soon as the problem is solved, even if the result is not the textbook shape.
 
 ### Liskov Substitution (LSP)
 - Subtypes `MUST` honor contracts callers rely on.
 - Reject inheritance that surprises (throwing where base succeeds, ignoring base invariants, parallel type switches that deny polymorphism).
+- The same holds for services and plugins: one provider that does not honour the shared contract forces special cases into every caller.
 
 ### Interface Segregation (ISP)
 - Split interfaces when clients are forced to depend on unused members or stub methods.
@@ -103,7 +114,17 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 ### Dependency Inversion (DIP)
 - High-level policy `SHOULD NOT` depend on low-level concrete details when those details change for different reasons.
 - Depend on abstractions that are **stable and needed** — not on a new interface for every collaborator.
-- Prefer owning the abstraction on the policy side of the boundary.
+- Prefer owning the abstraction on the policy side of the boundary, named for the client's need (`Switchable`, not `ILight`).
+- Avoid depending on **volatile** concretions; stable platform types (strings, the standard library) are fine to depend on directly.
+
+---
+
+## Components and the Dependency Graph
+
+- `MUST NOT` allow cycles in the component or package dependency graph. A sign of a cycle: one unit test needs many unrelated libraries. Break it with an inverted interface or a new shared component, and keep watching for new cycles.
+- Depend in the direction of stability: a component that is hard to change `MUST NOT` depend on a volatile one.
+- Component structure grows with the code; it is a map of buildability, not a top-down design.
+- A reusable component comes after a usable one: extract a framework from two or three working applications, never design it first.
 
 ---
 
@@ -112,6 +133,27 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 ### Dependency rule
 - Source-code dependencies `MUST` point inward toward policy (entities / domain), away from details (DB, UI, frameworks, devices, external APIs).
 - Frameworks, ORMs, and routers `MUST NOT` own business rules.
+- Level is distance from input and output. Dependencies follow level, not data flow: policy code `MUST NOT` call I/O directly.
+
+### What crosses a boundary
+- Plain data structures shaped for the inner side. `MUST NOT` pass entities, ORM rows, or framework request objects across.
+- Each use case's complete input and output are data structures; the delivery mechanism (web, CLI) is a detail on the outside.
+
+### Humble Object at each boundary
+- Split the hard-to-test part from the testable part: a view only copies a view model prepared by a testable presenter; a gateway exposes use-case-specific methods and keeps SQL out of use cases.
+- Policy `SHOULD` be testable with no web server, database or framework running.
+
+### Details stay details
+- The database is a detail; the data model is not. Keep storage behind a narrow gateway.
+- Do not marry a framework: business objects `MUST NOT` know about it. Wiring and dependency-injection containers live only in Main, the dirtiest plugin, with one Main per configuration.
+- Services are a deployment choice, not an architecture. Services that share data shapes are still coupled; draw component boundaries inside services too.
+- Top-level structure `SHOULD` name the domain's use cases, not the framework.
+
+### Boundary timing
+- Missing boundaries are expensive to add late; speculative ones cost now. Watch for the first friction and build the boundary at that point.
+- A partial boundary (one deployable, a strategy, a facade) is cheaper but rots if never completed; review it.
+- Enforce boundaries with the compiler or visibility rules where possible; review discipline erodes under deadlines.
+- When a hack is unavoidable, fence it: dependencies point away from the kludge, behind an adapter.
 
 ### Typical concentric concerns (use names the codebase already uses)
 - **Entities / domain**: enterprise or core business rules; longest-lived.
@@ -124,6 +166,21 @@ Crossing inward with a detail type (e.g. ORM row in a domain rule) is a finding 
 ### Pragmatic waiver
 - Small tools and scripts `SHOULD` not grow full Clean Architecture scaffolding.
 - When waiving, say so: keep policy testable and free of accidental framework lock-in where cheap; do not fake ports-and-adapters theater.
+
+---
+
+## Mutability and Concurrency
+
+- Segregate mutable from immutable components; push as much processing as possible into the immutable side.
+- Get the non-threaded logic working first; threading code stays separate from it.
+
+---
+
+## Error Handling
+
+How to classify and report errors lives in the `contract-first` skill's reference. Martin adds:
+- Replace repeated null handling with a Special Case object; `SHOULD NOT` return or pass null.
+- Write the error path first, and test it.
 
 ---
 
@@ -143,6 +200,11 @@ Actively look for:
 | Speculative generality | Hooks, layers, and generics with no second use |
 | Data clumps / primitive obsession | Values that travel together without a type that owns invariants |
 | Duplication of policy | Same rule in multiple adapters; lift toward policy |
+| Rigidity | A simple change forces a cascade of changes elsewhere |
+| Fragility | A change breaks unrelated places |
+| Immobility | A useful part cannot be reused without dragging its dependencies |
+| Viscosity | Doing it right is harder than doing it wrong (including a slow build that tempts shortcuts) |
+| Opacity | The code does not show what it does; read it as its next reader would |
 
 Do **not** file findings for:
 - length alone
@@ -194,6 +256,8 @@ Read-only review runs report findings; they do not rewrite the tree unless the u
 - Abstraction levels coherent; no micro-method noise introduced?
 - Each SOLID appeal tied to a real coupling or change-cost problem?
 - Dependency rule held (or explicit pragmatic waiver recorded)?
+- No dependency cycles, and dependencies point toward stability?
+- Only plain data crosses each boundary?
 - No new one-impl ports, pass-through layers, or folder-only architecture?
 - Smells are changeability problems, not length or style nits?
 - Tests (if involved) falsify behavior rather than worship structure?

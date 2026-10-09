@@ -7,6 +7,8 @@ description: Fix how a claim will be measured before running the trial. Use befo
 
 Decide the measurement before the data exists, so the result cannot pick its own yardstick.
 
+Before step 2, read [reference.md](reference.md): choosing metrics, distributions, baselines, performance claims, targets.
+
 1. **Claim.** One sentence: what is better than what, for whom.
 2. **Metric.** The number that would show it, and why it tracks the claim and not a proxy that is easy to move.
 3. **Baseline and arms.** What runs without the change (the baseline), what runs with it, and what is held equal between them (model, inputs, effort).

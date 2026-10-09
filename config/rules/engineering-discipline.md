@@ -42,7 +42,7 @@ Before implementing:
 **Before writing new code, stop at the first rung that holds:**
 
 1. Does this need to exist? → no: skip it.
-2. Already in this codebase? → reuse it, don't rewrite it.
+2. Already in this codebase, for the same concept and the same reason to change? → reuse it, don't rewrite it.
 3. Stdlib, or the language itself? → use it.
 4. Native platform feature (browser, OS, shell, filesystem)? → use it.
 5. Already-installed dependency? → use it.

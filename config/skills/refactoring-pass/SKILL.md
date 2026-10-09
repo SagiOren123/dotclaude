@@ -38,6 +38,7 @@ Refactoring is behavior-preserving design work in small steps. Do not turn clean
 - When UI and domain behavior mix, move rules toward domain objects and verify any required presentation synchronization.
 - When a patch mixes intents or code motion makes review hard, split the change unless context makes that impractical.
 - When tempted to rewrite, choose the next small behavior-preserving transformation that recovers control.
+- When the move is smaller than a refactoring, when deciding to tidy first or after, or when types are strong but tests weak, read [tidyings.md](tidyings.md).
 
 ## Final checklist
 

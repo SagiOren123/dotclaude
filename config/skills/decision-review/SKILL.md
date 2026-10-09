@@ -46,6 +46,8 @@ Done when every changed file has been read beyond its hunks, and you know where 
 
 Go lens by lens over the whole diff and write every candidate down. Do not filter yet.
 
+Before each lens below, read its section of [reference.md](reference.md): integration → Integration Point Rules and Operability Rules; correctness → Concurrency and Data Rules and Compatibility Rules; design → Design Red Flags; tests → Test Rules for Review; security → Security Rules.
+
 - **intent**: requirements missing or half done; behaviour that contradicts the intent; scope nobody asked for
 - **correctness**: boundaries, null and empty, error paths, ordering and concurrency, state left half-updated, regressions at call sites, failures that are swallowed, object lifetimes (use after close, leaked handles), clock and timezone assumptions, a stale lock or lease holder writing without a fencing token
 - **tests**: changed behaviour no test exercises; tests that would pass even if the code were wrong

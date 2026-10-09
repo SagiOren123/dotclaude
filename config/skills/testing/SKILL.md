@@ -7,6 +7,8 @@ description: Language-neutral rules for writing and reviewing tests. Use when wr
 
 A test is a claim about behaviour that could be false. Every rule here keeps that claim honest. What a good test is, where seams go, and the test anti-patterns live in the `tdd` skill; this skill adds what `tdd` does not cover.
 
+When building the test list, read Choosing Cases in [reference.md](reference.md); when reviewing tests, walk its Review Smells; when a failure is hard to read or the suite is slow or flaky, read Failure Diagnostics and Suite Health.
+
 ## Before writing
 
 1. **Acceptance test first.** Drive the change from one test through the real entry point (CLI, HTTP handler, public function), then add unit tests beneath it.
@@ -25,10 +27,6 @@ Done when the test list exists and each case names the spec line it comes from.
 
 ## Reviewing agent-written tests
 
-Walk every test against these smells and the `tdd` skill's anti-patterns; each finding names the smell and the line.
+Walk every test against the Review Smells tables in [reference.md](reference.md) and the `tdd` skill's anti-patterns; each finding names the smell and the line. Check truthfulness by breaking the code and watching the test fail.
 
-- **Over-mocked**: doubles stand in for the very behaviour under test, or for value objects.
-- **Coupled**: tests depend on each other's order or shared state.
-- **Untruthful**: the test passes when the code is broken (check by breaking it), or the name promises more than the asserts check.
-
-Done when every test has been walked against these three smells and the `tdd` anti-patterns.
+Done when every test has been walked against every Review Smells table and the `tdd` anti-patterns.

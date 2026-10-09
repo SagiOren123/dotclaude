@@ -8,6 +8,8 @@ This skill takes the current conversation context and codebase understanding and
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
+Before step 3, read [reference.md](reference.md): how to fill each template section, and the checklist to run before publishing.
+
 ## Process
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
@@ -55,7 +57,7 @@ This list of user stories should be extremely extensive and cover all aspects of
 
 ## Quality Scenarios
 
-Each quality word as a measurable scenario: source, stimulus, environment, response, response measure. Example: "100 concurrent users (source, stimulus) on a normal day (environment) see search results (response) within 300 ms at p95 (measure)." The user signs off on the number; a test checks it.
+Each quality word as a measurable scenario: source, stimulus, environment, artifact, response, response measure. Example: "100 concurrent users (source, stimulus) on a normal day (environment) see search results (response) from the search service (artifact) within 300 ms at p95 (measure)." The user signs off on the number; a test checks it.
 
 ## Implementation Decisions
 

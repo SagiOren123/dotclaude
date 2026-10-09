@@ -110,7 +110,7 @@ When modifying code, actively look for these smells.
 ### Duplicated Code
 - Duplicate logic is a default target for elimination.
 - Remove duplication by extracting shared behavior, not by introducing vague utility dumping grounds.
-- Do not abstract coincidental similarity.
+- Before extracting, apply the true-duplication test in the `clean-code` skill's reference (SRP); copies that change for different reasons stay separate.
 
 ### Long Functions
 - Split long functions when they mix responsibilities, levels of abstraction, or phases of work.

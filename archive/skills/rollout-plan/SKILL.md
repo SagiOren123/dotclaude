@@ -7,6 +7,8 @@ description: Plan a data, schema, API, or deploy change that must survive old an
 
 During any deploy, old and new code run together, and old data meets new code. The plan makes every step safe in both directions.
 
+For the rules behind each step (compatibility, data migration, deployment, rollback, watching, cleanup), read [reference.md](reference.md).
+
 1. **Name what is shared.** List every persisted shape, message format, and API the change touches, and every reader and writer of each.
 2. **Expand.** Add the new form beside the old: new column, new field, new endpoint. Old code ignores it; nothing breaks.
 3. **Migrate.** Move writers to write both forms, backfill old data in bounded batches, then move readers to the new form. Each step deploys alone.

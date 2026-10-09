@@ -48,7 +48,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | implement | skill | [`skills/implement`](skills/implement) | [skills](https://github.com/mattpocock/skills) `skills/engineering/implement` @ d81f3a1 | Implement a piece of work based on a spec or set of tickets. |
 | improve-codebase-architecture | skill | [`skills/improve-codebase-architecture`](skills/improve-codebase-architecture) | own | Scan for deepening opportunities, report as HTML, then grill the one you pick |
 | research | skill | [`skills/research`](skills/research) | [skills](https://github.com/mattpocock/skills) `skills/engineering/research` @ d81f3a1 | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. |
-| tdd | skill | [`skills/tdd`](skills/tdd) | [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ d81f3a1 | The red-green-refactor loop, and what makes a test worth keeping |
+| tdd | skill | [`skills/tdd`](skills/tdd) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ d81f3a1) | The red-green-refactor loop, and what makes a test worth keeping |
 | testing | skill | [`skills/testing`](skills/testing) | own | Language-neutral test rules: acceptance first, seen red, precise asserts, test-smell review |
 | verify | skill | [`skills/verify`](skills/verify) | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/verify` @ dc7ba1da4 | Verify that a change really works before you claim completion. |
 | writing-amazing-skills | skill | [`skills/writing-amazing-skills`](skills/writing-amazing-skills) | own | Write and edit skills — the stance that keeps them under your control, and the craft that gives them their shape |

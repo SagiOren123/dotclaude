@@ -7,6 +7,8 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
+The rules behind each phase (Agans's nine rules), clue-hunting, phantom bugs, production incidents and postmortems: [reference.md](reference.md). Read it when the loop resists or the bug is in production.
+
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
 ## Redact
