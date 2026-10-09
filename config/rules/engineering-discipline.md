@@ -11,12 +11,12 @@ These principles bias toward caution over speed — for trivial tasks, use judgm
 
 Before implementing:
 - State your assumptions explicitly.
-- If multiple interpretations exist, present them — don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
-- Make routine calls yourself and list them in the hand-back. Stop and ask only when readings would
-  lead to materially different work, when you can't continue without me, before a change to the agreed
-  design (spec, ADR, public interface), or before a one-way door (data, public API, deletes, anything
-  shipped, anything outside this repo); otherwise keep going.
+- Make routine calls yourself and list them in the hand-back. Stop and ask only when:
+  - readings lead to materially different work (present the readings);
+  - you can't continue without me;
+  - the change alters the agreed design (spec, ADR, public interface);
+  - the step is a one-way door (data, public API, deletes, anything shipped, anything outside this repo).
 - Before long or wide work done inline (a research run, edits across many files or the config),
   read the task back in one line and wait for go — as `delegation.md` does for subagents.
 - Before claiming a root cause, list 2–4 candidate causes and what each predicts; then answer
@@ -37,7 +37,6 @@ Before implementing:
 - Introduce an abstraction, pattern, or layer only when you can name the force it resolves here:
   real repetition or a stated need, not a speculative one.
 - If you write 200 lines and it could be 50, rewrite it.
-- Your checks are read-only: a verify or review step reports; it changes nothing.
 
 **Before writing new code, stop at the first rung that holds:**
 
@@ -74,7 +73,7 @@ When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't remove pre-existing dead code unless asked.
 
-The test: Every changed line should trace directly to the user's request.
+The test: every changed line traces directly to the user's request.
 
 ## 4. Goal-Driven Execution
 
@@ -94,6 +93,8 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require
 constant clarification.
+
+Checks are read-only: a verify or review step reports; it changes nothing.
 
 On a surprise (a failure or result you can't explain), return to the last green state and redo
 the step smaller.

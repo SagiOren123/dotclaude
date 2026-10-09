@@ -1,9 +1,9 @@
 ---
 name: decision-review
-description: "Review a diff against a fixed point. Hunt for inputs that break it, and judge whether each decision is the right change or a patch the current codebase already has a better answer for. Use to review a branch, work in progress, 'review since X', or as the quality gate another skill calls. Not for GitHub merge decisions (pr-review) or proving tests pass (verify)."
+description: "Review a diff against a fixed point: hunt inputs that break it, and judge each decision as the right change or a patch the codebase already answers better. Use to review a branch, work in progress, 'review since X', or as another skill's quality gate. Not for GitHub PR merge decisions (code-review) or proving tests pass (verify)."
 ---
 
-# Code review
+# Decision review
 
 A review hunts for the input that breaks the change, and judges the decisions that produced it. Working code can still be the wrong change: a patch laid beside code that already knows how to absorb it, or a structure a simpler model would delete.
 
@@ -18,7 +18,7 @@ Write as a senior engineer who will maintain the result. Judge the decision, not
 ## Stop if
 
 - not a git repo, the fixed point does not resolve, or the diff is empty: say which, and stop
-- the user wants a merge decision on a GitHub PR: use `pr-review`
+- the user wants a merge decision on a GitHub PR: use `code-review`
 
 ## 1. Pin the change
 

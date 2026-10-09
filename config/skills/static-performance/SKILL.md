@@ -1,6 +1,6 @@
 ---
 name: static-performance
-description: "High-confidence static performance analysis: material hot-path costs with execution evidence, a scaling cost model, and a concrete cheaper form. Use for static performance review, optimization audit, or candidates before profiling. Not for profilers, benchmarks, sniff/waste, or generic code review."
+description: "Static performance analysis: material hot-path costs with execution evidence, a scaling cost model, and a cheaper form. Use for static performance review, optimization audit, or candidates before profiling. Not for profilers, benchmarks, waste hunts, or generic code review."
 argument-hint: "[surface | path | omit for current diff]"
 ---
 
@@ -10,21 +10,9 @@ Identify **material runtime costs sufficiently supported by the code** to deserv
 
 **Blast radius:** none — report only; no file edits, installs, pushes, or network writes.
 
-**Forks:** none. Scope and the finding bar are mechanical below. Unknown magnitude → **Measure next**, not a finding (AFK: do not invent traffic numbers or ask).
+Scope and the finding bar below are mechanical. Unknown magnitude → **Measure next**, not a finding; never invent traffic numbers (AFK: never ask for them either).
 
-**Escape hatch:** abandon and say so when no relevant runtime surface can be established, the inspected paths have no defensible findings, or the ask is profiling / benchmarking / generic review (hand to a neighbour).
-
-## Neighbours
-
-| Need | Skill |
-|---|---|
-| Dead code / ceremony | `sniff-detective` |
-| Prove a speedup | `verify-this` |
-| Run / compare benches | `benchmark` / `benchmark-optimization-loop` |
-
-## When not to use
-
-Abstain when the ask is measure/profile, clean waste, or “make it faster” with no surface and no diff.
+**Escape hatch:** abandon and say so when no relevant runtime surface can be established, the inspected paths have no defensible findings, the ask is “make it faster” with no surface and no diff, or the ask is waste cleanup (`sniff-detective` agent), proving a speedup (`verify`), designing a benchmark (`measure-design`), profiling, or generic review.
 
 ## Bar
 
@@ -128,4 +116,4 @@ No P3. Cap **7** findings; prefer fewer.
 
 ## Final gate (each finding)
 
-Before reporting: know why it executes, what resource, how it scales, material enough, visible from source, credible cheaper form without speculative architecture, not “feels slow,” not a micro-opt. Any miss → drop or Measure next.
+Before reporting, re-check each finding against the Bar and step 4's kill list. Also drop micro-opts and anything resting on “feels slow”. Any miss → drop or Measure next.

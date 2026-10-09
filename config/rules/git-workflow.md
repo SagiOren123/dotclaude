@@ -9,13 +9,13 @@
 
 Types: feat, fix, refactor, docs, test, chore, perf, ci
 
-Note: Attribution (Co-Authored-By: Claude) disabled globally via ~/.claude/settings.json (`includeCoAuthoredBy: false`).
+No `Co-Authored-By: Claude` trailer: attribution is off in `~/.claude/settings.json` (`includeCoAuthoredBy: false`).
 
 ## Pull Request Workflow
 
 When creating PRs:
-1. Analyze full commit history (not just latest commit)
-2. Use `git diff [base-branch]...HEAD` to see all changes
-3. Draft comprehensive PR summary
-4. Include test plan with TODOs
-5. Push with `-u` flag if new branch
+1. Read every commit on the branch, not just the latest.
+2. Read all changes with `git diff <base-branch>...HEAD`.
+3. Write a PR summary covering every change.
+4. Add a test plan as a TODO checklist.
+5. Push with `-u` if the branch is new.

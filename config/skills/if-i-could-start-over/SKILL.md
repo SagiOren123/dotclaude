@@ -17,6 +17,8 @@ No agent type in this harness is a sandbox: `general-purpose` has every tool, an
 
 ## 0. Gather intent and scope
 
+**Record the baseline.** Run `git status --porcelain` and keep its output for the completion checklist.
+
 **Resolve scope mechanically.** An argument names a module, subsystem, or pain point → that is the scope. No argument → the whole repo. Then reduce it to a file set: `git ls-files <path>`. Out of scope, always — name them once as `excluded: <path> (<reason>)` and never bucket them:
 
 - anything git ignores, and anything untracked
@@ -80,7 +82,7 @@ Test the buckets **in order** and take the first that fits.
 | **Do-differently** | Capability stays; the fix needs a new file, module, or interface, or changes a public signature |
 | **Keep** | Would rebuild as-is — proven, simple, load-bearing |
 
-Moving code between existing files is Simplify; moving it into a new file is Do-differently. If two still fit, take the later one and note the alternative in one clause.
+Moving code between existing files is Simplify; moving it into a new file is Do-differently. When unsure between two buckets, take the later one and note the alternative in one clause.
 
 **"Would not rebuild" and "safe to delete" are different questions**, and they come apart on exactly the dangerous set: compatibility shims, workarounds for someone else's bug, deprecated endpoints with two remaining users, old migrations. Something you would not rebuild but that has live consumers is **Do-differently**, never Discard.
 

@@ -24,6 +24,6 @@ A feedback loop only works if someone reads it. This is the reading.
 ## Rules
 
 - **The ledger records decisions, not fixes.** The fix lives at its target; the ledger points to it.
-- **Rule of three:** keys only become candidates after 3 or more distinct sessions (corrections after 2). Don't promote a one-off because it looks important.
+- **Rule of three:** keys only become candidates after 3 or more distinct sessions (corrections after 2). A one-off that looks important is still a one-off.
 - **Dismissing is a valid outcome.** A short list that gets read beats a long one that doesn't.
 - **Changes to dotclaude are left uncommitted** for the user to review.
