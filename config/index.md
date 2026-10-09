@@ -41,6 +41,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | ask-matt | skill | [`skills/ask-matt`](skills/ask-matt) | [skills](https://github.com/mattpocock/skills) `skills/engineering/ask-matt` @ d81f3a1 | Ask which skill or flow fits your situation. A router over the skills in this repo. |
 | codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ d81f3a1 | Shared vocabulary for designing deep modules. |
+| diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ d81f3a1) | Diagnosis loop for hard bugs and performance regressions. |
 | domain-modeling | skill | [`skills/domain-modeling`](skills/domain-modeling) | [skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` @ d81f3a1 | Build and sharpen a project's domain model. |
 | if-i-could-start-over | skill | [`skills/if-i-could-start-over`](skills/if-i-could-start-over) | own | Greenfield-hindsight triage — sort a codebase into Keep, Discard, Simplify, Do-differently, then re-evaluate against an unanchored second read |
 | implement | skill | [`skills/implement`](skills/implement) | [skills](https://github.com/mattpocock/skills) `skills/engineering/implement` @ d81f3a1 | Implement a piece of work based on a spec or set of tickets. |
@@ -56,7 +57,9 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | clean-code | skill | [`skills/clean-code`](skills/clean-code) | own | Critical Uncle Bob — SOLID/boundaries/smells without cargo-cult |
 | decision-review | skill | [`skills/decision-review`](skills/decision-review) | own | Diff review: hunt breaking inputs and judge each decision as holds or patch |
+| legacy-code-changes | skill | [`skills/legacy-code-changes`](skills/legacy-code-changes) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `working-effectively-with-legacy-code` @ 893a88a) | Feathers-style legacy changes — characterization tests and seams before redesign |
 | make-pr-easy-to-review | skill | [`skills/make-pr-easy-to-review`](skills/make-pr-easy-to-review) | [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/make-pr-easy-to-review` @ c47b128 | Prepare PRs for review: clean noisy history, improve the description, add reviewer guidance, no behavior change |
+| refactoring-pass | skill | [`skills/refactoring-pass`](skills/refactoring-pass) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `refactoring` @ 893a88a) | Fowler-style refactoring — small-step, behavior-preserving |
 | static-performance | skill | [`skills/static-performance`](skills/static-performance) | own | Static hot-path cost with evidence, scaling, and a cheaper form |
 | thermo-nuclear-code-quality-review | skill | [`skills/thermo-nuclear-code-quality-review`](skills/thermo-nuclear-code-quality-review) | [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/thermo-nuclear-code-quality-review` @ c47b128 | Extremely strict maintainability review: abstraction quality, giant files, spaghetti-condition growth |
 

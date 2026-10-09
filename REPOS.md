@@ -37,7 +37,7 @@ git clone --depth=1 https://github.com/tt-a1i/archify.git
 Reading material; nothing is copied from these.
 
 ```bash
-git clone --depth=1 https://github.com/ciembor/agent-rules-books.git   # sources for refactoring-pass and legacy-code-changes (archive/)
+git clone --depth=1 https://github.com/ciembor/agent-rules-books.git   # sources for refactoring-pass and legacy-code-changes (config/)
 git clone --depth=1 https://github.com/addyosmani/agent-skills.git       # floor-guard and eval ideas
 git clone --depth=1 https://github.com/agentskills/agentskills          # Agent Skills spec
 git clone --depth=1 https://github.com/karpathy/autoresearch.git

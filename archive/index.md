@@ -42,7 +42,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | codebase-onboarding | skill | [`skills/codebase-onboarding`](skills/codebase-onboarding) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/codebase-onboarding` @ ef648e01 | Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo |
-| diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ d81f3a1 | Diagnosis loop for hard bugs and performance regressions. |
 | lfg | skill | [`skills/lfg`](skills/lfg) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/lfg` @ 9af474a7 | Hands-off pipeline: plan, implement, review, commit, push, open a PR, watch CI |
 | mermaid-diagrams | skill | [`skills/mermaid-diagrams`](skills/mermaid-diagrams) | own | Evidence-traced Mermaid diagrams picked by subject shape |
 | orch-add-feature | skill | [`skills/orch-add-feature`](skills/orch-add-feature) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/orch-add-feature` @ ef648e01 | Orchestrate a new feature end to end, delegating each phase to an ECC agent |
@@ -62,10 +61,8 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | ce-code-review | skill | [`skills/ce-code-review`](skills/ce-code-review) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/ce-code-review` @ 9af474a7 | Structured review for bugs, regressions, tests, and standards |
 | code-review | skill | [`skills/code-review`](skills/code-review) | [skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` @ d81f3a1 | Dual-axis review of a branch or PR: repo standards plus originating spec |
 | cold-warm-review | skill | [`skills/cold-warm-review`](skills/cold-warm-review) | own | Parallel cold and warm review of a diff before shipping, merged by severity |
-| legacy-code-changes | skill | [`skills/legacy-code-changes`](skills/legacy-code-changes) | own | Legacy-code discipline distilled from Feathers — gain control (characterization tests, seams) before improving design. |
 | pr-review | skill | [`skills/pr-review`](skills/pr-review) | own |  |
 | receipts | skill | [`skills/receipts`](skills/receipts) | own | Audit a named corpus so every claim shows its receipts — backed and stated once |
-| refactoring-pass | skill | [`skills/refactoring-pass`](skills/refactoring-pass) | own | Fowler-style small-step, behavior-preserving structural change |
 | static-hotpath-audit | skill | [`skills/static-hotpath-audit`](skills/static-hotpath-audit) | own |  |
 | static-hotpath-audit-v2 | skill | [`skills/static-hotpath-audit-v2`](skills/static-hotpath-audit-v2) | own |  |
 | verify-this | skill | [`skills/verify-this`](skills/verify-this) | own |  |
