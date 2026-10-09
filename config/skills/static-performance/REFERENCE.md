@@ -467,7 +467,7 @@ Investigate:
 - unbounded event handlers
 - expensive work triggered by high-frequency events
 
-Framework-specific advice should be delegated to framework-specific performance skills.
+Framework-specific advice is out of scope.
 
 ---
 

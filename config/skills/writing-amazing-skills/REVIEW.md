@@ -24,7 +24,7 @@ Sort the file's rules into three piles and report them that way: **sourced**, **
 
 Walk the skill as if running it and mark every fork — a choice of approach, a judgement about scope, a naming decision, a "if X then Y" where X is not mechanically checkable. For each, quote where the skill hands the fork to the human, or record that it decides alone.
 
-Check both inverses. A **checkpoint** on a question the agent could have answered from the filesystem, git, or a tool is friction, not control — it should be a lookup. A checkpoint with no AFK path is a hang: quote the line saying what happens when no answer comes, or record its absence.
+Check both inverses. A **checkpoint** on a question the agent could have answered from the filesystem, git, or a tool is friction, not control — make it a lookup. A checkpoint with no AFK path is a hang: quote the line saying what happens when no answer comes, or record its absence.
 
 ### Blast radius
 

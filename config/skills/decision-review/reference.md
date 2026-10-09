@@ -161,7 +161,7 @@ Name the flag, then the move that removes it.
 
 ## Test Rules for Review
 
-1. A test of an integration point should be devious: refused connections, a stall after the handshake, one byte every thirty seconds, the wrong content type, a huge payload.
+1. A test of an integration point must be devious: refused connections, a stall after the handshake, one byte every thirty seconds, the wrong content type, a huge payload.
 2. Test at production shape: production-sized data, the most expensive operation at several times its normal share, randomized timing.
 3. Migrations are tested on a copy of real production data.
 4. A passing test is weak evidence against a race. Reason about the anomaly class instead.

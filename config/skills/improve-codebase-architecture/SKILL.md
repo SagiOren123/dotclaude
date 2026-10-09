@@ -11,7 +11,7 @@ Surface architectural friction and propose **deepening opportunities** — refac
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
 - Run the `/codebase-design` skill for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion — don't drift into "component," "service," "API," or "boundary."
-- The domain language in `CONTEXT.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command should not re-litigate.
+- The domain language in `CONTEXT.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command must not re-litigate.
 
 ## Review premises
 
@@ -58,7 +58,7 @@ A probe returning nothing is evidence about the probe, not about the codebase. "
 
 ### 2. Present candidates as an HTML report
 
-Write a self-contained HTML file **outside the repo** — a review is not repo content and should never turn up in `git status`. It must also survive a reboot: a report records decisions, and (see step 4) reasoning that turned out wrong. Both are worth keeping.
+Write a self-contained HTML file **outside the repo** — a review is not repo content and must never turn up in `git status`. It must also survive a reboot: a report records decisions, and (see step 4) reasoning that turned out wrong. Both are worth keeping.
 
 Resolve the destination in this order:
 

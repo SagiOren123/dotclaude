@@ -60,7 +60,7 @@ language-core and framework-agnostic — as true in a CLI, a library, a data pip
 ## Data modeling
 
 - **Model so illegal states are unrepresentable.** A frozen dataclass or a union of variants beats a bag
-  of optional fields that can contradict each other. If a combination must never occur, the type should
+  of optional fields that can contradict each other. If a combination must never occur, the type must
   make it impossible — then `match` exhaustively over it.
 - **Stdlib-first for internal models:** `@dataclass(frozen=True, slots=True)`, `Enum`/`StrEnum`,
   `NamedTuple`. Frozen by default; mutability is a decision you justify.

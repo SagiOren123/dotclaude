@@ -10,13 +10,13 @@ Identify **material runtime costs sufficiently supported by the code** to deserv
 
 **Blast radius:** none — report only; no file edits, installs, pushes, or network writes.
 
-Scope and the finding bar below are mechanical. Unknown magnitude → **Measure next**, not a finding; never invent traffic numbers (AFK: never ask for them either).
+Scope and the finding bar below are mechanical. Use only workload numbers the repo or user states (AFK: don't ask for them).
 
-**Escape hatch:** abandon and say so when no relevant runtime surface can be established, the inspected paths have no defensible findings, the ask is “make it faster” with no surface and no diff, or the ask is waste cleanup (`sniff-detective` agent), proving a speedup (`verify`), designing a benchmark (`measure-design`), profiling, or generic review.
+**Escape hatch:** abandon and say so when no relevant runtime surface can be established, the ask is “make it faster” with no surface and no diff, or the ask is waste cleanup (`sniff-detective` agent), proving a speedup (`verify`), designing a benchmark (`measure-design`), profiling, or generic review.
 
 ## Bar
 
-Every finding establishes all three; otherwise drop it.
+Every finding establishes all three; otherwise reject it.
 
 1. **Execution evidence** — why this code runs on a relevant runtime path.
 2. **Cost model** — resource consumed and how cost scales (name CPU / memory / I/O / network / DB / serialization / contention / event-loop / growth, plus a scaling factor such as `O(E × N log N)` or `N × round-trip`).
@@ -65,13 +65,13 @@ Handlers, workers, jobs, CLI, render/event loops, DB/serdes boundaries touching 
 
 Search cost shapes in [REFERENCE.md](REFERENCE.md) on those surfaces only — algorithmic, multiplicative, I/O, data movement, alloc/churn, serdes, concurrency, growth. For each draft: location + execution + cost + scaling + opportunity.
 
-Build a cost map **only for candidates you still hold** after a first pass (not for the whole tree).
+Build a cost map **only for candidates you still hold** after a first pass.
 
 **Done when** every remaining candidate has the five fields (list may be empty).
 
 ### 4. Challenge
 
-Kill if cold, bounded trivial, already batched, required, immaterial, alternative not cheaper, or repo lacks the cheaper form. Keep rejects for the report.
+Kill if cold, bounded trivial, already batched, required, immaterial, alternative not cheaper, or the cheaper form is not credible here. Keep rejects for the report.
 
 **Done when** every draft is finding, rejected, or Measure next.
 
@@ -80,7 +80,7 @@ Kill if cold, bounded trivial, already batched, required, immaterial, alternativ
 **P0** — unbounded growth, missing backpressure, blocking shared workers / event-loop, starvation, retry amplification, severe concurrency/resource hazard.
 **P1** — O(n²)+, N+1, repeated full aggregate/sort, multiplicative remote work, excessive data movement.
 **P2** — material hot-path churn/copy/parse (needs strong hot evidence).
-No P3. Cap **7** findings; prefer fewer.
+Rank P0–P2 only. Cap **7** findings; prefer fewer.
 
 ```markdown
 # Static performance analysis: <scope>
@@ -112,8 +112,8 @@ No P3. Cap **7** findings; prefer fewer.
 - **Reason:** …
 ```
 
-**Done when** the report matches the template; no files edited.
+**Done when** the report matches the template.
 
 ## Final gate (each finding)
 
-Before reporting, re-check each finding against the Bar and step 4's kill list. Also drop micro-opts and anything resting on “feels slow”. Any miss → drop or Measure next.
+Before reporting, re-check each finding against the Bar and step 4's kill list. Also reject anything resting only on your own sense that it feels slow. Any miss → reject or Measure next.

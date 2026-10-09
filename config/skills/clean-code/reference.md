@@ -1,4 +1,4 @@
-# OBEY Clean Code & Clean Architecture by Robert C. Martin (critical)
+# Clean Code & Clean Architecture by Robert C. Martin (critical)
 
 Full unabridged rule set. Distilled from Clean Code, Clean Architecture, and SOLID as commonly taught by Robert C. Martin, then filtered for cargo-cult failure modes. `SKILL.md` in this directory carries the mini version for everyday use — read this only for deep audits or when the mini version does not resolve an edge case.
 
@@ -21,7 +21,7 @@ Do **not** optimize for:
 - ritual TDD without a falsifiable claim
 - architectural cosplay (layer names without dependency rules)
 
-This file is binding craft policy for runs of this skill: `MUST` is binding, `SHOULD` is a strong default, and `MUST NOT` is forbidden.
+This file is binding craft policy for runs of this skill: `MUST` is binding, `SHOULD` is a strong default, `SHOULD NOT` is a strong default against, and `MUST NOT` is forbidden.
 
 ---
 
@@ -39,7 +39,7 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 
 ---
 
-## Critical Stance (Non-Negotiable)
+## Critical Stance (MUST unless marked SHOULD)
 
 1. **Vocabulary, not scripture**
    - Keep Clean Code / SOLID / Clean Architecture terms when they clarify a finding.
@@ -60,7 +60,7 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 
 5. **Fewer lines is not the goal**
    - Line-count golf, denser cleverness, and ceremony deletion that hides intent are out of scope for this skill.
-   - Prefer delete of true waste; prefer leave a longer clear path over a short opaque one.
+   - Delete true waste; keep a longer clear path over a short opaque one.
 
 ---
 
@@ -76,7 +76,7 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 - A unit `SHOULD` do one coherent job at one abstraction level.
 - Mix of setup / business policy / I/O / formatting in one body is a split candidate.
 - Long but single-narrative functions are allowed when extraction would scatter the story.
-- Arguments `SHOULD` be few and meaningful; flag bags, boolean behavior switches, and output parameters.
+- Arguments `SHOULD` be few and meaningful; avoid flag bags, boolean behavior switches, and output parameters.
 - Prefer guard clauses and early returns when they reveal the main path; do not ban `else` on principle.
 - Side effects `SHOULD` be obvious from name or type; do not hide I/O in getters or "helpers".
 - One word per concept across the codebase; a name that needs a comment has not revealed its intent.
@@ -113,7 +113,7 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 
 ### Dependency Inversion (DIP)
 - High-level policy `SHOULD NOT` depend on low-level concrete details when those details change for different reasons.
-- Depend on abstractions that are **stable and needed** — not on a new interface for every collaborator.
+- Depend on abstractions that are **stable and needed**.
 - Prefer owning the abstraction on the policy side of the boundary, named for the client's need (`Switchable`, not `ILight`).
 - Avoid depending on **volatile** concretions; stable platform types (strings, the standard library) are fine to depend on directly.
 
@@ -186,7 +186,7 @@ How to classify and report errors lives in the `contract-first` skill's referenc
 
 ## Smell Policy (findings that earn their keep)
 
-Actively look for:
+Look for:
 
 | Smell | Critical reading |
 |---|---|
@@ -206,7 +206,7 @@ Actively look for:
 | Viscosity | Doing it right is harder than doing it wrong (including a slow build that tempts shortcuts) |
 | Opacity | The code does not show what it does; read it as its next reader would |
 
-Do **not** file findings for:
+File findings only for changeability problems. Never a finding:
 - length alone
 - absence of an interface over a stable concrete
 - missing folder names from a book diagram
@@ -239,14 +239,15 @@ Read-only review runs report findings; they do not rewrite the tree unless the u
 
 ## Neighbor Skills
 
-| Need | Skill |
+| Need | Use |
 |---|---|
 | Small-step behavior-preserving moves | `refactoring-pass` |
 | Characterization, seams, weak tests | `legacy-code-changes` |
 | Diff correctness + decision judgment | `decision-review` |
+| Full merge/PR verdict | `code-review` |
 | Ambitious maintainability / code judo | `thermo-nuclear-code-quality-review` |
-| Waste already in the tree | `sniff-detective` |
-| Sufficiency for a goal | `minimalist` |
+| Waste already in the tree | `sniff-detective` agent |
+| Sufficiency for a goal | `minimalist` agent |
 
 ---
 

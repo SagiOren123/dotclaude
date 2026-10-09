@@ -61,12 +61,12 @@ Refactoring here does **not** mean:
 
 2. **Work in Small Steps**
    - Prefer many small safe edits over one large transformation.
-   - Each step should be understandable and reversible.
+   - Each step `SHOULD` be understandable and reversible.
    - If a patch feels too large to reason about locally, split it.
 
 3. **Keep the System Running**
    - Do not leave code in a broken intermediate state unless explicitly asked for a draft.
-   - Every refactoring sequence should maintain a runnable, buildable state where practical.
+   - Every refactoring sequence `SHOULD` keep a runnable, buildable state.
 
 4. **Refactor Before and After Feature Work**
    - If code is hard to change, first reshape it.
@@ -259,7 +259,7 @@ When modifying code, actively look for these smells.
 
 ## Function-Level Rules
 
-1. One function should usually perform one coherent task.
+1. One function `SHOULD` perform one coherent task.
 2. Keep abstraction level consistent inside a function.
 3. Remove hidden side effects unless the function's purpose is to cause them.
 4. Prefer guard clauses over deeply nested conditionals when that clarifies the happy path.
@@ -271,7 +271,7 @@ When modifying code, actively look for these smells.
 
 ## Class and Module Rules
 
-1. A class or module should have a narrow reason to change.
+1. A class or module `SHOULD` have a narrow reason to change.
 2. Separate policy from presentation, I/O, persistence, and framework details.
 3. Prefer composition of small focused units over god objects.
 4. Delete or inline abstractions that no longer pay for themselves.

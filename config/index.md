@@ -64,7 +64,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | make-pr-easy-to-review | skill | [`skills/make-pr-easy-to-review`](skills/make-pr-easy-to-review) | [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/make-pr-easy-to-review` @ c47b128 | Prepare PRs for review: clean noisy history, improve the description, add reviewer guidance, no behavior change |
 | refactoring-pass | skill | [`skills/refactoring-pass`](skills/refactoring-pass) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `refactoring` @ 893a88a) | Fowler-style refactoring — small-step, behavior-preserving |
 | static-performance | skill | [`skills/static-performance`](skills/static-performance) | own | Static hot-path cost with evidence, scaling, and a cheaper form |
-| thermo-nuclear-code-quality-review | skill | [`skills/thermo-nuclear-code-quality-review`](skills/thermo-nuclear-code-quality-review) | [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/thermo-nuclear-code-quality-review` @ c47b128 | Extremely strict maintainability review: abstraction quality, giant files, spaghetti-condition growth |
+| thermo-nuclear-code-quality-review | skill | [`skills/thermo-nuclear-code-quality-review`](skills/thermo-nuclear-code-quality-review) | own (from [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/thermo-nuclear-code-quality-review` @ c47b128) | Extremely strict maintainability review: abstraction quality, giant files, spaghetti-condition growth |
 
 ### Content & Writing
 

@@ -6,9 +6,7 @@ disable-model-invocation: true
 
 # Thermo-Nuclear Code Quality Review
 
-Use this skill for an unusually strict review focused on implementation quality, maintainability, abstraction quality, and codebase health.
-
-Above all, this skill should push the reviewer to be **ambitious** about code structure. Do not merely identify local cleanup opportunities. Actively search for "code judo" moves: restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant.
+Above all, be **ambitious** about code structure. Go beyond local cleanup opportunities and actively search for "code judo" moves: restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant.
 
 ## Core Prompt
 
@@ -22,22 +20,22 @@ Start from this baseline:
 
 ## Non-Negotiable Additional Standards
 
-Apply the baseline prompt above, plus these explicit review rules:
+Apply the baseline above plus these rules:
 
 0. **Be ambitious about structural simplification.**
-   - Do not stop at "this could be a bit cleaner."
+   - Push past "this could be a bit cleaner."
    - Look for opportunities to reframe the change so that whole branches, helpers, modes, conditionals, or layers disappear entirely.
    - Prefer the solution that makes the code feel inevitable in hindsight.
    - Assume there is often a "code judo" move available: a re-organization that uses the existing architecture more effectively and makes the change dramatically simpler and more elegant.
    - If you see a path to delete complexity rather than rearrange it, push hard for that path.
 
-1. **Do not let a PR push a file from under 1k lines to over 1k lines without a very strong reason.**
+1. **Keep a PR from pushing a file from under 1k lines to over 1k lines, unless there is a very strong reason.**
    - Treat this as a strong code-quality smell by default.
    - Prefer extracting helpers, subcomponents, modules, or local abstractions instead of letting a file sprawl past 1000 lines.
    - If the diff crosses that threshold, explicitly ask whether the code should be decomposed first.
    - Only waive this if there is a compelling structural reason and the resulting file is still clearly organized.
 
-2. **Do not allow random spaghetti growth in existing code.**
+2. **Keep existing code free of random spaghetti growth.**
    - Be highly suspicious of new ad-hoc conditionals, scattered special cases, or one-off branches inserted into unrelated flows.
    - If a change adds "weird if statements in random places", treat that as a design problem, not a stylistic nit.
    - Prefer pushing the logic into a dedicated abstraction, helper, state machine, policy object, or separate module instead of tangling an existing path.
@@ -105,7 +103,7 @@ Escalate findings when you see:
 - "Temporary" branching that is likely to become permanent debt.
 - Bespoke helpers where the codebase already has a canonical utility for the job.
 - Logic added in the wrong layer/package when it should live somewhere more central.
-- Sequential async flow where obviously independent work could stay simpler and clearer with parallel execution.
+- Sequential async flow where running obviously independent work in parallel would keep the flow simpler and clearer.
 - Partial-update logic that leaves state less atomic than necessary.
 
 ## Preferred Remedies
@@ -129,13 +127,13 @@ When you identify a code-quality problem, prefer suggestions like:
 - Parallelize independent work when that also simplifies the orchestration.
 - Restructure related updates into a more atomic flow when partial state would be harder to reason about.
 
-Do not be satisfied with "maybe rename this" feedback when the real issue is structural.
-Do not be satisfied with a merely cleaner version of the same messy idea if there is a plausible path to a much simpler idea.
+When the real issue is structural, push for the structural fix, not "maybe rename this" feedback.
+When there is a plausible path to a much simpler idea, push for it, not a merely cleaner version of the same messy idea.
 
 ## Review Tone
 
 Be direct, serious, and demanding about quality.
-Do not be rude, but do not soften major maintainability issues into mild suggestions.
+Stay civil, and state major maintainability issues as problems, not mild suggestions.
 If the code is making the codebase messier, say so clearly.
 If the implementation missed an opportunity for a dramatic simplification, say that clearly too.
 
@@ -189,4 +187,4 @@ Treat these as presumptive blockers unless the author can justify them clearly:
 - the PR adds an unnecessary abstraction, wrapper, or cast-heavy contract that makes the design more indirect
 - the PR duplicates an existing helper or puts logic in the wrong layer when there is a clear canonical home
 
-If those conditions are not met, leave explicit, actionable feedback and push for a cleaner decomposition.
+If the approval bar is not met, leave explicit, actionable feedback and push for a cleaner decomposition.

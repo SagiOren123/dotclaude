@@ -31,7 +31,7 @@ Node service, a CLI, a library, or a browser app.
   noise the inference already covers.
 - **Model so illegal states are unrepresentable.** One discriminated union (`{ status: 'loading' }
   | { status: 'error'; error: E } | { status: 'ok'; data: D }`) beats four booleans that can
-  contradict each other. If a combination must never occur, the type should make it impossible.
+  contradict each other. If a combination must never occur, the type must make it impossible.
 - **`interface` for object shapes that may be extended or implemented; `type` for unions,
   intersections, tuples, and mapped/conditional types.** Do not mix both for the same thing. Neither
   is "faster" in any way you will measure.

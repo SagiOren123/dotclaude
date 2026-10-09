@@ -12,23 +12,22 @@ Treat Clean Code vocabulary as tools for ownership, boundaries, and changeabilit
 ## Decision rules
 
 - Make names reveal intent. Prefer a precise name over a comment that restates the code; rename when a bad name blocks understanding before extracting further.
-- Keep a function coherent and at one abstraction level. Split when it mixes phases, responsibilities, or levels — not because it exceeds an arbitrary line count. Inline extracts that only add ceremony.
+- Keep a function coherent and at one abstraction level. Split when it mixes phases, responsibilities, or levels. Inline extracts that only add ceremony.
 - Apply SOLID as changeability tools, not checklists:
   - **SRP**: one reason to change / one owner for a concept — not "one method per class".
   - **OCP**: extend at a real variation point; do not invent hooks for imagined futures.
   - **LSP**: subtypes must honor the contract callers already rely on; do not weaken preconditions or surprise postconditions.
   - **ISP**: split fat interfaces only when clients are forced to depend on unused surface.
-  - **DIP**: policy depends on abstractions you actually need; do not wrap every concrete collaborator in a one-impl interface.
+  - **DIP**: policy depends on abstractions you actually need.
 - Keep business policy inward and details (DB, UI, frameworks, transport, I/O) outward. Dependency arrows point toward policy; frameworks do not own domain rules.
 - Separate use-case/application orchestration from entities/domain rules and from adapters. Crossing those lines needs a reason, not a folder name.
 - Flag smells that hurt change: feature envy, divergent change, shotgun surgery, god modules, boolean flag soups, leaky persistence/UI details in policy, duplicated policy across adapters.
 - Prefer the simplest structure that localizes the next change. Delete pass-through layers, identity wrappers, and unused hierarchies.
-- Reject cargo-cult: extract-for-extract's-sake, interface-per-class with one implementation, Clean Architecture folder cosplay with no dependency rule, TDD theater without a falsifiable claim, line-count golf disguised as design.
+- Reject cargo-cult: extract-for-extract's-sake, interface-per-class with one implementation, TDD theater without a falsifiable claim, line-count golf disguised as design.
 - Stop when ownership is clearer, the next change has an obvious home, and further "cleanness" would be speculative ceremony.
 
 ## Trigger rules
 
-- When the user asks for Uncle Bob, Clean Code, SOLID, or Clean Architecture judgment, apply this skill.
 - When judging whether a module has the right responsibilities or dependencies, use this skill; when applying named Fowler moves in small steps, use `refactoring-pass`.
 - When tests are weak or seams are blocked, use `legacy-code-changes` before redesigning toward cleaner boundaries.
 - When a function is "too long" only by length, ask whether levels or responsibilities mix; leave a long coherent narrative alone.

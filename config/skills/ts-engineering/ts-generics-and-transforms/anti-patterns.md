@@ -7,7 +7,7 @@ function wrap<T>(value: T): { value: T } { return { value }; }  // fine — T is
 function send<T>(url: string): void {}                          // ← T used nowhere
 ```
 
-A type parameter that appears in only one position (or none) relates nothing and should be deleted.
+A type parameter that appears in only one position (or none) relates nothing: delete it.
 If removing `<T>` leaves the signature saying the same thing, remove it.
 
 ## Restating a type that already exists as a derivation

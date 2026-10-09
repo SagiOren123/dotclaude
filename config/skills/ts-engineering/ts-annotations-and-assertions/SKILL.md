@@ -63,5 +63,5 @@ routes.home.method; // 'GET' (literal kept), and a typo in `method` is a compile
 const el = document.getElementById('root') as HTMLCanvasElement; // needs a comment: why canvas?
 ```
 
-Grep the diff for `as `, `!`, `@ts-ignore`, `@ts-nocheck`, `any`. Each hit should be either absent or
+Grep the diff for `as `, `!`, `@ts-ignore`, `@ts-nocheck`, `any`. Each hit must be either absent or
 accompanied by a comment that justifies it. That grep is the review.

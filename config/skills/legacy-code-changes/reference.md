@@ -56,7 +56,7 @@ Do not begin with a rewrite unless explicitly required.
    - Remove direct dependence on time, randomness, files, network, process environment, globals, frameworks, and static construction where they block testing.
 
 5. **Leave the Code More Changeable**
-   - Every change should ideally improve testability, visibility, or modularity.
+   - Every change `SHOULD` improve testability, visibility, or modularity.
 
 ---
 
