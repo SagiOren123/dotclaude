@@ -70,7 +70,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| humanizer | skill | [`skills/humanizer`](skills/humanizer) | [humanizer](https://github.com/blader/humanizer) `.` @ 225a6f3 | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
+| humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ 225a6f3) | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
 | wait-what | skill | [`skills/wait-what`](skills/wait-what) | [skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` @ d81f3a1 | Stop and re-pitch the last message when it did not land — Simplified Technical English plus repo ubiquitous language. |
 
 ### Productivity
@@ -129,6 +129,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| code-comments.md | rule | [`rules/code-comments.md`](rules/code-comments.md) | own (from [anti-slop](https://github.com/miqdadbadjuber/anti-slop) `skills/antislop-code` @ 388cbe3) | What a code comment may say and how long; cut restatement, narration, banners |
 | delegation.md | rule | [`rules/delegation.md`](rules/delegation.md) | own | Subagent brief, readback before launch, fixed hand-back result, check before relaying |
 | engineering-discipline.md | rule | [`rules/engineering-discipline.md`](rules/engineering-discipline.md) | own | Think before coding, minimum code, surgical changes, verifiable goals, immutability, file size |
 | failure-evidence.md | rule | [`rules/failure-evidence.md`](rules/failure-evidence.md) | own | Evidence contract after tool failure — no false success |

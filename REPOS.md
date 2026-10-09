@@ -18,6 +18,7 @@ git clone --depth=1 https://github.com/EveryInc/compound-engineering-plugin.git
 git clone --depth=1 https://github.com/openprose/prose.git
 git clone --depth=1 https://github.com/blader/humanizer.git
 git clone --depth=1 https://github.com/humanlayer/skills.git
+git clone --depth=1 https://github.com/miqdadbadjuber/anti-slop.git
 ```
 
 `make-pr-easy-to-review` and `thermo-nuclear-code-quality-review` come from Cursor's `cursor-team-kit` plugin, not from a clone here (their rows in `config/index.md` link to it).
@@ -38,6 +39,7 @@ Reading material; nothing is copied from these.
 
 ```bash
 git clone --depth=1 https://github.com/ciembor/agent-rules-books.git   # sources for refactoring-pass and legacy-code-changes (config/)
+git clone --depth=1 https://github.com/miqdadbadjuber/anti-slop.git     # source for the code-comments rule (config/)
 git clone --depth=1 https://github.com/addyosmani/agent-skills.git       # floor-guard and eval ideas
 git clone --depth=1 https://github.com/agentskills/agentskills          # Agent Skills spec
 git clone --depth=1 https://github.com/karpathy/autoresearch.git

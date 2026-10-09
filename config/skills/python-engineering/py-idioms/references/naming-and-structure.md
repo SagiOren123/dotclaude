@@ -77,5 +77,4 @@ With `mypy`'s `no_implicit_reexport` (part of `--strict`), a name is only re-exp
 
 - A docstring states *what and why* for a public module/class/function; the signature's types already
   say the *shape*, so don't repeat them in prose.
-- Comment the non-obvious — an invariant, a workaround, a reason — not the mechanics the code already
-  shows. A comment that restates the next line is noise.
+- Comments follow the `code-comments` rule.

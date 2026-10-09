@@ -24,7 +24,7 @@ _Avoid_: fewer lines as the goal, denser cleverness, new abstraction or file as 
 | Dead code, unused imports, unreachable branches | Blank lines and spacing that aid reading |
 | Duplication that drifts or confuses | A few repeated lines clearer than a forced abstraction |
 | Ceremony wrappers, premature architecture | Explicit steps that make control flow obvious |
-| Comments that restate the code | Names, types, and guards that document intent |
+| Comments the `code-comments` rule cuts | Names, types, and guards that document intent |
 | Defensive noise that hides bugs | Checks that encode real invariants |
 | Verbose pattern where a stdlib idiom reads at least as clearly | Intentional scaffolding still earning its keep |
 

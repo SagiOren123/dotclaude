@@ -69,7 +69,7 @@ If a proposed "clean" move cannot name a changeability win in this codebase, `MU
 ### Names
 - Names `MUST` say what the symbol is or does in domain language where possible.
 - Prefer rename before deeper restructuring when the name is the blocker.
-- Comments `SHOULD` explain why, invariants, or non-obvious tradeoffs — not restate the code.
+- Comments follow the `code-comments` rule.
 - Avoid encodings, noisy prefixes, and names that require reading the body to decode.
 
 ### Functions and methods
