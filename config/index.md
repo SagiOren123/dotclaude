@@ -28,10 +28,11 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | grill-me | skill | [`skills/grill-me`](skills/grill-me) | [skills](https://github.com/mattpocock/skills) `skills/productivity/grill-me` @ d81f3a1 | A relentless interview to sharpen a plan or design. |
 | grill-with-docs | skill | [`skills/grill-with-docs`](skills/grill-with-docs) | [skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` @ d81f3a1 | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
-| grilling | skill | [`skills/grilling`](skills/grilling) | [skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` @ d81f3a1 | Grill the user relentlessly about a plan, decision, or idea. |
+| grilling | skill | [`skills/grilling`](skills/grilling) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` @ d81f3a1) | Grill the user relentlessly about a plan, decision, or idea. |
+| measure-design | skill | [`skills/measure-design`](skills/measure-design) | own | Fix claim, metric, baseline, win threshold and stop rule before a trial runs |
 | prototype | skill | [`skills/prototype`](skills/prototype) | [skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` @ d81f3a1 | Build a throwaway prototype to answer a design question. |
 | to-questionnaire | skill | [`skills/to-questionnaire`](skills/to-questionnaire) | [skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` @ d81f3a1 | Turn a decision you cannot fully answer into a questionnaire for someone else to fill in. |
-| to-spec | skill | [`skills/to-spec`](skills/to-spec) | [skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` @ d81f3a1 | Turn the current conversation into a spec on the issue tracker |
+| to-spec | skill | [`skills/to-spec`](skills/to-spec) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` @ d81f3a1) | Turn the current conversation into a spec on the issue tracker |
 | to-tickets | skill | [`skills/to-tickets`](skills/to-tickets) | [skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` @ d81f3a1 | Break a plan into tracer-bullet tickets with declared blocking edges |
 | wayfinder | skill | [`skills/wayfinder`](skills/wayfinder) | [skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` @ d81f3a1 | Map oversized work as decision tickets and resolve them one at a time |
 
@@ -39,14 +40,16 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| ask-matt | skill | [`skills/ask-matt`](skills/ask-matt) | [skills](https://github.com/mattpocock/skills) `skills/engineering/ask-matt` @ d81f3a1 | Ask which skill or flow fits your situation. A router over the skills in this repo. |
 | codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ d81f3a1 | Shared vocabulary for designing deep modules. |
+| contract-first | skill | [`skills/contract-first`](skills/contract-first) | own | Written contract before the body; a hard-to-write contract stops the design |
 | diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ d81f3a1) | Diagnosis loop for hard bugs and performance regressions. |
 | domain-modeling | skill | [`skills/domain-modeling`](skills/domain-modeling) | [skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` @ d81f3a1 | Build and sharpen a project's domain model. |
 | if-i-could-start-over | skill | [`skills/if-i-could-start-over`](skills/if-i-could-start-over) | own | Greenfield-hindsight triage — sort a codebase into Keep, Discard, Simplify, Do-differently, then re-evaluate against an unanchored second read |
 | implement | skill | [`skills/implement`](skills/implement) | [skills](https://github.com/mattpocock/skills) `skills/engineering/implement` @ d81f3a1 | Implement a piece of work based on a spec or set of tickets. |
 | improve-codebase-architecture | skill | [`skills/improve-codebase-architecture`](skills/improve-codebase-architecture) | own | Scan for deepening opportunities, report as HTML, then grill the one you pick |
 | research | skill | [`skills/research`](skills/research) | [skills](https://github.com/mattpocock/skills) `skills/engineering/research` @ d81f3a1 | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. |
+| tdd | skill | [`skills/tdd`](skills/tdd) | [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ d81f3a1 | The red-green-refactor loop, and what makes a test worth keeping |
+| testing | skill | [`skills/testing`](skills/testing) | own | Language-neutral test rules: acceptance first, seen red, precise asserts, test-smell review |
 | verify | skill | [`skills/verify`](skills/verify) | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/verify` @ dc7ba1da4 | Verify that a change really works before you claim completion. |
 | writing-amazing-skills | skill | [`skills/writing-amazing-skills`](skills/writing-amazing-skills) | own | Write and edit skills — the stance that keeps them under your control, and the craft that gives them their shape |
 | writing-for-agents | skill | [`skills/writing-for-agents`](skills/writing-for-agents) | [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1 | Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable. |
@@ -138,6 +141,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | minimalist | agent | [`agents/minimalist.md`](agents/minimalist.md) | own | Sufficiency — enough for the goal; minimal arch that still works; reports only (not waste cleanup) |
+| onboarding-audit | agent | [`agents/onboarding-audit.md`](agents/onboarding-audit.md) | own | Cold-start audit: build, test and run a repo from its own docs, report each blocker |
 | sniff-detective | agent | [`agents/sniff-detective.md`](agents/sniff-detective.md) | own | Waste hunt — existing dead code/ceremony/mistakes; reports only (not sufficiency redesign) |
 
 ## Hooks

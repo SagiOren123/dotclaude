@@ -155,7 +155,7 @@ Do **not** file findings for:
 ## Tests and TDD (critical)
 
 - Tests `SHOULD` falsify a claim about behavior; prefer testing policy at a seam that stays stable.
-- TDD is useful when it drives a design toward clear boundaries; `MUST NOT` require red-green-refactor theater when characterization or a focused proof is the honest path (see `legacy-code-changes`).
+- A test counts as proof only once seen to fail (see `testing`). The full red-green-refactor loop is useful when it drives a design toward clear boundaries; `MUST NOT` require it when characterization or a focused proof is the honest path (see `legacy-code-changes`).
 - Mocking every concrete collaborator behind a new interface "for purity" is often DIP cargo-cult — prefer real narrow fakes or testing pure domain without I/O.
 - One assert per test is not law; one **behavior** per test is the useful reading.
 

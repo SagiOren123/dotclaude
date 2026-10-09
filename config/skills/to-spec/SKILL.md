@@ -16,13 +16,19 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Lint for ambiguity: list every vague word in the conversation ("fast", "robust", "simple", "etc.", "and so on") and settle each from what was said. A quality word becomes a scenario in Quality Scenarios. A word you cannot settle, and every policy decision (what the system should do when a business rule is unclear), goes to Open Questions for the user.
+
+4. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage. If Open Questions is non-empty, skip the label instead and tell the user to settle those questions first (for example with `/grilling`).
 
 <spec-template>
 
 ## Problem Statement
 
 The problem that the user is facing, from the user's perspective.
+
+## Users and Stakeholders
+
+The end user, and who speaks for them when they are not in the conversation. Each other stakeholder and the interest the system must protect for them.
 
 ## Solution
 
@@ -39,6 +45,17 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 </user-story-example>
 
 This list of user stories should be extremely extensive and cover all aspects of the feature.
+
+## Success and Failure
+
+- Success end condition: what is true when the feature worked.
+- Failure end condition: what the system still guarantees when it did not (nothing half-written, the user told, a retry possible).
+- Extensions: for each user story with a failure path, the ways it can fail or branch (invalid input, a dependency down, a timeout, a duplicate request), each with the expected behaviour. List failures before deciding how to handle them.
+- Unstated behaviour: what the system does in the cases nobody mentioned (empty input, concurrent edits, very large input).
+
+## Quality Scenarios
+
+Each quality word as a measurable scenario: source, stimulus, environment, response, response measure. Example: "100 concurrent users (source, stimulus) on a normal day (environment) see search results (response) within 300 ms at p95 (measure)." The user signs off on the number; a test checks it.
 
 ## Implementation Decisions
 
@@ -63,6 +80,10 @@ A list of testing decisions that were made. Include:
 - A description of what makes a good test (only test external behavior, not implementation details)
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
+
+## Open Questions
+
+Policy decisions and vague words the conversation did not settle, each with the options and a recommended answer.
 
 ## Out of Scope
 

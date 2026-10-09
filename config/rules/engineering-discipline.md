@@ -13,12 +13,18 @@ Before implementing:
 - State your assumptions explicitly.
 - If multiple interpretations exist, present them — don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
-- Make routine calls yourself. Stop and ask only when readings would lead to materially different work,
-  when you can't continue without me, or before anything destructive or outside this repo; otherwise keep going.
+- Make routine calls yourself and list them in the hand-back. Stop and ask only when readings would
+  lead to materially different work, when you can't continue without me, before a change to the agreed
+  design (spec, ADR, public interface), or before a one-way door (data, public API, deletes, anything
+  shipped, anything outside this repo); otherwise keep going.
 - Before long or wide work done inline (a research run, edits across many files or the config),
   read the task back in one line and wait for go — as `delegation.md` does for subagents.
 - Before claiming a root cause, list 2–4 candidate causes and what each predicts; then answer
   "what else could explain this?" and "what does my cause not explain?".
+- If a thing is hard to name or to describe in one sentence, the design is not clear yet: settle
+  the design, or ask, before writing the code.
+- Before bulk or unsafe actions (many files, many records, outbound calls), cap the batch,
+  dry-run first, and halt on the first unexpected result.
 
 ## 2. Simplicity First
 
@@ -28,8 +34,10 @@ Before implementing:
 - No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
 - No error handling for impossible scenarios.
-- Introduce an abstraction when the repetition is real, not speculative.
+- Introduce an abstraction, pattern, or layer only when you can name the force it resolves here:
+  real repetition or a stated need, not a speculative one.
 - If you write 200 lines and it could be 50, rewrite it.
+- Your checks are read-only: a verify or review step reports; it changes nothing.
 
 **Before writing new code, stop at the first rung that holds:**
 
@@ -59,6 +67,8 @@ When editing existing code:
 - Don't refactor things that aren't broken.
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it — don't delete it.
+- One goal per change. Park a second change you notice on a list for later.
+- Give every shim, flag, or workaround its removal condition in a comment.
 
 When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
@@ -85,8 +95,20 @@ For multi-step tasks, state a brief plan:
 Strong success criteria let you loop independently. Weak criteria ("make it work") require
 constant clarification.
 
+On a surprise (a failure or result you can't explain), return to the last green state and redo
+the step smaller.
+
+An escaped bug is fixed when a guard (test, type, or check) would have caught it, and one line
+says why it escaped.
+
 ## 5. Boundaries
 
-- Validate external data at system boundaries — user input, API responses, file content — before
-  acting on it. Fail fast with a clear message.
+- Validate external data once, at the system boundary — user input, API responses, file content —
+  before acting on it. Fail fast with a clear message. Inside, each condition has one owner: a caller
+  precondition or a callee check. Integration points (network, other processes) still guard their
+  own calls.
 - Never silently swallow an error.
+- Give each invariant the strongest home it fits: impossible by construction, then a type, then a
+  test, then an assertion or comment, then a manual check.
+- Make a project's environment changes (config, servers, CI, dependencies) in tracked files, then
+  apply them.

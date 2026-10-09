@@ -127,12 +127,15 @@ If a correct seam exists:
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
+With or without a seam, sweep for siblings: `rg` the bug's shape and the fixed function's callers. A sibling with the same root cause on the same code path is part of this fix: fix it under the same test discipline. List every other sibling for the user.
+
 ## Phase 6: Cleanup
 
 Required before declaring done:
 
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented)
+- [ ] Sibling sweep done: each instance of the bug pattern fixed or listed
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns

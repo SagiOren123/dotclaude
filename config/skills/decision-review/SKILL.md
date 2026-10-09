@@ -47,8 +47,10 @@ Done when every changed file has been read beyond its hunks, and you know where 
 Go lens by lens over the whole diff and write every candidate down. Do not filter yet.
 
 - **intent**: requirements missing or half done; behaviour that contradicts the intent; scope nobody asked for
-- **correctness**: boundaries, null and empty, error paths, ordering and concurrency, state left half-updated, regressions at call sites, failures that are swallowed
+- **correctness**: boundaries, null and empty, error paths, ordering and concurrency, state left half-updated, regressions at call sites, failures that are swallowed, object lifetimes (use after close, leaked handles), clock and timezone assumptions, a stale lock or lease holder writing without a fencing token
 - **tests**: changed behaviour no test exercises; tests that would pass even if the code were wrong
+- **integration**: every new call across a process or network boundary: a timeout, bounded retries with backoff, a breaker or fallback when the dependency is slow or down, a bounded result size, idempotency when the call is retried
+- **design**: name the red flag. Ousterhout's: shallow module, information leakage, temporal decomposition, overexposure, pass-through method, repetition, special-general mixture, conjoined methods, comment repeats code, implementation documentation contaminates interface, vague name, hard to pick name, hard to describe, nonobvious code. Also: an anemic model (getters and setters, logic in the callers), and a function that both answers and changes state. For Fowler's smells, the `refactoring-pass` skill. Each flag is a **decision** candidate: it survives only with the named move that removes it
 - **security**: untrusted input reaching a new sink, new paths without the authz their neighbours have, injection, secrets, unsafe deserialization
 - **decision**: for each meaningful change, name the choice the author made, then call it one of two things:
   - **holds**: it extends the helper, type, or module that already owns the concept
@@ -57,6 +59,8 @@ Go lens by lens over the whole diff and write every candidate down. Do not filte
   Record a patch only when you can name the alternative: an existing symbol or module in this codebase, or a restructuring that deletes the new branches, flags, or wrappers and keeps the behavior. "Could be cleaner", with no named move, is not a candidate. Dead code and unused parameters introduced by the diff are candidates too.
 
 For a diff over ~200 changed lines, or one touching auth, money, persisted data, or a public API, also run a fresh-context reviewer subagent in parallel. Give it the diff command, the intent sentence, the standards paths, and this lens list, not the session history. Merge its candidates into yours. If you cannot spawn one, say so under Checked.
+
+When the intent states acceptance criteria and no fresh-context reviewer is already running, ask the user once whether to spawn one for acceptance checks. The reviewer derives the checks from the intent alone, before reading the implementation, so the checks cannot inherit the author's misreading. If the user declines, record "acceptance checks: author-derived" under Checked. A criterion no test covers is a **tests** candidate.
 
 ## 5. Verify
 
@@ -108,3 +112,5 @@ Done when every candidate is a finding, an open question, or dropped.
 ```
 
 Use **rethink** when the intent is wrong, or the approach is a patch and the right move is a different structure. Use **fix first** when the structure can stay and a defect or a local patch still has to be repaired. Use **ship** when no blocker survives. Zero findings is a valid review: verdict ship, and Checked names the decisions you defended.
+
+Applying the findings later: collect them all, settle conflicts between them, then apply in one pass.

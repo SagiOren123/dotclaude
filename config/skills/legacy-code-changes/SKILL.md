@@ -36,6 +36,7 @@ Gain control before improving design. Understand current behavior, protect what 
 - When changing database-heavy, UI, framework, or API-boundary code, separate policy from query/mapping/persistence, handlers/callbacks, adapters, and runtime setup; keep real-boundary integration tests where they matter.
 - When a seam is magical, temporary, public-for-test, subclass-only, link/preprocessor-based, or probe/sensing-variable-based, add a cleanup obligation and remove it once safer structure exists.
 - When repeated edits cluster across several places, remove duplication incrementally under tests instead of launching a broad redesign.
+- Before keeping or removing legacy behaviour, collect evidence of who relies on it (callers, logs, stored data, users, docs); behaviour with no evidence either way is a question for the user, not a cleanup.
 - When rewrite or heroic cleanup feels tempting, choose the smallest sprout, wrap, seam, characterization, or refactoring step that makes today's requested change safer.
 
 ## Final checklist

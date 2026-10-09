@@ -41,10 +41,12 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| ask-matt | skill | [`skills/ask-matt`](skills/ask-matt) | [skills](https://github.com/mattpocock/skills) `skills/engineering/ask-matt` @ d81f3a1 | Ask which skill or flow fits your situation. A router over the skills in this repo. |
 | codebase-onboarding | skill | [`skills/codebase-onboarding`](skills/codebase-onboarding) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/codebase-onboarding` @ ef648e01 | Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo |
 | lfg | skill | [`skills/lfg`](skills/lfg) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/lfg` @ 9af474a7 | Hands-off pipeline: plan, implement, review, commit, push, open a PR, watch CI |
 | mermaid-diagrams | skill | [`skills/mermaid-diagrams`](skills/mermaid-diagrams) | own | Evidence-traced Mermaid diagrams picked by subject shape |
 | orch-add-feature | skill | [`skills/orch-add-feature`](skills/orch-add-feature) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/orch-add-feature` @ ef648e01 | Orchestrate a new feature end to end, delegating each phase to an ECC agent |
+| rollout-plan | skill | [`skills/rollout-plan`](skills/rollout-plan) | own | Expand, migrate, contract for data, schema, API and deploy changes, with rollback and a watch signal per step |
 | scaffold-exercises | skill | [`skills/scaffold-exercises`](skills/scaffold-exercises) | [skills](https://github.com/mattpocock/skills) `skills/misc/scaffold-exercises` @ d81f3a1 | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. |
 | setup-matt-pocock-skills | skill | [`skills/setup-matt-pocock-skills`](skills/setup-matt-pocock-skills) | [skills](https://github.com/mattpocock/skills) `skills/engineering/setup-matt-pocock-skills` @ d81f3a1 | One-time repo setup for the engineering skills — tracker, labels, doc layout |
 | setup-pre-commit | skill | [`skills/setup-pre-commit`](skills/setup-pre-commit) | [skills](https://github.com/mattpocock/skills) `skills/misc/setup-pre-commit` @ d81f3a1 | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. |
@@ -87,6 +89,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| action-log | skill | [`skills/action-log`](skills/action-log) | own | Append-only action log for long agent tasks, for audit and resume (trial) |
 | ck | skill | [`skills/ck`](skills/ck) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/ck` @ ef648e01 | Per-project memory that auto-loads context and tracks sessions with git activity |
 | claude-handoff | skill | [`skills/claude-handoff`](skills/claude-handoff) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/claude-handoff` @ d81f3a1 | Hand the current conversation off to a fresh background agent that picks up the work immediately. |
 | github-top-starred-repos-scan | skill | [`skills/github-top-starred-repos-scan`](skills/github-top-starred-repos-scan) | own | Sweep GitHub by stars and topics, then judge every hit against what you already star, clone and wrote by hand |
@@ -110,7 +113,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | e2e-testing | skill | [`skills/e2e-testing`](skills/e2e-testing) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/e2e-testing` @ ef648e01 | Playwright E2E — Page Object Model, CI integration, and flaky test strategy |
 | gan-style-harness | skill | [`skills/gan-style-harness`](skills/gan-style-harness) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/gan-style-harness` @ ef648e01 | Generator-Evaluator harness that iterates an app to a quality threshold |
 | migrate-to-shoehorn | skill | [`skills/migrate-to-shoehorn`](skills/migrate-to-shoehorn) | [skills](https://github.com/mattpocock/skills) `skills/misc/migrate-to-shoehorn` @ d81f3a1 | Migrate test files from `as` type assertions to @total-typescript/shoehorn. |
-| tdd | skill | [`skills/tdd`](skills/tdd) | [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ d81f3a1 | The red-green-refactor loop, and what makes a test worth keeping |
 | tdd-workflow | skill | [`skills/tdd-workflow`](skills/tdd-workflow) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/tdd-workflow` @ ef648e01 | Enforce TDD with 80%+ coverage across unit, integration, and E2E |
 | verification-loop | skill | [`skills/verification-loop`](skills/verification-loop) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/verification-loop` @ ef648e01 | A comprehensive verification system for Claude Code sessions. |
 
