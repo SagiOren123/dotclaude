@@ -4,21 +4,22 @@ Everything in `config/` is installed: `./sync.sh` symlinks it into `~/.claude/`.
 
 Source `own` = written or kept here. A `repos/` source is a vendored copy of that upstream at that commit; refresh by copying from the clone in `repos/` (see `REPOS.md`). Upstream licenses: `LICENSES/`.
 
-- [Skills](#skills)
-  - [Planning & Specs](#planning--specs)
-  - [Engineering Workflow](#engineering-workflow)
-  - [Code Quality & Review](#code-quality--review)
-  - [Content & Writing](#content--writing)
-  - [Productivity](#productivity)
-  - [Languages](#languages)
-  - [Python Engineering (package `python-engineering`)](#python-engineering-package-python-engineering)
-  - [Shell / CLI Engineering (package `cli-engineering`)](#shell--cli-engineering-package-cli-engineering)
-  - [TypeScript Engineering (package `ts-engineering`)](#typescript-engineering-package-ts-engineering)
-- [Rules](#rules)
-- [Agents](#agents)
-- [Hooks](#hooks)
-- [Plugins](#plugins)
-- [External tools (not managed by sync.sh)](#external-tools-not-managed-by-syncsh)
+- [Installed](#installed)
+  - [Skills](#skills)
+    - [Planning \& Specs](#planning--specs)
+    - [Engineering Workflow](#engineering-workflow)
+    - [Code Quality \& Review](#code-quality--review)
+    - [Content \& Writing](#content--writing)
+    - [Productivity](#productivity)
+    - [Languages](#languages)
+    - [Python Engineering (package `python-engineering`)](#python-engineering-package-python-engineering)
+    - [Shell / CLI Engineering (package `cli-engineering`)](#shell--cli-engineering-package-cli-engineering)
+    - [TypeScript Engineering (package `ts-engineering`)](#typescript-engineering-package-ts-engineering)
+  - [Rules](#rules)
+  - [Agents](#agents)
+  - [Hooks](#hooks)
+  - [Plugins](#plugins)
+  - [External tools (not managed by sync.sh)](#external-tools-not-managed-by-syncsh)
 
 ## Skills
 
@@ -70,6 +71,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| sharpen | skill | [`skills/sharpen`](skills/sharpen) | own | Wording-only pass on agent-facing text: hunt, stop for go, edit, blind meaning-shift check, self-proposed hunt-list fixes |
 | humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ 225a6f3) | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
 | wait-what | skill | [`skills/wait-what`](skills/wait-what) | [skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` @ d81f3a1 | Stop and re-pitch the last message when it did not land — Simplified Technical English plus repo ubiquitous language. |
 
@@ -78,7 +80,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | handoff | skill | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ d81f3a1 | Compact the current conversation into a handoff document for another agent to pick up. |
-| retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`); each decision (script / rule / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
+| retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`; skill runs and mentions: `scripts/skill-activations`); each decision (script / rule / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
 | session-retro | skill | [`skills/session-retro`](skills/session-retro) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/retro` @ 4588b32) | Retrospective on one coding session: suggests environment fixes (navigation, checks, standards, tool economy). Renamed from `retro` to avoid clashing with the own `retro` |
 | save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
 | cursor-rules-sync | skill | [`skills/cursor-rules-sync`](skills/cursor-rules-sync) | own | Copy `~/.claude/rules` into a project's `.cursor/rules/*.mdc` as alwaysApply rules. |

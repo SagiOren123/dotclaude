@@ -10,7 +10,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 1. Call the Skill tool with `writing-for-agents` for the writing style guide.
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
+2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one. List the skill runs it holds with `~/.claude/skills/retro/scripts/skill-activations --days <n>` (filter by session; `--skill <name>` for one skill across sessions). Each activation row carries a soft span: read from its start and decide where the run really ended. A `mention` row is feedback on a run given in another session; read it with the run it links.
 
 3. Look for candidates for improvement in these categories.
 
@@ -20,6 +20,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 - **Global AGENTS.md**: are there any steering instructions that should be moved to coding standards (or automated checks) instead? _Use when_ the AGENTS.md file is particularly large - in the repo OR the user's global scope.
 - **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
+- **Skills, rules and agents used**: for each skill, rule, or agent the session used that misfired, needed a user correction, or got feedback in a `mention` row, propose a diff to its own file, citing the turns that show the problem. Apply only on the user's yes. _Use when_ the session ran a skill or the user corrected the agent.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
 
 4. Present these candidates to the user, in order of severity.

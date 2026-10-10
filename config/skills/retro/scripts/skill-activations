@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""List skill activations and mentions found in Claude Code transcripts, as JSONL.
+
+Reads ~/.claude/projects/**/*.jsonl; the transcripts stay the only copy of the conversation,
+each row only points into them (session, transcript path, turn uuid). Row kinds:
+
+  activation  a skill run: source "manual" (typed /name, confirmed by the skill-body turn that
+              follows it) or "model" (a Skill tool call), with a soft span: it ends at the next
+              manual run, an idle gap over --idle minutes, or the session end. The reviewer
+              decides where the run really ended.
+  mention     a typed prompt naming a known skill (/name, or a hyphenated or plugin:name word)
+              without running it, e.g. a pasted run fed back from another session. "run" links
+              the latest earlier activation of that skill, in any session.
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections.abc import Iterator
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+VERSION = "skill-activations 0.1"
+EX_NOINPUT = 66
+SKILL_BODY = "Base directory for this skill:"
+STACK = timedelta(seconds=2)
+CMD_NAME = re.compile(r"<command-name>/([^<\s]+)</command-name>")
+CMD_ARGS = re.compile(r"<command-args>(.*?)</command-args>", re.DOTALL)
+
+
+@dataclass(slots=True)
+class Activation:
+    skill: str
+    source: str
+    args: str
+    session: str
+    transcript: str
+    uuid: str
+    start: str
+    end: str = ""
+    end_reason: str = "session-end"
+    prompts: int = 0
+    kind: str = "activation"
+
+
+@dataclass(slots=True)
+class Mention:
+    skill: str
+    session: str
+    transcript: str
+    uuid: str
+    ts: str
+    excerpt: str
+    run: dict[str, str] = field(default_factory=dict)
+    kind: str = "mention"
+
+
+def records(path: Path) -> Iterator[dict[str, object]]:
+    with path.open(errors="ignore") as fh:
+        for line in fh:
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict):
+                yield obj
+
+
+def text_of(o: dict[str, object]) -> str:
+    msg = o.get("message")
+    content = msg.get("content") if isinstance(msg, dict) else None
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return " ".join(str(c.get("text", "")) for c in content if isinstance(c, dict) and c.get("type") == "text")
+    return ""
+
+
+def typed_prompt(o: dict[str, object]) -> str | None:
+    """Text the user typed, or None for tool results, injected turns and slash commands."""
+    if o.get("type") != "user" or o.get("isMeta") or "toolUseResult" in o:
+        return None
+    msg = o.get("message")
+    content = msg.get("content") if isinstance(msg, dict) else None
+    if isinstance(content, list) and any(isinstance(c, dict) and c.get("type") == "tool_result" for c in content):
+        return None
+    text = text_of(o)
+    if not text.strip() or "<command-name>" in text or text.lstrip().startswith("<local-command"):
+        return None
+    return text
+
+
+def parse_ts(ts: str) -> datetime:
+    return datetime.fromisoformat(ts)
+
+
+def scan(path: Path, since: datetime, idle: timedelta) -> tuple[list[Activation], list[tuple[str, str, str, str]]]:
+    """Activations with soft spans, plus typed prompts as (uuid, ts, session, text) for the mention pass."""
+    acts: list[Activation] = []
+    prompts: list[tuple[str, str, str, str]] = []
+    pending: dict[str, Activation] = {}  # manual command turn uuid -> unconfirmed activation
+    open_acts: list[Activation] = []
+    last_ts = ""
+    for o in records(path):
+        ts = o.get("timestamp")
+        if not isinstance(ts, str) or parse_ts(ts) < since:
+            continue
+        uuid, parent, session = str(o.get("uuid", "")), str(o.get("parentUuid", "")), str(o.get("sessionId", ""))
+        if last_ts and parse_ts(ts) - parse_ts(last_ts) > idle:
+            for a in open_acts:
+                a.end, a.end_reason = last_ts, "idle"
+            open_acts = []
+        last_ts = ts
+        text = text_of(o)
+        if o.get("type") == "user" and o.get("isMeta") and text.startswith(SKILL_BODY) and parent in pending:
+            act = pending.pop(parent)
+            # One typed line can load several skills ("/a /b"); those share a span instead of ending each other.
+            stacked = [a for a in open_acts if a.source == "manual" and parse_ts(act.start) - parse_ts(a.start) < STACK]
+            for a in open_acts:
+                if a not in stacked:
+                    a.end, a.end_reason = act.start, "next-manual"
+            open_acts = [*stacked, act]
+            acts.append(act)
+            continue
+        if o.get("type") == "user" and not o.get("isMeta") and (m := CMD_NAME.search(text)):
+            args_m = CMD_ARGS.search(text)
+            typed_line = o.get("stackedOriginalInput")
+            args = args_m.group(1).strip() if args_m else (str(typed_line) if isinstance(typed_line, str) else "")
+            pending[uuid] = Activation(m.group(1), "manual", args[:200], session, str(path), uuid, ts)
+            continue
+        if o.get("type") == "assistant":
+            msg = o.get("message")
+            content = msg.get("content") if isinstance(msg, dict) else None
+            for b in content if isinstance(content, list) else []:
+                if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == "Skill":
+                    inp = b.get("input")
+                    if isinstance(inp, dict):
+                        act = Activation(
+                            str(inp.get("skill", "")),
+                            "model",
+                            str(inp.get("args", ""))[:200],
+                            session,
+                            str(path),
+                            uuid,
+                            ts,
+                        )
+                        acts.append(act)
+                        open_acts.append(act)
+        if (p := typed_prompt(o)) is not None:
+            prompts.append((uuid, ts, session, p))
+            for a in open_acts:
+                a.prompts += 1
+    for a in open_acts:
+        a.end, a.end_reason = last_ts, "session-end"
+    return acts, prompts
+
+
+def mention_pattern(known: set[str]) -> re.Pattern[str]:
+    """/name for any known skill; a bare word only for names with '-' or ':', so 'testing' prose is not a hit."""
+    names = sorted(known, key=len, reverse=True)
+    bare = [re.escape(n) for n in names if "-" in n or ":" in n]
+    slash = [re.escape(n) for n in names]
+    alts = [rf"/(?:{'|'.join(slash)})"] + ([rf"(?:{'|'.join(bare)})"] if bare else [])
+    return re.compile(rf"(?<![\w/-])(?:{'|'.join(alts)})(?![\w-])")
+
+
+def installed_skills() -> set[str]:
+    root = Path.home() / ".claude" / "skills"
+    return {p.parent.name for p in root.glob("*/SKILL.md")} if root.is_dir() else set()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="skill-activations", description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--root", type=Path, default=Path.home() / ".claude" / "projects", help="transcript root")
+    ap.add_argument("--days", type=int, default=60, help="look back this many days (default: %(default)s)")
+    ap.add_argument("--idle", type=int, default=30, help="idle minutes that end a soft span (default: %(default)s)")
+    ap.add_argument("--skill", help="only rows for this skill name")
+    ap.add_argument("--version", action="version", version=VERSION)
+    a = ap.parse_args()
+    if not a.root.is_dir():
+        print(f"skill-activations: no transcript root: {a.root}", file=sys.stderr)
+        return EX_NOINPUT
+    since = datetime.now(UTC) - timedelta(days=a.days)
+    acts: list[Activation] = []
+    prompts: list[tuple[str, str, str, str, str]] = []
+    for path in sorted(a.root.glob("**/*.jsonl")):
+        if "subagents" in path.parts:
+            continue
+        found, typed = scan(path, since, timedelta(minutes=a.idle))
+        acts += found
+        prompts += [(u, ts, s, t, str(path)) for u, ts, s, t in typed]
+    known = {x.skill for x in acts} | installed_skills()
+    rows: list[Activation | Mention] = list(acts)
+    if known:
+        pat = mention_pattern(known)
+        by_start = sorted(acts, key=lambda x: x.start)
+        for uuid, ts, session, text, path_s in prompts:
+            for name in {m.group(0).lstrip("/") for m in pat.finditer(text)}:
+                prior = [x for x in by_start if x.skill == name and x.start <= ts and x.uuid != uuid]
+                run = {"session": prior[-1].session, "uuid": prior[-1].uuid} if prior else {}
+                i = text.find(name)
+                excerpt = " ".join(text[max(0, i - 60) : i + 100].split())
+                rows.append(Mention(name, session, path_s, uuid, ts, excerpt, run))
+    for r in sorted(rows, key=lambda r: r.start if isinstance(r, Activation) else r.ts):
+        if a.skill is None or r.skill == a.skill:
+            print(json.dumps(asdict(r)))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        sys.exit(0)
