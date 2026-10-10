@@ -9,7 +9,5 @@
 - `xh` — one-off HTTP requests to APIs, not curl.
 - `hurl` — repeatable HTTP checks and API tests (plain-text request + assertions).
 - `htmlq` — query HTML with CSS selectors.
-- `mq` — query or extract Markdown structure (headings, sections, code blocks), not regex.
-- `fq` — inspect binary formats (ELF, mp4, pcap, …) with jq syntax.
 - `lychee` — check links in Markdown and docs.
 - `sponge` (moreutils) — write a pipeline back to its input file.
