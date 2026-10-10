@@ -40,8 +40,7 @@ in config/hooks/ and the hooks in settings.json disagree.
 
   config/skills/**/<name>/SKILL.md   ->  skills/<name>
   config/{rules,agents,hooks}/*      ->  {rules,agents,hooks}/*
-  config/CLAUDE.md                   ->  CLAUDE.md
-  config/statusline/statusline.sh    ->  statusline.sh
+  config/home/*                      ->  *
 
 Options:
   -n, --dry-run     print what would change and change nothing
@@ -128,8 +127,9 @@ for kind in rules agents hooks; do
         [[ -e "$f" ]] && add "$CLAUDE_HOME/$kind/$(basename "$f")" "$f"
     done
 done
-[[ -f "$CONFIG/CLAUDE.md" ]] && add "$CLAUDE_HOME/CLAUDE.md" "$CONFIG/CLAUDE.md"
-[[ -f "$CONFIG/statusline/statusline.sh" ]] && add "$CLAUDE_HOME/statusline.sh" "$CONFIG/statusline/statusline.sh"
+for f in "$CONFIG/home"/*; do
+    [[ -e "$f" ]] && add "$CLAUDE_HOME/$(basename "$f")" "$f"
+done
 
 # --- link ------------------------------------------------------------------------
 for target in "${!want[@]}"; do
@@ -173,7 +173,7 @@ for dir in skills rules agents hooks; do
         n_prune=$((n_prune + 1))
     done
 done
-for target in "$CLAUDE_HOME/CLAUDE.md" "$CLAUDE_HOME/statusline.sh"; do
+for target in "$CLAUDE_HOME"/*; do
     if [[ -L "$target" && "$(readlink "$target")" == "$ROOT"/* && -z "${want[$target]:-}" ]]; then
         run rm "$target"
         say "- ${target#"$CLAUDE_HOME"/}"

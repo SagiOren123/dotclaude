@@ -7,6 +7,7 @@ Personal Claude Code setup. The folder an item sits in decides whether it is ins
 | `config/` | The installed set. `./sync.sh` symlinks it into `~/.claude`. Catalog: [`config/index.md`](config/index.md) |
 | `archive/` | The bookshelf: same layout, never installed. Catalog: [`archive/index.md`](archive/index.md) |
 | `sync.sh` | Links `config/` into `~/.claude`, prunes links whose target left `config/`, reinstalls local plugins. `./sync.sh --help` |
+| `config/home/` | Files linked to the top level of `~/.claude` (`CLAUDE.md`, `cli-tools.md`, `statusline.sh`) |
 | `config/plugins/` | Local plugins, served by the `dotclaude` marketplace ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)) |
 | `repos/` | Gitignored upstream clones that `config/` and `archive/` vendor from. Clone list: [`REPOS.md`](REPOS.md) |
 
