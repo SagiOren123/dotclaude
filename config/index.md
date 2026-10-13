@@ -19,6 +19,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
   - [Agents](#agents)
   - [Hooks](#hooks)
   - [Plugins](#plugins)
+  - [Scripts](#scripts)
   - [External tools (not managed by sync.sh)](#external-tools-not-managed-by-syncsh)
 
 ## Skills
@@ -160,6 +161,10 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | prompt | plugin | [`plugins/prompt`](plugins/prompt) | own | Prompt library, run as /prompt:<name> [input] |
+
+## Scripts
+
+Linked to `~/.claude/bin/`. Catalog: [`home/bin/index.md`](home/bin/index.md).
 
 ## External tools (not managed by sync.sh)
 

@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Edit markdown pipe tables without hand-splicing long rows.
+
+  mdtable add-row FILE HEADING ROW      insert ROW after the last table row under the line HEADING
+  mdtable append-cell FILE ID COL TEXT  append TEXT to column COL (1-based; the ID column is 1) of the row whose first cell is ID
+
+Rows are split on unescaped '|'; write a literal pipe inside a cell as '\\|' (GitHub tables need that too).
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+VERSION = "mdtable 0.1"
+EX_USAGE = 64
+
+
+def cells(row: str) -> list[str]:
+    return re.split(r"(?<!\\)\|", row)
+
+
+def add_row(lines: list[str], heading: str, row: str) -> None:
+    if heading not in lines:
+        raise ValueError(f"heading not found: {heading!r}")
+    i = lines.index(heading) + 1
+    last = None
+    while i < len(lines) and not lines[i].startswith("#"):
+        if lines[i].startswith("|"):
+            last = i
+        i += 1
+    if last is None:
+        raise ValueError(f"no table under {heading!r}")
+    if len(cells(row)) != len(cells(lines[last])):
+        raise ValueError(f"row has {len(cells(row)) - 2} columns, table has {len(cells(lines[last])) - 2}")
+    lines.insert(last + 1, row)
+
+
+def append_cell(lines: list[str], rid: str, col: int, text: str) -> None:
+    hits = [i for i, line in enumerate(lines) if line.startswith(f"| {rid} |")]
+    if len(hits) != 1:
+        raise ValueError(f"row {rid!r}: {len(hits)} matches")
+    i = hits[0]
+    header = i
+    while header > 0 and lines[header - 1].startswith("|"):
+        header -= 1
+    row = cells(lines[i])
+    if len(row) != len(cells(lines[header])):
+        raise ValueError(f"row {rid!r} has {len(row) - 2} columns, header has {len(cells(lines[header])) - 2}")
+    if not 1 <= col <= len(row) - 2:
+        raise ValueError(f"column {col} out of range 1..{len(row) - 2}")
+    row[col] = row[col].rstrip() + text + " "
+    lines[i] = "|".join(row)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        prog="mdtable", description="Edit markdown pipe tables.", epilog="Exit: 0 ok, 1 edit refused, 64 usage."
+    )
+    ap.add_argument("--version", action="version", version=VERSION)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("add-row", help="insert ROW after the last table row under HEADING")
+    p.add_argument("file", type=Path)
+    p.add_argument("heading")
+    p.add_argument("row")
+    p = sub.add_parser("append-cell", help="append TEXT to column COL of row ID")
+    p.add_argument("file", type=Path)
+    p.add_argument("id")
+    p.add_argument("col", type=int)
+    p.add_argument("text")
+    a = ap.parse_args()
+    lines = a.file.read_text().split("\n")
+    try:
+        if a.cmd == "add-row":
+            add_row(lines, a.heading, a.row)
+        else:
+            append_cell(lines, a.id, a.col, a.text)
+    except ValueError as e:
+        print(f"mdtable: {a.file}: {e}", file=sys.stderr)
+        return 1
+    a.file.write_text("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as e:
+        sys.exit(EX_USAGE if e.code == 2 else e.code)

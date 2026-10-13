@@ -7,7 +7,7 @@ Personal Claude Code setup. The folder an item sits in decides whether it is ins
 | `config/` | The installed set. `./sync.sh` symlinks it into `~/.claude`. Catalog: [`config/index.md`](config/index.md) |
 | `archive/` | The bookshelf: same layout, never installed. Catalog: [`archive/index.md`](archive/index.md) |
 | `sync.sh` | Links `config/` into `~/.claude`, prunes links whose target left `config/`, reinstalls local plugins. `./sync.sh --help` |
-| `config/home/` | Files linked to the top level of `~/.claude` (`CLAUDE.md`, `cli-tools.md`, `statusline.sh`) |
+| `config/home/` | Files linked to the top level of `~/.claude` (`CLAUDE.md`, `cli-tools.md`, `statusline.sh`, `bin/` scripts) |
 | `config/plugins/` | Local plugins, served by the `dotclaude` marketplace ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)) |
 | `repos/` | Gitignored upstream clones that `config/` and `archive/` vendor from. Clone list: [`REPOS.md`](REPOS.md) |
 
@@ -15,7 +15,7 @@ Personal Claude Code setup. The folder an item sits in decides whether it is ins
 
 - **Install / uninstall** = move the item (or a whole package folder) between `config/` and `archive/` at the same relative path, update both `index.md` rows, then run `./sync.sh`. Nothing else installs anything.
 - **Edit in this repo.** `~/.claude/skills/<name>` etc. are symlinks here, so either path edits the same file. Local plugins are the exception: they run from a cached copy, so re-run `./sync.sh` after editing one.
-- **`index.md` is the only catalog.** Every item in `config/` or `archive/` has exactly one row: name, type, path, source, one-line description. Add, move or delete the row in the same change as the file.
+- **`index.md` is the only catalog.** Every item in `config/` or `archive/` has exactly one row: name, type, path, source, one-line description. Add, move or delete the row in the same change as the file. Scripts in `config/home/bin/` are the exception: their catalog is `config/home/bin/index.md`.
 - **Sources.** `own` means written here. A `repos/` source is a vendored copy at a recorded commit: refresh it by copying from the clone; if you edit it, change its source to `own (from <repo>)`. Upstream licenses: `config/LICENSES/`, `archive/LICENSES/`.
 - **Packages** (`config/skills/<pkg>/`, e.g. `python-engineering`) install flat with no prefix and refer to their sibling skills by name. Move a package as one unit, or the name references break.
 - **Skills:** keep the frontmatter `description` short but keep its trigger keywords. Behavior that should always apply belongs in `config/rules/`, not in a skill.
