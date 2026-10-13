@@ -20,6 +20,7 @@ Done when the test list exists and each case names the spec line it comes from.
 ## Writing
 
 - **Seen red.** A test proves nothing until it has been seen to fail: run it before the code exists, or break the code on purpose and watch it fail.
+- **Stronger, not more.** Coverage percentage and test count are never targets: an agent handed a number reaches it with tests that check nothing. Add a test only for a behaviour no existing test would catch breaking.
 - **Precise asserts.** Assert the concrete expected value. A truthiness check, a "does not throw", or a snapshot of everything is vacuous when a value exists.
 - **Humble Object.** Logic tangled with UI or I/O moves into a plain object the test can reach; the shell stays thin.
 - **Test pain is design feedback.** Heavy setup or a wall of mocks means the design is wrong; fix the design, and leave the mocks unwritten.

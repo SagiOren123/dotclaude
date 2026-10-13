@@ -51,6 +51,7 @@ Walk each test against every table here and the `tdd` skill's mocking rules; a f
 | Conditional logic | `if`, `for`, `while` or `switch` in a test, so some branch can skip its assertions | Assert the assumption; split the branches into separate tests |
 | Skipped counts as passed | Platform branches or assume-style skips that report green for code that never ran | Make the platform substitutable per test |
 | Missing equality | A value type (or a mock argument matcher) without `equals`, so asserts compare identity | Give the value type equality |
+| Coverage padding | Tests of getters, constructors or re-exports; a test no plausible bug would make fail | Delete it |
 | Runaway async test | An activity that returns to its start state, so the final assert passes having tested nothing | Assert the intermediate state |
 
 ### Precision: does it check the behaviour, exactly enough?
