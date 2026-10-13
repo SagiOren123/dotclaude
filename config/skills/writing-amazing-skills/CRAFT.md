@@ -24,6 +24,7 @@ A model-invoked description does two jobs: say what the skill is, and list the *
 - **Front-load the leading word** — the description is where it does its invocation work.
 - **One trigger per branch.** Synonyms renaming a single branch are duplication: "build features using TDD … asks for test-first development" is one branch written twice.
 - **Cut identity already in the body.** Triggers, plus any "when another skill needs…" reach clause. Nothing else.
+- **Test against near-misses.** Before shipping, write three or four prompts that share the description's keywords but need a different skill, and confirm it does not fire on them. Obvious negatives test nothing.
 
 ## When not to load
 
@@ -43,6 +44,8 @@ A skill is **steps** and **reference**, mixed freely. The decision is which, and
 1. **In-skill step** — an ordered action in `SKILL.md`. The primary tier. Each ends on a **completion criterion**.
 2. **In-skill reference** — a definition or rule consulted on demand. Often a legitimately flat peer-set; that is an arrangement, not a smell.
 3. **External reference** — pushed into a separate file behind a **context pointer**, loaded only when the pointer fires.
+
+Deterministic work the agent would otherwise rewrite each run belongs in a bundled **script**, run rather than read, so it costs no context.
 
 Push too little down and the top bloats; push too much and you hide what the agent needs. That tension is the whole decision.
 

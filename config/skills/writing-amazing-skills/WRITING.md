@@ -4,7 +4,7 @@ Build the smallest **lever** that would have changed the transcript. Work the st
 
 ## 1. Find the transcript
 
-Ask what run went wrong, and get specifics: the prompt, what the agent did, what it should have done. Read the session or the diff if it is still reachable.
+Ask what run went wrong, and get specifics: the prompt, what the agent did, what it should have done. Read the session or the diff if it is still reachable. When the current conversation holds the run, extract it first — tools used, step order, the human's corrections, input and output formats — and ask only for the gaps.
 
 If there is no transcript — the skill is for work not yet attempted — say that plainly, propose the rules you would write on spec, and get the human's yes before drafting. Do not paper over the gap.
 
@@ -68,20 +68,21 @@ One condition, stated in the skill, under which the agent abandons it and says s
 
 ## 7. Dry-run it
 
-Run the skill against the original task and watch.
+Run the skill against the original task, and run the same prompt once as a **baseline** — no skill for a new one, the pre-edit copy for an edit. Read both run logs, not just the outputs: a detour costs time even when the result looks fine. For more than one pair of runs, fix the measurement first with the `measure-design` skill.
 
 This step inherits the new skill's blast radius, not this one's. Before running, name what the dry run could touch that no undo reverses, and ask. If the human is away, run it somewhere the damage is contained — a scratch dir, a worktree, a branch you can throw away — and say which you chose.
 
-Three things to catch:
+Four things to catch:
 
 - Steps that did nothing — the agent behaved that way already. Cut them.
 - Steps the agent skipped — the wording is too weak, or the step is buried. Sharpen or promote it.
 - The moment it went wrong before — confirm it now goes right.
+- Code the agent wrote that the baseline also wrote, or that recurs across runs — bundle it as a script beside `SKILL.md` and point to it.
 
 **Done when** you have run it once and can report what fired, what did not, and what you cut as a result.
 
 ## 8. Hand it over
 
-Show the human the finished file and the [completion criterion](SKILL.md) checklist with your verdict on each of the five. Say which rules rest on an approved speculation rather than a transcript — those are the ones to revisit first when the skill misbehaves.
+Show the human the finished file and the [completion criterion](SKILL.md) checklist with your verdict on each of the six. Say which rules rest on an approved speculation rather than a transcript — those are the ones to revisit first when the skill misbehaves.
 
 Ship on their word, not yours.
