@@ -159,7 +159,7 @@ Installed with each project's own setup guide; `sync.sh` never touches them. Upd
 
 | Name | What's on this machine | Repo | Notes |
 |---|---|---|---|
-| codegraph | CLI `~/.local/bin/codegraph`, MCP server, `UserPromptSubmit` hook (`codegraph prompt-hook`) | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | Routing rules in [`CLAUDE.md`](home/CLAUDE.md) |
-| graphify | CLI `~/.local/bin/graphify`, skill `~/.claude/skills/graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Clone in `repos/graphify` |
+| codegraph | CLI `~/.local/bin/codegraph`, MCP server, `UserPromptSubmit` hook (`codegraph prompt-hook`) | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | Disabled: MCP via `/mcp disable`, hook removed |
+| graphify | CLI `~/.local/bin/graphify`, skill `~/.claude/skills/graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Clone in `repos/graphify`; skill off via `skillOverrides` |
 | archify | skill `~/.claude/skills/archify` | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Clone in `repos/archify` |
 | synced | `~/.claude/skills/synced/` | — | Written by Claude Code itself: your claude.ai account skills (`anthropic-skills:*` — docs, docx, canvas-design, learn, …). Leave alone |
