@@ -11,7 +11,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
     - [Code Quality \& Review](#code-quality--review)
     - [Content \& Writing](#content--writing)
     - [Productivity](#productivity)
-    - [Languages](#languages)
     - [Python Engineering (package `python-engineering`)](#python-engineering-package-python-engineering)
     - [Shell / CLI Engineering (package `cli-engineering`)](#shell--cli-engineering-package-cli-engineering)
     - [TypeScript Engineering (package `ts-engineering`)](#typescript-engineering-package-ts-engineering)
@@ -85,12 +84,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
 | cursor-rules-sync | skill | [`skills/cursor-rules-sync`](skills/cursor-rules-sync) | own | Copy `~/.claude/rules` into a project's `.cursor/rules/*.mdc` as alwaysApply rules. |
 | teach | skill | [`skills/teach`](skills/teach) | [skills](https://github.com/mattpocock/skills) `skills/productivity/teach` @ d81f3a1 | Teach the user a new skill or concept, within this workspace. |
-
-### Languages
-
-| Name | Type | Path | Source | Description |
-|---|---|---|---|---|
-| rust-patterns | skill | [`skills/rust-patterns`](skills/rust-patterns) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/rust-patterns` @ ef648e01 | Idiomatic Rust — ownership, error handling, traits, and concurrency |
 
 ### Python Engineering (package `python-engineering`)
 
