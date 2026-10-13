@@ -12,6 +12,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
     - [Content \& Writing](#content--writing)
     - [Productivity](#productivity)
     - [Python Engineering (package `python-engineering`)](#python-engineering-package-python-engineering)
+    - [Rust Engineering (package `rust-engineering`)](#rust-engineering-package-rust-engineering)
     - [Shell / CLI Engineering (package `cli-engineering`)](#shell--cli-engineering-package-cli-engineering)
     - [TypeScript Engineering (package `ts-engineering`)](#typescript-engineering-package-ts-engineering)
   - [Rules](#rules)
@@ -96,6 +97,13 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | py-testing | skill | [`skills/python-engineering/py-testing`](skills/python-engineering/py-testing) | own | pytest plus mypy --strict in the suite. Use when writing pytest, fixtures/parametrize, assert_type, or making typecheck part of tests. |
 | py-tooling | skill | [`skills/python-engineering/py-tooling`](skills/python-engineering/py-tooling) | own | Python project on uv, ruff, mypy --strict with src layout. Use when starting/configuring a project, writing pyproject.toml, or replacing black/isort/flake8. |
 | py-typing | skill | [`skills/python-engineering/py-typing`](skills/python-engineering/py-typing) | own | Type Python to pass mypy --strict. Use when adding hints, removing Any, generics/Protocols, or getting code through a strict checker. |
+
+### Rust Engineering (package `rust-engineering`)
+
+| Name | Type | Path | Source | Description |
+|---|---|---|---|---|
+| rust-performance | skill | [`skills/rust-engineering/rust-performance`](skills/rust-engineering/rust-performance) | own | Make Rust code faster or smaller: profile, shrink types, cut allocations, tune the release build. Use when Rust is slow, uses too much memory, or a hot path needs work. |
+| rust-rules | skill | [`skills/rust-engineering/rust-rules`](skills/rust-engineering/rust-rules) | own | Non-negotiables for any Rust code. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
 
 ### Shell / CLI Engineering (package `cli-engineering`)
 

@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+#
+# Claude Code PostToolUse hook: format-check and lint the crate of an edited .rs file.
+#
+# Claude Code passes the tool invocation as JSON on stdin. There is no $FILE_PATH
+# environment variable; read the path out of the JSON.
+#
+# Exit 0  — nothing to say
+# Exit 2  — findings; stderr is fed back to Claude
+# Exit 65 — bad JSON on stdin; 69 — jq missing (non-blocking; shown to the user)
+#
+# Wire it via tooling/hooks/settings.json. Requires: jq, cargo (with clippy, rustfmt).
+
+set -uo pipefail
+
+readonly EX_OK=0
+readonly HOOK_BLOCK=2
+readonly EX_DATAERR=65
+readonly EX_UNAVAILABLE=69
+
+main() {
+    command -v jq >/dev/null || {
+        printf 'clippy-hook: jq not found; hook skipped\n' >&2
+        exit "$EX_UNAVAILABLE"
+    }
+
+    local file
+    file=$(jq -r '.tool_input.file_path // empty') || {
+        printf 'clippy-hook: bad hook JSON on stdin\n' >&2
+        exit "$EX_DATAERR"
+    }
+    [[ -n $file && -f $file && $file == *.rs ]] || exit "$EX_OK"
+
+    local manifest
+    manifest=$(find_manifest "$(dirname -- "$file")") || exit "$EX_OK"
+
+    local status=$EX_OK
+
+    if ! cargo fmt --manifest-path "$manifest" --check -- --color=never >&2; then
+        printf '\ncargo fmt --check failed (diff or error above). To format: cargo fmt --manifest-path %s\n' "$manifest" >&2
+        status=$HOOK_BLOCK
+    fi
+
+    # Lints come from the crate's own [lints] table; -D warnings makes any of them block.
+    if ! cargo clippy --manifest-path "$manifest" --all-targets --quiet --color=never \
+        --message-format=short -- -D warnings >&2; then
+        status=$HOOK_BLOCK
+    fi
+
+    exit "$status"
+}
+
+# find_manifest <dir> — print the nearest Cargo.toml at or above <dir>.
+find_manifest() {
+    local dir
+    dir=$(cd -- "$1" && pwd) || return 1
+    while [[ $dir != / ]]; do
+        if [[ -f $dir/Cargo.toml ]]; then
+            printf '%s\n' "$dir/Cargo.toml"
+            return 0
+        fi
+        dir=$(dirname -- "$dir")
+    done
+    return 1
+}
+
+main "$@"

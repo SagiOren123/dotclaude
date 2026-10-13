@@ -49,6 +49,19 @@ git clone --depth=1 https://github.com/The-PR-Agent/pr-agent.git
 git clone --depth=1 https://github.com/repowise-dev/repowise.git
 git clone --depth=1 https://github.com/sentrux/sentrux.git
 git clone --depth=1 https://github.com/duriantaco/skylos.git
+# Rust: reference reading for rust-engineering (config/); configs read at the commits in rust-rules/references/real-world-configs.md
+git clone --depth=1 https://github.com/microsoft/RustTraining.git
+git clone --depth=1 https://github.com/BurntSushi/ripgrep.git
+git clone --depth=1 https://github.com/sharkdp/fd.git
+git clone --depth=1 https://github.com/astral-sh/uv.git
+git clone --depth=1 https://github.com/astral-sh/ruff.git
+git clone --depth=1 https://github.com/oven-sh/bun.git
+git clone --depth=1 https://github.com/serde-rs/serde.git
+git clone --depth=1 https://github.com/clap-rs/clap.git
+git clone --depth=1 https://github.com/rustls/rustls.git
+git clone --depth=1 https://github.com/helix-editor/helix.git
+git clone --depth=1 https://github.com/denoland/deno.git
+git clone --depth=1 https://github.com/pola-rs/polars.git
 ```
 
 ## Looked at, not cloned

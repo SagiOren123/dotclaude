@@ -1,0 +1,26 @@
+{
+  "_comment": [
+    "Claude Code PostToolUse hook: cargo fmt --check + cargo clippy -D warnings on the crate of every edited .rs file.",
+    "NOT wired by default. Copy the 'hooks' block into .claude/settings.json (project)",
+    "or ~/.claude/settings.json (global), and make the path absolute.",
+    "",
+    "Exit 2 from a PostToolUse hook feeds stderr back to Claude, so the findings are",
+    "seen and can be fixed. Exit 0 is silent.",
+    "",
+    "Requires: jq, cargo, clippy, rustfmt."
+  ],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/gitClones/dotclaude/config/skills/rust-engineering/tooling/hooks/clippy-hook",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
