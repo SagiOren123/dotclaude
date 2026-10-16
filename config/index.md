@@ -110,13 +110,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| ts-annotations-and-assertions | skill | [`skills/ts-engineering/ts-annotations-and-assertions`](skills/ts-engineering/ts-annotations-and-assertions) | own | satisfies vs annotation vs as — escape hatches used deliberately. Use when choosing satisfies/as/annotation, silencing errors, as const, or odd excess-property errors. |
-| ts-config | skill | [`skills/ts-engineering/ts-config`](skills/ts-engineering/ts-config) | own | Write tsconfig to standard — strict plus flags strict omits, explicit module settings. Use when creating or fixing tsconfig, enabling strict, choosing moduleResolution, or setting up a TS project. |
-| ts-generics-and-transforms | skill | [`skills/ts-engineering/ts-generics-and-transforms`](skills/ts-engineering/ts-generics-and-transforms) | own | TypeScript generics and derived types — constraints, inference, keyof/typeof, mapped and conditional types. Use when writing generics, deriving types, using infer, or mapped/conditional types. |
-| ts-reference | skill | [`skills/ts-engineering/ts-reference`](skills/ts-engineering/ts-reference) | own | Authoritative TS lookup — Handbook, TSConfig, utility types, Total TypeScript index. Use when you need exact wording of a flag, utility, or Handbook feature. |
-| ts-rules | skill | [`skills/ts-engineering/ts-rules`](skills/ts-engineering/ts-rules) | own | Non-negotiables for any TypeScript code. Load before writing, changing, or reviewing it. |
-| ts-testing | skill | [`skills/ts-engineering/ts-testing`](skills/ts-engineering/ts-testing) | own | Vitest runtime tests plus type-level assertions (expectTypeOf, tsd). Use when testing typed code, writing type-level tests, or verifying a type misuse is rejected. |
-| ts-types | skill | [`skills/ts-engineering/ts-types`](skills/ts-engineering/ts-types) | own | TypeScript types to standard — infer by default, unknown at edges, illegal states unrepresentable. Use when typing values/functions, removing any, modeling unions, or applying utility types. |
+| ts-rules | skill | [`skills/ts-engineering/ts-rules`](skills/ts-engineering/ts-rules) | own | Non-negotiables for any TypeScript code: types and unions, generics and derived types, satisfies/as/annotations, tsconfig, Vitest and expectTypeOf, and Handbook/TSConfig lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
 
 ## Rules
 
