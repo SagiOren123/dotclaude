@@ -1,6 +1,6 @@
 ---
 name: rust-rules
-description: "Non-negotiables for any Rust code. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer."
+description: "Non-negotiables for any Rust code: edition 2024, Cargo.toml lints, errors, types, tests, unsafe, and performance work (profiling, type size, allocations, binary size) when it is slow, uses too much memory, or a hot path needs work. Load before writing, changing, fixing, reviewing, or optimizing it, including a snippet in a chat answer."
 ---
 
 # Rust Engineering
@@ -32,7 +32,7 @@ cargo test --workspace --locked
 
 ## Errors
 
-- **Public library API:** a typed error enum (`thiserror`, or hand-written), `#[non_exhaustive]`, implementing `std::error::Error + Send + Sync + 'static`. `Display` messages lowercase, no trailing period.
+- **Public library API:** a typed error enum (`thiserror`, or hand-written), `#[non_exhaustive]`, implementing `std::error::Error` and `Send + Sync + 'static`. `Display` messages lowercase, no trailing period.
 - **Application code** (binaries and their internal crates): `anyhow::Result`, with `.context()` / `.with_context(|| …)` on every `?` that crosses I/O or parsing, so the message names what failed.
 - `?` for propagation; `map_err` for a one-off conversion.
 - Panics are for bugs only. In non-test code, handle the `None`/`Err` or return it; `.get()` instead of indexing on untrusted input.
@@ -63,11 +63,17 @@ cargo test --workspace --locked
 
 Denied by default. If FFI makes it unavoidable, `#[allow(unsafe_code)]` on that one module (a crate-level `forbid` would reject this), and give each `unsafe` block a `// SAFETY:` comment and each `unsafe fn` a `# Safety` doc section; turn on `clippy::undocumented_unsafe_blocks`.
 
-## Where the evidence lives
+## Performance
 
-| Need | Where |
+Measure before and after every performance change, in a release build, on the workload the user cares about; keep a change only if the gain beats the noise. A win measured in another codebase is a hypothesis here. The loop, the levers, and the cases they rest on: [references/performance.md](references/performance.md).
+
+## Where things live
+
+| Task | Read |
 |---|---|
 | How ripgrep, uv, ruff, clap, … set lints, profiles, CI | [references/real-world-configs.md](references/real-world-configs.md) |
 | Edition 2024 changes that affect written code | [references/edition-2024.md](references/edition-2024.md) |
 | Look up std, the Book, the Reference, a clippy lint | [references/sources.md](references/sources.md) |
-| Make it faster or smaller | the `rust-performance` skill |
+| Make it faster or smaller: the measure-change-remeasure loop and the levers | [references/performance.md](references/performance.md) |
+| Profilers, benchmark harnesses, release-profile settings, PGO, allocators | [references/perf-techniques.md](references/perf-techniques.md) |
+| Measured cases (Cloudflare, rustc, Android, Oxc, …) to cite for a lever | [references/perf-case-studies.md](references/perf-case-studies.md) |

@@ -14,7 +14,7 @@ Crate versions are as of 2026-10-13. Items marked **[nightly]** need a nightly t
 | `hyperfine` | Wall time of a whole program | Warm up and compare runs side by side |
 | criterion 0.8 | Statistical microbenchmarks; reports the change vs the last run | `[[bench]] harness = false`. Use `std::hint::black_box`, not `criterion::black_box`. The book online still shows 0.3 |
 | divan 0.1 | Lighter bench harness | `#[divan::bench(args = […])]`; `AllocProfiler` counts allocations |
-| `cargo flamegraph` | CPU profile | Needs `debug = true` (or `CARGO_PROFILE_RELEASE_DEBUG=true`). On Linux with lld (the default linker since Rust 1.90) or mold, add `-C link-arg=-Wl,--no-rosegment` or stack traces break |
+| `cargo flamegraph` | CPU profile | Builds the release profile, and needs debug info and symbols: `--profile profiling` (below), or `CARGO_PROFILE_RELEASE_DEBUG=true CARGO_PROFILE_RELEASE_STRIP=false`. On Linux with lld (the default linker since Rust 1.90) or mold, add `-C link-arg=-Wl,--no-rosegment` or stack traces break |
 | samply, perf, Cachegrind | CPU profile; Cachegrind gives low-noise instruction counts | Prefer instruction counts when wall time is noisy |
 | dhat-rs 0.3 | Allocation sites, peak heap, heap-usage tests | Behind a `dhat-heap` feature. One profiler at a time; `process::exit` skips its output |
 | heaptrack | Every allocation with its stack: peak, leaks, temporaries | Linux. Profile the built binary, not `cargo run` |
@@ -23,7 +23,7 @@ Crate versions are as of 2026-10-13. Items marked **[nightly]** need a nightly t
 
 Perf book: real workloads beat microbenchmarks, and "mediocre benchmarking is far better than no benchmarking."
 
-Add a `[profile.profiling]` with `inherits = "release"` and `debug = "line-tables-only"`, so profiling builds keep line info without changing release.
+Add a `[profile.profiling]` with `inherits = "release"`, `debug = "line-tables-only"`, and `strip = false`, so profiling builds keep line info and symbols without changing release. Without `strip = false` it inherits a release `strip = true`, and profilers get no symbols.
 
 ## Release profile
 
@@ -60,7 +60,7 @@ Add a `[profile.profiling]` with `inherits = "release"` and `debug = "line-table
 
 - `with_capacity` / `reserve` when the size is known. `shrink_to_fit` may reallocate.
 - **`SmallVec<[T; N]>`:** inline up to N, then spills to the heap. Ordinary ops are slightly slower than `Vec`.
-- **`ArrayVec` / `ArrayString`:** fixed capacity, no heap, returns an error on overflow.
+- **`ArrayVec` / `ArrayString`:** fixed capacity, no heap. `push` panics when full; `try_push` returns an error.
 - **Small strings:**
   - `smol_str`: immutable, cheap clone.
   - `compact_str` / `smartstring`: mutable, about 24 B inline.

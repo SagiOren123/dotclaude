@@ -97,8 +97,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| rust-performance | skill | [`skills/rust-engineering/rust-performance`](skills/rust-engineering/rust-performance) | own | Make Rust code faster or smaller: profile, shrink types, cut allocations, tune the release build. Use when Rust is slow, uses too much memory, or a hot path needs work. |
-| rust-rules | skill | [`skills/rust-engineering/rust-rules`](skills/rust-engineering/rust-rules) | own | Non-negotiables for any Rust code. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
+| rust-rules | skill | [`skills/rust-engineering/rust-rules`](skills/rust-engineering/rust-rules) | own | Non-negotiables for any Rust code: edition 2024, Cargo.toml lints, errors, types, tests, unsafe, and performance work (profiling, type size, allocations, binary size) when it is slow, uses too much memory, or a hot path needs work. Load before writing, changing, fixing, reviewing, or optimizing it, including a snippet in a chat answer. |
 
 ### Shell / CLI Engineering (package `cli-engineering`)
 

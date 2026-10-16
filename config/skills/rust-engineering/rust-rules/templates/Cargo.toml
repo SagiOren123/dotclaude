@@ -6,7 +6,7 @@
 name = "example"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.99"  # Stable as of 2026-09; lower to the oldest toolchain you support (let chains need 1.88).
+rust-version = "1.99"  # Stable as of 2026-10; lower to the oldest toolchain you support (let chains need 1.88).
 
 [dependencies]
 
@@ -27,5 +27,5 @@ must_use_candidate = "allow"
 [profile.release]
 lto = true
 codegen-units = 1
-strip = true  # Drop this if you post-process with BOLT; it needs the symbols.
+strip = true  # Profilers and BOLT need the symbols: set strip = false in their profile.
 # panic = "abort"  # Smaller, faster binary; only if nothing uses catch_unwind.
