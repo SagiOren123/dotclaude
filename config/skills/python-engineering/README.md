@@ -1,23 +1,19 @@
 # python-engineering
 
-Python Engineering. Python on uv/ruff/mypy --strict: typing, data modeling, idioms, testing, tooling, reference lookup.
+Python Engineering. Python on uv/ruff/mypy --strict: non-negotiables, a Gate, templates, and references for typing, data modeling, idioms, testing, tooling, and the standards.
 
-**Installed.** It lives in `config/`, so `./sync.sh` links each skill into `~/.claude/skills/`. The skills install flat, with no prefix:
+**Installed.** It lives in `config/`, so `./sync.sh` links its one skill into `~/.claude/skills/`:
 
 | Skill | Run as |
 |---|---|
-| `py-data-modeling` | `/py-data-modeling` |
-| `py-idioms` | `/py-idioms` |
-| `py-reference` | `/py-reference` |
 | `py-rules` | `/py-rules` |
-| `py-testing` | `/py-testing` |
-| `py-tooling` | `/py-tooling` |
-| `py-typing` | `/py-typing` |
 
-The package's non-negotiables live in the `py-rules` skill; every other skill tells the agent to load it first. The skills refer to each other by name, so the package moves as one unit. To uninstall, move the whole folder and re-sync:
+`py-rules` holds the non-negotiables and the Gate, and routes to the rest of its folder: `references/` (with `standards/`) and `templates/`. To uninstall, move the whole folder and re-sync:
 
 ```bash
 mv config/skills/python-engineering archive/skills/ && ./sync.sh
 ```
 
-Also move its rows in `config/index.md` and `archive/index.md` in the same change.
+Also move its row in `config/index.md` and `archive/index.md` in the same change.
+
+The package is deliberately one skill: it had seven, and only the rules skill saw regular use. Add a skill only after `/retro` shows a repeated Python failure the rules skill can't hold.

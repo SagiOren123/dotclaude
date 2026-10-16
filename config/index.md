@@ -91,13 +91,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| py-data-modeling | skill | [`skills/python-engineering/py-data-modeling`](skills/python-engineering/py-data-modeling) | own | Model data so illegal states are unrepresentable; validate at boundaries. Use when designing dataclasses/models, replacing dict/bool piles, or validating external input. |
-| py-idioms | skill | [`skills/python-engineering/py-idioms`](skills/python-engineering/py-idioms) | own | Pythonic idioms a reviewer expects — EAFP, comprehensions, pathlib, context managers. Use when making code more Pythonic, fixing exceptions, or PEP 8 layout. |
-| py-reference | skill | [`skills/python-engineering/py-reference`](skills/python-engineering/py-reference) | own | Authoritative Python lookup — docs, PEPs, typing spec, stdlib, uv/ruff/mypy. Use when you need exact wording of a PEP, typing construct, stdlib module, or tool option. |
-| py-rules | skill | [`skills/python-engineering/py-rules`](skills/python-engineering/py-rules) | own | Non-negotiables for any Python code. Load before writing, changing, or reviewing it. |
-| py-testing | skill | [`skills/python-engineering/py-testing`](skills/python-engineering/py-testing) | own | pytest plus mypy --strict in the suite. Use when writing pytest, fixtures/parametrize, assert_type, or making typecheck part of tests. |
-| py-tooling | skill | [`skills/python-engineering/py-tooling`](skills/python-engineering/py-tooling) | own | Python project on uv, ruff, mypy --strict with src layout. Use when starting/configuring a project, writing pyproject.toml, or replacing black/isort/flake8. |
-| py-typing | skill | [`skills/python-engineering/py-typing`](skills/python-engineering/py-typing) | own | Type Python to pass mypy --strict. Use when adding hints, removing Any, generics/Protocols, or getting code through a strict checker. |
+| py-rules | skill | [`skills/python-engineering/py-rules`](skills/python-engineering/py-rules) | own | Non-negotiables for any Python code: typing, dataclass/pydantic models, idioms, pytest and assert_type, uv/ruff/mypy and pyproject.toml, and PEP/stdlib lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
 
 ### Rust Engineering (package `rust-engineering`)
 

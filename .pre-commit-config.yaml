@@ -34,6 +34,6 @@ repos:
 
       - id: mypy
         name: mypy --strict
-        entry: uvx mypy --strict --scripts-are-modules
+        entry: uvx --with pytest mypy --strict --scripts-are-modules
         language: system
         types: [python]

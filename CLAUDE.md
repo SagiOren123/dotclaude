@@ -19,5 +19,5 @@ Personal Claude Code setup. The folder an item sits in decides whether it is ins
 - **Sources.** `own` means written here. A `repos/` source is a vendored copy at a recorded commit: refresh it by copying from the clone; if you edit it, change its source to `own (from <repo>)`. Upstream licenses: `config/LICENSES/`, `archive/LICENSES/`.
 - **Packages** (`config/skills/<pkg>/`, e.g. `python-engineering`) install flat with no prefix and refer to their sibling skills by name. Move a package as one unit, or the name references break.
 - **Skills:** keep the frontmatter `description` short but keep its trigger keywords. Behavior that should always apply belongs in `config/rules/`, not in a skill.
-- **Links:** inside installable files, refer to another skill by its name ("the `py-reference` skill"), never by a repo path. A relative path breaks once the file is read through `~/.claude/`.
+- **Links:** inside installable files, refer to another skill by its name ("the `py-rules` skill"), never by a repo path. A relative path breaks once the file is read through `~/.claude/`.
 - **Not managed here:** codegraph, graphify and archify (each installed by its own setup guide), marketplace plugins (managed in Claude Code), and `~/.claude/skills/synced/` (claude.ai account skills). See the External tools section of [`config/index.md`](config/index.md).
