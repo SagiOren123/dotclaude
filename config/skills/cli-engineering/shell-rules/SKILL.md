@@ -1,11 +1,15 @@
 ---
 name: shell-rules
-description: "Non-negotiables for any shell script or CLI tool. Load before writing, changing, or reviewing it."
+description: "Non-negotiables for any shell script or CLI tool, its tests, man page, or README. Load before writing, changing, fixing, or reviewing one, including a snippet in a chat answer."
 ---
 
 # Shell / CLI Engineering
 
 Non-negotiables for any shell script or CLI tool. These are defaults, not overrides: where the project's own config, its CLAUDE.md, or the user says otherwise, follow them and name the rule you are departing from.
+
+## Read before you run
+
+Read a script before executing it, even to pass `--help`: a script that never parses its arguments runs its payload on `--help`. Execute it only when `--help` reaches a branch that exits before any work; otherwise work statically and say so. The full gate: [references/review.md](references/review.md) §0.
 
 ## Bash
 
@@ -18,9 +22,10 @@ Non-negotiables for any shell script or CLI tool. These are defaults, not overri
 ## Streams and exit
 
 - **stdout carries data only.** All messages, logs, progress, and errors go to stderr.
-- Exit `0` on success, non-zero on failure, following the `sysexits.h` taxonomy (`EX_USAGE`=64, `EX_UNAVAILABLE`=69, …).
+- Exit `0` on success, non-zero on failure: `sysexits.h` codes (`EX_USAGE`=64, `EX_UNAVAILABLE`=69, …), or the script's existing documented `1`/`2` convention. One convention per program.
 - Never use an application exit code above 125 — `bash(1)`: "the shell may use values above 125 specially."
 - `--help` and `--version` are successful operations: print to stdout, exit `0`.
+- A usage error prints the message, then `Try 'NAME --help' for more information.`, both to stderr — not the full usage.
 
 ## Interface
 
@@ -35,7 +40,7 @@ Non-negotiables for any shell script or CLI tool. These are defaults, not overri
 
 - **Never accept secrets via `argv`** — they leak into `ps` and shell history.
 - **Never accept secrets via environment variables** — they leak into child processes and `/proc`.
-- Read secrets from a file or from stdin. This rule has no exception.
+- Read secrets from a file or from stdin.
 - Never `eval` untrusted input. Create temp files with `mktemp`, remove them with a `trap`.
 - Validate all input before anything irreversible happens.
 
@@ -48,16 +53,42 @@ Non-negotiables for any shell script or CLI tool. These are defaults, not overri
 ## Files
 
 - Final executables have **no** `.sh` extension. Only sourced libraries use `.sh`.
-- Every script must pass `shellcheck` and `shfmt -d`.
 
-## Where the reasoning lives
+## Gate
 
-Rules above are terse on purpose. The authority and the exact wording behind each:
+A change is done when it clears [references/review.md](references/review.md) §1–§4 and these pass:
 
-| Need | Skill |
+```bash
+shellcheck -x -P SCRIPTDIR script   # SCRIPTDIR resolves `source` paths from the script, not the cwd
+shfmt -i 4 -ci -d script            # project has an .editorconfig: bare `shfmt -d` (-i or -ci disables it)
+bats tests/                         # when the project has tests; or its own runner, e.g. shellspec
+```
+
+For a CLI, also run the probes on a script you wrote or have read:
+
+```bash
+./script --help >/dev/null    # exit 0, nothing on stderr
+./script --version            # stdout, exit 0, constant name
+./script --bogus 2>/dev/null  # exit 64 (2 under a 1/2 convention), nothing on stdout
+```
+
+A wrapper that forwards unknown flags to the command it wraps skips the `--bogus` probe.
+
+## Where things live
+
+| Task | Read |
 |---|---|
-| Write a script or CLI tool | the `shell-cli-authoring` skill |
-| Look up the exact standard | the `shell-cli-reference` skill |
-| Review or fix an existing script | the `shell-script-review` skill |
-| Man page, README, usage docs | the `shell-cli-docs` skill |
-| Tests (bats / shellspec) | the `shell-testing` skill |
+| New script or CLI: pick a template, reuse `lib/` | [references/authoring.md](references/authoring.md) |
+| Flags, `--help`, `--version` | [references/arg-parsing.md](references/arg-parsing.md), [references/help-usage.md](references/help-usage.md) |
+| Streams, exit codes, prompts, destructive actions, machine-readable output | [references/cli-design.md](references/cli-design.md) |
+| Strict mode, quoting, arrays, reading input | [references/bash-style.md](references/bash-style.md) |
+| Bugs that pass shellcheck and read as correct | [references/anti-patterns.md](references/anti-patterns.md) |
+| Secrets, `eval`, temp files, locks, hostile filenames | [references/security.md](references/security.md) |
+| POSIX `sh`, macOS bash 3.2, GNU vs BSD tools | [references/portability.md](references/portability.md) |
+| Review, audit, or fix a script; the done-check for your own | [references/review.md](references/review.md) |
+| ShellCheck codes, suppressions, what it cannot see | [references/shellcheck-guide.md](references/shellcheck-guide.md) |
+| Tests: bats, ShellSpec | [references/testing.md](references/testing.md) |
+| Man page, README | [references/docs.md](references/docs.md) |
+| Exact wording of clig.dev, GNU, POSIX, `sysexits.h`, `man-pages(7)` | [references/standards/](references/standards/) |
+
+When standards seem to conflict, the narrower one wins on syntax (POSIX over GNU: options before operands), clig.dev on behavior.

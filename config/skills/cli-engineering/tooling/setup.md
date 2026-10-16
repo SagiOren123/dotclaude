@@ -1,17 +1,17 @@
 # Tooling Setup
 
-Correctness should not depend on model recall. These four tools check mechanically what the skills describe in prose.
+Correctness should not depend on model recall. These tools check mechanically what the `shell-rules` skill describes in prose.
 
 | Tool | Role | Used by |
 |---|---|---|
-| `shellcheck` | static analysis | authoring, review, the hook, CI |
-| `shfmt` | formatting | authoring, review, the hook, CI |
-| `bats` | test execution | `shell-testing`, CI |
-| `shellspec` | test execution (alternative) | `shell-testing` |
-| `scdoc` | man page generation | `shell-cli-docs` |
-| `pandoc` | man page generation (alternative) | `shell-cli-docs` |
+| `shellcheck` | static analysis | the Gate, review, the hook |
+| `shfmt` | formatting | the Gate, review, the hook |
+| `bats` | test execution | the Gate, `references/testing.md` |
+| `shellspec` | test execution (alternative) | `references/testing.md` |
+| `scdoc` | man page generation | `references/docs.md` |
+| `pandoc` | man page generation (alternative) | `references/docs.md` |
 | `jq` | reads hook input JSON | the hook |
-| `lexgrog` | validates a man page's NAME line | `shell-cli-docs`, CI |
+| `lexgrog` | validates a man page's NAME line | `references/docs.md` |
 
 ## Install
 
@@ -40,7 +40,7 @@ chmod +x ~/.local/bin/shfmt
 brew install shellcheck shfmt bats-core scdoc pandoc jq
 ```
 
-Note macOS ships bash 3.2. `brew install bash` if you want 4.4+ features. See `references/portability.md` in the `shell-cli-authoring` skill.
+Note macOS ships bash 3.2. `brew install bash` if you want 4.4+ features. See `references/portability.md` in the `shell-rules` skill.
 
 ## Verify
 
@@ -55,7 +55,7 @@ man 7 man-pages >/dev/null 2>&1 && echo 'man-pages(7) present' || echo 'man-page
 
 This package pins **`shfmt -i 4 -ci`**.
 
-Bare `shfmt -d` defaults to tabs and reports every file in this repository as unformatted. Every command, hook, and CI step here passes `-i 4 -ci`. If you change the flags, change them everywhere or the checks disagree with each other.
+Bare `shfmt -d` defaults to tabs and reports every file in this repository as unformatted. Every command and hook here passes `-i 4 -ci`. If you change the flags, change them everywhere or the checks disagree with each other.
 
 ```bash
 shfmt -i 4 -ci -d file      # diff; non-zero exit if it would reformat
@@ -64,13 +64,9 @@ shfmt -i 4 -ci -w file      # rewrite in place
 
 ## Two things that make a clean tree look dirty
 
-**`shellcheck -x` needs `-P` unless you run it from the script's own directory.** A template that does `. "$CLI_LIB/log.sh"` yields eight `SC1091` "not following" findings when linted from the repo root — and then reports every constant those files define as `SC2034` unused. Give it the search path:
+**`shellcheck -x` resolves `source=` paths from the current directory.** A template that does `. "$CLI_LIB/log.sh"` yields eight `SC1091` "not following" findings when linted from the repo root — and then reports every constant those files define as `SC2034` unused. Give it the script's directory with `-P SCRIPTDIR`, as the Gate does. The package's own templates sit one level below `lib/`, so `shell-rules/.shellcheckrc` adds `source-path=SCRIPTDIR/..`; that keeps the repo's pre-commit, which runs plain `shellcheck -x`, green.
 
-```bash
-shellcheck -x -P "$(dirname "$f")" -P "$(dirname "$f")/.." "$f"
-```
-
-**ShellSpec and Bats files are DSLs, not bash.** `shellcheck` reports `SC2286` on a ShellSpec `''` line, and `shfmt` strips the indentation that makes both readable. Exclude `*_spec.sh` and `*.bats` from both tools; run them under `shellspec` and `bats` instead. The hook, the pre-commit config, and the CI workflow all exclude them.
+**ShellSpec and Bats files are DSLs, not bash.** `shellcheck` reports `SC2286` on a ShellSpec `''` line, and `shfmt` strips the indentation that makes both readable. Exclude `*_spec.sh` and `*.bats` from both tools; run them under `shellspec` and `bats` instead. The hook and the pre-commit config both exclude them.
 
 A related trap when writing the tooling itself: **a comment line must not begin with the word `shellcheck`.** It is parsed as a directive and fails with `SC1072`/`SC1073`.
 
@@ -78,7 +74,7 @@ A related trap when writing the tooling itself: **a comment line must not begin 
 
 `hooks/shellcheck-hook` runs `shellcheck -x` and `shfmt -i 4 -ci -d` on every shell file Claude writes or edits. Findings go to stderr with exit 2, which feeds them back to Claude.
 
-**It is not wired.** To enable it, copy the `hooks` block from `hooks/settings.json` into `.claude/settings.json` (project) or `~/.claude/settings.json` (global), and make the path absolute.
+`sync.sh` does not wire it. To enable it, copy the `hooks` block from `hooks/settings.json` into `.claude/settings.json` (project) or `~/.claude/settings.json` (global); its path already points at this repo.
 
 Two details that are easy to get wrong:
 
@@ -110,7 +106,7 @@ pre-commit run --all-files
 This package ships no CI workflow, by choice. The same four checks run locally, in this order:
 
 ```bash
-shellcheck -x -P "$(dirname f)" -P "$(dirname f)/.." f
+shellcheck -x -P SCRIPTDIR f
 shfmt -i 4 -ci -d f
 bats --tap tests/
 scdoc < page.1.scd > page.1 && groff -man -Tutf8 -ww -z page.1 && lexgrog ./page.1

@@ -1,8 +1,8 @@
 {
   "_comment": [
     "Claude Code PostToolUse hook: run shellcheck + shfmt on every edited shell file.",
-    "NOT wired by default. Copy the 'hooks' block into .claude/settings.json (project)",
-    "or ~/.claude/settings.json (global), and make the path absolute.",
+    "sync.sh does not wire it. Copy the 'hooks' block into .claude/settings.json (project)",
+    "or ~/.claude/settings.json (global); the path already points at this repo.",
     "",
     "Claude Code passes the tool invocation as JSON on stdin. There is no $FILE_PATH",
     "environment variable — shellcheck-hook reads .tool_input.file_path with jq.",

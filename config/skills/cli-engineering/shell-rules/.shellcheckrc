@@ -1,0 +1,3 @@
+# Templates source lib/ from this directory; copied next to lib/, SCRIPTDIR alone finds it.
+source-path=SCRIPTDIR
+source-path=SCRIPTDIR/..

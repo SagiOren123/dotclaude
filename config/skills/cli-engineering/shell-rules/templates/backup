@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+#
+# NAME - back up a directory, with a destructive prune step
+#
+# Demonstrates the destructive-action rules:
+#   - --dry-run hands off to rsync's own dry run, which lists every transfer and deletion
+#   - moderate destruction confirms; --force skips the confirmation
+#   - a lock prevents two backups racing on the same destination
+
+set -euo pipefail
+
+readonly PROGNAME='NAME'
+readonly VERSION='0.1.0'
+readonly CLI_LIB="${CLI_LIB:-$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib}"
+
+# shellcheck source=lib/sysexits.sh
+. "$CLI_LIB/sysexits.sh"
+# shellcheck source=lib/color.sh
+. "$CLI_LIB/color.sh"
+# shellcheck source=lib/log.sh
+. "$CLI_LIB/log.sh"
+# shellcheck source=lib/require.sh
+. "$CLI_LIB/require.sh"
+# shellcheck source=lib/prompt.sh
+. "$CLI_LIB/prompt.sh"
+# shellcheck source=lib/cleanup.sh
+. "$CLI_LIB/cleanup.sh"
+
+DRY_RUN=0
+PRUNE=0
+
+usage() {
+    cat <<EOF
+Usage: $CLI_INVOKED_AS [OPTION]... SOURCE DEST
+
+Back up SOURCE into DEST.
+
+Examples:
+  $CLI_INVOKED_AS ~/docs /backup/docs
+  $CLI_INVOKED_AS --dry-run --prune ~/docs /backup/docs   # list deletions first
+
+Options:
+  -n, --dry-run   show what would be transferred, change nothing
+      --prune     delete files in DEST that no longer exist in SOURCE
+  -f, --force     do not prompt before destructive actions
+      --no-input  never prompt; fail instead
+  -h, --help      display this help and exit
+  -V, --version   output version information and exit
+
+Exit status:
+  0     success
+  $EX_USAGE    usage error
+  $EX_NOINPUT    SOURCE does not exist
+  $EX_TEMPFAIL    another backup is already running
+EOF
+}
+
+main() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -n | --dry-run)
+                DRY_RUN=1
+                shift
+                ;;
+            --prune)
+                PRUNE=1
+                shift
+                ;;
+            -f | --force)
+                CLI_ASSUME_YES=1
+                shift
+                ;;
+            --no-input)
+                CLI_NO_INPUT=1
+                shift
+                ;;
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -*) usage_error "unknown option: $1" ;;
+            *) break ;;
+        esac
+    done
+
+    color_init 2
+    cleanup_init
+
+    [[ $# -ge 2 ]] || usage_error 'need SOURCE and DEST'
+    local source=$1 dest=$2
+
+    [[ -d $source ]] || die "$EX_NOINPUT" "source is not a directory: $source"
+    require_command rsync
+
+    require_lock "${XDG_RUNTIME_DIR:-/tmp}/$PROGNAME.lock"
+
+    local -a rsync_args=(--archive --human-readable)
+    # rsync's own dry run lists each transfer and deletion; run() could only print the command.
+    [[ $DRY_RUN == 1 ]] && rsync_args+=(--dry-run --itemize-changes)
+
+    # --prune deletes data. That is moderate destruction: confirm by default.
+    # A dry run deletes nothing, so it lists the deletions without asking.
+    if [[ $PRUNE == 1 ]]; then
+        if [[ $DRY_RUN == 1 ]] || ask_yes_no "Delete files in $dest that are absent from $source?"; then
+            rsync_args+=(--delete)
+        else
+            log_info 'not pruning'
+        fi
+    fi
+
+    log_info "backing up $source -> $dest"
+    rsync "${rsync_args[@]}" -- "$source/" "$dest/"
+}
+
+main "$@"

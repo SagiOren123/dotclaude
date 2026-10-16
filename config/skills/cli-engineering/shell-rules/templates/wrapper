@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+#
+# NAME - wrap another command, adding defaults
+#
+# A wrapper's job is to be invisible. It must:
+#   - forward every unrecognized argument through, unchanged
+#   - preserve the wrapped command's exit status
+#   - not swallow stdin, stdout, or stderr
+#   - stop parsing at `--` so the user can pass through look-alike flags
+
+set -euo pipefail
+
+readonly PROGNAME='NAME'
+readonly VERSION='0.1.0'
+readonly INVOKED_AS="${0##*/}"
+readonly WRAPPED='the-real-command'
+
+# No EX_USAGE here: a wrapper never rejects an unknown flag, it forwards it.
+readonly EX_UNAVAILABLE=69
+
+usage() {
+    cat <<EOF
+Usage: $INVOKED_AS [OPTION]... [--] [ARG]...
+
+Run $WRAPPED with sensible defaults. Unrecognized arguments are passed through.
+
+Examples:
+  $INVOKED_AS file.txt        # runs: $WRAPPED --some-default file.txt
+  $INVOKED_AS -- --help       # passes --help to $WRAPPED
+
+Options:
+  -h, --help      display this help and exit
+  -V, --version   output version information and exit
+
+Everything after -- is passed to $WRAPPED verbatim.
+EOF
+}
+
+die() {
+    local code=$1
+    shift
+    printf '%s: error: %s\n' "$INVOKED_AS" "$*" >&2
+    exit "$code"
+}
+
+main() {
+    local -a passthrough=()
+
+    # Only consume the flags this wrapper owns. Everything else is the wrapped
+    # command's business — including flags that look like ours.
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                passthrough+=("$@")
+                break
+                ;;
+            *)
+                passthrough+=("$1")
+                shift
+                ;;
+        esac
+    done
+
+    command -v "$WRAPPED" >/dev/null 2>&1 ||
+        die "$EX_UNAVAILABLE" "'$WRAPPED' is required but not installed"
+
+    # exec replaces this process: the wrapped command inherits the terminal,
+    # receives signals directly, and its exit status becomes ours. No `$?` juggling.
+    exec "$WRAPPED" --some-default "${passthrough[@]}"
+}
+
+main "$@"

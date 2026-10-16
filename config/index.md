@@ -110,12 +110,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| shell-cli-authoring | skill | [`skills/cli-engineering/shell-cli-authoring`](skills/cli-engineering/shell-cli-authoring) | own | Write a shell/CLI to standard — strict mode, getopts, --help/--version, sysexits. Use when writing or scaffolding a bash CLI, installer, wrapper, or adding flags/help. |
-| shell-cli-docs | skill | [`skills/cli-engineering/shell-cli-docs`](skills/cli-engineering/shell-cli-docs) | own | Man page, README, or usage docs for a CLI. Use when documenting a script, writing a man page, or adding CLI usage docs. |
-| shell-cli-reference | skill | [`skills/cli-engineering/shell-cli-reference`](skills/cli-engineering/shell-cli-reference) | own | Authoritative CLI standards lookup — clig.dev, GNU, POSIX, sysexits, man-pages. Use when you need exact wording of --help/--version, flags, exit codes, or man section order. |
-| shell-rules | skill | [`skills/cli-engineering/shell-rules`](skills/cli-engineering/shell-rules) | own | Non-negotiables for any shell script or CLI tool. Load before writing, changing, or reviewing it. |
-| shell-script-review | skill | [`skills/cli-engineering/shell-script-review`](skills/cli-engineering/shell-script-review) | own | Audit an existing shell script — ShellCheck, security, clig.dev, portability. Use when reviewing, auditing, or fixing a bash script against standards. |
-| shell-testing | skill | [`skills/cli-engineering/shell-testing`](skills/cli-engineering/shell-testing) | own | bats-core or ShellSpec tests for a script's CLI contract and data path. Use when testing a bash script, writing bats/shellspec, or adding script coverage. |
+| shell-rules | skill | [`skills/cli-engineering/shell-rules`](skills/cli-engineering/shell-rules) | own | Non-negotiables for any shell script or CLI tool, its tests, man page, or README. Load before writing, changing, fixing, or reviewing one, including a snippet in a chat answer. |
 
 ### TypeScript Engineering (package `ts-engineering`)
 
