@@ -85,7 +85,8 @@ Test it without wiring anything:
 
 ```bash
 printf '{"tool_input":{"file_path":"%s"}}' "$PWD/some-script" | tooling/hooks/shellcheck-hook
-echo "exit=$?"    # 0 = clean, 2 = findings on stderr
+echo "exit=$?"    # 0 = clean or not shell, 2 = findings on stderr, 65/69 = bad JSON / a tool missing
+bats tooling/tests/   # the hook's own tests
 ```
 
 ## Pre-commit

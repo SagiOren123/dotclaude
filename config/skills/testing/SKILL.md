@@ -1,6 +1,6 @@
 ---
 name: testing
-description: "Language-neutral rules for writing and reviewing tests. Use when writing tests, deciding what to test, or reviewing agent-written tests. Language tooling: py-rules, ts-rules, shell-rules; red-green loop and test anti-patterns: tdd."
+description: "Language-neutral rules for writing and reviewing tests. Use when writing tests, deciding what to test, or reviewing agent-written tests. Language tooling: py-rules, ts-rules, shell-rules, rust-rules; red-green loop and test anti-patterns: tdd."
 ---
 
 # Testing

@@ -2,12 +2,17 @@
 #
 # Copy/adapt when a library returns structured success|failure instead of raising
 # for expected validation errors. Not a dependency — a house pattern.
-#
-# Needs 3.13+ for typing.TypeIs; on a 3.12 floor, import TypeIs from typing_extensions.
 
+import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Literal, TypeIs
+from typing import Literal
+
+# typing.TypeIs is 3.13+; on a 3.12 floor it comes from typing_extensions (a dependency there).
+if sys.version_info >= (3, 13):
+    from typing import TypeIs
+else:
+    from typing_extensions import TypeIs
 
 type PathSegment = str | int
 type Path = Sequence[PathSegment]

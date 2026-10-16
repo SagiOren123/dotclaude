@@ -18,4 +18,4 @@ Also move its row in `config/index.md` and `archive/index.md` in the same change
 
 The package is deliberately one skill: it had six, and only the rules skill saw regular use. Add a skill only after `/retro` shows a repeated shell failure the rules skill can't hold.
 
-`tooling/` holds an opt-in shellcheck/shfmt hook and a pre-commit config. `sync.sh` does not install them; see [tooling/setup.md](tooling/setup.md).
+`tooling/` holds an opt-in shellcheck/shfmt hook with its tests, and a pre-commit config. `sync.sh` does not install them; see [tooling/setup.md](tooling/setup.md).

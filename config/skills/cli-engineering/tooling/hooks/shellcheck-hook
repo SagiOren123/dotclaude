@@ -7,6 +7,7 @@
 #
 # Exit 0  — nothing to say
 # Exit 2  — findings; stderr is fed back to Claude
+# Exit 64 — usage error; 65 — bad JSON on stdin; 69 — jq, shellcheck or shfmt missing (non-blocking; shown to the user)
 #
 # Wire it via tooling/hooks/settings.json. Requires: jq, shellcheck, shfmt.
 
@@ -19,6 +20,8 @@ readonly INVOKED_AS="${0##*/}"
 readonly EX_OK=0
 readonly HOOK_BLOCK=2
 readonly EX_USAGE=64
+readonly EX_DATAERR=65
+readonly EX_UNAVAILABLE=69
 
 usage() {
     cat <<EOF
@@ -38,6 +41,8 @@ Exit status:
   0    nothing to report, or not a shell file
   2    findings on stderr, which Claude Code feeds back to Claude
   64   usage error
+  65   bad hook JSON on stdin
+  69   jq, shellcheck or shfmt not found
 EOF
 }
 
@@ -64,11 +69,28 @@ main() {
         esac
     fi
 
+    command -v jq >/dev/null || {
+        printf '%s: jq not found; hook skipped\n' "$INVOKED_AS" >&2
+        exit "$EX_UNAVAILABLE"
+    }
+
     local file
-    file=$(jq -r '.tool_input.file_path // empty' 2>/dev/null) || exit "$EX_OK"
+    file=$(jq -r '.tool_input.file_path // empty') || {
+        printf '%s: bad hook JSON on stdin\n' "$INVOKED_AS" >&2
+        exit "$EX_DATAERR"
+    }
     [[ -n $file && -f $file ]] || exit "$EX_OK"
 
     is_shell "$file" || exit "$EX_OK"
+
+    # Checked only for a shell file, so other edits stay silent without the linters.
+    local tool
+    for tool in shellcheck shfmt; do
+        command -v "$tool" >/dev/null || {
+            printf '%s: %s not found; hook skipped\n' "$INVOKED_AS" "$tool" >&2
+            exit "$EX_UNAVAILABLE"
+        }
+    done
 
     local status=$EX_OK dir
     dir=$(dirname -- "$file")

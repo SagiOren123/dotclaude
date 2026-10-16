@@ -48,7 +48,7 @@ The most consequential choice ([modules.md](modules.md)). If `tsc` produces the 
 ```
 
 `nodenext` follows `package.json` `"type"`: without `"type": "module"` (or `.mts` files) a `.ts` file
-is CommonJS, and `verbatimModuleSyntax` rejects every `import`/`export` in it (TS1295).
+is CommonJS, and `verbatimModuleSyntax` rejects every `import`/`export` in it (TS1295; TS1287 for `export` on a value declaration).
 
 If a bundler produces it and `tsc` only type-checks:
 
