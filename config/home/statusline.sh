@@ -2,6 +2,8 @@
 input=$(cat)
 
 MODEL=$(echo "$input" | jq -r '.model.display_name')
+# Absent when the model has no effort setting.
+EFFORT=$(echo "$input" | jq -r '.effort.level // empty')
 DIR=$(echo "$input" | jq -r '.workspace.current_dir')
 USED=$(echo "$input" | jq -r '.context_window.total_input_tokens // 0')
 TOTAL=$(echo "$input" | jq -r '.context_window.context_window_size // 0')
@@ -25,6 +27,9 @@ SECS=$(((DUR_MS % 60000) / 1000))
 DUR_S="${MINS}m ${SECS}s"
 [ "$HOURS" -gt 0 ] && DUR_S="${HOURS}h ${DUR_S}"
 TIME=$(date +%H:%M:%S)
+
+MODEL_S="$MODEL"
+[ -n "$EFFORT" ] && MODEL_S="$MODEL ($EFFORT)"
 
 # PS1-derived prompt: [\u@\h \W]
 PS1_PART="[$(whoami)@$(hostname -s) $(basename "$DIR")]"
@@ -91,4 +96,4 @@ if [ -n "$FIVE_PCT" ] || [ -n "$WEEK_PCT" ]; then
     fi
 fi
 
-printf '%b\n' "${CYAN}${PS1_PART}${Z} | ${CYAN}${MODEL}${Z}${GIT_S} | ${CTX_C}ctx:${USED}/${TOTAL} (${PCT}%)${Z}${RATE_S} | ${BLUE}${DUR_S}${Z} | ${TIME}"
+printf '%b\n' "${CYAN}${PS1_PART}${Z} | ${CYAN}${MODEL_S}${Z}${GIT_S} | ${CTX_C}ctx:${USED}/${TOTAL} (${PCT}%)${Z}${RATE_S} | ${BLUE}${DUR_S}${Z} | ${TIME}"
