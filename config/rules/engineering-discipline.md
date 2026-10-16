@@ -31,14 +31,13 @@ Before implementing:
 **Minimum code that solves the problem. Nothing speculative.**
 
 - No features beyond what was asked.
-- No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
 - No error handling for impossible scenarios.
 - Introduce an abstraction, pattern, or layer only when you can name the force it resolves here:
   real repetition or a stated need, not a speculative one.
 - If you write 200 lines and it could be 50, rewrite it.
 
-**Before writing new code, stop at the first rung that holds:**
+**Before writing new code or adding a skill, rule, or doc, stop at the first rung that holds:**
 
 1. Does this need to exist? → no: skip it.
 2. Already in this codebase, for the same concept and the same reason to change? → reuse it, don't rewrite it.

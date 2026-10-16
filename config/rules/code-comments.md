@@ -13,7 +13,7 @@ A comment earns its place by saying what the code cannot show: the reason, a con
 
 **Shape:**
 - One comment per logical block, not per line. A block that needs none gets none.
-- One line; two only when the second carries a new fact. Drop issue numbers, version history, and "because X, so Y, therefore Z" chains.
+- One line; two only when the second carries a new fact. Drop "because X, so Y, therefore Z" chains, and issue numbers or version history unless a removal condition needs them.
 - Short, sentence case, plain voice: `// Validate credentials before issuing a token.`
 
 When cleaning comments, change only comments. Leave the code, names, and formatting as they are.

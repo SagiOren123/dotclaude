@@ -1,5 +1,7 @@
 # Git Workflow
 
+Work in the current checkout, on the current branch, unless I ask for a worktree, a new branch, or a PR.
+
 ## Commit Message Format
 ```
 <type>: <description>
@@ -9,7 +11,7 @@
 
 Types: feat, fix, refactor, docs, test, chore, perf, ci
 
-No `Co-Authored-By: Claude` trailer: attribution is off in `~/.claude/settings.json` (`includeCoAuthoredBy: false`).
+No `Co-Authored-By: Claude` trailer: attribution is off in `~/.claude/settings.json`.
 
 ## Pull Request Workflow
 
