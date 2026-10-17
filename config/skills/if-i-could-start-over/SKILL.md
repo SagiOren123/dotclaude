@@ -9,7 +9,7 @@ argument-hint: "[module, subsystem, or pain point — optional; defaults to whol
 
 Synthesize what you actually want, skeptically triage the codebase through a greenfield lens, re-evaluate against an unanchored second read, and stop for your picks.
 
-**Blast radius:** no edits. This skill changes no file, and its output is advice, never an action. It is not inert: step 1 executes read-only commands, and step 3 spends tokens on a subagent. **Read-only means** no file anywhere on the machine is created, modified, or deleted; working tree, index, and HEAD unchanged; no network call that mutates or bills. A test suite, build, or package manager is **not** read-only until you have confirmed it writes nothing — most write caches, snapshots, or coverage, and some migrate a dev database.
+**Blast radius:** no edits. This skill changes no repo file, and its output is advice, never an action. It is not inert: step 1 executes read-only commands, and step 3 spends tokens on a subagent. **Read-only means** the working tree, index, HEAD, and branches are unchanged; notes such as the baseline and the first pass go only in the session's scratch directory; no network call mutates or bills.
 
 No agent type in this harness is a sandbox: `general-purpose` has every tool, and `Explore` still has Bash. Every subagent this skill launches is therefore bound by prompt, not by capability — the read-only clause is a constraint you must copy in, and its absence is a real hole, not a formality.
 
@@ -43,7 +43,7 @@ Write an **Intent brief** (≤8 bullets) opening with the scope sentence and the
 
 **Checkpoint — confirm intent.** Present the brief and wait.
 
-**No user present** (headless run, or the caller pre-authorized autonomy): proceed, and label every unconfirmed bullet **Assumed**. A brief that is entirely Assumed asserts nothing, which disables a step 3 trigger — say so in the brief.
+**No user present** (headless run, or the user said to skip this confirmation): proceed, and label every unconfirmed bullet **Assumed**. Intent you read off the thread is still Assumed; when the user is present, wait. A brief that is entirely Assumed asserts nothing, which disables a step 3 trigger — say so in the brief.
 
 **Done when** the brief is written and confirmed (or Assumed), and its first line names the scope and exclusions.
 
@@ -62,7 +62,7 @@ Hunt for evidence that **contradicts** the Intent brief and the repo's own narra
 - **"Wrong abstraction"** → name the capability it was meant to serve; show where callers work around it.
 - **"Superseded"** → point at what replaced it, by path, and show the old thing has no remaining consumer.
 - **"Duplicated"** → read every call site, not a sample. Shared comments are not shared code; the surrounding logic is where copies diverge. Grep for paraphrase, not just exact strings — a copy edited once no longer matches itself.
-- **"Broken"** → reproduce at the CLI and paste the actual output into the bullet.
+- **"Broken"** → reproduce at the CLI and paste the actual output into the bullet. A test suite, build, or package manager is **not** read-only until you have confirmed it writes nothing — most write caches, snapshots, or coverage, and some migrate a dev database.
 - **"Pre-existing"** → read the old version (`git show <ref>:<path>`). **Do not run it, and do not stash** — a failed `stash pop` destroys uncommitted work, and historical code can write to paths the current code no longer touches.
 
 A probe that returns nothing is evidence about the probe, not about the codebase. "I looked and found nothing" is not "there is nothing" — write the second only when the first was thorough.
@@ -203,7 +203,3 @@ Abandon this skill and say so when:
 Each step states its own **Done when**; walk steps 0–4 and confirm each. Then the one nothing owns:
 
 - [ ] `git status --porcelain` is identical to the run's start — paste both.
-
-## Provenance
-
-Rules here are on spec except three, sourced from this skill's first run against itself on 2026-08-31: the Coverage-line gate in step 3, the merged verification list in step 1, and the collapse of scope resolution into step 0. That run is a weak credential — the target was one markdown file, with no build, no consumers, no reflection and no generated code, so it exercised none of the cases the Discard rules above exist to catch. The two biases the skill targets remain on spec: agents jump to rewrites instead of honest triage; agents trust README, plans, and ADRs without checking whether the code still matches.
