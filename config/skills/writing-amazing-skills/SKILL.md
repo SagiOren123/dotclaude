@@ -1,6 +1,6 @@
 ---
 name: writing-amazing-skills
-description: Write and edit skills — the stance that keeps them under your control, and the craft that gives them their shape.
+description: Write and edit skills that keep the decisions with you — the stance and the write/review steps. Craft is the `writing-for-agents` skill.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 A skill is a **lever**. It borrows the agent's hands; it never borrows the human's judgement. Everything below keeps the decisions, the irreversible actions, and the choice to stop on the human's side of the line.
 
-Two questions decide a skill. **Who is in charge** is the stance, below. **What shape it takes** — invocation cost, information hierarchy, steering, pruning — is craft, in [CRAFT.md](CRAFT.md). Settle the stance first: craft applied to a skill that took decisions it shouldn't have just makes it more effective at doing so.
+Two questions decide a skill. **Who is in charge** is the stance, below. **What shape it takes** — invocation cost, information hierarchy, steering, pruning — is craft, owned by the `writing-for-agents` skill. Settle the stance first: craft applied to a skill that took decisions it shouldn't have just makes it more effective at doing so.
 
 ## The stance
 
@@ -28,7 +28,7 @@ Name the skill's **blast radius**: what it touches that no undo reverses — pus
 
 Write each rule from a **transcript** — a run where the agent actually did the wrong thing, which you can point to. A rule with no transcript behind it legislates for a problem you do not have, and charges load for it on every future run.
 
-When you cannot name the transcript, say so and ask whether to write the rule on spec. Speculating silently is the failure; speculating out loud, with the human's yes, is fine. _The stance rules in this file were written on spec and approved on the record — they are the first to revisit when it misbehaves._
+When you cannot name the transcript, say so and ask whether to write the rule on spec. Speculating silently is the failure; speculating out loud, with the human's yes, is fine.
 
 ### A skill is a lever, not a framework
 
@@ -46,23 +46,23 @@ Give it an **escape hatch**: the condition under which the agent abandons the sk
 
 - **Writing a new skill** → [WRITING.md](WRITING.md)
 - **Reviewing or editing an existing skill** → [REVIEW.md](REVIEW.md)
-- **Shaping it — invocation, hierarchy, splitting, pruning, leading words** → [CRAFT.md](CRAFT.md)
+- **Shaping it — invocation, hierarchy, splitting, pruning, leading words** → call the Skill tool with "writing-for-agents"
 - **Drafting the prose either way** → [VOICE.md](VOICE.md)
-- **Frontmatter fields and the format contract** → the [Agent Skills spec](https://github.com/agentskills/agentskills)
+- **Frontmatter fields** → [Claude Code's skill docs](https://code.claude.com/docs/en/skills) for `disable-model-invocation` and `argument-hint`; the [Agent Skills spec](https://github.com/agentskills/agentskills) for the portable format
 
-The writing and reviewing branches end on the same bar. This skill writes files under `config/skills/` or `archive/skills/` and nothing else — except step 7 of the writing branch, which dry-runs the skill under construction and therefore inherits whatever blast radius *that* skill has. Gate it there.
+The writing and reviewing branches end on the same bar. This skill's own actions are reversible: file edits and the host repo's install step. The exception is step 7 of the writing branch, which dry-runs the skill under construction and therefore inherits whatever blast radius *that* skill has. Gate it there.
 
 **Escape hatch:** if the thing being asked for is not a skill — a one-off instruction, a hook, a settings change, a note in `CLAUDE.md` — say so and stop. Skills are the wrong lever for behaviour the harness can enforce directly.
 
-## Completion criterion — six things you can point at in the file
+## Completion criterion — six things you can point at
 
-Read the finished `SKILL.md` top to bottom and locate each of these, by quotation. Anything you cannot quote is not done.
+Locate each of these by quotation: Transcript in its record, the rest in the finished `SKILL.md`, read top to bottom. Anything you cannot quote is not done.
 
 - [ ] **Mandate** — one sentence naming what the skill does, and the file contains no step outside it.
-- [ ] **Transcript** — every rule traces to a run you can name, or to a speculation the human approved on the record.
+- [ ] **Transcript** — every rule traces to a run you can name, or to a speculation the human approved on the record — a commit message, a session, or your hand-back. A run goes in the file only as the rule's worked example.
 - [ ] **Checkpoint** — at least one place the agent stops and the human answers, _or_ an explicit line stating that this skill reaches no fork.
 - [ ] **Blast radius** — every irreversible action in the file has an ask in the same step, or the file states that it performs none.
 - [ ] **Escape hatch** — a named condition for abandoning the skill.
-- [ ] **Criterion** — every step ends on a condition the agent can check itself, and no sentence in the file survives the no-op test only because deleting it felt risky. This is the craft half; [CRAFT.md](CRAFT.md) is how to settle it.
+- [ ] **Criterion** — every step ends on a condition the agent can check itself, and no sentence in the file survives the no-op test only because deleting it felt risky. This is the craft half; the `writing-for-agents` skill is how to settle it.
 
 Then hand the list to the human with your own verdict on each. The ticks are yours to propose; the ship decision is theirs.

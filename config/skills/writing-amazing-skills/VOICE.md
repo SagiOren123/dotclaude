@@ -2,7 +2,7 @@
 
 How a skill *sounds* is part of how it steers. Load this when the stance is settled and the sentences still read generic. Shapes are from Matt Pocock's skill set — copy the shape, not the product names.
 
-Steering technique — leading words, prompting the positive instead of banning, cutting lines that restate the model's defaults — is in [CRAFT.md](CRAFT.md). This file is only the shapes.
+Steering technique — leading words, prompting the positive instead of banning, cutting lines that restate the model's defaults — is in the `writing-for-agents` skill. This file is only the shapes.
 
 ## Open with the job
 
@@ -19,18 +19,18 @@ One sentence naming what the skill _is_, before any heading. The body then earns
 
 ```markdown
 # grill-me (orchestrator) — entire body
-Run a `/grilling` session.
+Call the Skill tool with "grilling".
 ```
 
 ```markdown
 # grilling (discipline) — the reusable loop
-Interview me relentlessly…
-If a *fact* can be found by exploring the environment… look it up…
-The *decisions*, though, are mine — put each one to me…
-Do not act on it until I confirm we have reached a shared understanding.
+Interview the user relentlessly until you reach a shared understanding…
+Finding _facts_ is your job, never the user's…
+The _decisions_ are the user's: put each to them and wait.
+Act on it only after the user confirms you have reached a shared understanding.
 ```
 
-Italics on the two words carry the whole decision/fact split. The rest is consequence.
+Italics on the two words carry the whole decision/fact split. The rest is consequence. The orchestrator names the tool: "Call the Skill tool with…" fires more reliably than a bare `/name` in prose.
 
 ## Generic draft → rewrite
 

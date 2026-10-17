@@ -4,7 +4,7 @@ Read the whole skill first — `SKILL.md` and every file it links — then work 
 
 Deletion is a live option throughout. A skill removed is load returned to the human.
 
-Two checks below — Transcript and Framework capture — need answers only the human has. Ask them together, early, so the review is not serialised on a reply. If no answer comes, run every file-settleable check to completion and report the human-gated ones as **open**, with your own guess marked as a guess. Never stall the whole review on them.
+Two checks below — Transcript and Framework capture — start with lookups and end in questions only the human can answer. Ask those together, early, so the review is not serialised on a reply. If no answer comes, run every file-settleable check to completion and report the human-gated ones as **open**, with your own guess marked as a guess. Never stall the whole review on them.
 
 ## The checks
 
@@ -16,7 +16,7 @@ A skill whose name promises one job and whose body does three has widened its ow
 
 ### Transcript
 
-For each rule, ask the human: what run made you write this? Rules nobody can source are the cheapest thing in the file to cut and the most expensive to keep — they run every time and fix nothing.
+Source each rule from the record first: `git log -S '<phrase>'` finds the commit that added it, and `~/.claude/skills/retro/scripts/skill-activations --skill <name>` finds the sessions that ran or discussed the skill. Ask the human only about rules the record leaves unsourced: what run made you write this? Rules nobody can source are the cheapest thing in the file to cut and the most expensive to keep — they run every time and fix nothing.
 
 Sort the file's rules into three piles and report them that way: **sourced**, **approved speculation**, **unsourced**.
 
@@ -42,8 +42,6 @@ Diff the skill's headings and defined terms against every skill deployed beside 
 
 Quote the neighbour that already owns each shared meaning, and propose the pointer that replaces the copy.
 
-_Known exception, so you do not re-find it every run:_ `CRAFT.md` is a deliberate condensation of the vendored `writing-great-skills`, which is deployed alongside. It duplicates by design and says so in its own header. Flag it only when upstream has moved and the condensation now contradicts it.
-
 ### Craft
 
 Two questions the stance cannot see:
@@ -51,14 +49,14 @@ Two questions the stance cannot see:
 1. Does every step end on a condition the agent can check itself, or does at least one end on a judgement it has to guess at?
 2. Which sentences survive the no-op test — changing behaviour versus the model's default — and which are only still there because deleting felt risky?
 
-Report the failures as quotations. [CRAFT.md](CRAFT.md) has the full set — hierarchy, splitting, leading words, the six failure modes — when a finding needs more than a cut.
+Report the failures as quotations. The `writing-for-agents` skill has the full set — hierarchy, splitting, leading words, the failure modes — when a finding needs more than a cut.
 
 ### Framework capture
 
-Two questions to the human:
+Look up its runs first: `~/.claude/skills/retro/scripts/skill-activations --skill <name>`. Then two questions to the human:
 
 1. Can this task still be done without the skill?
-2. When did you last invoke it, and did you read what it did?
+2. Did you read what it did the last time it ran?
 
 A no to the first is **framework capture** — the lever became infrastructure; propose the split that shrinks it back. A skill unread and unremembered is an orphan; propose deleting it and see whether anyone objects. Nobody usually does.
 
@@ -71,6 +69,6 @@ One table, worst first:
 
 Then a single verdict from four: **keep**, **shrink**, **split**, **delete** — with the one-line reason.
 
-If the skill stays (keep / shrink / split), close on the same bar as writing: the [completion criterion](SKILL.md#completion-criterion--six-things-you-can-point-at-in-the-file) checklist in `SKILL.md`.
+If the skill stays (keep / shrink / split), close on the same bar as writing: the [completion criterion](SKILL.md#completion-criterion--six-things-you-can-point-at) checklist in `SKILL.md`.
 
 Stop there. Present the findings and wait. Applying edits to a skill is a decision about how the human's own tools behave, and it stays theirs; do the edits they pick, in the order they pick them, and leave the rest in the report.
