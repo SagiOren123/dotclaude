@@ -8,7 +8,7 @@ Rust Engineering. Rust 2024 for CLIs and small libraries: non-negotiables, a Gat
 |---|---|
 | `rust-rules` | `/rust-rules` |
 
-`rust-rules` holds the non-negotiables and the Gate, and routes to the rest of its folder: `references/` (edition 2024, real-world configs, sources, and performance) and `templates/`. To uninstall, move the whole folder and re-sync:
+`rust-rules` holds the non-negotiables and the Gate, and routes to the rest of its folder: `references/` (edition 2024, unsafe and FFI, real-world configs, sources, and performance) and `templates/`. To uninstall, move the whole folder and re-sync:
 
 ```bash
 mv config/skills/rust-engineering archive/skills/ && ./sync.sh

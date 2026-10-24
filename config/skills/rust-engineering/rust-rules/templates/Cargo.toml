@@ -11,7 +11,8 @@ rust-version = "1.99"  # Stable as of 2026-10; lower to the oldest toolchain you
 [dependencies]
 
 [lints.rust]
-unsafe_code = "deny"  # Not forbid: an FFI module must be able to #[allow] it.
+unsafe_code = "deny"  # Not forbid: an FFI module must be able to #[expect] it.
+# missing_docs = "warn"  # Libraries: every public item, and the crate root, documented.
 
 [lints.clippy]
 # A group needs a lower priority than the single lints below, or
@@ -21,6 +22,7 @@ pedantic = { level = "warn", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"
 dbg_macro = "warn"
+allow_attributes = "warn"  # Use #[expect(lint, reason = "…")]; it warns once stale.
 # Noisy pedantic lints most real repos allow (uv, ruff).
 must_use_candidate = "allow"
 

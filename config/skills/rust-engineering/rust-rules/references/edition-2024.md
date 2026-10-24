@@ -32,8 +32,8 @@ Source: the Edition Guide, https://doc.rust-lang.org/edition-guide/rust-2024/ (o
 
 | Change | Effect |
 |---|---|
-| `resolver = "3"` implied | Dependency resolution respects `rust-version` |
+| `resolver = "3"` implied by the package edition | Dependency resolution respects `rust-version`. A virtual workspace has no edition: set `resolver = "3"` in its `[workspace]`, or it falls back to `"1"` with a warning |
 | `[project]` and underscore keys removed | Write `[package]`, `dev-dependencies`, `default-features` |
-| Unused inherited `default-features = false` rejected | A member can't opt out of features the workspace keeps; set `default-features = false` in `[workspace.dependencies]` |
-| Doctests merged into one binary | Doctests sharing global state can interfere; mark such a doctest `standalone_crate` |
+| A member's `default-features = false` overrides the inherited workspace dependency (Rust 1.99+) | Turn default features off in the member itself. Older cargo rejects it: below `rust-version = "1.99"`, set `default-features = false` in `[workspace.dependencies]` instead |
+| Doctests merged into one binary | Each still runs in its own process, but line numbers shift: mark a doctest that checks `line!()` or `Location::caller()` `standalone_crate` |
 | rustfmt `style_edition` | Formatting follows the 2024 style edition by default |
