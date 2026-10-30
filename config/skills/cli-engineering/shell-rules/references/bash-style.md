@@ -23,6 +23,12 @@ It does **not** fire when a command is:
 - negated with `!`
 - inside a function whose result is tested by the caller
 
+In that last case the function body keeps running after the failure. End each must-succeed step in a function with `|| return` (`cd -- "$dir" || return`); ShellCheck stops reporting SC2164 once `set -e` is on.
+
+A function whose last command is `cond && action` returns 1 when `cond` is false, and under `set -e` the caller dies. End it with `if … fi` or `return 0`.
+
+Inside `$( )`, `set -e` is off: `dir=$(cd /nonexist; pwd)` succeeds with the wrong directory. On bash 4.4+, `shopt -s inherit_errexit` after `set -euo pipefail` turns it on there; macOS ships bash 3.2 ([portability.md](portability.md)).
+
 Nor does it catch a failure hidden inside `local`:
 
 ```bash
@@ -52,33 +58,20 @@ Inside `[[ ]]` the right-hand side of `==` and `=~` is a pattern, so quoting cha
 
 ## `[[ ]]` over `[ ]`
 
-`[[ ]]` is a bash keyword, not a command. It does no word splitting or glob expansion on its operands, so `[[ -n $var ]]` is safe without quotes and `[[ $a == $b ]]` never breaks on spaces. `[ ]` needs `[ -n "$var" ]`.
+`[[ ]]` is a bash keyword, not a command. It does no word splitting or glob expansion on its operands, so `[[ -n $var ]]` is safe without quotes and `[[ $a == $b ]]` never breaks on spaces. `[ ]` needs `[ -n "$var" ]`. The Gate's `require-double-brackets` check enforces it.
 
 Use `(( ))` for arithmetic comparisons: `(( count > 3 ))`.
 
 ## Arithmetic and `set -e`
 
-An arithmetic **command** returns exit status 1 when its value is 0:
-
-```bash
-set -e
-i=0
-(( i++ ))       # value 0 -> status 1 -> script dies
-```
-
-Use assignment instead:
-
-```bash
-i=$(( i + 1 ))
-```
-
-Or, if you want the command form, guard it: `(( i++ )) || true`.
+`(( i++ ))` at `i=0` kills the script; write `i=$(( i + 1 ))` ([anti-patterns.md](anti-patterns.md)).
 
 ## Functions
 
 - `local` every variable. Bash has no block scope; an unlocalized variable is global.
 - Name things `lower_snake_case`. Reserve `UPPER_SNAKE_CASE` for globals and constants, and `readonly` for constants.
 - Prefix private helpers with `_`.
+- Put the program in `main` and call it as the last line, `main "$@"`. Only `set`, sources and constants go above the functions. A truncated file then fails to parse instead of running half.
 - Return data by assignment (`printf -v`), not by printing, when the caller also needs side effects — command substitution forks a subshell and loses them. See `anti-patterns.md`.
 
 ```bash
@@ -137,6 +130,8 @@ done < "$file"
 
 `IFS=` stops leading/trailing whitespace being stripped. `-r` stops backslashes being interpreted. Both are needed; neither is the default.
 
+`read` returns 1 at EOF, so under `set -e` a bare `read` exits without a word: give it `|| …`. Use `while IFS= read -r line || [[ -n $line ]]` when the last line may lack a newline.
+
 For filenames, use NUL separation, because a newline is a legal filename character:
 
 ```bash
@@ -151,12 +146,14 @@ A pipeline runs its stages in subshells, so variables set inside are lost:
 
 ```bash
 count=0
-find . -type f | while read -r f; do (( count++ )); done
+find . -type f | while IFS= read -r f; do count=$((count + 1)); done
 printf '%s\n' "$count"        # 0 — the loop ran in a subshell
 
-while read -r f; do (( count++ )); done < <(find . -type f)
+while IFS= read -r f; do count=$((count + 1)); done < <(find . -type f)
 printf '%s\n' "$count"        # correct
 ```
+
+`set -e` and `pipefail` never see the producer in `< <(cmd)` or `<<<"$(cmd)"`. When its failure matters, capture first (`out=$(cmd)`, which `set -e` checks) or `wait $!` after the loop.
 
 ## Formatting
 

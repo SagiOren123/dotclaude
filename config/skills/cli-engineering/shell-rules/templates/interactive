@@ -85,7 +85,7 @@ main() {
         if ! is_interactive; then
             usage_error 'no name given and cannot prompt; pass --name NAME'
         fi
-        read -r -p 'Name: ' NAME_ARG
+        IFS= read -r -p 'Name: ' NAME_ARG || die "$EX_DATAERR" 'no name given'
         [[ -n $NAME_ARG ]] || die "$EX_DATAERR" 'name must not be empty'
     fi
 

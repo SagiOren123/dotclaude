@@ -1,3 +1,7 @@
 # Templates source lib/ from this directory; copied next to lib/, SCRIPTDIR alone finds it.
 source-path=SCRIPTDIR
 source-path=SCRIPTDIR/..
+# The Gate's optional checks (SKILL.md), so a plain `shellcheck -x` here matches it.
+enable=require-double-brackets
+enable=avoid-nullary-conditions
+enable=deprecate-which

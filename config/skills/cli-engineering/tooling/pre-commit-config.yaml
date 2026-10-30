@@ -8,14 +8,14 @@
 
 repos:
   - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.10.0
+    rev: v0.11.0
     hooks:
       - id: shellcheck
-        args: [-x]
+        args: [-x, -o, "require-double-brackets,avoid-nullary-conditions,deprecate-which"]
         exclude: '(_spec\.sh|\.bats)$'   # ShellSpec and Bats are DSLs, not bash
 
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.8.0-1
+    rev: v3.13.1-1
     hooks:
       - id: shfmt
         args: [-i, "4", -ci, -d]

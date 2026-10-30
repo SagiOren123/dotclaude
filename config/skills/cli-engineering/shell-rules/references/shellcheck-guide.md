@@ -13,6 +13,8 @@ shellcheck -S warning script      # only warning and error
 shellcheck -f gcc script          # machine-readable, for CI
 ```
 
+The Gate in `SKILL.md` adds three optional checks: `-o require-double-brackets,avoid-nullary-conditions,deprecate-which` (`[[ ]]` over `[ ]`, `-n`/`-z` over a bare `[[ $x ]]`, `command -v` over `which`).
+
 Severities, highest first: `error`, `warning`, `info`, `style`. Default output shows all four.
 
 ## Suppressing, correctly
@@ -53,51 +55,14 @@ Two problems. First, it is fragile: any command between — even `echo` — rese
 if some_command; then …
 ```
 
-### SC2155 — `local x=$(cmd)` masks the exit status
-
-```bash
-local out=$(failing_command)   # $? is local's status (0)
-local out
-out=$(failing_command)         # now set -e sees the failure
-```
-
-`local`, `declare`, `export`, and `readonly` are commands with their own exit status.
-
 ### SC2164 — `cd` without a guard
 
 ```bash
 cd "$dir"                      # if this fails, the next line runs in the wrong place
-cd "$dir" || exit
+cd -- "$dir" || return         # in a function; `|| exit` at top level
 ```
 
-A `cd` that silently fails followed by `rm -rf *` is how directories die.
-
-### SC2046 — unquoted command substitution
-
-```bash
-rm $(find . -name '*.tmp')     # breaks on any filename with a space
-find . -name '*.tmp' -exec rm -- {} +
-```
-
-### SC2016 — single quotes prevent expansion
-
-```bash
-echo 'value is $var'           # literal $var
-```
-
-Often intentional (awk programs, `sed` scripts). Suppress with a reason when it is.
-
-### SC2015 — `A && B || C` is not if-then-else
-
-```bash
-[[ -f $f ]] && process "$f" || echo 'missing'
-```
-
-If `process` fails, `C` also runs. Use `if`.
-
-### SC2034 — unused variable
-
-Usually a typo, occasionally a library's public surface. Check which before suppressing.
+Silent once `set -e` is on, yet a function still needs the guard ([bash-style.md](bash-style.md)). A `cd` that silently fails followed by `rm -rf *` is how directories die.
 
 ### SC1091 — cannot follow `source`
 
@@ -109,16 +74,6 @@ Not a bug. Give ShellCheck the path:
 ```
 
 Then run with `-x`. Without `-x`, the directive is ignored. A relative `source=` path resolves from the current directory unless you add `-P SCRIPTDIR`, so linting from elsewhere gives SC1091 again, plus SC2034 for every constant the unread file would have used.
-
-### SC2129 — repeated `>>` redirects
-
-```bash
-echo a >> f
-echo b >> f
-{ echo a; echo b; } >> f       # one open, one close
-```
-
-Style only.
 
 ## What ShellCheck cannot see
 
@@ -132,6 +87,7 @@ Every item below is a real defect that passes a clean ShellCheck run. This is th
 | a function that prints its result, called with `$( )`, losing state | valid; subshells are legal |
 | `(( i++ ))` killing the script under `set -e` when `i` is 0 | valid arithmetic |
 | secrets passed in `argv` | valid arguments |
+| `cmd \| head -n1` under `pipefail` exiting 141 ([anti-patterns.md](anti-patterns.md)) | valid pipeline |
 | `[[ -e $lock ]] \|\| touch "$lock"` — non-atomic lock | valid test |
 | no `--help`, no `--version` | not a syntax matter |
 | usage text printed to stdout on a usage error | valid redirection |

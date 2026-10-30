@@ -98,7 +98,8 @@ main() {
     # -P lets `-x` resolve `. "$LIB/foo.sh"` relative to the script and its parent.
     # Without it, every sourced file is SC1091 "not following" and the constants it
     # defines are then reported as SC2034 "unused".
-    if ! shellcheck -x -P "$dir" -P "$dir/.." "$file" >&2; then
+    # -o: the optional checks the Gate in shell-rules SKILL.md runs.
+    if ! shellcheck -x -P "$dir" -P "$dir/.." -o require-double-brackets,avoid-nullary-conditions,deprecate-which "$file" >&2; then
         status=$HOOK_BLOCK
     fi
 

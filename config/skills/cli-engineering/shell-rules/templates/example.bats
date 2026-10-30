@@ -12,8 +12,6 @@ setup() {
     cd "$BATS_TEST_TMPDIR" || exit 1
 }
 
-# --- the interface contract ------------------------------------------------
-
 @test "--help goes to stdout and exits 0" {
     run --separate-stderr "$SCRIPT" --help
     [ "$status" -eq 0 ]
@@ -49,8 +47,6 @@ setup() {
     [ "$output" = "-weird" ]
 }
 
-# --- the data path ---------------------------------------------------------
-
 @test "the operand is echoed on stdout" {
     run "$SCRIPT" hello
     [ "$status" -eq 0 ]
@@ -61,8 +57,6 @@ setup() {
     run bash -c "'$SCRIPT' hello 2>/dev/null"
     [ "$output" = "hello" ]
 }
-
-# --- edge cases ------------------------------------------------------------
 
 @test "an operand containing spaces survives" {
     run "$SCRIPT" "two words"

@@ -30,7 +30,7 @@ paru -S shellspec        # AUR
 sudo apt-get install -y shellcheck bats scdoc pandoc jq man-db manpages
 # shfmt is not packaged; fetch the binary:
 curl -fsSL -o ~/.local/bin/shfmt \
-  https://github.com/mvdan/sh/releases/download/v3.8.0/shfmt_v3.8.0_linux_amd64
+  https://github.com/mvdan/sh/releases/download/v3.13.1/shfmt_v3.13.1_linux_amd64
 chmod +x ~/.local/bin/shfmt
 ```
 
@@ -72,7 +72,7 @@ A related trap when writing the tooling itself: **a comment line must not begin 
 
 ## The Claude Code hook
 
-`hooks/shellcheck-hook` runs `shellcheck -x` and `shfmt -i 4 -ci -d` on every shell file Claude writes or edits. Findings go to stderr with exit 2, which feeds them back to Claude.
+`hooks/shellcheck-hook` runs `shellcheck -x` with the Gate's three `-o` checks, and `shfmt -i 4 -ci -d` on every shell file Claude writes or edits. Findings go to stderr with exit 2, which feeds them back to Claude.
 
 `sync.sh` does not wire it. To enable it, copy the `hooks` block from `hooks/settings.json` into `.claude/settings.json` (project) or `~/.claude/settings.json` (global); its path already points at this repo.
 

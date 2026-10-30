@@ -73,6 +73,7 @@ Severity is about consequence, not about what ShellCheck calls it. `SC2086` is `
 - [ ] Missing `--` before user-controlled operands (a file named `-rf`)
 - [ ] Leading-dash or bare `-` operand handed to a child that mishandles it (`find`, `cat`) without `./` normalization — [security.md](security.md)
 - [ ] `for f in $(ls)` or any word-splitting over filenames
+- [ ] Arithmetic (`(( ))`, `$(( ))`, `let`, `[[ -eq ]]`) on input not first matched against `^[0-9]+$` — `PATH[$(cmd)]` runs `cmd` ([security.md](security.md))
 
 ## 2. High — the script is wrong
 
@@ -80,11 +81,11 @@ Severity is about consequence, not about what ShellCheck calls it. `SC2086` is `
 - [ ] `if [ $? -eq 0 ]` after a command. Under `set -e` the failure branch is unreachable dead code.
 - [ ] `if cmd; then …; fi` followed by `status=$?` — captures the `if`'s status, always 0
 - [ ] `local x=$(cmd)` — masks the exit status (SC2155)
-- [ ] `(( i++ ))` as a bare statement under `set -e` — exit status 1 when the value is 0
+- [ ] `(( i++ ))` as a bare statement under `set -e` ([anti-patterns.md](anti-patterns.md))
 - [ ] A function that prints its result *and* registers cleanup or sets state — `$( )` forks a subshell and discards it
 - [ ] Missing `set -euo pipefail`, or `set -e` alone
 - [ ] `"$*"` where `"$@"` was meant — arguments containing spaces merge
-- [ ] `read` without `IFS=` and `-r`, or a filename loop that is not NUL-separated (`-print0`, `read -d ''`)
+- [ ] `read` without `-r`, or without `IFS=` where leading/trailing whitespace matters, or a filename loop that is not NUL-separated (`-print0`, `read -d ''`)
 - [ ] Pipeline whose loop body sets a variable the parent then reads — subshell
 - [ ] Unknown long options silently ignored: `getopts` with `-:` and no `*)` branch inside the `-)` case
 - [ ] Option that takes a value with no guard for a missing value
@@ -121,7 +122,7 @@ Severity is about consequence, not about what ShellCheck calls it. `SC2086` is `
 
 - [ ] `#!/usr/bin/env bash`, not `#!/bin/bash`
 - [ ] Final executable has no `.sh` extension and its executable bit set; sourced libraries keep `.sh`
-- [ ] `[[ ]]` not `[ ]`; `(( ))` for arithmetic comparison
+- [ ] `(( ))` for arithmetic comparison
 - [ ] `printf` not `echo`
 - [ ] Parameter expansion (`${x##*/}`) instead of forking `basename`
 - [ ] `local` on every function variable

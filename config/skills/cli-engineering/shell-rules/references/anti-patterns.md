@@ -1,6 +1,6 @@
 # Anti-patterns
 
-Every entry here is a bug that shellcheck does not catch and that reads as correct. Several were found by testing this skill's own `lib/`, not recalled from lore.
+Every entry here is a bug that shellcheck does not catch and that reads as correct.
 
 ## `if cmd; then …; fi` then `status=$?`
 
@@ -23,7 +23,7 @@ else
 fi
 ```
 
-Found in `lib/retry.sh`. `retry 2 0 false` returned 0 until it was fixed. Caught by a test, not by review.
+`retry 2 0 false` returns 0.
 
 ## A function that prints its result cannot register cleanup
 
@@ -50,7 +50,7 @@ make_tempdir() {
 make_tempdir workdir
 ```
 
-Found in `lib/cleanup.sh`. The trap was installed, the registration ran, and nothing was ever deleted.
+The trap is installed and the registration runs, yet nothing is deleted.
 
 ## `getopts` silently swallows unknown long options
 
@@ -95,6 +95,30 @@ delay=$(( delay * 2 ))
 ```
 
 Same trap: `(( i++ ))` when `i` is 0, and `(( count = 0 ))`.
+
+## Zero-padded input in arithmetic
+
+```bash
+# WRONG — 08 and 09 are invalid octal; 010 is 8
+month=$(date +%m)
+next=$(( month + 1 ))           # in August: "08: value too great for base", script dies
+
+# RIGHT — check the digits, then force base 10
+[[ $month =~ ^[0-9]+$ ]] || die "$EX_DATAERR" "bad month: $month"
+next=$(( 10#$month + 1 ))
+```
+
+A leading zero makes a number octal: an error under `set -e`, or a silently wrong value. `10#` works only on a signless number, so match `^[0-9]+$` first ([security.md](security.md)).
+
+## `pipefail` and a reader that stops early
+
+```bash
+set -o pipefail
+first=$(list_items | head -n1)   # list_items still writing: SIGPIPE, status 141, script dies
+if producer | grep -q needle; then …   # takes the else branch when grep exits first
+```
+
+A reader that stops early (`head`, `grep -q`, `awk '{…; exit}'`) kills the writer with SIGPIPE, and `pipefail` reports its 141. Read from `< <(cmd)`, or capture first: `out=$(cmd); grep -q needle <<<"$out"`.
 
 ## `$(basename "$0")` for `--version`
 

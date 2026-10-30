@@ -13,6 +13,7 @@ Read a script before executing it, even to pass `--help`: a script that never pa
 
 ## Bash
 
+- Shell glues commands together. When the job needs data structures, parsing beyond `jq`, or real control flow, say so and offer another language before writing it.
 - `#!/usr/bin/env bash`. Write POSIX `sh` only when explicitly asked.
 - `set -euo pipefail` on every script.
 - Quote every expansion: `"$var"`, `"${arr[@]}"`, `"$@"`. Never bare `$*`.
@@ -59,7 +60,8 @@ Read a script before executing it, even to pass `--help`: a script that never pa
 A change is done when it clears [references/review.md](references/review.md) §1–§4 and these pass:
 
 ```bash
-shellcheck -x -P SCRIPTDIR script   # SCRIPTDIR resolves `source` paths from the script, not the cwd
+# -P SCRIPTDIR resolves `source` paths from the script, not the cwd
+shellcheck -x -P SCRIPTDIR -o require-double-brackets,avoid-nullary-conditions,deprecate-which script
 shfmt -i 4 -ci -d script            # project has an .editorconfig: bare `shfmt -d` (-i or -ci disables it)
 bats tests/                         # when the project has tests; or its own runner, e.g. shellspec
 ```

@@ -142,10 +142,12 @@ clig.dev: "Validate user input" early; fail before bad things happen.
 ```bash
 [[ -d $source ]]    || die "$EX_NOINPUT"  "not a directory: $source"
 [[ $port =~ ^[0-9]+$ ]] || die "$EX_DATAERR" "port must be numeric: $port"
-(( port > 0 && port < 65536 )) || die "$EX_DATAERR" "port out of range: $port"
+(( 10#$port > 0 && 10#$port < 65536 )) || die "$EX_DATAERR" "port out of range: $port"
 ```
 
 Anchor every regex (`^…$`). `[[ $x =~ [0-9]+ ]]` matches `abc1def`.
+
+Arithmetic (`(( ))`, `$(( ))`, `let`, and `[[ -eq/-lt/… ]]`) evaluates a variable's *contents*: `x='PATH[$(cmd)]'; (( x > 0 ))` runs `cmd`. Match `^[0-9]+$` before any arithmetic on input, then read it as `10#$x`, since a leading zero makes it octal ([anti-patterns.md](anti-patterns.md)).
 
 ## Guard external commands
 
