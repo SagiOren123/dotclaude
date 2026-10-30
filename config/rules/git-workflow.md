@@ -3,15 +3,23 @@
 Work in the current checkout, on the current branch, unless I ask for a worktree, a new branch, or a PR.
 
 ## Commit Message Format
+
 ```
-<type>: <description>
+<area>: <Summary in the imperative>
 
-<optional body>
+<Body: the problem, and why this change solves it.>
 ```
 
-Types: feat, fix, refactor, docs, test, chore, perf, ci
-
-No `Co-Authored-By: Claude` trailer: attribution is off in `~/.claude/settings.json`.
+- **Area** names what the commit changes: a skill, rule, or top-level path (`rust-rules:`,
+  `git-workflow:`, `sync.sh:`). Omit it only for a repo-wide change.
+- **Subject:** imperative ("Add"), capitalized after the area, no period. It completes "If
+  applied, this commit will …". Aim for 50 characters; 72 is the limit, area included.
+- **One change per commit.** A subject that needs "and" or ", " for a second change is two
+  commits (engineering-discipline: one goal per change).
+- **Body**, when the subject alone doesn't say why: the problem, and why this approach. Leave
+  out what the diff shows. Wrap at 72; never break a URL or a trailer line.
+- **Refer to a commit** by its 12-char hash and quoted subject: `<hash> ("<subject>")`. A
+  commit that fixes an earlier one ends with a `Fixes:` line in that form.
 
 ## Pull Request Workflow
 

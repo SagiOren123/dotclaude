@@ -119,7 +119,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | delegation.md | rule | [`rules/delegation.md`](rules/delegation.md) | own | Subagent brief, readback before launch, fixed hand-back result, check before relaying |
 | engineering-discipline.md | rule | [`rules/engineering-discipline.md`](rules/engineering-discipline.md) | own | Think before coding, minimum code, surgical changes, verifiable goals, validate at boundaries |
 | failure-evidence.md | rule | [`rules/failure-evidence.md`](rules/failure-evidence.md) | own | Evidence contract after tool failure — no false success |
-| git-workflow.md | rule | [`rules/git-workflow.md`](rules/git-workflow.md) | own | Conventional commit format and the PR workflow |
+| git-workflow.md | rule | [`rules/git-workflow.md`](rules/git-workflow.md) | own (from [cbea.ms/git-commit](https://cbea.ms/git-commit/) and the kernel's [submitting-patches](https://docs.kernel.org/process/submitting-patches.html)) | Work on the current branch, commit message format, and the PR workflow |
 | information-report.md | rule | [`rules/information-report.md`](rules/information-report.md) | own | Be extremely concise in chat replies; excludes code and commit messages |
 | single-source-of-truth.md | rule | [`rules/single-source-of-truth.md`](rules/single-source-of-truth.md) | own | One meaning, one place — edit the canonical source; treat restatements as caches |
 
