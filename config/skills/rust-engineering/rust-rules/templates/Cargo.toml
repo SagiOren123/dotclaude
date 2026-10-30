@@ -13,6 +13,7 @@ rust-version = "1.99"  # Stable as of 2026-10; lower to the oldest toolchain you
 [lints.rust]
 unsafe_code = "deny"  # Not forbid: an FFI module must be able to #[expect] it.
 # missing_docs = "warn"  # Libraries: every public item, and the crate root, documented.
+# missing_debug_implementations = "warn"  # Libraries: every public type is Debug.
 
 [lints.clippy]
 # A group needs a lower priority than the single lints below, or
@@ -23,6 +24,11 @@ unwrap_used = "deny"
 expect_used = "deny"
 dbg_macro = "warn"
 allow_attributes = "warn"  # Use #[expect(lint, reason = "…")]; it warns once stale.
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"  # Every unsafe block and impl gets a // SAFETY: comment.
+print_stdout = "warn"  # println! panics on a closed pipe; write through io::stdout().lock().
+let_underscore_must_use = "warn"  # `let _ =` on a Result or #[must_use] value drops the error.
+unused_result_ok = "warn"  # A bare .ok() statement discards the error.
 # Noisy pedantic lints most real repos allow (uv, ruff).
 must_use_candidate = "allow"
 

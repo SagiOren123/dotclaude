@@ -17,10 +17,10 @@ Read before writing an `unsafe` block, an `unsafe fn`, or anything that crosses 
 ## The C boundary
 
 - Every type that crosses is `#[repr(C)]` (or `#[repr(transparent)]` over a C type). `repr(Rust)` layout is unspecified: never transmute or reinterpret it.
-- Spell the ABI: `extern "C"`, never a bare `extern` (deprecated; warns today).
+- Spell the ABI: `extern "C"`, never a bare `extern` (deprecated; it warns).
 - A C enum arrives as an integer: model it as `c_int` plus `const`s, or a `#[repr(transparent)]` newtype. A Rust enum receiving an out-of-range value is undefined behaviour.
 - A panic that reaches an `extern "C"` fn aborts the process, even when the caller wrapped the call in `catch_unwind`. Wrap the body in `std::panic::catch_unwind` inside the exported fn and return an error code; use `"C-unwind"` only when unwinding must cross.
-- An opaque C struct is `#[repr(C)] pub struct Foo { _data: (), _marker: PhantomData<(*mut u8, PhantomPinned)> }`, used only behind pointers. A nullable C fn pointer is `Option<extern "C" fn(..)>`.
+- An opaque C struct is `#[repr(C)] pub struct Foo { _data: (), _marker: PhantomData<(*mut u8, PhantomPinned)> }`, used only behind pointers. A nullable C fn pointer received from C is `Option<unsafe extern "C" fn(..)>`; a safe `extern "C" fn` only for a Rust fn you pass to C.
 - Strings: `c"…"` literals for constants (type `&'static CStr`), `CString` to build one, `CStr::from_ptr` to borrow one. Bound any reference made from a raw pointer by the wrapper fn's signature; an unbounded lifetime outlives the data.
 - In `unsafe extern "C" { … }`, mark an item `safe fn` only when the C function is sound for every argument value.
 - Prefer `bindgen` / `cbindgen` over hand-written declarations for a real header.

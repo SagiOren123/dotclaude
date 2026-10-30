@@ -11,7 +11,7 @@ Non-negotiables for any Rust code. These are defaults, not overrides: where the 
 
 ## Baseline
 
-- **Edition 2024**, stable toolchain, `rust-version` declared in `[package]`. Write 2024 code: `let` chains instead of nested `if let`, `LazyLock`/`OnceLock` from std for lazy globals, `use<..>` to narrow RPIT captures, `cfg_select!` instead of the `cfg-if` crate (1.95+). The edition changes that alter code you write: [references/edition-2024.md](references/edition-2024.md).
+- **Edition 2024**, stable toolchain, `rust-version` declared in `[package]`. Write 2024 code: `let` chains, `LazyLock`/`OnceLock` from std for lazy globals, `use<..>` to narrow RPIT captures, `cfg_select!` for cfg dispatch (1.95+). The edition changes that alter code you write: [references/edition-2024.md](references/edition-2024.md).
 - **Lints live in `Cargo.toml`** (`[lints]`, or `[workspace.lints]` + `lints.workspace = true` per member), never in `#![deny(warnings)]` source attributes. Start from [templates/Cargo.toml](templates/Cargo.toml) and [templates/clippy.toml](templates/clippy.toml):
   - `clippy::pedantic` at warn with `priority = -1`, so single-lint overrides win.
   - `unwrap_used` and `expect_used` at deny; both are `restriction` lints, off by default. `clippy.toml` re-allows them in tests.
@@ -38,13 +38,14 @@ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked   # crates w
 - **Application code** (binaries and their internal crates): `anyhow::Result`, with `.context()` / `.with_context(|| …)` on every `?` that crosses I/O or parsing, so the message names what failed.
 - `?` for propagation; `map_err` for a one-off conversion.
 - Panics are for bugs only. In non-test code, handle the `None`/`Err` or return it; `.get()` instead of indexing on untrusted input.
+- A broken invariant the types can't rule out (a poisoned lock, a literal that must parse) panics: `.expect("why it holds")` under `#[expect(clippy::expect_used, reason = "…")]`. Never mask it with `unwrap_or_default` or `PoisonError::into_inner`.
 - Arithmetic on untrusted input or sizes uses `checked_*` (or `saturating_*` / `wrapping_*` where that is the intent): release builds wrap on overflow silently; only debug builds panic.
-- Every public fallible fn documents `# Errors`; every public fn that can panic documents `# Panics`. Doc examples use `?`.
+- Every public fn that can panic documents `# Panics`, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`.
 
 ## Binaries
 
 - `main` returns `ExitCode` for chosen exit codes, or `anyhow::Result<()>` (an `Err` prints its chain to stderr and exits 1). Avoid `std::process::exit`: it skips destructors, so a `BufWriter` on stdout loses its unflushed output.
-- `println!` panics when stdout is a closed pipe (`tool | head` exits 101). Write output through `io::stdout().lock()` (in a `BufWriter` for many lines) with `writeln!`, and treat `ErrorKind::BrokenPipe` as a clean exit.
+- `println!` panics when stdout is a closed pipe (`tool | head` exits 101). Write output through `io::stdout().lock()` (in a `BufWriter` for many lines) with `writeln!`, and treat `ErrorKind::BrokenPipe` as a clean exit. Call `flush()` on a `BufWriter` before returning: its `Drop` discards write errors.
 - Streams, exit-code values, color, `--help`: the shell-rules skill owns these interface rules; follow it for any CLI.
 
 ## Types and ownership
@@ -57,6 +58,8 @@ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked   # crates w
 - Implement `From` / `TryFrom`; `Into` appears only as a bound.
 - Trait bounds go on `impl` blocks, not on struct or enum definitions.
 - Derive the common traits where sound (`Debug`, `Clone`, `PartialEq`, `Eq`, `Hash`, `Default`). `Copy` only for plain data; hand-write `Debug` to redact any field holding a secret.
+- `Drop` never panics; teardown that can fail gets a `close(self) -> Result`.
+- Libraries: a public item has one path. Keep its module private (`mod db; pub use db::Connection;`), never `pub mod db` plus a root re-export.
 - `#[must_use]` on results that are a bug to ignore (validators, builders, guards).
 - Naming: `as_` cheap borrow, `to_` costly copy, `into_` consuming; getters are `name()`, not `get_name()`.
 
@@ -70,7 +73,7 @@ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked   # crates w
 
 ## Unsafe and FFI
 
-Denied by default. If FFI makes it unavoidable, `#[expect(unsafe_code, reason = "…")]` on that one module (a crate-level `forbid` would reject this), and give each `unsafe` block a `// SAFETY:` comment and each `unsafe fn` a `# Safety` doc section; turn on `clippy::undocumented_unsafe_blocks`. Before writing the module, read [references/unsafe-ffi.md](references/unsafe-ffi.md): encapsulation, panic and leak safety, and the rules at the C boundary (`repr(C)`, C enums, panics in `extern "C"` fns).
+Denied by default. If FFI makes it unavoidable, `#[expect(unsafe_code, reason = "…")]` on that one module (a crate-level `forbid` would reject this), and give each `unsafe` block a `// SAFETY:` comment and each `unsafe fn` a `# Safety` doc section. Before writing the module, read [references/unsafe-ffi.md](references/unsafe-ffi.md): encapsulation, panic and leak safety, and the rules at the C boundary (`repr(C)`, C enums, panics in `extern "C"` fns).
 
 ## Performance
 
