@@ -6,7 +6,7 @@ output. Reference: the TSConfig Reference module section.
 
 ## `module` and `moduleResolution` — set them, don't default
 
-Since TypeScript 5.x the two are usually driven by one choice of `module`:
+The two are usually driven by one choice of `module`:
 
 | Runtime | `module` | Why |
 |---|---|---|
@@ -24,8 +24,8 @@ Makes import elision explicit and predictable. With it on:
 - `import { Thing }` **always** emits a runtime import.
 - A type-only import **must** be written `import type { Thing }` (and `export type`).
 
-This removes the old guesswork where the compiler silently dropped an import it decided was
-type-only — behavior that broke side-effect imports and confused bundlers. Required by some
+The compiler then never guesses which imports are type-only and drops them — guessing breaks
+side-effect imports and confuses bundlers. Required by some
 transpilers, and it pairs with `isolatedModules`.
 
 ```ts
@@ -43,7 +43,7 @@ your fast transpiler never disagree.
 
 ## `erasableSyntaxOnly` — for type-stripping runtimes
 
-Added in TypeScript 5.8, present in 7.0. It errors on any TypeScript construct that is **not** purely
+It errors on any TypeScript construct that is **not** purely
 type-level erasable — the ones that emit real runtime code:
 
 - `enum` (emits an object)
@@ -54,3 +54,10 @@ Turn it on when the runtime only *strips* types and does not compile them: **Nod
 stripping**, esbuild, and similar. It steers you toward plain `const` objects and unions instead of
 `enum`, and explicit field assignment instead of parameter properties — which is where Total TypeScript
 ch 9 lands on enums and namespaces anyway ("be wary; prefer erasable alternatives").
+
+## ES module syntax only
+
+Named exports, never `export default`: `import fizz from './foo'` binds whatever the default export
+is, under any name, so a rename upstream goes unnoticed. The exception is a tool that requires a
+default export (`vite.config.ts`). No `namespace`, `import x = require()`, or `/// <reference path>`
+in new code; `declare global` and `declare module` stay legal for augmenting third-party types.

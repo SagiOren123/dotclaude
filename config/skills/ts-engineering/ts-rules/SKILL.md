@@ -1,6 +1,6 @@
 ---
 name: ts-rules
-description: "Non-negotiables for any TypeScript code: types and unions, generics and derived types, satisfies/as/annotations, tsconfig, Vitest and expectTypeOf, and Handbook/TSConfig lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer."
+description: "Non-negotiables for any TypeScript code: types and unions, generics and derived types, satisfies/as/annotations, tsconfig, Oxlint, Vitest and expectTypeOf, and Handbook/TSConfig lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer."
 ---
 
 # TypeScript Engineering
@@ -13,12 +13,11 @@ service, a CLI, a library, or a browser app.
 
 ## Baseline
 
-- **TypeScript 7.0+.** 7.0 (July 2026) is the native Go port: same type system and `tsconfig`, but it
-  rejects every option 6.0 deprecated — `baseUrl` and `moduleResolution: node10` among them
-  ([full list](references/anti-patterns.md#options-70-removed)).
-- **`strict: true` is mandatory, and set explicitly.** It has been the default since 6.0; write it anyway
+- **TypeScript 7.0+**, the native Go port. It rejects `baseUrl` and `moduleResolution: node10`
+  ([replacements](references/anti-patterns.md#rejected-options)).
+- **`strict: true` is mandatory, and set explicitly.** It is the default; write it anyway
   so the config says what it relies on. Also turn on the flags `strict` does *not* include:
-  `noUncheckedIndexedAccess`, `noImplicitOverride`.
+  `noUncheckedIndexedAccess`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch`.
 - **`any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and
   spreads silently. At an untyped boundary use **`unknown`** and narrow. `noImplicitAny` makes the
   accidental `any` a compile error; an explicit one needs a comment saying why.
@@ -66,7 +65,10 @@ service, a CLI, a library, or a browser app.
 - **Set `module` explicitly** — `nodenext` when Node runs the output, `preserve` when a bundler does.
 - **`verbatimModuleSyntax` and `isolatedModules` on**, so `import type` is explicit and any
   single-file transpiler agrees with `tsc`. `erasableSyntaxOnly` when the runtime only strips types.
-- **List ambient types.** Since 6.0 `types` defaults to `[]`: a Node project needs `"types": ["node"]`.
+- **ES module syntax only.** Named exports (`export default` only where a tool requires it); no
+  `namespace`, `import = require()`, or `/// <reference path>` in new code
+  ([why](references/modules.md#es-module-syntax-only)).
+- **List ambient types.** `types` defaults to `[]`: a Node project needs `"types": ["node"]`.
 
 ## Typed libraries (schema, codec, builder)
 
@@ -87,17 +89,21 @@ optional keys as `?:`, brands, `Result` over throwing, and type-level tests.
 
 ## Gate
 
-A change is done when it clears [references/review.md](references/review.md) for the sections it touches and these pass:
+A change is done when it clears [references/review.md](references/review.md) for the sections it touches
+and these pass:
 
 ```bash
 tsc --noEmit        # strict config, covering src and tests; proves every expectTypeOf and @ts-expect-error
+# Type-aware lints tsc lacks (floating promises, await on a non-promise). Needs the oxlint-tsgolint
+# release for the project's TS version (`@7` for TS 7). Findings are warnings: --deny-warnings fails them.
+oxlint --type-aware --deny-warnings
 vitest run          # runtime tests
 ```
 
 Use the project's own scripts when it has them (`npm run typecheck`, a linter), on the same paths. A
-config change also passes the Verify step in [references/tsconfig.md](references/tsconfig.md#verify). A snippet in a
-chat answer has no project: when you can, type-check it in a scratch file under the base config; walk
-review.md either way.
+config change also passes the Verify step in [references/tsconfig.md](references/tsconfig.md#verify). A
+snippet in a chat answer has no project: when you can, type-check it in a scratch file under the base
+config; walk review.md either way.
 
 ## Where things live
 

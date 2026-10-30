@@ -60,6 +60,11 @@ and throws only for programmer bugs. Start from [`../templates/result.ts`](../te
 `Ok`/`Err`, a `ValidationError` with a path, and a **closed** `ErrorCode` union so callers can switch
 over every code exhaustively.
 
+## API shape
+
+A public function takes at most two required positional parameters; optional ones go in one options
+object. Call sites stay readable (no `f(x, true, false)`), and a new option doesn't break callers.
+
 ## Discriminated unions in the DSL
 
 For `discriminatedUnion(key, variants)`, index the variants by their literal discriminant (a `Map` or
@@ -79,9 +84,10 @@ Split by **constructor family**:
 - `combinators.ts` — union / discriminatedUnion / lazy / refine / transform
 - `errors.ts` / `result.ts` — validation errors + `Result` helpers
 
-`index.ts` exports the public API only; implementation details stay unexported, or `export type` where
-needed. Done when a stranger finds `ValidationError`, `Result`, and `string()`/`object()` in ≤3 files,
-and the README shows `Infer<typeof schema>` once.
+`index.ts` exports the public API only; implementation details stay unexported. Every type named in an
+exported signature is exported too (`export type`), so callers never dig it out with
+`Parameters<typeof f>[0]`. Done when a stranger finds `ValidationError`, `Result`, and
+`string()`/`object()` in ≤3 files, and the README shows `Infer<typeof schema>` once.
 
 ## Tests
 

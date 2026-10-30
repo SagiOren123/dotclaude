@@ -87,3 +87,6 @@ what you do *not* want across a **boundary you are trying to keep stable** — e
 contract should not silently change because you refactored an internal function's return type.
 Pocock's rule: **derive when the two should change together; decouple (write the type explicitly) when
 one is a contract that must stay put even if the other moves.**
+
+Prefer `interface B extends A` over `Pick<A, …>` when `B` is a named, stable shape: rename and
+find-references follow `extends`, not `Pick`.

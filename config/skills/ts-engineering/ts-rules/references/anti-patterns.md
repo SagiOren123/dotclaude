@@ -80,6 +80,17 @@ charge(userId); // compiles — aliases are erased; both are just string
 A JSDoc tag is not a brand. Use `Brand<T, B>` so `UserId` is not assignable to `OrderId`, and prove it
 with `@ts-expect-error`. See [`annotations-and-inference.md`](annotations-and-inference.md).
 
+### Parsing numbers with `+`, `parseInt`, or `.map(parseInt)`
+
+```ts
+['11', '5', '10'].map(parseInt); // [11, NaN, 2] — map passes the index as the radix
+parseInt('12 dwarves');          // 12 — trailing characters ignored
+Number(''); Number(' ');         // 0, 0 — blank input parses
+```
+
+Parse with `Number(s)`, then reject `NaN` and a blank `s`, or parse through the boundary schema.
+Never `+s`, `parseInt(s)` for base 10, or `.map(parseInt)`.
+
 ## Generics and derived types
 
 ### The pointless type parameter
@@ -255,8 +266,8 @@ of unknown shape, `unknown` for any value.
 ```
 
 `strict` does not include `noUncheckedIndexedAccess`. Without it, `arr[0]` is typed `T` even when the
-array is empty — the most common crash a "strict" project still ships. Add it (and
-`noImplicitOverride`).
+array is empty — the most common crash a "strict" project still ships. Add it (and the
+other extras in the [base](tsconfig.md)).
 
 ### Weakening the config to silence errors
 
@@ -270,32 +281,24 @@ the whole config.
 
 ### Leaving `module` to default
 
-Omitting `module` leaves resolution to a default that has changed across versions (derived from
-`target` before 6.0, `esnext` since) and names no runtime. Set it: `nodenext` for Node, `preserve` for
-a bundler.
+Omitting `module` leaves resolution to a default (`esnext`) that names no runtime. Set it: `nodenext`
+for Node, `preserve` for a bundler.
 
-### Relying on ambient `@types` after 6.0
+### Relying on ambient `@types`
 
 ```ts
 process.env.HOME; // error: Cannot find name 'process' — @types/node is installed but not loaded
 ```
 
-Since 6.0 `types` defaults to `[]`, so installed `@types/*` packages are no longer loaded
-automatically. List what the project uses: `"types": ["node"]`. Don't restore the old behavior with
-`["*"]` unless you want every `@types` package in `node_modules` in scope.
+`types` defaults to `[]`, so installed `@types/*` packages are not loaded automatically. List what
+the project uses: `"types": ["node"]`. Don't use `["*"]` unless you want every `@types` package in
+`node_modules` in scope.
 
-### Options 7.0 removed
+### Rejected options
 
-6.0 deprecated these; 7.0 rejects them ("Option 'baseUrl' has been removed"):
-
-- `baseUrl`, `outFile`, `downlevelIteration`
-- `moduleResolution: "node"`/`"node10"`/`"classic"`
-- `target: "es5"`
-- `module: "amd"`/`"umd"`/`"system"`/`"none"`
-- `false` for `esModuleInterop`, `allowSyntheticDefaultImports`, `alwaysStrict`
-
-Replace `baseUrl` + `paths` with `paths` alone (resolved relative to the tsconfig) or package
-`imports`; move resolution to `nodenext` or `bundler`. `ignoreDeprecations: "6.0"` only postponed this.
+7.0 fails on `baseUrl`, `moduleResolution: node10` and the other removed options, and the error
+names it ("Option 'baseUrl' has been removed"). Replace `baseUrl` + `paths` with `paths` alone
+(resolved relative to the tsconfig) or package `imports`; move resolution to `nodenext` or `bundler`.
 
 ### Both `tsc` and a bundler emitting
 

@@ -1,8 +1,7 @@
-/** Recommended Result + ValidationError shape.
- *
- * Copy/adapt when a library returns structured success|failure instead of
- * throwing for expected validation errors.
- */
+// Recommended Result + ValidationError shape.
+//
+// Copy/adapt when a library returns structured success|failure instead of
+// throwing for expected validation errors.
 
 export type PathSegment = string | number;
 export type Path = readonly PathSegment[];

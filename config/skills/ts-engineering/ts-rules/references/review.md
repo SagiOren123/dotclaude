@@ -54,14 +54,14 @@ When callers depend on the types the library infers. `typed-library.md`
 ## §4 Config
 
 - [ ] **The small explicit base**, not `tsc --init`'s commented dump. `tsconfig.md`
-- [ ] **`strict: true`** written out and never partially disabled; **`noUncheckedIndexedAccess`** and **`noImplicitOverride`** on. `strictness.md`
+- [ ] **`strict: true`** written out and never partially disabled; **`noUncheckedIndexedAccess`**, **`noImplicitOverride`**, **`noImplicitReturns`** and **`noFallthroughCasesInSwitch`** on. `strictness.md`
 - [ ] **`module` set explicitly** — `nodenext` (Node runs it) or `preserve` (a bundler does). `modules.md`
 - [ ] **One emitter** — `tsc` (`outDir`) or a bundler (`"noEmit": true`), not both.
 - [ ] **`verbatimModuleSyntax`** and **`isolatedModules`** on; **`erasableSyntaxOnly`** when the runtime only strips types.
-- [ ] **`types` lists the ambient packages used** (`"node"`, test globals) — it defaults to `[]` since 6.0.
+- [ ] **`types` lists the ambient packages used** (`"node"`, test globals) — it defaults to `[]`.
 - [ ] **`target`/`lib` aligned**; `dom` only when it runs in the browser.
-- [ ] **Library?** `declaration: true` (+ `composite`/`declarationMap` in a monorepo).
-- [ ] **Nothing 7.0 removed** — `anti-patterns.md` § Options 7.0 removed.
+- [ ] **Library?** `declaration: true`, `isolatedDeclarations: true` (+ `composite`/`declarationMap` in a monorepo).
+- [ ] **No rejected options** (`baseUrl`, `moduleResolution: node10`) — `anti-patterns.md` § Rejected options.
 - [ ] **The Verify step in `tsconfig.md` passes** — `--showConfig` as expected, the index-access probe errors.
 
 ## §5 Testing

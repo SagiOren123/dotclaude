@@ -7,7 +7,6 @@
 
 import { test, expect, expectTypeOf } from 'vitest';
 
-// ── module under test ──────────────────────────────────────────────
 const ROLES = ['admin', 'editor', 'viewer'] as const;
 type Role = (typeof ROLES)[number]; // 'admin' | 'editor' | 'viewer'
 
@@ -19,9 +18,7 @@ function isRole(value: string): value is Role {
 function parseId(raw: `user_${string}`): string {
   return raw.slice('user_'.length);
 }
-// ───────────────────────────────────────────────────────────────────
 
-// ── runtime: does it produce the right value? ──────────────────────
 test('isRole accepts a known role', () => {
   expect(isRole('admin')).toBe(true);
 });
@@ -34,13 +31,12 @@ test('parseId strips the prefix', () => {
   expect(parseId('user_42')).toBe('42');
 });
 
-// ── type level: does it produce the right TYPE? ────────────────────
 test('Role is exactly the three-member union', () => {
   expectTypeOf<Role>().toEqualTypeOf<'admin' | 'editor' | 'viewer'>();
 });
 
 test('isRole narrows to Role', () => {
-  const value: string = 'admin';
+  const value: string = 'admin'; // widened, so isRole has something to narrow
   if (isRole(value)) {
     expectTypeOf(value).toEqualTypeOf<Role>();
   }
@@ -51,7 +47,6 @@ test('parseId signature is string -> string, never any', () => {
   expectTypeOf(parseId).returns.not.toBeAny(); // guard against an accidental `any`
 });
 
-// ── type level: does it REJECT misuse? ─────────────────────────────
 // These must be TYPE errors but must never RUN: @ts-expect-error suppresses only
 // the type error — at runtime the call still executes (parseId(42) would throw).
 // Keep them in a never-called function so tsc still checks them, Vitest never runs them.

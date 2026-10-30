@@ -11,11 +11,10 @@ Arrange the inputs, Act by calling the code, Assert the outcome. One behavior pe
 import { test, expect } from 'vitest';
 
 test('toSlug lowercases and hyphenates', () => {
-  // Arrange
   const input = '  Hello World  ';
-  // Act
+
   const slug = toSlug(input);
-  // Assert
+
   expect(slug).toBe('hello-world');
 });
 ```
