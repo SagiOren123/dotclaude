@@ -36,13 +36,13 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | to-questionnaire | skill | [`skills/to-questionnaire`](skills/to-questionnaire) | [skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` @ d81f3a1 | Turn a decision you cannot fully answer into a questionnaire for someone else to fill in. |
 | to-spec | skill | [`skills/to-spec`](skills/to-spec) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` @ d81f3a1) | Turn the current conversation into a spec on the issue tracker |
 | to-tickets | skill | [`skills/to-tickets`](skills/to-tickets) | [skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` @ 49dd158 | Break a plan into tracer-bullet tickets with declared blocking edges |
-| wayfinder | skill | [`skills/wayfinder`](skills/wayfinder) | [skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` @ 49dd158 | Map oversized work as decision tickets and resolve them one at a time |
+| wayfinder | skill | [`skills/wayfinder`](skills/wayfinder) | [skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` @ a496f55 | Map oversized work as decision tickets and resolve them one at a time |
 
 ### Engineering Workflow
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ d81f3a1 | Shared vocabulary for designing deep modules. |
+| codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ a496f55 | Shared vocabulary for designing deep modules. |
 | contract-first | skill | [`skills/contract-first`](skills/contract-first) | own | Written contract before the body; a hard-to-write contract stops the design |
 | diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ 49dd158) | Diagnosis loop for hard bugs and performance regressions. |
 | domain-modeling | skill | [`skills/domain-modeling`](skills/domain-modeling) | [skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` @ d81f3a1 | Build and sharpen a project's domain model. |
@@ -80,7 +80,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| handoff | skill | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ d81f3a1 | Compact the current conversation into a handoff document for another agent to pick up. |
+| handoff | skill | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ a496f55 | Compact the current conversation into a handoff document for another agent to pick up. |
 | retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`; skill runs and mentions: `scripts/skill-activations`); each decision (script / rule / lint / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
 | session-retro | skill | [`skills/session-retro`](skills/session-retro) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/retro` @ 4588b32) | Retrospective on one coding session: suggests environment fixes (navigation, checks, standards, tool economy). Renamed from `retro` to avoid clashing with the own `retro` |
 | save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
