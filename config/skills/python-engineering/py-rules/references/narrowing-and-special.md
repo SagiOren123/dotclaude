@@ -18,8 +18,9 @@ def describe(x: int | str | None) -> str:
 ```
 
 Forms the checker understands: `is None`/`is not None`, `isinstance(...)`, `type(x) is C`, a `Literal`
-comparison, `in` against a container, an `assert`, and a `match` on a discriminant. Structural pattern
-matching narrows cleanly:
+comparison, `in` against a container, an `assert` (for the checker only: `python -O` strips it, so write
+`if x is None: raise …` when the code relies on the check), and a `match` on a discriminant. Structural
+pattern matching narrows cleanly:
 
 ```python
 match node:
@@ -62,8 +63,8 @@ def open_file(path: Path, mode: Mode) -> IO[str]: ...   # only the three strings
 ```
 
 A `Literal` catches a typo'd mode at check time and narrows in `match`/comparison. For a named set with
-behavior, prefer an `Enum` ([`dataclasses-and-enums.md`](dataclasses-and-enums.md)); for a closed set of bare string flags at a boundary,
-`Literal` is lighter.
+behavior, prefer an `Enum` ([`dataclasses-and-enums.md`](dataclasses-and-enums.md)); for a closed set of
+bare string flags at a boundary, `Literal` is lighter.
 
 ## `TypedDict` — a dict with a known shape
 

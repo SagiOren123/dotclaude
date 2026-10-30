@@ -5,14 +5,8 @@ can't make for you. Source: PEP 8 (<https://peps.python.org/pep-0008/>).
 
 ## Naming (PEP 8)
 
-| Kind | Convention | Example |
-|---|---|---|
-| Module / package | short `snake_case` | `user_store`, `parsing` |
-| Function / variable / method | `snake_case` | `parse_id`, `retry_count` |
-| Class / type alias | `PascalCase` | `UserStore`, `RetryPolicy` |
-| Constant | `UPPER_SNAKE_CASE` | `MAX_RETRIES`, `DEFAULT_TIMEOUT` |
-| Type variable (legacy) | `PascalCase`, short | `T`, `KT`, `VT` |
-| "Internal" name | single leading underscore | `_cache`, `_normalize` |
+PEP 8 names; `ruff` rule `N` enforces them, including N818 (an exception name ends in `Error`).
+Constants are `UPPER_SNAKE_CASE`; `N` does not enforce it.
 
 - **Names carry intent.** `retry_count`, not `n`; `is_active`/`has_permission`/`should_retry` for
   booleans. A one-letter name is fine only for a throwaway loop/comprehension variable.
@@ -35,6 +29,8 @@ can't make for you. Source: PEP 8 (<https://peps.python.org/pep-0008/>).
 - **`__init__.py` is the package's public face.** Re-export the **intended public API** there — the
   constructors and types callers need — and keep implementation classes in submodules. Do **not**
   re-export every private `StringSchema` / helper just because it exists.
+- **No mutable module-level state** (caches, registries, clients): pass it in or own it in an object.
+  If it is unavoidable, make it `_`-private with a comment saying why.
 
 ### Done means navigable
 
@@ -53,7 +49,7 @@ Define `__all__` in a module (and `__init__.py`) that others import from. It is 
 exports, and it documents the public surface — everything else is implementation:
 
 ```python
-__all__ = ["UserStore", "User", "UserNotFound"]
+__all__ = ["UserStore", "User", "UserNotFoundError"]
 # not every _InternalHelper and StringSchemaImpl
 ```
 

@@ -1,7 +1,9 @@
 # Python anti-patterns
 
 Each reads as reasonable, passes a casual review, and often passes a lax checker. Each is a bug, a hole
-a strict checker would have closed, or code fighting the language.
+a strict checker would have closed, or code fighting the language. Entries the configured ruff rejects
+are left to it ([`ruff.md`](ruff.md)): mutable defaults (B006, RUF008), an implicit `Optional`
+(RUF013), `typing.List` (UP006/UP035), a bare or broad `except` (E722, BLE001).
 
 - [Idioms](#idioms)
 - [Typing](#typing)
@@ -10,19 +12,6 @@ a strict checker would have closed, or code fighting the language.
 - [Testing](#testing)
 
 ## Idioms
-
-### Bare `except` (or broad `except Exception`) that swallows
-
-```python
-try:
-    result = risky()
-except Exception:          # ← catches everything, including the bug you needed to see
-    result = None
-```
-
-This hides `AttributeError`, `TypeError`, a typo — every programming error becomes a silent `None`. Catch
-the **specific** exception you can handle (`except TimeoutError:`), and let the rest propagate. A bare
-`except:` is worse still: it also eats `KeyboardInterrupt` and `SystemExit`.
 
 ### LBYL pre-check that races
 
@@ -77,17 +66,6 @@ if os.path.splitext(full)[1] == ".txt": ...
 `Path(base) / sub / f"{name}.txt"`, then `.suffix == ".txt"`. `pathlib` is typed, composable, and reads
 as paths rather than strings.
 
-### Mutable default argument
-
-```python
-def add(item, bucket=[]):   # ← the SAME list is shared across every call
-    bucket.append(item)
-    return bucket
-```
-
-The default is evaluated once at definition, so calls accumulate into one shared list. Use `None`:
-`def add(item, bucket=None): bucket = [] if bucket is None else bucket`.
-
 ### String-building a query across a trust boundary
 
 ```python
@@ -124,16 +102,6 @@ user.emial                              # no error — Any disabled the check
 narrow. `mypy --strict` does not flag an explicit `-> Any` (only the opt-in `disallow_any_explicit`
 does), so the fix is to not declare it.
 
-### Optional left implicit by a `None` default
-
-```python
-def greet(name: str = None) -> str:     # ← type says str, default says otherwise
-    return f"hi {name}"
-```
-
-The type is a lie — `name` can be `None`. Spell it: `name: str | None = None`, then handle the `None`.
-A strict checker rejects the incompatible default; a lax one ships the bug.
-
 ### Typing a read-only parameter as an invariant `list`, which rejects a subtype
 
 ```python
@@ -166,18 +134,8 @@ result = legacy_call()  # type: ignore   # ← hides this error and every future
 ```
 
 A bare suppression silences *every* error on the line forever, including new ones a refactor
-introduces. Use `# type: ignore[assignment]` or `# noqa: RULE` with the specific code and a reason —
-with `--strict`'s `warn_unused_ignores`, the mypy one self-cleans when the underlying error disappears.
-
-### `typing.List` / `typing.Dict` instead of builtins
-
-```python
-from typing import List, Dict
-def f(xs: List[int]) -> Dict[str, int]: ...   # ← deprecated aliases
-```
-
-PEP 585 made the builtins subscriptable years ago: `list[int]`, `dict[str, int]`. The `typing` aliases
-are legacy noise (`ruff` rule `UP` flags them).
+introduces. ruff `PGH` and mypy `ignore-without-code` reject it; no tool checks the reason, so write one
+after the code.
 
 ### `Any`-typed `**kwargs` swallowing the contract
 
@@ -223,17 +181,6 @@ class Job:
 Admits `running and finished`, a `result` while `error` is set, and every other contradiction. Model the
 states as a union (`Running | Finished | Errored`) so the impossible combinations can't be constructed.
 See [`illegal-states.md`](illegal-states.md).
-
-### Mutable default on a dataclass field
-
-```python
-@dataclass
-class Cart:
-    items: list[str] = []      # ← dataclass raises, and the intent (shared list) is a bug anyway
-```
-
-A mutable default is the shared-state trap; `@dataclass` rejects a bare `[]`. Use
-`field(default_factory=list)`.
 
 ### A dict passed around as an ad-hoc record
 

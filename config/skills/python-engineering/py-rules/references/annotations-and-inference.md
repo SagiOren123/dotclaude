@@ -58,6 +58,9 @@ def load(raw: str) -> dict[str, object]:      # not dict[str, Any]
 An explicit `Any` is sometimes unavoidable (a genuinely dynamic API) — when it is, annotate it *and*
 comment why, so it is a decision, not an accident. Never let `Any` be the silent default.
 
+A callback whose return you ignore is `Callable[..., object]`: `Callable[..., None]` rejects a callback
+that returns a value.
+
 ## Return types earn their keep
 
 Annotating the return type of a public function is the highest-value annotation: it is the contract, it

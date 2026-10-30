@@ -9,7 +9,7 @@ Holding resources correctly, iterating lazily, and dispatching on structure. Sou
 `open()`/`close()` pair.
 
 ```python
-with open(path, encoding="utf-8") as f:      # closed even if parse() raises
+with path.open(encoding="utf-8") as f:       # closed even if parse() raises
     data = parse(f.read())
 ```
 
@@ -19,7 +19,7 @@ with open(path, encoding="utf-8") as f:      # closed even if parse() raises
 from contextlib import ExitStack
 
 with ExitStack() as stack:
-    files = [stack.enter_context(open(p, encoding="utf-8")) for p in paths]
+    files = [stack.enter_context(p.open(encoding="utf-8")) for p in paths]
     ...                                       # all closed on exit
 ```
 

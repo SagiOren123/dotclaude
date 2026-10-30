@@ -6,31 +6,27 @@ touches. Each item names its home in `references/` when the reasoning is longer 
 
 ## §1 Idioms
 
-- [ ] **Exceptions are specific** — no bare `except:` and no broad `except Exception` that swallows; the happy path isn't buried in pre-checks (EAFP). `pythonic.md`
+- [ ] **The happy path isn't buried in pre-checks** (EAFP). `pythonic.md`
 - [ ] **`None` tested with `is None`**, not truthiness, wherever `0`/`""`/`[]` could be valid.
 - [ ] **Transform/filter loops are comprehensions**; anything lazy or large is a **generator**, not a materialized list.
 - [ ] **`enumerate`/`zip(strict=True)`** instead of `range(len(...))` and manual index bookkeeping.
 - [ ] **Every resource is in a `with`** (or `ExitStack`/`@contextmanager`) — no manual `close()` in a `finally`. `resources-and-flow.md`
 - [ ] **`pathlib.Path`** for all path work; **f-strings** for interpolation; **t-strings** across a trust boundary (3.14).
 - [ ] **`match`** used where the code was an `isinstance` ladder over data shapes.
-- [ ] **No mutable default arguments** (`=[]`/`={}`) — use `None` and build inside.
 - [ ] **No untrusted input string-built into SQL/HTML/shell** — parameters or a t-string-aware API.
-- [ ] **PEP 8 names**, no shadowed builtins, absolute imports, no wildcard imports, no work at import time. `naming-and-structure.md`
+- [ ] **Absolute imports**, no work at import time. `naming-and-structure.md`
 - [ ] **Modules stay navigable** — cut by family, no god-file left beside the tiny extracted helpers; a stranger finds errors/result/constructors in ≤3 files; `__all__` lists the public surface, not every impl class.
 
 ## §2 Types
 
 - [ ] **Boundaries annotated** — every public function's params and return type; module-level/exported values. Locals left to inference. `annotations-and-inference.md`
 - [ ] **No implicit `Any`** — untyped edges taken as `object` or a precise type and **narrowed**; any explicit `Any` is commented with why.
-- [ ] **Optionals spelled `X | None`** — and a `None` default carries `| None` in the type.
-- [ ] **Builtins for generics** (`list[int]`), **`|` for unions** — not `typing.List`/`Optional`/`Union`.
-- [ ] **PEP 695 generics** (`class C[T]`, `def f[T]`, `type A[T]`) on 3.12+; legacy `TypeVar` only for a lower floor. `generics-and-protocols.md`
 - [ ] **`Protocol`** where only a structural shape is needed; **read-only params** typed `Sequence`/`Iterable`, not invariant `list`.
 - [ ] **Nominal IDs branded** (`NewType` / phantom tag) when the same runtime type must not mix.
 - [ ] **Narrowing, not `cast`** — `isinstance`/`match`/`is None`/`TypeIs` (prefer `TypeIs` over `TypeGuard`). A `cast` after a validated boundary is OK if commented. `narrowing-and-special.md`
 - [ ] **`Literal`** for fixed value sets, **`Final`** for constants.
 - [ ] **No `from __future__ import annotations` on 3.14+**; forward refs resolve without it.
-- [ ] **Every suppression carries a code and a reason** — `# type: ignore[code]`, `# noqa: RULE`; never bare.
+- [ ] **Every suppression carries a reason** after its code (ruff `PGH` and mypy enforce the code).
 
 ### Typed libraries (schema, codec, builder)
 
@@ -45,7 +41,6 @@ When callers depend on the types the library infers. `builder-dsl.md`
 - [ ] **No contradictory states** — booleans/optionals that can't all be valid are a **union of variants**, not fields on one record. `illegal-states.md`
 - [ ] **Exhaustive `match`** over unions ends in `assert_never(...)` so a new variant fails the type check.
 - [ ] **Internal records are `@dataclass(frozen=True, slots=True)`** — mutability is a justified exception. `dataclasses-and-enums.md`
-- [ ] **Mutable field defaults use `field(default_factory=...)`** — never a bare `[]`/`{}`.
 - [ ] **Named value sets are `Enum`/`StrEnum`/`IntEnum`**, not bare constants; comparisons use the member (`is Status.OPEN`).
 - [ ] **No untyped `dict` as a record** — a dataclass (owned) or `TypedDict` (annotating a foreign dict).
 - [ ] **External input validated once, at the boundary**, with pydantic v2 (`model_validate` / `TypeAdapter.validate_python` / `model_validate_json`) → trusted internal type. `boundary-validation.md`
@@ -57,7 +52,7 @@ When callers depend on the types the library infers. `builder-dsl.md`
 When the change touches project setup.
 
 - [ ] **`uv` manages the env** — `uv add`/`uv add --dev`; **`uv.lock` committed**; CI runs `uv sync --locked`. `uv-and-project.md`
-- [ ] **`ruff` is the only lint+format tool** — black/isort/flake8/pyupgrade removed; `[tool.ruff.lint] select` is deliberate (at least `E,F,I,UP,B,SIM,RUF`). `ruff.md`
+- [ ] **`ruff` is the only lint+format tool**; `[tool.ruff.lint] select` is deliberate (at least `E,F,I,UP,B,SIM,RUF`). `ruff.md`
 - [ ] **`mypy` configured `strict = true`** under `[tool.mypy]`; or pyright `typeCheckingMode = "strict"`. `type-checking.md`
 - [ ] **Untyped imports handled per module** (stubs, or `[[tool.mypy.overrides]]`), not a global `ignore_missing_imports`.
 - [ ] **All config in `pyproject.toml`** — no `setup.py`/`setup.cfg`/`mypy.ini`/`.flake8`/`pytest.ini`.

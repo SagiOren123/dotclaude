@@ -20,7 +20,6 @@ if sys.version_info >= (3, 13):
 else:
     from typing_extensions import TypeIs
 
-# ── module under test ────────────────────────────────────────────────
 ROLES: tuple[str, ...] = ("admin", "editor", "viewer")
 type Role = Literal["admin", "editor", "viewer"]
 
@@ -38,13 +37,11 @@ def parse_id(raw: str) -> str:
     return raw.removeprefix(prefix)
 
 
-# ── a fixture: shared, typed test data ───────────────────────────────
 @pytest.fixture
 def sample_ids() -> list[str]:
     return ["user_1", "user_2", "user_42"]
 
 
-# ── runtime: does it produce the right value? ────────────────────────
 @pytest.mark.parametrize("value", ["admin", "editor", "viewer"])
 def test_is_role_accepts_known_roles(value: str) -> None:
     assert is_role(value)
@@ -68,7 +65,6 @@ def test_parse_id_raises_on_bad_prefix() -> None:
         parse_id("order_1")
 
 
-# ── type level: does it produce the right TYPE? ──────────────────────
 def test_is_role_narrows_to_role() -> None:
     value = "admin"
     if is_role(value):
@@ -79,7 +75,6 @@ def test_parse_id_return_type_is_str() -> None:
     assert_type(parse_id("user_1"), str)  # exactly str — not Any, not str | None
 
 
-# ── type level: does it REJECT misuse? ───────────────────────────────
 def _rejected_misuse() -> None:
     """Never called at runtime; exists so mypy verifies these calls are rejected.
 

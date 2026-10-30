@@ -75,8 +75,9 @@ for name, score in zip(names, scores, strict=True):   # strict=True catches leng
 ## f-strings, and t-strings for safe templating
 
 **f-strings** are the default interpolation — `f"{user.name} scored {score:.1f}"`. Use `=` for debug
-(`f"{value=}"`). Never build strings with `+` concatenation or `%`. Logging is the exception: pass
-`%s` args (`log.info("%s took %.3fs", label, t)`) so formatting is skipped when the level is off.
+(`f"{value=}"`). Never build strings with `+` concatenation or `%`. Logging is the exception (ruff
+`G004`): pass `%s` args (`log.info("%s took %.3fs", label, t)`) so formatting is skipped when the level
+is off.
 
 **t-strings** (PEP 750, Python 3.14) return a `Template` capturing the static and interpolated parts
 *separately*, so a library can process them safely — the injection-resistant path for SQL/HTML/shell

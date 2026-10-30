@@ -23,7 +23,7 @@ Ruff has hundreds of rules across many plugin "codes." Start deliberate, not wit
 
 ```toml
 [tool.ruff]
-line-length = 100
+line-length = 99      # PEP 8's ceiling
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -38,6 +38,10 @@ select = [
     "RUF",      # ruff's own rules
     "A",        # flake8-builtins (shadowing builtins)
     "PTH",      # flake8-use-pathlib (flag os.path in favor of pathlib)
+    "N",        # pep8-naming (N818: an exception name ends in Error)
+    "BLE",      # flake8-blind-except (a broad except Exception that swallows)
+    "PGH",      # pygrep-hooks (a bare type: ignore or noqa, without a code)
+    "G004",     # logging call with an f-string
 ]
 ignore = [
     "E501",     # line length — the formatter handles it; don't double-report
@@ -51,7 +55,7 @@ Notes on the selection:
 
 - **`UP`** modernizes: it flags `typing.List` → `list`, `Optional[X]` → `X | None`, and other
   version-appropriate rewrites — it enforces several typing rules mechanically.
-- **`B`** catches the mutable-default-argument bug and other bugbears [`anti-patterns.md`](anti-patterns.md) warns about.
+- **`B`** catches the mutable-default-argument bug and other bugbears.
 - **`PTH`** nudges `os.path` → `pathlib`, matching the idiom rule.
 - Add `"S"` (flake8-bandit) for security linting on a service; add `"D"` (pydocstyle) only if you want
   enforced docstrings. Grow the set as the team agrees, not all at once.

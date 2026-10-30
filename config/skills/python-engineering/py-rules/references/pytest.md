@@ -6,12 +6,11 @@ Structure, naming, fixtures, and parametrization. Source: <https://docs.pytest.o
 
 ```python
 def test_discount_applies_percentage_off_price() -> None:
-    # Arrange
     price = Decimal("100")
     rate = 0.20
-    # Act
+
     result = discount(price, rate)
-    # Assert
+
     assert result == Decimal("80.00")
 ```
 

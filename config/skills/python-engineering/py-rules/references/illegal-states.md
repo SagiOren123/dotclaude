@@ -91,9 +91,12 @@ Shape = Circle | Square
 
 def area(s: Shape) -> float:
     match s.kind:
-        case "circle": return math.pi * s.radius**2
-        case "square": return s.side**2
-        case _ as unreachable: assert_never(unreachable)
+        case "circle":
+            return math.pi * s.radius**2
+        case "square":
+            return s.side**2
+        case _ as unreachable:
+            assert_never(unreachable)
 ```
 
 The `Literal` tag makes the union self-describing (useful at a serialization boundary) and still drives

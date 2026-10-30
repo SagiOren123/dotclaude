@@ -13,7 +13,7 @@ strict = true
 
 # quality-of-life beyond the strict bundle:
 warn_unreachable = true
-enable_error_code = ["redundant-expr", "possibly-undefined"]
+enable_error_code = ["redundant-expr", "possibly-undefined", "ignore-without-code"]
 ```
 
 Run it as `uv run mypy --strict src tests` — with `strict = true` configured you don't need the flag.
@@ -60,7 +60,8 @@ cfg: Config = legacy_lib.load()  # type: ignore[assignment]  # stub says dict[st
 ```
 
 Under `--strict`, `warn_unused_ignores` makes the comment error out once the underlying problem is fixed,
-so suppressions don't rot. A bare `# type: ignore` (no code) hides future errors too — never use it.
+so suppressions don't rot. A bare `# type: ignore` (no code) hides future errors too;
+`ignore-without-code` rejects it.
 
 ## pyright / basedpyright — the fast alternative
 
