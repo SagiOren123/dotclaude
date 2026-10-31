@@ -88,8 +88,24 @@ parseInt('12 dwarves');          // 12 — trailing characters ignored
 Number(''); Number(' ');         // 0, 0 — blank input parses
 ```
 
-Parse with `Number(s)`, then reject `NaN` and a blank `s`, or parse through the boundary schema.
-Never `+s`, `parseInt(s)` for base 10, or `.map(parseInt)`.
+`Number(s)` alone is no better: it accepts `' 3'`, `'1e2'` and `'0x10'`. Match the format first
+(`/^\d+$/` for a whole number), then convert and range-check, or parse through the boundary schema
+([errors-and-values.md](errors-and-values.md#numbers-from-outside)). Never `+s`, `parseInt(s)` for base
+10, or `.map(parseInt)`.
+
+### Object keys assumed to come back in input order
+
+```ts
+const doc = JSON.parse('{"b": 1, "10": 2}');
+Object.keys(doc); // ['10', 'b'] — integer-like keys enumerate first, ascending
+```
+
+`Object.keys`, `Object.entries` and `for…in` list integer-like keys (`"10"`, `"5"`) before every other
+key, whatever order the source had. A spec that says "report keys in input order" breaks only on
+inputs with numeric-looking keys, so tests built from typical keys pass. When order matters, recover it
+from the source text (a small scanner over the validated JSON), or keep the data as an array of
+entries. A `Map` keeps insertion order for every key, but `JSON.parse` has already reordered the object
+it would be built from.
 
 ## Generics and derived types
 
