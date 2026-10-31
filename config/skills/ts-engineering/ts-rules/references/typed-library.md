@@ -19,7 +19,7 @@ type User = Infer<typeof User>; // { id: string; age?: number }
 ```
 
 No `any` and no bare `unknown` may come out of `Infer` where the schema declared a shape — pin it with
-`expectTypeOf(...).not.toBeAny()` ([type-tests.md](type-tests.md)).
+`expectTypeOf(...).not.toBeAny()` ([tests.md](tests.md#the-any-trap)).
 
 ## `InferShape` — optional keys as `?: T`, not required `T | undefined`
 
@@ -45,13 +45,12 @@ type InferShape<S extends Shape> = Prettify<
 ```
 
 Two key-remapped halves (required, optional) intersected, then `Prettify` flattens the intersection so
-hovers show one object. Key remapping itself: [mapped-and-conditional.md](mapped-and-conditional.md).
+hovers show one object. Key remapping itself: [generics.md](generics.md#mapped-conditional-and-template-literal-types).
 
 ## Brands for nominal IDs
 
-When a library hands out IDs that are all `string` at runtime, brand them so `UserId` can't be passed
-as `OrderId` — the `Brand<T, B>` helper in [annotations-and-inference.md](annotations-and-inference.md).
-A `brand()` combinator returns `Schema<Brand<T, B>>` after validating, so the brand is earned, not cast.
+Brands use the `Brand<T, B>` helper in [types.md](types.md#brands-for-nominal-ids). A `brand()`
+combinator returns `Schema<Brand<T, B>>` after validating, so the brand is earned, not cast.
 
 ## `Result` over throwing
 
@@ -70,7 +69,7 @@ object. Call sites stay readable (no `f(x, true, false)`), and a new option does
 
 For `discriminatedUnion(key, variants)`, index the variants by their literal discriminant (a `Map` or
 record) instead of trying each variant's parser in turn — clearer errors and less work. Keep a
-`never` fallback for unknown tags ([unions-and-narrowing.md](unions-and-narrowing.md)).
+`never` fallback for unknown tags ([types.md](types.md#discriminated-unions-and-never)).
 
 ## Source layout
 
@@ -94,4 +93,12 @@ exported signature is exported too (`export type`), so callers never dig it out 
 
 The public types are the contract, so they are tested like one: `expectTypeOf` on every `Infer` result,
 `@ts-expect-error` on every misuse the types must reject (wrong brand, missing required key), and
-`tsd` on the built `.d.ts` before release ([type-tests.md](type-tests.md)).
+`tsd` on the built `.d.ts` before release ([tests.md](tests.md#tsd-and-expect-type)).
+
+## Done when
+
+- `Infer<typeof schema>` is precise: no `any`, no `unknown` where a shape was declared.
+- Optional keys are inferred as `?: T`, not a required `T | undefined` (`InferShape`).
+- `parse` returns `ParseResult<T>` with a closed `ErrorCode`.
+- The public types are pinned by type-level tests, rejections included.
+- The source is split by constructor family, and `index.ts` exports the public API only.

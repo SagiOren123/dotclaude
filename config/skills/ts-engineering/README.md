@@ -1,6 +1,6 @@
 # ts-engineering
 
-TypeScript Engineering. Strict TypeScript 7: non-negotiables, a Gate, templates, and references for types, generics and derived types, annotations vs assertions, tsconfig, testing, and the standards.
+TypeScript Engineering. Strict TypeScript 7: non-negotiables, a Gate, templates, and one reference per topic.
 
 **Installed.** It lives in `config/`, so `./sync.sh` links its one skill into `~/.claude/skills/`:
 
@@ -8,7 +8,7 @@ TypeScript Engineering. Strict TypeScript 7: non-negotiables, a Gate, templates,
 |---|---|
 | `ts-rules` | `/ts-rules` |
 
-`ts-rules` holds the non-negotiables and the Gate, and routes to the rest of its folder: `references/` (with `standards/`) and `templates/`. To uninstall, move the whole folder and re-sync:
+`ts-rules` holds the non-negotiables and the Gate, and routes to `references/` and `templates/`. To uninstall, move the whole folder and re-sync:
 
 ```bash
 mv config/skills/ts-engineering archive/skills/ && ./sync.sh
