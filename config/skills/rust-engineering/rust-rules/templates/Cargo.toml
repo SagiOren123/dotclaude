@@ -22,13 +22,25 @@ pedantic = { level = "warn", priority = -1 }
 # Restriction lints, off by default; clippy.toml re-allows them in tests.
 unwrap_used = "deny"
 expect_used = "deny"
+panic = "warn"  # Return an error; an invariant panic goes under #[expect(clippy::panic, reason = "…")].
+todo = "warn"
+unimplemented = "warn"
 dbg_macro = "warn"
 allow_attributes = "warn"  # Use #[expect(lint, reason = "…")]; it warns once stale.
 allow_attributes_without_reason = "warn"
 undocumented_unsafe_blocks = "warn"  # Every unsafe block and impl gets a // SAFETY: comment.
+unnecessary_safety_comment = "warn"  # SAFETY: only on unsafe code, so the comment stays meaningful.
+unnecessary_safety_doc = "warn"
 print_stdout = "warn"  # println! panics on a closed pipe; write through io::stdout().lock().
 let_underscore_must_use = "warn"  # `let _ =` on a Result or #[must_use] value drops the error.
 unused_result_ok = "warn"  # A bare .ok() statement discards the error.
+map_err_ignore = "warn"  # .map_err(|_| …) drops the source error; keep it as the cause.
+assertions_on_result_states = "warn"  # assert!(r.is_ok()) hides the error; use r.unwrap() or `?`.
+exit = "deny"  # process::exit skips destructors; return ExitCode from main.
+string_slice = "warn"  # &s[a..b] panics off a char boundary; slice bytes or use char_indices.
+unchecked_time_subtraction = "deny"  # Instant - Duration panics on underflow; use checked_sub.
+# Not panic_in_result_fn: it flags assert! in tests that return Result, and
+# no clippy.toml key exempts them.
 # Noisy pedantic lints most real repos allow (uv, ruff).
 must_use_candidate = "allow"
 
