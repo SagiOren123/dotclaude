@@ -19,6 +19,19 @@ comment that justifies it.
 - [ ] **`noUncheckedIndexedAccess` `undefined` handled** at every index and record access — not silenced with `!`.
 - [ ] **No `{}` as "an object"** — `Record<string, unknown>` or `unknown` instead. `the-weird-parts.md`
 
+### Errors and values
+
+`errors-and-values.md`
+
+- [ ] **Expected failures returned as `Result<T, E>`**, not thrown, in app code as well as libraries; `E` a closed union of tagged errors; `throw` only on bug paths.
+- [ ] **Every `Result` and `Promise` consumed** — matched, returned, or `void`ed with a comment.
+- [ ] **Third-party throws converted at the call site** in a `try` around that one call, not a wide `try` around the function.
+- [ ] **Untrusted input parsed once at the boundary** into domain types; invariant-carrying values are brands created only by their parse function; untrusted keys looked up via `Map` or `Object.hasOwn`.
+- [ ] **External numbers checked** — `Number.isSafeInteger` plus range, digit strings matched by pattern, `bigint` where a value can pass 2^53.
+- [ ] **No argument mutated** — new values returned; a no-op state change returns the same object; parameters `readonly`.
+- [ ] **No `boolean` flag argument picking behaviour** — a literal union instead.
+- [ ] **One absent value** — `undefined`; `null` only where an external format forces it, converted at the boundary.
+
 ## §2 Generics and derived types
 
 - [ ] **Every type parameter earns its place** — it links two or more positions; delete it if removing it says the same thing. `generics.md`
@@ -38,7 +51,7 @@ When callers depend on the types the library infers. `typed-library.md`
 
 - [ ] **`Infer<typeof schema>` is precise** — no `any`, no `unknown` where a shape was declared.
 - [ ] **Optional keys inferred as `?: T`**, not a required `T | undefined` (`InferShape`).
-- [ ] **`Result` at validation boundaries** — bad input is returned, not thrown; closed `ErrorCode` (`templates/result.ts`).
+- [ ] **`ParseResult<T>` from `parse`**, with a closed `ErrorCode` (`templates/result.ts`).
 - [ ] **Public types pinned by type-level tests**, rejections included.
 - [ ] **Source stays navigable** — split by constructor family, `index.ts` exports the public API only.
 

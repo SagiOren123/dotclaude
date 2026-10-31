@@ -37,6 +37,19 @@ service, a CLI, a library, or a browser app.
 - **`interface` for object shapes that may be extended or implemented; `type` for unions,
   intersections, tuples, and mapped/conditional types.** One declaration per concept.
 
+## Errors and values
+
+Rust's defaults, written into the types.
+[references/errors-and-values.md](references/errors-and-values.md) owns the detail.
+
+- **Expected failure is a value.** It returns `Result<T, E>` ([templates/result.ts](templates/result.ts)),
+  with `E` a closed union of tagged errors. `throw` is for bugs only. Propagate with an early
+  `if (!r.ok) return r`, and use every `Result` you get.
+- **Parse, don't validate.** Untrusted input is parsed once, at the boundary, into domain types and
+  brands. Past the boundary, nothing re-checks.
+- **Borrow arguments, return new values.** A function never mutates what it was given. Parameters
+  and fields are `readonly`.
+
 ## Generics and derived types
 
 - **A type parameter must relate two positions.** If deleting `<T>` leaves the signature saying the
@@ -73,7 +86,7 @@ service, a CLI, a library, or a browser app.
 ## Typed libraries (schema, codec, builder)
 
 A library whose *callers* depend on the types it infers has a stricter bar: a working `Infer<S>`,
-optional keys as `?:`, brands, `Result` over throwing, and type-level tests.
+optional keys as `?:`, brands, structured `ParseResult` errors, and type-level tests.
 [references/typed-library.md](references/typed-library.md) owns it.
 
 ## Testing
@@ -118,7 +131,8 @@ config; walk review.md either way.
 | Generic functions and types, constraints, over-generic APIs | [references/generics.md](references/generics.md) |
 | `keyof`, `typeof`, indexed access, `ReturnType`; deriving vs decoupling | [references/deriving.md](references/deriving.md) |
 | Mapped, conditional, `infer`, distributivity, template-literal types | [references/mapped-and-conditional.md](references/mapped-and-conditional.md) |
-| A typed library: `InferShape`, brands, `Result`, source layout | [references/typed-library.md](references/typed-library.md), [templates/result.ts](templates/result.ts) |
+| `Result` vs `throw`, parsing untrusted input, external numbers, `bigint`, no argument mutation, flag args, `null` | [references/errors-and-values.md](references/errors-and-values.md), [templates/result.ts](templates/result.ts) |
+| A typed library: `InferShape`, brands, `ParseResult`, source layout | [references/typed-library.md](references/typed-library.md), [templates/result.ts](templates/result.ts) |
 | Annotation vs `satisfies` vs `as`, `!`, `as const` | [references/satisfies-vs-as.md](references/satisfies-vs-as.md) |
 | `@ts-expect-error` vs `@ts-ignore`, when suppressing is legitimate | [references/error-suppression.md](references/error-suppression.md) |
 | Excess property checks, evolving `any`, `{}`, type vs value worlds, `this` | [references/the-weird-parts.md](references/the-weird-parts.md) |

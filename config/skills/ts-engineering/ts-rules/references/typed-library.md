@@ -10,7 +10,7 @@ The schema value is the source; the type is derived from it, never written besid
 
 ```ts
 interface Schema<T> {
-  parse(input: unknown): Result<T>;
+  parse(input: unknown): ParseResult<T>;
 }
 type Infer<S> = S extends Schema<infer T> ? T : never;
 
@@ -55,10 +55,11 @@ A `brand()` combinator returns `Schema<Brand<T, B>>` after validating, so the br
 
 ## `Result` over throwing
 
-Bad input is an expected outcome, not an exception: `parse` returns `Result<T>` with structured errors,
-and throws only for programmer bugs. Start from [`../templates/result.ts`](../templates/result.ts) —
-`Ok`/`Err`, a `ValidationError` with a path, and a **closed** `ErrorCode` union so callers can switch
-over every code exhaustively.
+Bad input is an expected outcome, not an exception: `parse` returns `ParseResult<T>` (a
+`Result<T, readonly ValidationError[]>`) with structured errors, and throws only for programmer bugs.
+Start from [`../templates/result.ts`](../templates/result.ts) — `Ok`/`Err`, a `ValidationError` with a
+path, and a **closed** `ErrorCode` union so callers can switch over every code exhaustively. The same
+`Result` serves application code: [errors-and-values.md](errors-and-values.md).
 
 ## API shape
 
