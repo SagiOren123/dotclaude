@@ -14,7 +14,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
     - [Python Engineering (package `python-engineering`)](#python-engineering-package-python-engineering)
     - [Rust Engineering (package `rust-engineering`)](#rust-engineering-package-rust-engineering)
     - [Shell / CLI Engineering (package `cli-engineering`)](#shell--cli-engineering-package-cli-engineering)
-    - [TypeScript Engineering (package `ts-engineering`)](#typescript-engineering-package-ts-engineering)
+    - [TypeScript Engineering](#typescript-engineering)
   - [Rules](#rules)
   - [Agents](#agents)
   - [Hooks](#hooks)
@@ -105,11 +105,11 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | shell-rules | skill | [`skills/cli-engineering/shell-rules`](skills/cli-engineering/shell-rules) | own | Non-negotiables for any shell script or CLI tool, its tests, man page, or README. Load before writing, changing, fixing, or reviewing one, including a snippet in a chat answer. |
 
-### TypeScript Engineering (package `ts-engineering`)
+### TypeScript Engineering
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| ts-rules | skill | [`skills/ts-engineering/ts-rules`](skills/ts-engineering/ts-rules) | own | Non-negotiables for any TypeScript code: types and unions, generics and derived types, satisfies/as/annotations, tsconfig, Oxlint, Vitest and expectTypeOf, and Handbook/TSConfig lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
+| ts-rules | skill | [`skills/ts-rules`](skills/ts-rules) | own | Non-negotiables for any TypeScript code: types and unions, generics and derived types, satisfies/as/annotations, tsconfig, Oxlint, Vitest and expectTypeOf, and Handbook/TSConfig lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
 
 ## Rules
 
