@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # shellcheck disable=SC2034  # these constants are this library's public surface; consumers use them
 # sysexits.h exit codes. Source this, don't execute it.
-# Transcribed from /usr/include/sysexits.h — see references/standards/exit-codes.md
+# Transcribed from /usr/include/sysexits.h.
 
 if [[ -n ${_CLI_SYSEXITS_SH:-} ]]; then return 0; fi
 _CLI_SYSEXITS_SH=1

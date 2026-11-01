@@ -6,12 +6,12 @@ Correctness should not depend on model recall. These tools check mechanically wh
 |---|---|---|
 | `shellcheck` | static analysis | the Gate, review, the hook |
 | `shfmt` | formatting | the Gate, review, the hook |
-| `bats` | test execution | the Gate, `references/testing.md` |
-| `shellspec` | test execution (alternative) | `references/testing.md` |
-| `scdoc` | man page generation | `references/docs.md` |
-| `pandoc` | man page generation (alternative) | `references/docs.md` |
+| `bats` | test execution | the Gate, `reference.md` (Tests) |
+| `shellspec` | test execution (alternative) | `reference.md` (Tests) |
+| `scdoc` | man page generation | `reference.md` (Man pages) |
+| `pandoc` | man page generation (alternative) | `reference.md` (Man pages) |
 | `jq` | reads hook input JSON | the hook |
-| `lexgrog` | validates a man page's NAME line | `references/docs.md` |
+| `lexgrog` | validates a man page's NAME line | `reference.md` (Man pages) |
 
 ## Install
 
@@ -33,14 +33,6 @@ curl -fsSL -o ~/.local/bin/shfmt \
   https://github.com/mvdan/sh/releases/download/v3.13.1/shfmt_v3.13.1_linux_amd64
 chmod +x ~/.local/bin/shfmt
 ```
-
-**macOS:**
-
-```bash
-brew install shellcheck shfmt bats-core scdoc pandoc jq
-```
-
-Note macOS ships bash 3.2. `brew install bash` if you want 4.4+ features. See `references/portability.md` in the `shell-rules` skill.
 
 ## Verify
 
@@ -66,7 +58,7 @@ shfmt -i 4 -ci -w file      # rewrite in place
 
 **`shellcheck -x` resolves `source=` paths from the current directory.** A template that does `. "$CLI_LIB/log.sh"` yields eight `SC1091` "not following" findings when linted from the repo root — and then reports every constant those files define as `SC2034` unused. Give it the script's directory with `-P SCRIPTDIR`, as the Gate does. The skill's own templates sit one level below `lib/`, so its `.shellcheckrc` adds `source-path=SCRIPTDIR/..`; that keeps the repo's pre-commit, which runs plain `shellcheck -x`, green.
 
-**ShellSpec and Bats files are DSLs, not bash.** `shellcheck` reports `SC2286` on a ShellSpec `''` line, and `shfmt` strips the indentation that makes both readable. Exclude `*_spec.sh` and `*.bats` from both tools; run them under `shellspec` and `bats` instead. The hook and the pre-commit config both exclude them.
+**ShellSpec and Bats files are DSLs, not bash.** The `shell-rules` skill's Testing rules keep them out of `shellcheck` and `shfmt` (its `reference.md` gives the reasons); run them under `shellspec` and `bats` instead. The hook and the pre-commit config both exclude them.
 
 A related trap when writing the tooling itself: **a comment line must not begin with the word `shellcheck`.** It is parsed as a directive and fails with `SC1072`/`SC1073`.
 

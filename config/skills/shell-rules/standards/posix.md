@@ -60,7 +60,7 @@ Guideline 3 is why bash's `getopts` accepts only single characters — it implem
 
 Guideline 9 is why GNU documents permuting options among operands as a *GNU extension*. If portability to POSIX `sh` matters, require options first.
 
-Guideline 10 is why every script that forwards arguments should handle `--`. `getopts` consumes the `--` itself and advances `OPTIND` past it, so `shift "$((OPTIND - 1))"` is all that is needed: [`../arg-parsing.md`](../arg-parsing.md).
+Guideline 10 is why every script that forwards arguments should handle `--`. `getopts` consumes the `--` itself and advances `OPTIND` past it, so `shift "$((OPTIND - 1))"` is all that is needed: [Argument parsing](../reference.md#argument-parsing).
 
 Guideline 11 matters for repeated flags: `-o a -o b` is interpreted left to right, so a later `-o` wins only because it comes later.
 
