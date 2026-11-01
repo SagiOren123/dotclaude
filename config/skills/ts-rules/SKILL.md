@@ -9,15 +9,15 @@ These rules are defaults, not overrides: where the project's own config, its CLA
 
 **Scope: TypeScript 7+, its type system, and its standard toolchain.** When the code is framework typing (React/JSX), plain JavaScript, or generated output, say so and apply only the rules that still hold.
 
-Each section names the reference that holds its reasons and worked examples; read it when a case is borderline or a rule's reason is unclear. Before stating a flag's default or a language rule as fact, run the check in [references/sources.md](references/sources.md).
+Each section links its part of [reference.md](reference.md), which holds the reasons and worked examples; read that part when a case is borderline or a rule's reason is unclear. Before stating a flag's default or a language rule as fact, check it against [Sources](reference.md#sources).
 
 ## Types
 
-[references/types.md](references/types.md)
+[reference: Types](reference.md#types)
 
 - **`any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and spreads silently. At an untyped edge use **`unknown`** and narrow; a deliberate `any` carries a comment saying why.
-- **Infer by default; annotate at boundaries**: function parameters, public return types, and exported values, the contracts other code binds to. A local you immediately assign is left to inference.
-- **Model so illegal states are unrepresentable**: one discriminated union over booleans that can contradict each other. A `never` check guards every switch that must handle each member.
+- **Infer by default; annotate at boundaries**: function parameters, public return types, and exported values, the contracts other code binds to. A local assigned once is left to inference.
+- **Model so illegal states are unrepresentable**: one discriminated union instead of booleans that can contradict each other. A `never` check guards every switch that must handle each member.
 - **Narrow, don't assert.** `typeof`/`in`/`instanceof`/a discriminant/a type predicate keep the check; `as` past a union skips it.
 - **An index access is `T | undefined`** under `noUncheckedIndexedAccess`: handle the `undefined` at every array and record access, never with a bare `!`.
 - **Nominal IDs are brands** (`Brand<string, 'UserId'>`) where the same runtime type must not mix, with the separation proven by `@ts-expect-error`.
@@ -26,21 +26,21 @@ Each section names the reference that holds its reasons and worked examples; rea
 
 ## Errors and values
 
-Rust's defaults, written into the types. [references/errors-and-values.md](references/errors-and-values.md), [templates/result.ts](templates/result.ts)
+Rust's defaults, written into the types. [reference: Errors and values](reference.md#errors-and-values), [result.ts](reference.md#resultts)
 
 - **Expected failure is a value.** It returns `Result<T, E>`, in application code as well as libraries, with `E` a closed union of tagged errors. `throw` is for bugs only. Propagate with an early `if (!r.ok) return r`.
 - **Every `Result` and `Promise` is used**: matched, returned, or `void`ed with a comment.
 - **A third-party throw is converted at the call site**, in a `try` around that one call, not around the function.
 - **Parse, don't validate.** Untrusted input is parsed once, at the boundary, into domain types and brands; a brand is created only by its parse function. Past the boundary, nothing re-checks. Untrusted keys are looked up with `Map` or `Object.hasOwn`.
-- **Numbers from outside are checked.** Match a digit string with a pattern, then convert with `Number(s)` and range-check; never `+s` or `parseInt`. An integer passes `Number.isSafeInteger` plus a range check; `bigint` once a value can pass 2^53.
-- **Key order is not input order.** `Object.keys`, `Object.entries` and `for…in` list integer-like keys first. Where order matters, recover it from the source text or keep an array of entries ([why](references/errors-and-values.md#key-order-from-outside)).
+- **Numbers from outside are checked.** Match a digit string with a pattern, convert with `Number(s)`, then check `Number.isSafeInteger` and the range; never `+s` or `parseInt`. Use `bigint` once a value can pass 2^53.
+- **Key order is not input order.** `Object.keys`, `Object.entries` and `for…in` list integer-like keys first. Where order matters, recover it from the source text or keep an array of entries ([why](reference.md#key-order-from-outside)).
 - **Borrow arguments, return new values.** A function never mutates what it was given, and a state change that changes nothing returns the same object. Parameters and fields are `readonly`.
 - **A literal union picks behaviour, not a `boolean` flag**: `mode: 'overwrite' | 'append'`.
 - **One absent value: `undefined`.** `null` only where an external format forces it, converted at the boundary.
 
 ## Generics and derived types
 
-[references/generics.md](references/generics.md)
+[reference: Generics and derived types](reference.md#generics-and-derived-types)
 
 - **A type parameter must relate two positions.** If deleting `<T>` leaves the signature saying the same thing, delete it. Constrain with `extends` to the real requirement, never `Function`, `any`, or `object` standing in for a shape, and let inference fill it.
 - **A generic helper returns the caller's type** (`F`, `T`), never `any`.
@@ -50,31 +50,31 @@ Rust's defaults, written into the types. [references/errors-and-values.md](refer
 
 ## Assertions
 
-[references/assertions.md](references/assertions.md)
+[reference: Assertions](reference.md#assertions)
 
 - **Annotate, then `satisfies`, then `as` — stop at the first that works.** Annotate when the value should just *be* `T`, including a `let` you reassign and an empty seed; `satisfies` only when you use the narrow inferred type afterwards (literal keys, exact members); `as const satisfies` for a frozen table that must match a shape.
 - **`as` and the non-null `!` are escape hatches.** Every use carries a comment saying why you know better. **Never `as any`**; `as unknown as T` only at a genuinely unsound boundary you name.
 - **`@ts-expect-error` with a reason, never bare `@ts-ignore`, never `@ts-nocheck`.**
-- **Name a confusing error before working around it** (excess property check, type vs value; [names](references/types.md#the-weird-parts)): fix the type or the key, never cast past it.
+- **Name a confusing error before working around it** (excess property check, type vs value; [names](reference.md#the-weird-parts)): fix the type or the key, never cast past it.
 
 ## Config and modules
 
-- **A new tsconfig starts from the TS 7 base** in [references/tsconfig.md](references/tsconfig.md), and any config change passes its [Verify](references/tsconfig.md#verify) step. That file also owns `module` and emit, and the options TS 7 rejects.
+- **A new tsconfig starts from the TS 7 base** in [reference: Config and modules](reference.md#the-base), and any config change passes its [Verify](reference.md#verify) step. That section also owns `module` and emit, and the options TS 7 rejects.
 - **`types` defaults to `[]`.** "Cannot find name 'process'" with `@types/node` installed means the tsconfig lacks `"types": ["node"]`.
 - **Never weaken a strict flag to clear errors.** Fix the code, or suppress the one line with `@ts-expect-error` and a reason.
-- **ES module syntax only, with named exports** (`export default` only where a tool requires it; [why](references/tsconfig.md#es-module-syntax-only)).
+- **ES module syntax only, with named exports** (`export default` only where a tool requires it; [why](reference.md#es-module-syntax-only)).
 
 ## Typed libraries (schema, codec, builder)
 
-A library whose *callers* depend on the types it infers has a stricter bar: a precise `Infer<S>`, optional keys as `?:`, brands earned by validation, structured `ParseResult` errors, type-level tests, and a navigable source layout. [references/typed-library.md](references/typed-library.md) owns it, and its [Done when](references/typed-library.md#done-when) list is the done-check.
+A library whose *callers* depend on the types it infers has a stricter bar: a precise `Infer<S>`, optional keys as `?:`, brands earned by validation, structured `ParseResult` errors, type-level tests, and a navigable source layout. [reference: Typed libraries](reference.md#typed-libraries) owns it, and its [Done when](reference.md#done-when) list is the done-check.
 
 ## Testing
 
-[references/tests.md](references/tests.md), [templates/example.test.ts](templates/example.test.ts). What makes any test good is the `testing` skill's.
+[reference: Testing](reference.md#testing), [example.test.ts](reference.md#exampletestts). What makes any test good is the `testing` skill's.
 
-- **Type-level assertions are part of the suite** wherever the product is a type (generics, derived and utility types, overloads, schema-inferred types): `expectTypeOf` for what it accepts, `@ts-expect-error` for what it rejects. A public type change should break a test, not a consumer.
-- **`tsc` must see the tests.** `expectTypeOf` does nothing at runtime, and `vitest --typecheck` skips `.test.ts` files by default — include the tests in the type-check ([why](references/tests.md#which-checker-runs-them)).
-- **Exact matchers; never `toExtend` on a possible `any`.** `toExtend` passes against `any`; `toEqualTypeOf` and `.toBe*()` reject it. Guard with `.not.toBeAny()` where `any` could leak.
+- **Type-level assertions are part of the suite** wherever the product is a type (generics, derived and utility types, overloads, schema-inferred types): `expectTypeOf` for what it accepts, `@ts-expect-error` for what it rejects. A public type change breaks a test, not a consumer.
+- **`tsc` must see the tests.** `expectTypeOf` does nothing at runtime, and `vitest --typecheck` skips `.test.ts` files by default — include the tests in the type-check ([why](reference.md#which-checker-runs-them)).
+- **Exact matchers; never `toExtend` on a possible `any`.** `toExtend` passes against `any`; `toEqualTypeOf` and `.toBe*()` reject it. Guard with `.not.toBeAny()` where `any` could leak. When an exact match fails only because the result is an intersection, use `.branded.toEqualTypeOf`.
 - **Rejection cases sit in a never-called function**, one call per `@ts-expect-error`, each with a reason: `tsc` checks them, nothing runs them.
 - **An expected failure is tested through the returned `Err`**; `toThrow` and `rejects` only on a bug path.
 
