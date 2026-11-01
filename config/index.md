@@ -11,7 +11,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
     - [Code Quality \& Review](#code-quality--review)
     - [Content \& Writing](#content--writing)
     - [Productivity](#productivity)
-    - [Python Engineering (package `python-engineering`)](#python-engineering-package-python-engineering)
+    - [Python Engineering](#python-engineering)
     - [Rust Engineering (package `rust-engineering`)](#rust-engineering-package-rust-engineering)
     - [Shell / CLI Engineering](#shell--cli-engineering)
     - [TypeScript Engineering](#typescript-engineering)
@@ -87,11 +87,11 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | cursor-rules-sync | skill | [`skills/cursor-rules-sync`](skills/cursor-rules-sync) | own | Copy `~/.claude/rules` into a project's `.cursor/rules/*.mdc` as alwaysApply rules. |
 | teach | skill | [`skills/teach`](skills/teach) | [skills](https://github.com/mattpocock/skills) `skills/productivity/teach` @ 49dd158 | Teach the user a new skill or concept, within this workspace. |
 
-### Python Engineering (package `python-engineering`)
+### Python Engineering
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| py-rules | skill | [`skills/python-engineering/py-rules`](skills/python-engineering/py-rules) | own | Non-negotiables for any Python code: typing, dataclass/pydantic models, idioms, pytest and assert_type, uv/ruff/mypy and pyproject.toml, and PEP/stdlib lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
+| py-rules | skill | [`skills/py-rules`](skills/py-rules) | own | Non-negotiables for any Python code: typing, dataclass/pydantic models, idioms, pytest and assert_type, uv/ruff/mypy and pyproject.toml, and PEP/stdlib lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
 
 ### Rust Engineering (package `rust-engineering`)
 
