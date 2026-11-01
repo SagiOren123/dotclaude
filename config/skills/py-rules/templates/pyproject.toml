@@ -1,0 +1,53 @@
+# Starting point for a uv project in src/ layout. Copy the sections you need.
+# Every tool reads its config from this file: no setup.py, setup.cfg, mypy.ini,
+# .flake8, .isort.cfg, pytest.ini, or tox.ini.
+# Keep the [build-system] table `uv init` writes.
+
+[project]
+name = "mypkg"
+version = "0.1.0"
+description = "…"
+requires-python = ">=3.14"  # Python 3.14 only: current syntax, no shims for older versions.
+dependencies = []  # `uv add <pkg>` writes these, with lower bounds.
+
+[dependency-groups]
+dev = ["mypy", "pytest", "ruff"]  # `uv add --dev <pkg>`; not shipped with the package.
+
+[tool.ruff]
+line-length = 99  # PEP 8's ceiling. The target version comes from requires-python.
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes: unused imports and names, undefined names
+    "I",       # import order; `ruff check --fix` sorts them
+    "UP",      # modern syntax: list[int] over List[int], X | None over Optional[X]
+    "B",       # bugbear: mutable defaults, zip() without strict= (B905)
+    "SIM",     # simplifiable constructs
+    "C4",      # comprehensions
+    "RUF",     # ruff's own; RUF013 rejects an implicit Optional
+    "A",       # shadowed builtins
+    "PTH",     # os.path where pathlib fits
+    "N",       # naming; N818: an exception name ends in Error
+    "BLE",     # a broad `except Exception` that swallows
+    "PGH",     # a bare `type: ignore` or `noqa` without a code
+    "G004",    # an f-string in a logging call: pass %s args so formatting is skipped when the level is off
+]
+ignore = ["E501"]  # The formatter owns line length.
+# A service: add "S" (bandit), with per-file-ignores = { "tests/**" = ["S101"] } for asserts.
+
+[tool.mypy]
+strict = true
+python_version = "3.14"  # Match requires-python: mypy does not read it.
+# Beyond the strict bundle, which leaves these off:
+warn_unreachable = true
+enable_error_code = ["redundant-expr", "possibly-undefined", "ignore-without-code"]
+
+# An untyped dependency with no stubs package (try `types-<pkg>` first): scope the ignore to it,
+# never a global ignore_missing_imports.
+# [[tool.mypy.overrides]]
+# module = ["some_untyped_pkg.*"]
+# ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

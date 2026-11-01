@@ -5,89 +5,77 @@ description: "Non-negotiables for any Python code: typing, dataclass/pydantic mo
 
 # Python Engineering
 
-Non-negotiables for any Python code. These are defaults, not overrides: where the project's own config, its CLAUDE.md, or the user says otherwise, follow them and name the rule you are departing from.
+These rules are defaults, not overrides: where the project's own config, its CLAUDE.md, or the user says otherwise, follow them and name the rule you are departing from.
 
-**Scope: the Python language, its type system, and its standard toolchain.** Web frameworks
-(FastAPI/Django/Flask) and their request/response typing are out of scope; these rules are
-language-core and framework-agnostic — as true in a CLI, a library, a data pipeline, or a service.
+**Scope: the Python language, its type system, and its standard toolchain.** Web frameworks (FastAPI/Django/Flask) and their request/response typing are out; these rules hold in a CLI, a library, a data pipeline, or a service.
+
+Each section links its part of [reference.md](reference.md), which holds the reasons and worked examples; read that part when a case is borderline. Before stating a version, a PEP guarantee, or a tool option as fact, check it against [Sources](reference.md#sources).
 
 ## Baseline
 
-- **Python 3.14+** recommended (3.15, October 2026, is current); **3.12 is the floor** — that is where
-  PEP 695 generics (`type Alias`, `class C[T]`, `def f[T]`) land. Write 3.12+ syntax; gate anything
-  newer behind a version note.
-- **PEP 649/749 deferred annotations are the default in 3.14.** Forward references just work — **do not
-  add `from __future__ import annotations`** on 3.14+ (it changes evaluation semantics and is no longer
-  needed). On a 3.12/3.13 floor, the `__future__` import is still the way to get string annotations.
-- **A strict type check is the gate, and it is not optional.** The type checker is the test that runs
-  on every keystroke. `mypy --strict` is the default; a project already on `pyright`/`basedpyright`
-  strict keeps it. One strict checker, green, is the contract.
-- **`Any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and
-  spreads silently. At an untyped boundary take the value as a precise type or `object` and **narrow** —
-  never let `Any` be the answer. An explicit `Any` needs a comment saying why.
-
-## Idioms
-
-- **EAFP over LBYL.** `try/except` around the operation, not a wall of pre-checks that still races. Catch
-  the **specific** exception; a bare `except:` (or `except Exception` that swallows) hides bugs.
-- **Comprehensions and generators over manual accumulation loops** — when the body is a transform or a
-  filter. A generator (`yield`, or a `(... for ...)` expression) for anything lazy or large; do not build
-  a list you only iterate once.
-- **A context manager for every resource.** Files, locks, connections, `tempfile` — `with`, never a
-  manual `close()` in a `finally`. Write your own with `contextlib.contextmanager` when you own the
-  resource.
-- **`pathlib.Path`, not `os.path` string surgery.** **f-strings** for interpolation (and **t-strings**,
-  3.14, when a template needs safe/custom processing). **`match`** for structural dispatch over a chain
-  of `isinstance`.
-- **Follow PEP 8, and let `ruff format` decide the formatting.** Do not hand-format or argue with the
-  formatter — its output is the house style.
+- **Python 3.14**, the system interpreter here (3.15 is out since October 2026). Write current syntax, with no compatibility shims or `typing_extensions` backports for older versions.
+- **No `from __future__ import annotations`.** PEP 649/749 defer annotations by default, so forward references need no quotes, and the import turns them back into strings that runtime readers see ([why](reference.md#deferred-annotations)).
+- **A strict type check is the gate.** `mypy --strict` by default; a project already on `pyright`/`basedpyright` strict keeps it. One strict checker, green on `src` and `tests`.
 
 ## Types
 
-- **Annotate at boundaries; infer locals.** Annotate **function parameters**, **public return types**,
-  and **module-level/exported values** — the contracts other code binds to. A local you immediately
-  assign does not need an annotation the checker already infers.
-- **`X | None`, never a bare optional left implicit.** An argument that can be `None` says so in its
-  type. Do not rely on a `None` default to imply it — spell the type.
-- **`Protocol` for structural contracts.** Depend on the shape (a `Protocol` with the methods you call),
-  not a concrete base class, when you only need "something that quacks like this."
-- **PEP 695 generics.** `def first[T](xs: list[T]) -> T` and `class Box[T]` — no `TypeVar` import, no
-  `Generic` base, and the type parameter is properly scoped. Reach for the old `TypeVar` only to support
-  a <3.12 floor.
-- **Narrow, don't `cast`.** `isinstance`/`match`/`is None`/`TypeIs` keep the check; `cast` skips it and
-  needs a comment saying why it is safe.
+[reference: Types](reference.md#types)
+
+- **`Any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and spreads silently, and `--strict` does not flag an explicit one. At an untyped edge take `object` (or `dict[str, object]`) and narrow; a deliberate `Any` carries a comment saying why ([Any vs object](reference.md#any-vs-object)).
+- **Annotate at boundaries; infer locals**: parameters, public return types, and module-level or exported values.
+- **Read-only parameters take the widest abstract type** (`Sequence`, `Iterable`, `Mapping`); a `list[Sub]` is not a `list[Base]` ([why](reference.md#read-only-parameters)). Return the concrete type. A callback whose result you ignore is `Callable[..., object]`, not `Callable[..., None]`.
+- **`Protocol` for structural contracts** when you only need the methods you call, not a base class.
+- **Narrow, don't `cast`.** `isinstance`/`match`/`is None`/`TypeIs` keep the check; `cast` skips it and carries a comment saying why it is safe. `TypeIs` over `TypeGuard`, unless the check is partial or the target is not a subtype of the parameter ([why](reference.md#generics-and-narrowing-notes)).
+- **`Literal` for bare flags at a boundary, `Final` for constants, `NewType` for IDs** that share a runtime type but must not mix (`UserId` vs `OrderId`).
+- **Every suppression carries a reason after its code**: `# type: ignore[arg-type]  # why`.
 
 ## Data modeling
 
-- **Model so illegal states are unrepresentable.** A frozen dataclass or a union of variants beats a bag
-  of optional fields that can contradict each other. If a combination must never occur, the type must
-  make it impossible — then `match` exhaustively over it.
-- **Stdlib-first for internal models:** `@dataclass(frozen=True, slots=True)`, `Enum`/`StrEnum`,
-  `NamedTuple`. Frozen by default; mutability is a decision you justify.
-- **Validate external data at the boundary.** Untrusted input — an HTTP body, a config file, an env var —
-  is parsed and validated **once, at the edge**, with `pydantic` v2, into a trusted internal type. The
-  core stays stdlib; `pydantic` does not leak into every function signature.
+[reference: Data modeling](reference.md#data-modeling)
+
+- **Model so illegal states are unrepresentable.** Booleans and optionals that can contradict each other are a union of variants, matched exhaustively, ending in `assert_never` so a new variant fails the type check ([example](reference.md#exhaustive-unions)).
+- **Internal records are `@dataclass(frozen=True, slots=True)`**; mutability is a decision you justify. Never put `functools.cached_property` on such a record: a slotted class rejects it at runtime, and mypy misses it ([fix](reference.md#dataclass-and-enum-notes)).
+- **A named value set with behavior, or one you match exhaustively, is an `Enum`/`StrEnum`**, compared by member (`status is Status.OPEN`): a plain `Enum` member never equals its raw value.
+- **No untyped `dict` as a record**: a dataclass when you own the type, a `TypedDict` when you annotate a dict you don't.
+- **Validate external data once, at the boundary**, with pydantic v2, into a trusted internal type. pydantic does not leak into core signatures, and nothing downstream re-validates. A discriminated union is parsed with `TypeAdapter` (or a `RootModel`), never `.model_validate` on the union alias ([why](reference.md#pydantic-at-the-boundary)).
+
+## Code
+
+[reference: Code](reference.md#code)
+
+- **`try` wraps the one operation that can fail** and catches the specific exception it raises.
+- **Test `is None`, not truthiness,** wherever `0`, `""`, or `[]` is a valid value.
+- **Untrusted input never gets string-built into SQL, HTML, or shell**: driver parameters, an argument list, or a t-string-aware API.
+- **No work at import time**: no I/O, network, `print`, or heavy computation at module level; a script runs under `if __name__ == "__main__":`. Module-level state is immutable.
+- **`__all__` lists the public surface** of a module others import from. Under `--strict` (`no_implicit_reexport`), a name a module only imports, as in an `__init__.py`, is re-exported only if `__all__` lists it or it is imported `as` itself.
+- **`ruff format` decides formatting**; do not hand-format against it.
 
 ## Tooling
 
-- **`uv`** manages the environment, the lockfile, and dependency resolution; **`ruff`** is the one lint +
-  format tool; **`pytest`** runs the tests. Not `pip` + `venv` + `black` + `isort` + `flake8`.
-- **`pyproject.toml` is the single config surface** — `[project]`, `[tool.ruff]`, `[tool.mypy]`,
-  `[tool.pytest.ini_options]`. No `setup.py`, no `setup.cfg`, no scattered dotfiles.
-- **`src`-layout** (`src/pkg/…`) so tests run against the installed package, not the working directory.
+[reference: Tooling](reference.md#tooling)
+
+- **`uv`** manages the interpreter, env, and lockfile; **`ruff`** is the one lint and format tool; **`pytest`** runs tests. Not `pip` + `venv` + `black` + `isort` + `flake8`.
+- **`pyproject.toml` is the only config file.** A new project starts from [templates/pyproject.toml](templates/pyproject.toml): the ruff rule set, `mypy` strict plus its opt-ins, and per-module ignores for untyped imports.
+- **`src` layout**, tests under `tests/`, so tests import the installed package, not the working directory.
+- **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand; CI runs `uv sync --locked`.
+
+## Typed libraries (schema, codec, builder)
+
+A library whose *callers* depend on the types it infers has a stricter bar. [reference: Typed libraries](reference.md#typed-libraries) owns it, with [templates/result.py](templates/result.py), and its [Done when](reference.md#done-when) list is the done-check.
 
 ## Testing
 
-- **pytest, AAA, one behavior per test**, descriptive names that state the behavior under test. Plain
-  `assert`; fixtures for setup; `@pytest.mark.parametrize` instead of copy-pasted cases.
-- **The type check is part of the suite**, on `src` **and** `tests` — type-level pins (`assert_type`)
-  live in tests. **`src` green with `tests` red is not done.**
-- **Pin public types with `assert_type`.** `Any` slips silently through assignment, calls, and attribute
-  access; `assert_type(x, T)` checks the exact type and fails on `Any`, so a leak shows up in the suite.
+[reference: Testing](reference.md#testing), [templates/example_test.py](templates/example_test.py). Language-neutral test rules are the `testing` skill's.
+
+- **pytest**: plain `assert`, fixtures for setup, `@pytest.mark.parametrize` for input/output variation, `tmp_path`/`monkeypatch` instead of the real filesystem or environment.
+- **A raised error is asserted with `pytest.raises(E, match=…)`**, never a `try`/`except` that passes when nothing raises.
+- **The type check runs on `tests` too.** `assert_type` pins public return types and fails on `Any`, which a typed assignment (`x: User = untyped()`) silently accepts.
+- **Rejected misuse is a test**: a `# type: ignore[code]` line in a never-called function, which `warn_unused_ignores` turns red once the misuse stops being an error.
+- **`hypothesis`** where a property holds across an input space: round-trips, invariants, agreement with a slow oracle.
 
 ## Gate
 
-A change is done when it clears [references/review.md](references/review.md) for the sections it touches and these pass:
+These must pass:
 
 ```bash
 uv run ruff check
@@ -96,31 +84,13 @@ uv run mypy --strict src tests   # or the project's strict checker, on the same 
 uv run pytest
 ```
 
-A project without `uv` or a `src`/`tests` layout runs the same four through its own runner, on every source and test path. A snippet in a chat answer has no project: when you can, run `uvx ruff check` and `uvx mypy --strict` on it in a scratch file; walk review.md either way.
+A project without `uv` or a `src`/`tests` layout runs the same four through its own runner, on every source and test path. A snippet in a chat answer has no project: when you can, run `uvx ruff check` and `uvx mypy --strict` on it in a scratch file; check it against the rules either way.
 
-## Where things live
+## Review
 
-| Task | Read |
-|---|---|
-| Review, audit, or fix Python; the done-check for your own | [references/review.md](references/review.md) |
-| Bugs that pass a lax checker and read as correct | [references/anti-patterns.md](references/anti-patterns.md) |
-| EAFP, truthiness, comprehensions, unpacking, f-/t-strings, walrus | [references/pythonic.md](references/pythonic.md) |
-| Context managers, generators, async, `match`, `functools` | [references/resources-and-flow.md](references/resources-and-flow.md) |
-| Naming, module split, `__all__`, imports, docstrings | [references/naming-and-structure.md](references/naming-and-structure.md) |
-| Annotate vs infer, `X \| None`, `Any` vs `object`, deferred annotations | [references/annotations-and-inference.md](references/annotations-and-inference.md) |
-| Generics, `Protocol`, `@overload`, `ParamSpec`, brands / `NewType` | [references/generics-and-protocols.md](references/generics-and-protocols.md) |
-| Narrowing, `TypeIs`, `Literal`, `TypedDict`, `Final`, `cast` | [references/narrowing-and-special.md](references/narrowing-and-special.md) |
-| A typed library: schema, codec, or builder whose callers rely on inferred types | [references/builder-dsl.md](references/builder-dsl.md), [templates/result.py](templates/result.py) |
-| Dataclasses, enums, `NamedTuple`, which container | [references/dataclasses-and-enums.md](references/dataclasses-and-enums.md) |
-| Unions of variants, exhaustive `match`, `assert_never` | [references/illegal-states.md](references/illegal-states.md) |
-| pydantic at the edge, `TypeAdapter` for discriminated unions | [references/boundary-validation.md](references/boundary-validation.md) |
-| New project, `uv`, `pyproject.toml`, `src` layout | [references/uv-and-project.md](references/uv-and-project.md) |
-| `ruff` rules and CI use | [references/ruff.md](references/ruff.md) |
-| `mypy` strict config, untyped imports, suppressions, pyright | [references/type-checking.md](references/type-checking.md) |
-| pytest: AAA, fixtures, `parametrize`, `pytest.raises` | [references/pytest.md](references/pytest.md), [templates/example_test.py](templates/example_test.py) |
-| Type check as a test: `assert_type`, rejected misuse, the `Any` trap | [references/type-check-as-test.md](references/type-check-as-test.md) |
-| Coverage and `hypothesis` | [references/coverage-and-property.md](references/coverage-and-property.md) |
-| Exact wording of docs.python.org or a PEP, and which version a feature landed in | [references/standards/docs-and-peps.md](references/standards/docs-and-peps.md) |
-| The typing spec and each `typing` construct | [references/standards/typing-spec.md](references/standards/typing-spec.md) |
-| Which stdlib module to reach for | [references/standards/stdlib.md](references/standards/stdlib.md) |
-| Which tool owns what, and its docs | [references/standards/tooling-index.md](references/standards/tooling-index.md) |
+For someone else's Python, or your own diff before calling it done:
+
+1. Grep the diff for `Any`, `cast(`, `type: ignore`, `noqa`, `sys.version_info` and `typing_extensions` (old-version shims), and `@dataclass` without `frozen=True`: each hit is gone or carries a comment that justifies it. Grep it for `from __future__ import annotations` and `.model_validate` on a union: each hit is gone.
+2. Walk every rule in each section the diff touches. Each finding names the rule and the line.
+
+Done when every grep hit is resolved, every touched section has been walked, and, for your own change, the Gate passes.

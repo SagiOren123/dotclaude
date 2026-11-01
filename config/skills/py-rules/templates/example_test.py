@@ -5,20 +5,11 @@
 
 Run:  uv run pytest         (runs the runtime tests)
       uv run mypy --strict src tests  (checks the assert_type lines and the rejection ignores)
-
-``typing.TypeIs`` is 3.13+; on a 3.12 floor it comes from ``typing_extensions`` (a dependency there).
-``type Role = ...`` is PEP 695 syntax (3.12+).
 """
 
-import sys
-from typing import Literal, assert_type
+from typing import Literal, TypeIs, assert_type
 
 import pytest
-
-if sys.version_info >= (3, 13):
-    from typing import TypeIs
-else:
-    from typing_extensions import TypeIs
 
 ROLES: tuple[str, ...] = ("admin", "editor", "viewer")
 type Role = Literal["admin", "editor", "viewer"]
