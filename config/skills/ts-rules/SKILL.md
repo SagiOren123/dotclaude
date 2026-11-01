@@ -5,7 +5,7 @@ description: "Non-negotiables for any TypeScript code: types and unions, generic
 
 # TypeScript Engineering
 
-These rules are defaults, not overrides: where the project's own config, its CLAUDE.md, or the user says otherwise, follow them and name the rule you are departing from.
+Non-negotiable means you never drop one of these rules on your own judgement. Where the project's own config, its CLAUDE.md, or the user says otherwise, follow that and name the rule you are departing from.
 
 **Scope: TypeScript 7+, its type system, and its standard toolchain.** When the code is framework typing (React/JSX), plain JavaScript, or generated output, say so and apply only the rules that still hold.
 

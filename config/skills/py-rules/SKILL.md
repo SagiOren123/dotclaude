@@ -5,7 +5,7 @@ description: "Non-negotiables for any Python code: typing, dataclass/pydantic mo
 
 # Python Engineering
 
-These rules are defaults, not overrides: where the project's own config, its CLAUDE.md, or the user says otherwise, follow them and name the rule you are departing from.
+Non-negotiable means you never drop one of these rules on your own judgement. Where the project's own config, its CLAUDE.md, or the user says otherwise, follow that and name the rule you are departing from.
 
 **Scope: the Python language, its type system, and its standard toolchain.** Web frameworks (FastAPI/Django/Flask) and their request/response typing are out; these rules hold in a CLI, a library, a data pipeline, or a service.
 

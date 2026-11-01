@@ -5,7 +5,7 @@ description: "Non-negotiables for any shell script or CLI tool, its tests, man p
 
 # Shell / CLI Engineering
 
-These rules are defaults, not overrides: where the project's own config, its CLAUDE.md, or the user says otherwise, follow them and name the rule you are departing from.
+Non-negotiable means you never drop one of these rules on your own judgement. Where the project's own config, its CLAUDE.md, or the user says otherwise, follow that and name the rule you are departing from. Read before you run and Security are the exception: nothing overrides them.
 
 Each section links its part of [reference.md](reference.md), which holds the traps behind the rules (most pass ShellCheck and read as correct) with the failing and fixed code. Read that part when a case is borderline, and the whole part before the first time you write what it covers (tests, a man page, argument parsing). When standards seem to conflict, the narrower one wins on syntax (POSIX over GNU: options before operands) and clig.dev wins on behavior. Exact wording: [Sources](reference.md#sources).
 

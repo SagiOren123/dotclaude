@@ -5,7 +5,7 @@ description: "Non-negotiables for any Rust code: edition 2024, Cargo.toml lints,
 
 # Rust Engineering
 
-These rules are defaults, not overrides: where the project's own config, its CLAUDE.md, or the user says otherwise, follow them and name the rule you are departing from.
+Non-negotiable means you never drop one of these rules on your own judgement. Where the project's own config, its CLAUDE.md, or the user says otherwise, follow that and name the rule you are departing from.
 
 **Scope:** the language, std, and cargo toolchain, for CLIs and small libraries. Async runtimes and frameworks are out.
 
