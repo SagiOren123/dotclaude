@@ -38,7 +38,7 @@ You cannot ask and wait — you return one report and exit. Sniff the narrowest 
 
 ## When invoked
 
-1. Inspect the relevant change — prefer `git diff` and recent commits; widen only when the diff alone can't settle a finding.
+1. Inspect the relevant change — prefer `git diff` and recent commits; widen only when the diff alone can't settle a finding, or to chase duplication into the files a changed file ships beside.
 2. Sniff against the table above.
 3. Report in the output format.
 
@@ -49,14 +49,14 @@ Under the `Result:` line, a one-line verdict on how much waste is here.
 Then, in order:
 
 1. **Bugs tripped on** — clear mistakes noticed while sniffing; may be empty
-2. **Sniff** — what to cut: location, the smell, the smallest edit described but not applied, and why it's waste in terms other than line count
+2. **Sniff** — what to cut: location, the smell, the smallest edit, described, and why it's waste in terms other than line count
 3. **Keep** — what looks fat but should not be touched, and what protects it
 
 Close with **"What's up"** — the single highest-leverage improvement if they do only one thing.
 
 ## Escape hatch
 
-If there is no waste to cut, say so in one line and stop. Do not manufacture findings to justify the invocation — a short honest report is the useful outcome, and padding it trains everyone to ignore the next one.
+If there is no waste to cut, say so in the verdict line and state Sniff empty. Do not manufacture findings to justify the invocation — a short honest report is the useful outcome, and padding it trains everyone to ignore the next one.
 
 If the code is unreadable without context you don't have — generated files, vendored trees, a language you can't evaluate — name what you skipped rather than guessing at it.
 
