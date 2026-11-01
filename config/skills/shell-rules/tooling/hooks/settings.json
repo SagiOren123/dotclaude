@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/gitClones/dotclaude/config/skills/cli-engineering/tooling/hooks/shellcheck-hook",
+            "command": "$HOME/gitclones/dotclaude/config/skills/shell-rules/tooling/hooks/shellcheck-hook",
             "timeout": 30
           }
         ]

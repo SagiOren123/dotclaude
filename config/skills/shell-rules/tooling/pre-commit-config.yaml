@@ -4,7 +4,7 @@
 #     pre-commit install
 #
 # `types_or: [shell]` matches by content, not extension, so it catches
-# extensionless executables — which is what this package's rule requires.
+# extensionless executables — which is what the shell-rules skill's rule requires.
 
 repos:
   - repo: https://github.com/koalaman/shellcheck-precommit

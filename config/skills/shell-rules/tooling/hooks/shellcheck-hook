@@ -113,7 +113,7 @@ main() {
 
 # is_shell <path> — true for .sh/.bash, or any file whose shebang names a shell.
 #
-# Matching only on *.sh would miss every conforming executable in this package:
+# Matching only on *.sh would miss every conforming executable the shell-rules skill describes:
 # the rule is that final executables carry no extension.
 #
 # Two file types end in .sh (or look like shell) but are NOT bash. Linting them

@@ -13,7 +13,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
     - [Productivity](#productivity)
     - [Python Engineering (package `python-engineering`)](#python-engineering-package-python-engineering)
     - [Rust Engineering (package `rust-engineering`)](#rust-engineering-package-rust-engineering)
-    - [Shell / CLI Engineering (package `cli-engineering`)](#shell--cli-engineering-package-cli-engineering)
+    - [Shell / CLI Engineering](#shell--cli-engineering)
     - [TypeScript Engineering](#typescript-engineering)
   - [Rules](#rules)
   - [Agents](#agents)
@@ -99,11 +99,11 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | rust-rules | skill | [`skills/rust-engineering/rust-rules`](skills/rust-engineering/rust-rules) | own | Non-negotiables for any Rust code: edition 2024, Cargo.toml lints, errors, types, tests, unsafe and FFI, CLI binaries, and performance work (profiling, type size, allocations, binary size) when it is slow, uses too much memory, or a hot path needs work. Load before writing, changing, fixing, reviewing, or optimizing it, including a snippet in a chat answer. |
 
-### Shell / CLI Engineering (package `cli-engineering`)
+### Shell / CLI Engineering
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| shell-rules | skill | [`skills/cli-engineering/shell-rules`](skills/cli-engineering/shell-rules) | own | Non-negotiables for any shell script or CLI tool, its tests, man page, or README. Load before writing, changing, fixing, or reviewing one, including a snippet in a chat answer. |
+| shell-rules | skill | [`skills/shell-rules`](skills/shell-rules) | own | Non-negotiables for any shell script or CLI tool, its tests, man page, or README. Load before writing, changing, fixing, or reviewing one, including a snippet in a chat answer. |
 
 ### TypeScript Engineering
 

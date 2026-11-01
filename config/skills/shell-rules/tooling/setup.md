@@ -53,7 +53,7 @@ man 7 man-pages >/dev/null 2>&1 && echo 'man-pages(7) present' || echo 'man-page
 
 ## The formatter flags are not optional
 
-This package pins **`shfmt -i 4 -ci`**.
+This skill pins **`shfmt -i 4 -ci`**.
 
 Bare `shfmt -d` defaults to tabs and reports every file in this repository as unformatted. Every command and hook here passes `-i 4 -ci`. If you change the flags, change them everywhere or the checks disagree with each other.
 
@@ -64,7 +64,7 @@ shfmt -i 4 -ci -w file      # rewrite in place
 
 ## Two things that make a clean tree look dirty
 
-**`shellcheck -x` resolves `source=` paths from the current directory.** A template that does `. "$CLI_LIB/log.sh"` yields eight `SC1091` "not following" findings when linted from the repo root — and then reports every constant those files define as `SC2034` unused. Give it the script's directory with `-P SCRIPTDIR`, as the Gate does. The package's own templates sit one level below `lib/`, so `shell-rules/.shellcheckrc` adds `source-path=SCRIPTDIR/..`; that keeps the repo's pre-commit, which runs plain `shellcheck -x`, green.
+**`shellcheck -x` resolves `source=` paths from the current directory.** A template that does `. "$CLI_LIB/log.sh"` yields eight `SC1091` "not following" findings when linted from the repo root — and then reports every constant those files define as `SC2034` unused. Give it the script's directory with `-P SCRIPTDIR`, as the Gate does. The skill's own templates sit one level below `lib/`, so its `.shellcheckrc` adds `source-path=SCRIPTDIR/..`; that keeps the repo's pre-commit, which runs plain `shellcheck -x`, green.
 
 **ShellSpec and Bats files are DSLs, not bash.** `shellcheck` reports `SC2286` on a ShellSpec `''` line, and `shfmt` strips the indentation that makes both readable. Exclude `*_spec.sh` and `*.bats` from both tools; run them under `shellspec` and `bats` instead. The hook and the pre-commit config both exclude them.
 
@@ -79,7 +79,7 @@ A related trap when writing the tooling itself: **a comment line must not begin 
 Two details that are easy to get wrong:
 
 - **Claude Code passes tool input as JSON on stdin.** There is no `$FILE_PATH` environment variable. The hook reads `.tool_input.file_path` with `jq`.
-- **It detects shell files by shebang, not extension.** Matching `*.sh` alone would skip every conforming executable, since this package's rule is that final executables carry no extension.
+- **It detects shell files by shebang, not extension.** Matching `*.sh` alone would skip every conforming executable, since the skill's rule is that final executables carry no extension.
 
 Test it without wiring anything:
 
@@ -104,7 +104,7 @@ pre-commit run --all-files
 
 ## No CI
 
-This package ships no CI workflow, by choice. The same four checks run locally, in this order:
+This skill ships no CI workflow, by choice. The same four checks run locally, in this order:
 
 ```bash
 shellcheck -x -P SCRIPTDIR f
