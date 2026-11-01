@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/gitClones/dotclaude/config/skills/rust-engineering/tooling/hooks/clippy-hook",
+            "command": "$HOME/gitclones/dotclaude/config/skills/rust-rules/tooling/hooks/clippy-hook",
             "timeout": 120
           }
         ]

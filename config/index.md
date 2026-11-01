@@ -12,7 +12,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
     - [Content \& Writing](#content--writing)
     - [Productivity](#productivity)
     - [Python Engineering](#python-engineering)
-    - [Rust Engineering (package `rust-engineering`)](#rust-engineering-package-rust-engineering)
+    - [Rust Engineering](#rust-engineering)
     - [Shell / CLI Engineering](#shell--cli-engineering)
     - [TypeScript Engineering](#typescript-engineering)
   - [Rules](#rules)
@@ -93,11 +93,11 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | py-rules | skill | [`skills/py-rules`](skills/py-rules) | own | Non-negotiables for any Python code: typing, dataclass/pydantic models, idioms, pytest and assert_type, uv/ruff/mypy and pyproject.toml, and PEP/stdlib lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer. |
 
-### Rust Engineering (package `rust-engineering`)
+### Rust Engineering
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| rust-rules | skill | [`skills/rust-engineering/rust-rules`](skills/rust-engineering/rust-rules) | own | Non-negotiables for any Rust code: edition 2024, Cargo.toml lints, errors, types, tests, unsafe and FFI, CLI binaries, and performance work (profiling, type size, allocations, binary size) when it is slow, uses too much memory, or a hot path needs work. Load before writing, changing, fixing, reviewing, or optimizing it, including a snippet in a chat answer. |
+| rust-rules | skill | [`skills/rust-rules`](skills/rust-rules) | own | Non-negotiables for any Rust code: edition 2024, Cargo.toml lints, errors, types, tests, unsafe and FFI, CLI binaries, and performance work (profiling, type size, allocations, binary size) when it is slow, uses too much memory, or a hot path needs work. Load before writing, changing, fixing, reviewing, or optimizing it, including a snippet in a chat answer. |
 
 ### Shell / CLI Engineering
 

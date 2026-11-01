@@ -28,7 +28,7 @@ Things to know:
 Test it without wiring anything, from the root of a crate:
 
 ```bash
-hook=~/gitClones/dotclaude/config/skills/rust-engineering/tooling/hooks/clippy-hook
+hook=~/gitclones/dotclaude/config/skills/rust-rules/tooling/hooks/clippy-hook
 printf '{"tool_input":{"file_path":"%s"}}' "$PWD/src/main.rs" | "$hook"
 echo "exit=$?"    # 0 = clean or not Rust, 2 = findings on stderr, 65/69 = bad JSON / no jq
 ```

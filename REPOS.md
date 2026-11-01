@@ -48,7 +48,7 @@ git clone --depth=1 https://github.com/The-PR-Agent/pr-agent.git
 git clone --depth=1 https://github.com/repowise-dev/repowise.git
 git clone --depth=1 https://github.com/sentrux/sentrux.git
 git clone --depth=1 https://github.com/duriantaco/skylos.git
-# Rust: reference reading for rust-engineering (config/); configs read at the commits in rust-rules/references/real-world-configs.md
+# Rust: reference reading for rust-rules (config/); configs read at the commits in rust-rules/references/real-world-configs.md
 git clone --depth=1 https://github.com/microsoft/RustTraining.git
 git clone --depth=1 https://github.com/BurntSushi/ripgrep.git
 git clone --depth=1 https://github.com/sharkdp/fd.git
