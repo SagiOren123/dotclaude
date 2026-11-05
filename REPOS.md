@@ -61,6 +61,7 @@ git clone --depth=1 https://github.com/rustls/rustls.git
 git clone --depth=1 https://github.com/helix-editor/helix.git
 git clone --depth=1 https://github.com/denoland/deno.git
 git clone --depth=1 https://github.com/pola-rs/polars.git
+git clone --depth=1 https://github.com/aardappel/goose.git            # bench/rust rows: a rust-rules measured case
 ```
 
 ## Looked at, not cloned
