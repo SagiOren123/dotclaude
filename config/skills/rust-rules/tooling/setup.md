@@ -7,7 +7,7 @@ Correctness should not depend on model recall. The `rust-rules` skill describes 
 ```bash
 # Either rustup:
 rustup component add rustfmt clippy
-# or the Arch package, which ships cargo, clippy, rustfmt (it conflicts with rustup):
+# or the Arch package, which ships cargo, clippy, rustfmt. It conflicts with rustup: a human makes this swap.
 sudo pacman -S rust
 # Both need jq for the hook:
 sudo pacman -S jq
@@ -30,7 +30,7 @@ Test it without wiring anything, from the root of a crate:
 ```bash
 hook=~/gitclones/dotclaude/config/skills/rust-rules/tooling/hooks/clippy-hook
 printf '{"tool_input":{"file_path":"%s"}}' "$PWD/src/main.rs" | "$hook"
-echo "exit=$?"    # 0 = clean or not Rust, 2 = findings on stderr, 65/69 = bad JSON / no jq
+echo "exit=$?"
 ```
 
 `clippy-hook --help` lists the exit codes.

@@ -7,9 +7,9 @@
 #
 # Exit 0  — nothing to say
 # Exit 2  — findings; stderr is fed back to Claude
-# Exit 64 — usage error; 65 — bad JSON on stdin; 69 — jq missing (non-blocking; shown to the user)
+# Exit 64 — usage error; 65 — bad JSON on stdin; 69 — jq, or cargo with rustfmt and clippy, missing (non-blocking; shown to the user)
 #
-# Wire it via tooling/hooks/settings.json. Requires: jq, cargo (with clippy, rustfmt).
+# Wiring: tooling/setup.md. Requires: jq, cargo (with clippy, rustfmt).
 
 set -euo pipefail
 
@@ -43,7 +43,7 @@ Exit status:
   2    findings on stderr, which Claude Code feeds back to Claude
   64   usage error
   65   bad hook JSON on stdin
-  69   jq not found
+  69   jq, or cargo with rustfmt and clippy, not found
 EOF
 }
 
