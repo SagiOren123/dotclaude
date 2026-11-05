@@ -14,10 +14,10 @@ What is installed is decided by folder:
 - `config/` is installed. Browse it in [`config/index.md`](config/index.md).
 - `archive/` is kept but never installed. Browse it in [`archive/index.md`](archive/index.md).
 
-To install something, move it from `archive/` to the same path under `config/`, then run `./sync.sh`. To uninstall it, move it back and run `./sync.sh` again. A language package such as the archived `go-engineering` moves as one folder.
+To install something, move it from `archive/` to the same path under `config/`, then run `./sync.sh`. To uninstall it, move it back and run `./sync.sh` again. A language package such as the archived `java-engineering` moves as one folder.
 
 ```bash
-mv archive/skills/go-engineering config/skills/   # install the Go package
+mv archive/skills/java-engineering config/skills/   # install the Java package
 ./sync.sh
 ```
 
