@@ -1,7 +1,5 @@
 # rust-rules reference
 
-Unsafe and FFI and Performance hold rules SKILL.md only points to.
-
 ## Edition 2024
 
 Source: the Edition Guide, <https://doc.rust-lang.org/edition-guide/rust-2024/>. Training data is mostly 2021-era code.
@@ -12,7 +10,6 @@ These compile, but behave or read differently:
 
 | Change | Write this |
 |---|---|
-| `let` chains in `if` / `while` | `if let Some(x) = a && x > 0 { … }`, not nested `if let` |
 | RPIT captures every in-scope lifetime | Drop the `Captures` / `+ '_` tricks; narrow with `impl Trait + use<'a, T>` |
 | `if let` scrutinee temporaries drop before `else` | A lock guard in the scrutinee is released before the `else` branch runs |
 | Tail-expression temporaries drop before locals | Fixes old borrow errors at block ends; write the tail expression directly, without a workaround for them |
@@ -77,7 +74,7 @@ Every change goes through this loop; each step ends on its criterion.
 - **Allocation:** `with_capacity` when the size is known; reuse a buffer with `clear()` (`read_line` into one `String`, not `lines()`); `clone_from`; `SmallVec`/`ArrayVec`, `smol_str` (immutable, cheap clone) or `compact_str` for small inline data; `Cow` when most values pass through unchanged; an arena (`bumpalo`, which never runs `Drop`, or a `Vec<Node>` with `u32` links, whose `clear()` is O(1) only while the nodes own nothing) for many nodes sharing one lifetime; update a uniquely owned tree in place (`&mut` + `mem::replace`, or `Rc::make_mut`) instead of rebuilding it each pass. Borrowing instead of owning cuts allocation count but can raise peak memory by keeping the whole source alive.
 - **Algorithm** in the hot loop: invert the lookup (iterate the small side); CSR (offsets + one edge array) instead of `Vec<Vec<_>>` for a graph built once; write output directly instead of building an intermediate object; a trie or perfect hash only after benchmarking it against `HashMap` and `match`.
 - **Bounds checks:** leave them unless a profile names them; LLVM vectorizes around many (the Goose entry's `blur` in [measured-cases.md](measured-cases.md)).
-- **Build:** the template's release profile (`lto = true`, `codegen-units = 1`, `strip = true`). `lto = false`, the default, still runs thin-local LTO; only `"off"` disables it. `panic = "abort"` if nothing uses `catch_unwind` (tests, benches, build scripts, and proc macros ignore the setting); `opt-level = "s"`/`"z"` for size; PGO when you have a representative workload, BOLT on top; `-C target-cpu=native` only for binaries that never leave the machine.
+- **Build:** `[profile.release]` in [templates/Cargo.toml](templates/Cargo.toml). `lto = false`, the default, still runs thin-local LTO; only `"off"` disables it. `panic = "abort"` if nothing uses `catch_unwind` (tests, benches, build scripts, and proc macros ignore the setting); `opt-level = "s"`/`"z"` for size; PGO when you have a representative workload, BOLT on top; `-C target-cpu=native` only for binaries that never leave the machine.
 - **Allocator,** in binaries only, never libraries, when RSS ratchets up from fragmentation: `tikv-jemallocator` 0.7 (gated `#[cfg(not(target_env = "msvc"))]`) or `mimalloc` 0.1 (its `secure` feature costs about 10%). Measure RSS and throughput under real load.
 
 ### Tools
@@ -88,19 +85,19 @@ Versions as of 2026-10-13; **[nightly]** needs a nightly toolchain.
 |---|---|
 | criterion 0.8 | `[[bench]] harness = false`. Use `std::hint::black_box`, not `criterion::black_box`; the book online still shows 0.3 |
 | divan 0.1 | `#[divan::bench(args = […])]`; `AllocProfiler` counts allocations |
-| `cargo flamegraph` | Builds `--release` by default, which the template strips: run `cargo flamegraph --profile profiling` (below). With lld (the x86_64 Linux default since 1.90) or mold, add `-C link-arg=-Wl,--no-rosegment` or stack traces break |
+| `cargo flamegraph` | Run `cargo flamegraph --profile profiling` (below): release strips symbols. With lld (the x86_64 Linux default since 1.90) or mold, add `-C link-arg=-Wl,--no-rosegment` or stack traces break |
 | samply, perf, Cachegrind | Prefer Cachegrind's instruction counts when wall time is noisy |
 | dhat-rs 0.3 | Behind a `dhat-heap` feature; one profiler at a time; `process::exit` skips its output |
 | heaptrack | Linux; profile the built binary, not `cargo run` |
 | `RUSTFLAGS=-Zprint-type-sizes` | Full layout, padding, and enum variants. **[nightly]** |
 
-A `[profile.profiling]` with `inherits = "release"`, `debug = "line-tables-only"`, and `strip = false` keeps line info and symbols without changing release; without `strip = false` it inherits the template's `strip = true` and profilers get no symbols. `-C force-frame-pointers=yes` gives better stacks at a small runtime cost.
+A `[profile.profiling]` with `inherits = "release"`, `debug = "line-tables-only"`, and `strip = false` keeps line info and symbols without changing release; without `strip = false` it inherits release's `strip = true` and profilers get no symbols. `-C force-frame-pointers=yes` gives better stacks at a small runtime cost.
 
-PGO with cargo-pgo 0.3: `cargo pgo build`, `cargo pgo run` (or `test`/`bench`) on a representative workload, `cargo pgo optimize`. BOLT (experimental): `cargo pgo bolt build --with-pgo`, run the `-bolt-instrumented` binary on the workload, then `cargo pgo bolt optimize --with-pgo`. Never strip before BOLT (it fails with linker errors): the template's release sets `strip = true`, so build with `CARGO_PROFILE_RELEASE_STRIP=false`. Plain rustc: `-Cprofile-generate=/abs/dir`, run, `llvm-profdata merge` (from `rustup component add llvm-tools-preview`), `-Cprofile-use=merged.profdata`. An unrepresentative workload can make the binary slower, and `cargo install` builds get no PGO.
+PGO with cargo-pgo 0.3: `cargo pgo build`, `cargo pgo run` (or `test`/`bench`) on a representative workload, `cargo pgo optimize`. BOLT (experimental): `cargo pgo bolt build --with-pgo`, run the `-bolt-instrumented` binary on the workload, then `cargo pgo bolt optimize --with-pgo`. BOLT fails with linker errors on a stripped binary: build with `CARGO_PROFILE_RELEASE_STRIP=false`. Plain rustc: `-Cprofile-generate=/abs/dir`, run, `llvm-profdata merge` (from `rustup component add llvm-tools`), `-Cprofile-use=merged.profdata`. An unrepresentative workload can make the binary slower, and `cargo install` builds get no PGO.
 
 ## Sources
 
-Prefer these over memory when a detail matters; the newer stable source wins on conflict.
+The newer stable source wins on conflict.
 
 | Question | Authority |
 |---|---|
@@ -112,7 +109,7 @@ Prefer these over memory when a detail matters; the newer stable source wins on 
 | Whether a change is SemVer-breaking | <https://doc.rust-lang.org/cargo/reference/semver.html> |
 | A clippy lint's group, default level, config keys | <https://rust-lang.github.io/rust-clippy/master/> |
 | A compiler error | `rustc --explain E0499` |
-| Performance techniques | The Rust Performance Book, <https://nnethercote.github.io/perf-book/>; its main points are in [Performance](#performance) |
+| Performance techniques | The Rust Performance Book, <https://nnethercote.github.io/perf-book/> |
 
 Known stale spots:
 
@@ -120,6 +117,6 @@ Known stale spots:
 - **microsoft/RustTraining** (@278f1d7) still shows `edition = "2021"` and says libraries should not commit `Cargo.lock`; the Cargo FAQ now says to commit it.
 - **The Reference's master branch** (a git clone, or `/nightly/reference/`) can describe a feature stable `rustc` still rejects: in 2026-10 it shows `Result<u32, !>`, which 1.99 rejects with E0658.
 - **The Unstable Book** features (`try` blocks, default field values, deref patterns) are absent from stable code.
-- **The error index** shows pre-2024 syntax (`extern "C" {` without `unsafe`, bare `#[no_mangle]`, `addr_of!`): rewrite before using an example.
+- **The error index** shows pre-2024 syntax (`addr_of!`, and the forms in [Edition 2024](#edition-2024)): rewrite an example before using it.
 - **The Command Line Applications in Rust book** was written for Rust 2018: its crate list holds up; its code (which drops `writeln!` results) is not a model.
 - **Pre-2023 blog posts** recommend `lazy_static`, `once_cell`, and `async-trait`; std has `LazyLock`/`OnceLock`, and `async fn` in traits is stable since 1.75.

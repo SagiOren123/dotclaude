@@ -5,82 +5,80 @@ description: "Non-negotiables for any Rust code: edition 2024, Cargo.toml lints,
 
 # Rust Engineering
 
-Non-negotiable means you never drop one of these rules on your own judgement. Where the project's own config, its CLAUDE.md, or the user says otherwise, follow that and name the rule you are departing from.
+Non-negotiable: never drop a rule on your own judgement. Where the project's config, its CLAUDE.md, or the user says otherwise, follow that and name the rule you depart from.
 
-**Scope:** the language, std, and cargo toolchain, for CLIs and small libraries. Async runtimes and frameworks are out.
+**Scope:** the language, std, and cargo, for CLIs and small libraries. For code bound to an async runtime or framework, say so and apply only Gate and Errors.
 
-Sections link their part of [reference.md](reference.md), which holds the details and the evidence. Before stating an API, a lint, or edition behaviour as fact, check it against [Sources](reference.md#sources), which also lists the guides that have gone stale.
+Details and evidence: [reference.md](reference.md). When unsure of an API, lint, or edition fact, check [Sources](reference.md#sources).
 
 ## Baseline
 
-- **Edition 2024**, stable toolchain, `rust-version` declared in `[package]`. Write 2024 code: `let` chains, `LazyLock`/`OnceLock` from std for lazy globals (not `lazy_static`/`once_cell`), `use<..>` to narrow RPIT captures, `cfg_select!` for cfg dispatch (1.95+). The changes that compile but behave or read differently: [Edition 2024](reference.md#edition-2024).
-- **Lints live in `Cargo.toml`** (`[lints]`, or `[workspace.lints]` + `lints.workspace = true` per member), never in `#![deny(warnings)]` source attributes. Start from [templates/Cargo.toml](templates/Cargo.toml) and [templates/clippy.toml](templates/clippy.toml). The settings below are restated because an existing project never loads the template:
-  - `clippy::pedantic` at warn with `priority = -1`, so single-lint overrides win.
-  - `unwrap_used` and `expect_used` at deny; both are `restriction` lints, off by default. `clippy.toml` re-allows them in tests.
-  - `unsafe_code = "deny"`.
-  - `allow_attributes = "warn"`: suppress a lint locally with `#[expect(lint, reason = "…")]`, which warns once the lint stops firing, so a stale suppression surfaces.
-- **Commit `Cargo.lock`** for every crate, libraries included.
+- **Edition 2024**, stable toolchain, `rust-version` = the oldest toolchain you support (let chains need 1.88). Use `let` chains, std `LazyLock`/`OnceLock`, `use<..>` to narrow RPIT captures, `cfg_select!` (1.95+). Traps that compile: [Edition 2024](reference.md#edition-2024).
+- **Lints are the rules:** [templates/lints.toml](templates/lints.toml) and [templates/clippy.toml](templates/clippy.toml). Fix the code a lint flags. To quiet one on one item: `#[expect(lint, reason = "…")]`, never `#[allow]`.
+  - New crate (fresh `cargo new`, or `src/` holding only a stub) with no `[lints]`: from its root, `cat <skill dir>/templates/lints.toml >> Cargo.toml && cat <skill dir>/templates/clippy.toml >> clippy.toml`. Workspace: at the root, `sed 's/^\[lints\./[workspace.lints./' <skill dir>/templates/lints.toml >> Cargo.toml`, the same `clippy.toml` append, and `printf '\n[lints]\nworkspace = true\n' >> Cargo.toml` in each member.
+  - Existing code: keep its `[lints]`. With none, gate on its own config and propose the lints in the hand-back: appending them would flag code the task never touched.
+- **Commit `Cargo.lock`**, libraries included.
 
 ## Gate
 
-A change is done when all of these pass:
+Done when this passes. Run it as one command; rerun all of it after each fix:
 
 ```bash
-cargo fmt --all --check
-cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test --workspace --locked
-RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked   # crates with public docs
+cargo fmt --all && cargo clippy --workspace --all-targets --message-format short -q -- -D warnings && cargo test --workspace -q && RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps -q
 ```
 
-`-D warnings` belongs on the command line, so a new toolchain lint fails your CI, not your users' builds. Rustdoc lints (broken intra-doc links, malformed doctest attributes) fire only under `cargo doc`; clippy never sees them. Plain `cargo test` runs doctests; `--all-targets` and `cargo nextest` skip them: beside either, add `cargo test --doc`.
+CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warnings` on the command line, never in `#![deny(warnings)]`: a new toolchain lint then breaks your CI, not your users' builds.
 
-## Errors
+## Errors and untrusted input
 
-- **A published library**, internals included since they feed its API: a typed error enum (`thiserror`, or hand-written), `#[non_exhaustive]`, implementing `std::error::Error` and `Send + Sync + 'static`. `Display` messages lowercase, no trailing period.
-- **Application code** (a binary and its internal crates, lib or bin): `anyhow::Result`, with `.context()` / `.with_context(|| …)` on every `?` that crosses I/O or parsing, so the message names what failed.
-- Panics are for bugs only. In non-test code, handle the `None`/`Err` or return it; `.get()` instead of indexing on untrusted input.
-- A broken invariant the types can't rule out (a poisoned lock, a literal that must parse) panics: `.expect("why it holds")` under `#[expect(clippy::expect_used, reason = "…")]`. Never mask it with `unwrap_or_default` or `PoisonError::into_inner`.
-- Arithmetic on untrusted input or sizes uses `checked_*` (or `saturating_*` / `wrapping_*` where that is the intent): release builds wrap on overflow silently; only debug builds panic.
-- Every public fn that can panic documents `# Panics`, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`.
+| Code | Error type | Message |
+|---|---|---|
+| Published library, internals included | `thiserror` (or hand-written) enum, `#[non_exhaustive]`, `Error + Send + Sync + 'static` | `Display` lowercase, no trailing period |
+| Application: a binary and its internal crates | `anyhow::Result` | `.context()` / `.with_context(\|\| …)` on each `?` across I/O or parsing, naming what failed |
+
+- **Untrusted input:** parse it once at the boundary (`FromStr`/`TryFrom`) into a newtype with a private field, getters, and no `DerefMut`. Then `.get()`, not indexing; `checked_*` (or `saturating_*`/`wrapping_*` where intended) on sizes and arithmetic: release builds wrap silently.
+- **Broken invariant** the types can't rule out (poisoned lock, a literal that must parse): `.expect("why it holds")` under `#[expect(clippy::expect_used, reason = "…")]`. Never mask it with `unwrap_or_default` or `PoisonError::into_inner`.
+- **`# Panics`** on every public fn that can panic, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`.
 
 ## Binaries
 
-- `main` returns `ExitCode` for chosen exit codes, or `anyhow::Result<()>` (an `Err` prints its chain to stderr and exits 1). Never `std::process::exit`: it skips destructors, so a `BufWriter` on stdout loses its unflushed output. The template's `clippy::exit` deny skips `main`, so the Review grep covers it there.
-- `println!` panics when stdout is a closed pipe (`tool | head` exits 101). Write output through `io::stdout().lock()` (in a `BufWriter` for many lines) with `writeln!`, and treat `ErrorKind::BrokenPipe` as a clean exit. Call `flush()` on a `BufWriter` before returning: its `Drop` discards write errors.
-- Streams, exit-code values, color, `--help`: the shell-rules skill owns these interface rules; follow it for any CLI.
+- `main` returns `ExitCode` or `anyhow::Result<()>` (an `Err` prints its chain, exits 1). Never `process::exit` in `main` either, where `clippy::exit` is blind: it skips destructors, so a stdout `BufWriter` loses output.
+- Output: `writeln!` to `io::stdout().lock()`, in a `BufWriter` for many lines. `ErrorKind::BrokenPipe` is a clean exit (`tool | head`). `flush()` before returning: `Drop` discards write errors.
+- Streams, exit codes, color, `--help`: the shell-rules skill.
 
-## Types and ownership
+## Types
 
-- **Parse, don't validate:** convert raw input once at the boundary (`FromStr` / `TryFrom`) into a newtype with a private field and getter methods. Keep `DerefMut` off it.
-- Enums instead of `bool` or `Option` flags as meaningful arguments (`Mode::Overwrite`).
-- A closed set of variants is an `enum` matched exhaustively; generics for one type per call site; `dyn Trait` only for an open, heterogeneous set.
-- Borrow in parameters (`&str`, `&[T]`, `impl AsRef<Path>`); return owned. Clone only where ownership forks.
-- Trait bounds go on `impl` blocks, not on struct or enum definitions.
-- `Copy` only for plain data. Hand-write `Debug` to redact any field holding a secret.
-- `Drop` never panics; teardown that can fail gets a `close(self) -> Result`.
-- Libraries: a public item has one path. Keep its module private (`mod db; pub use db::Connection;`), never `pub mod db` plus a root re-export.
-- `#[must_use]` on results that are a bug to ignore (validators, builders, guards).
+- A meaningful argument is an enum (`Mode::Overwrite`), never a `bool` or `Option` flag. Closed set: `enum`, matched exhaustively. One type per call site: generics. Open, heterogeneous set: `dyn Trait`.
+- Hand-write `Debug` to redact a secret field.
+- `Drop` never panics; fallible teardown is `close(self) -> Result`.
+- Library: one path per public item. `mod db; pub use db::Connection;`, never `pub mod db` plus a re-export.
+- `#[must_use]` on a result that is a bug to ignore (validator, builder, guard).
 
 ## Tests
 
-- Helpers in `tests/` return `Result`, and tests that call them return `Result` and use `?`: `allow-unwrap-in-tests` covers `#[test]` fns and `#[cfg(test)]` modules, not helpers in `tests/`, so an `unwrap` there fails the gate.
-- `proptest` for invariants of parsers and conversions; `insta` (or `snapbox`/`trycmd`) for CLI output.
-- The test seam is a trait you inject (`trait Clock`) with a fake implementation; production code carries no `cfg(test)` branches.
-- Edition 2024 makes `std::env::set_var` `unsafe` (and racy across test threads): pass config in rather than mutating the environment in tests.
+- Helpers in `tests/` and the tests that call them return `Result` and use `?`: `allow-unwrap-in-tests` skips `tests/` helpers.
+- Assert values, so a failure prints them: `assert_eq!(v, [])` for an empty collection, `r?` or `r.unwrap()` for a `Result`, never `assert!(v.is_empty())` or `assert!(r.is_ok())`.
+- `proptest` for parser and conversion invariants; `insta` (or `snapbox`/`trycmd`) for CLI output.
+- Test seam: an injected trait (`trait Clock`) with a fake. No `cfg(test)` branches in production code.
+- `env::set_var` races across test threads: pass config in.
 
 ## Unsafe and FFI
 
-If FFI makes `unsafe` unavoidable, `#[expect(unsafe_code, reason = "…")]` on that one module (a crate-level `forbid` would reject this), and give each `unsafe` block a `// SAFETY:` comment and each `unsafe fn` a `# Safety` doc section. Before writing the module, read [Unsafe and FFI](reference.md#unsafe-and-ffi): encapsulation, panic and leak safety, and the rules at the C boundary (`repr(C)`, C enums, panics in `extern "C"` fns).
+Only where FFI forces it: `#[expect(unsafe_code, reason = "…")]` on that one module, and a `// SAFETY:` comment on each `unsafe` block. First read [Unsafe and FFI](reference.md#unsafe-and-ffi).
 
 ## Performance
 
-Measure before and after every performance change, in a release build, on the workload the user cares about; keep a change only if the gain beats the noise. A win measured in another codebase is a hypothesis here: label it as one, and cite the measured case it rests on. Before the first change, read [Performance](reference.md#performance): the loop, the levers, the tools, and the cases. For a read-only review that only names suspects, the `static-performance` skill is enough.
+- Measure before and after each change, in a release build, on the user's workload; keep a change only if the gain beats the noise.
+- Workload or metric (wall time, peak memory) unstated: propose one and ask. With no answer, use the main CLI path and wall time, and say so.
+- Compare in one call, old binary copied aside: `hyperfine -N -w 1 -r 5 './old args' './new args'` (no `-N` for pipes or redirects).
+- A win measured elsewhere is a hypothesis: label it, and cite its case in [measured-cases.md](measured-cases.md).
+- Before the first change, read [Performance](reference.md#performance). Claim design: the `measure-design` skill. Read-only suspect list: the `static-performance` skill.
 
 ## Review
 
 For someone else's Rust, or your own diff before calling it done:
 
-1. Grep the diff for `.clone()`, `unwrap_or_default`, `into_inner`, `pub mod`, `dyn `, `bool` parameters, `unsafe`, `process::exit`, `[` indexing on input, and `+`, `-`, `*`, `/`, `%` on lengths or input-derived values. Each hit is justified by a rule above or rewritten.
+1. Run `git diff -U0 -- '*.rs' | rg -n '^\+.*(\.clone\(\)|unwrap_or_default|into_inner|pub mod |dyn |unsafe|process::exit|\w\[|\s[-+*/%]=?\s)'` (whole code: `rg -n --type rust '<same pattern>'`). Justify each hit by a rule above, or rewrite it.
 2. Walk every rule in each section the diff touches. Each finding names the rule and the line.
 
-Done when every grep hit is resolved, every touched section has been walked, and, for your own change, the Gate passes.
+Done when every hit is resolved, every touched section is walked, and, for your own change, the Gate passes.
