@@ -1,6 +1,6 @@
 ---
 name: py-rules
-description: "Non-negotiables for any Python code: typing, dataclass/pydantic models, idioms, pytest and assert_type, uv/ruff/mypy and pyproject.toml, and PEP/stdlib lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer."
+description: "Non-negotiables for any Python code: typing, dataclass/pydantic models, idioms, pytest and assert_type, uv/ruff/mypy/pyrefly and pyproject.toml, and PEP/stdlib lookups. Load before writing, changing, fixing, or reviewing it, including a snippet in a chat answer."
 ---
 
 # Python Engineering
@@ -55,7 +55,7 @@ Each section links its part of [reference.md](reference.md), which holds the rea
 [reference: Tooling](reference.md#tooling)
 
 - **`uv`** manages the interpreter, env, and lockfile; **`ruff`** is the one lint and format tool; **`pytest`** runs tests. Not `pip` + `venv` + `black` + `isort` + `flake8`.
-- **`pyproject.toml` is the only config file.** A new project starts from [templates/pyproject.toml](templates/pyproject.toml): the ruff rule set, `mypy` strict plus its opt-ins, and per-module ignores for untyped imports.
+- **`pyproject.toml` is the only config file.** A new project starts from [templates/pyproject.toml](templates/pyproject.toml): the ruff rule set, `mypy` strict plus its opt-ins, pyrefly strict for the editor, and per-module ignores for untyped imports.
 - **`src` layout**, tests under `tests/`, so tests import the installed package, not the working directory.
 - **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand; CI runs `uv sync --locked`.
 

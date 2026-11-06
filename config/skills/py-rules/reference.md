@@ -107,7 +107,8 @@ A `BaseModel` threaded through every internal signature couples the core to the 
 
 - `uv init` scaffolds the `src` layout with a `[build-system]` (current uv makes `--package` the default); `--no-package` gives the flat layout these rules avoid. `uv sync --locked` fails when `uv.lock` is out of date with `pyproject.toml`; `--frozen` skips that check. `uvx <tool>` runs a tool in a throwaway env, without adding it to the project.
 - A flat layout passes tests against files sitting in the working directory that would be missing once packaged (an `__init__`, data files, entry points).
-- pyright is fast and powers Pylance; `basedpyright` is a stricter fork. A healthy split is pyright in the editor and `mypy --strict` in CI. pyright strict is `[tool.pyright] typeCheckingMode = "strict"` with `pythonVersion = "3.14"`.
+- pyright (powers Pylance) and pyrefly are fast and serve the editor over LSP; `basedpyright` is a stricter pyright fork. A healthy split is one of them in the editor and `mypy --strict` in CI. pyright strict is `[tool.pyright] typeCheckingMode = "strict"` with `pythonVersion = "3.14"`.
+- pyrefly strict is `[tool.pyrefly] preset = "strict"`, as in the template. `pyrefly init` migrates `[tool.mypy]` but writes `preset = "legacy"` plus an `[errors]` table; replace both with `strict`. pyrefly finds the project `.venv` itself; with none it silently resolves imports from the system interpreter's site-packages, so `uv sync` first.
 - The template's ruff selection lets the linter own mutable defaults (B006), implicit `Optional` (RUF013), `typing.List` (UP006) and `Optional[X]` (UP045), bare and broad `except` (E722, BLE001), `os.path` (PTH), `zip` without `strict=` (B905), and bare suppressions (PGH003/PGH004); the rules don't restate them.
 
 ## Typed libraries
@@ -171,6 +172,6 @@ If a refactor widens `parse_id` or collapses the brands, the ignore becomes unus
 | Which version added or changed it | What's New, <https://docs.python.org/3/whatsnew/>; cite it for every version claim |
 | A static-typing rule (assignability, variance, narrowing) | The typing specification, <https://typing.python.org/en/latest/spec/>, which supersedes per-PEP prose |
 | An exact guarantee or rationale | The PEP itself, with status Final, <https://peps.python.org/> |
-| A tool option | uv <https://docs.astral.sh/uv/>, ruff <https://docs.astral.sh/ruff/>, mypy <https://mypy.readthedocs.io/>, pyright <https://microsoft.github.io/pyright/>, pydantic <https://docs.pydantic.dev/>; date any "current version" claim |
+| A tool option | uv <https://docs.astral.sh/uv/>, ruff <https://docs.astral.sh/ruff/>, mypy <https://mypy.readthedocs.io/>, pyright <https://microsoft.github.io/pyright/>, pyrefly <https://pyrefly.org/>, pydantic <https://docs.pydantic.dev/>; date any "current version" claim |
 
 When unsure of a typing rule, reproduce it in a scratch file under `mypy --strict` before stating it.

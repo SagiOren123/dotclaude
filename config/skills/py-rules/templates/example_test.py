@@ -57,7 +57,7 @@ def test_parse_id_raises_on_bad_prefix() -> None:
 
 
 def test_is_role_narrows_to_role() -> None:
-    value = "admin"
+    value: str = "admin"  # Without it, pyrefly infers Literal["admin"] and narrows to that.
     if is_role(value):
         assert_type(value, Role)  # inside the branch, str has narrowed to Role
 

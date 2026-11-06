@@ -49,5 +49,9 @@ enable_error_code = ["redundant-expr", "possibly-undefined", "ignore-without-cod
 # module = ["some_untyped_pkg.*"]
 # ignore_missing_imports = true
 
+[tool.pyrefly]  # The editor's checker over LSP; mypy above stays the gate.
+python-version = "3.14"  # Match requires-python.
+preset = "strict"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
