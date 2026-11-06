@@ -13,21 +13,36 @@ Each section links its part of [reference.md](reference.md), which holds the rea
 
 ## Baseline
 
-- **Python 3.14**, the system interpreter here (3.15 is out since October 2026). Write current syntax, with no compatibility shims or `typing_extensions` backports for older versions.
-- **No `from __future__ import annotations`.** PEP 649/749 defer annotations by default, so forward references need no quotes, and the import turns them back into strings that runtime readers see ([why](reference.md#deferred-annotations)).
-- **A strict type check is the gate.** `mypy --strict` by default; a project already on `pyright`/`basedpyright` strict keeps it. One strict checker, green on `src` and `tests`.
+[reference: Baseline](reference.md#baseline), [Tooling](reference.md#tooling)
+
+- **Python 3.14**, the system interpreter here (3.15 is out since October 2026). Write current syntax, with no compatibility shims for older versions.
+- **Lints are the rules:** [templates/tools.toml](templates/tools.toml), the ruff selection plus `mypy` strict and its opt-ins. Fix the code a lint flags. To quiet one on one line, give its code and the reason: `# noqa: TID251  # why`, `# type: ignore[arg-type]  # why`.
+  - New project (empty dir, or a fresh `uv init` stub with no `[tool.*]` tables: skip the `uv init`): `uv init --package --python 3.14 && cat <skill dir>/templates/tools.toml >> pyproject.toml && uv add --dev mypy pytest ruff && mkdir tests && touch tests/conftest.py`.
+  - Existing code: keep its config and its strict checker (`pyright`/`basedpyright` strict stays). With no lint config, gate on its own config and propose the tables in the hand-back: appending them would flag code the task never touched.
+- **`uv`** manages the interpreter, env, and lockfile; **`ruff`** lints and formats; **`pytest`** runs tests. Not `pip` + `venv` + `black` + `isort` + `flake8`. `pyproject.toml` is the only config file.
+- **`src` layout**, tests under `tests/`, so tests import the installed package, not the working directory.
+- **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand.
+
+## Gate
+
+Done when this passes. Run it as one command; rerun all of it after each fix:
+
+```bash
+uv run ruff format && uv run ruff check --fix --output-format concise && uv run mypy && uv run pytest -q
+```
+
+CI: `uv sync --locked`, then `ruff format --check` and `ruff check` without `--fix`. A project on another strict checker runs it in place of `uv run mypy`. A project without `uv` or a `src`/`tests` layout runs the same four through its own runner, on every source and test path (`mypy --strict src tests` when its config sets no `files`). A snippet in a chat answer has no project: when you can, run `uvx ruff check` and `uvx mypy --strict` on it in a scratch file; check it against the rules either way.
 
 ## Types
 
 [reference: Types](reference.md#types)
 
-- **`Any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and spreads silently, and `--strict` does not flag an explicit one. At an untyped edge take `object` (or `dict[str, object]`) and narrow; a deliberate `Any` carries a comment saying why ([Any vs object](reference.md#any-vs-object)).
+- **At an untyped edge take `object` (or `dict[str, object]`) and narrow.** `Any` from an untyped call (`json.loads`) spreads silently, and no lint sees it ([Any vs object](reference.md#any-vs-object)).
 - **Annotate at boundaries; infer locals**: parameters, public return types, and module-level or exported values.
 - **Read-only parameters take the widest abstract type** (`Sequence`, `Iterable`, `Mapping`); a `list[Sub]` is not a `list[Base]` ([why](reference.md#read-only-parameters)). Return the concrete type. A callback whose result you ignore is `Callable[..., object]`, not `Callable[..., None]`.
 - **`Protocol` for structural contracts** when you only need the methods you call, not a base class.
-- **Narrow, don't `cast`.** `isinstance`/`match`/`is None`/`TypeIs` keep the check; `cast` skips it and carries a comment saying why it is safe. `TypeIs` over `TypeGuard`, unless the check is partial or the target is not a subtype of the parameter ([why](reference.md#generics-and-narrowing-notes)).
+- **Narrow** with `isinstance`/`match`/`is None`/`TypeIs`. `TypeIs` over `TypeGuard`, unless the check is partial or the target is not a subtype of the parameter ([why](reference.md#generics-and-narrowing-notes)).
 - **`Literal` for bare flags at a boundary, `Final` for constants, `NewType` for IDs** that share a runtime type but must not mix (`UserId` vs `OrderId`).
-- **Every suppression carries a reason after its code**: `# type: ignore[arg-type]  # why`.
 
 ## Data modeling
 
@@ -48,16 +63,6 @@ Each section links its part of [reference.md](reference.md), which holds the rea
 - **Untrusted input never gets string-built into SQL, HTML, or shell**: driver parameters, an argument list, or a t-string-aware API.
 - **No work at import time**: no I/O, network, `print`, or heavy computation at module level; a script runs under `if __name__ == "__main__":`. Module-level state is immutable.
 - **`__all__` lists the public surface** of a module others import from. Under `--strict` (`no_implicit_reexport`), a name a module only imports, as in an `__init__.py`, is re-exported only if `__all__` lists it or it is imported `as` itself.
-- **`ruff format` decides formatting**; do not hand-format against it.
-
-## Tooling
-
-[reference: Tooling](reference.md#tooling)
-
-- **`uv`** manages the interpreter, env, and lockfile; **`ruff`** is the one lint and format tool; **`pytest`** runs tests. Not `pip` + `venv` + `black` + `isort` + `flake8`.
-- **`pyproject.toml` is the only config file.** A new project starts from [templates/pyproject.toml](templates/pyproject.toml): the ruff rule set, `mypy` strict plus its opt-ins, pyrefly strict for the editor, and per-module ignores for untyped imports.
-- **`src` layout**, tests under `tests/`, so tests import the installed package, not the working directory.
-- **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand; CI runs `uv sync --locked`.
 
 ## Typed libraries (schema, codec, builder)
 
@@ -68,29 +73,15 @@ A library whose *callers* depend on the types it infers has a stricter bar. [ref
 [reference: Testing](reference.md#testing), [templates/example_test.py](templates/example_test.py). Language-neutral test rules are the `testing` skill's.
 
 - **pytest**: plain `assert`, fixtures for setup, `@pytest.mark.parametrize` for input/output variation, `tmp_path`/`monkeypatch` instead of the real filesystem or environment.
-- **A raised error is asserted with `pytest.raises(E, match=…)`**, never a `try`/`except` that passes when nothing raises.
-- **The type check runs on `tests` too.** `assert_type` pins public return types and fails on `Any`, which a typed assignment (`x: User = untyped()`) silently accepts.
+- **`assert_type` pins public return types** and fails on `Any`, which a typed assignment (`x: User = untyped()`) silently accepts.
 - **Rejected misuse is a test**: a `# type: ignore[code]` line in a never-called function, which `warn_unused_ignores` turns red once the misuse stops being an error.
 - **`hypothesis`** where a property holds across an input space: round-trips, invariants, agreement with a slow oracle.
-
-## Gate
-
-These must pass:
-
-```bash
-uv run ruff check
-uv run ruff format --check
-uv run mypy --strict src tests   # or the project's strict checker, on the same paths
-uv run pytest
-```
-
-A project without `uv` or a `src`/`tests` layout runs the same four through its own runner, on every source and test path. A snippet in a chat answer has no project: when you can, run `uvx ruff check` and `uvx mypy --strict` on it in a scratch file; check it against the rules either way.
 
 ## Review
 
 For someone else's Python, or your own diff before calling it done:
 
-1. Grep the diff for `Any`, `cast(`, `type: ignore`, `noqa`, `sys.version_info` and `typing_extensions` (old-version shims), and `@dataclass` without `frozen=True`: each hit is gone or carries a comment that justifies it. Grep it for `from __future__ import annotations` and `.model_validate` on a union: each hit is gone.
+1. Run `git diff -U0 -- '*.py' | rg -nP '^\+.*(\bAny\b|cast\(|type: ignore|noqa|__future__|typing_extensions|@dataclass(?!\(.*frozen=True)|\.model_validate\()'` (whole code: `rg -nP --type py '<same pattern without ^\+.*>'`). Justify each hit by a rule above, or rewrite it.
 2. Walk every rule in each section the diff touches. Each finding names the rule and the line.
 
-Done when every grep hit is resolved, every touched section has been walked, and, for your own change, the Gate passes.
+Done when every hit is resolved, every touched section is walked, and, for your own change, the Gate passes.

@@ -4,7 +4,7 @@
 - the types with ``typing.assert_type`` and rejected-misuse ``# type: ignore`` lines
 
 Run:  uv run pytest         (runs the runtime tests)
-      uv run mypy --strict src tests  (checks the assert_type lines and the rejection ignores)
+      uv run mypy           (checks the assert_type lines and the rejection ignores)
 """
 
 from typing import Literal, TypeIs, assert_type

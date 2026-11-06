@@ -27,7 +27,7 @@ def load(raw: str) -> dict[str, object]:   # the honest top
     return data                            # callers must narrow each value
 ```
 
-`mypy --strict` leaves `disallow_any_explicit` off, so an explicit `-> Any` passes; the fix is to declare the precise type, or `object` (`dict[str, object]`) and narrow, as `load` does above. `warn_return_any` (in strict) flags returning an `Any` from any function not declared `-> Any` or `-> object`, a generic `-> T` included. `**kwargs: Any` opts the whole call surface out: prefer explicit keywords, a `TypedDict` via `Unpack`, or `**kwargs: object`.
+`mypy --strict` leaves `disallow_any_explicit` off, so an explicit `-> Any` passes it; the template turns it on. The fix is to declare the precise type, or `object` (`dict[str, object]`) and narrow, as `load` does above. `warn_return_any` (in strict) flags returning an `Any` from any function not declared `-> Any` or `-> object`, a generic `-> T` included. `**kwargs: Any` opts the whole call surface out: prefer explicit keywords, a `TypedDict` via `Unpack`, or `**kwargs: object`.
 
 ### Read-only parameters
 
@@ -109,7 +109,6 @@ A `BaseModel` threaded through every internal signature couples the core to the 
 - A flat layout passes tests against files sitting in the working directory that would be missing once packaged (an `__init__`, data files, entry points).
 - pyright (powers Pylance) and pyrefly are fast and serve the editor over LSP; `basedpyright` is a stricter pyright fork. A healthy split is one of them in the editor and `mypy --strict` in CI. pyright strict is `[tool.pyright] typeCheckingMode = "strict"` with `pythonVersion = "3.14"`.
 - pyrefly strict is `[tool.pyrefly] preset = "strict"`, as in the template. `pyrefly init` migrates `[tool.mypy]` but writes `preset = "legacy"` plus an `[errors]` table; replace both with `strict`. pyrefly finds the project `.venv` itself; with none it silently resolves imports from the system interpreter's site-packages, so `uv sync` first.
-- The template's ruff selection lets the linter own mutable defaults (B006), implicit `Optional` (RUF013), `typing.List` (UP006) and `Optional[X]` (UP045), bare and broad `except` (E722, BLE001), `os.path` (PTH), `zip` without `strict=` (B905), and bare suppressions (PGH003/PGH004); the rules don't restate them.
 
 ## Typed libraries
 
@@ -132,7 +131,7 @@ def object_schema[T](output: type[T], shape: Mapping[str, Schema[object]]) -> Sc
 user = object_schema(UserProfile, {"id": brand(string(), UserIdBrand), "email": string().min(3)})
 ```
 
-Not `object_schema[UserProfile]({...})`: only a generic class can be subscripted. On a function, mypy reports "Type application is only supported for generic classes" and the call raises `TypeError` at runtime. `Schema[object]` is fine *inside* the shape map so heterogeneous fields type-check; after the field schemas succeed, one commented `cast(T, out)` at assembly is honest. Publishing `Any` from `parse` turns that escape hatch into the API.
+Not `object_schema[UserProfile]({...})`: only a generic class can be subscripted. On a function, mypy reports "Type application is only supported for generic classes" and the call raises `TypeError` at runtime. `Schema[object]` is fine *inside* the shape map so heterogeneous fields type-check; after the field schemas succeed, one `typing.cast(T, out)  # noqa: TID251  # why` at assembly is honest. Publishing `Any` from `parse` turns that escape hatch into the API.
 
 **Navigable modules.** Cut by family (`errors`, `result`, `primitives`, `objects`, …), not by kind. Extracting a 30-line `errors.py` and leaving a 400-line core is not a split: the leftover is what needed cutting. `__init__.py` re-exports the intended public API, not every implementation class.
 
