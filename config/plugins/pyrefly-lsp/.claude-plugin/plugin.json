@@ -1,0 +1,8 @@
+{
+  "name": "pyrefly-lsp",
+  "description": "Python language server (pyrefly) for type checking and code intelligence",
+  "version": "0.1.0",
+  "author": {
+    "name": "shokolit123"
+  }
+}

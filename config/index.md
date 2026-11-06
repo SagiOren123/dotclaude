@@ -143,6 +143,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | prompt | plugin | [`plugins/prompt`](plugins/prompt) | own | Prompt library, run as /prompt:<name> [input] |
+| pyrefly-lsp | plugin | [`plugins/pyrefly-lsp`](plugins/pyrefly-lsp) | own | Python language server (pyrefly) |
 
 ## Scripts
 
