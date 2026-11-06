@@ -22,6 +22,11 @@ select = [
     "FBT001", "FBT002",  # a positional bool flag; take a Literal or an Enum
     "PT",      # pytest style; PT011 with the setting below: every pytest.raises has match=
     "S602", "S605", "S608",  # a shell string or SQL built from input
+    "DTZ",     # a naive datetime: now(), today(), or a constructor without tzinfo
+    "PLW0603", # `global`: module-level state is immutable
+    "PLW1510", # subprocess.run without check=, which ignores a failed command
+    "PLW1508", "PLW1641",  # a non-str os.getenv default; __eq__ without __hash__
+    "PIE794", "PIE796",    # a class field defined twice; an Enum value used twice
 ]
 ignore = ["E501"]  # The formatter owns line length.
 # A service: add "S" (bandit), and "S101" to the tests ignore below for asserts.
@@ -44,7 +49,12 @@ files = ["src", "tests"]  # So a bare `mypy` checks both.
 # Beyond the strict bundle, which leaves these off:
 warn_unreachable = true
 disallow_any_explicit = true  # A deliberate Any takes `# type: ignore[explicit-any]  # why`.
-enable_error_code = ["redundant-expr", "possibly-undefined", "ignore-without-code"]
+enable_error_code = [
+    "redundant-expr", "possibly-undefined", "ignore-without-code",
+    "exhaustive-match",  # a match that misses a case of an enum, union, or Literal
+    "deprecated",        # a call to a @deprecated API
+    "truthy-bool", "truthy-iterable",  # `if x:` on a value that is always true
+]
 
 # An untyped dependency with no stubs package (try `types-<pkg>` first): scope the ignore to it,
 # never a global ignore_missing_imports.
@@ -56,5 +66,7 @@ enable_error_code = ["redundant-expr", "possibly-undefined", "ignore-without-cod
 python-version = "3.14"  # Match requires-python.
 preset = "strict"
 
-[tool.pytest.ini_options]
+[tool.pytest]  # pytest 9's native table; it cannot sit beside [tool.pytest.ini_options].
 testpaths = ["tests"]
+strict = true  # Unknown markers and config keys, and a passing xfail, fail the run.
+filterwarnings = ["error"]  # A warning, a DeprecationWarning included, fails its test.

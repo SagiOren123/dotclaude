@@ -48,7 +48,7 @@ CI: `uv sync --locked`, then `ruff format --check` and `ruff check` without `--f
 
 [reference: Data modeling](reference.md#data-modeling)
 
-- **Model so illegal states are unrepresentable.** Booleans and optionals that can contradict each other are a union of variants, matched exhaustively, ending in `assert_never` so a new variant fails the type check ([example](reference.md#exhaustive-unions)).
+- **Model so illegal states are unrepresentable.** Booleans and optionals that can contradict each other are a union of variants, matched exhaustively. mypy's `exhaustive-match` fails a missing case; where a project lacks it, end the `match` in `assert_never` ([example](reference.md#exhaustive-unions)).
 - **Internal records are `@dataclass(frozen=True, slots=True)`**; mutability is a decision you justify. Never put `functools.cached_property` on such a record: a slotted class rejects it at runtime, and mypy misses it ([fix](reference.md#dataclass-and-enum-notes)).
 - **A named value set with behavior, or one you match exhaustively, is an `Enum`/`StrEnum`**, compared by member (`status is Status.OPEN`): a plain `Enum` member never equals its raw value.
 - **No untyped `dict` as a record**: a dataclass when you own the type, a `TypedDict` when you annotate a dict you don't.
