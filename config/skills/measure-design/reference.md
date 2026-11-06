@@ -2,7 +2,7 @@
 
 How to choose what to measure, how to compare, how to read the result, and how to set targets. `SKILL.md` carries the six steps to write before a trial; this file holds the rules behind each step.
 
-Distilled from Beyer et al., *Site Reliability Engineering*; Forsgren, Humble & Kim, *Accelerate*; Winters et al., *Software Engineering at Google*; Ousterhout, *A Philosophy of Software Design*; Kernighan & Pike, *The Practice of Programming*; Koskela, *Effective Unit Testing*; Fowler, *Patterns of Enterprise Application Architecture*; McConnell, *Code Complete* (2nd ed.). Page-cited evidence: assay `research/2026-10-07-programming-books/digests/`. Grader rules, placebo and do-nothing arms, chance-corrected agreement and the lower-bound rule: assay `research/2026-10-22-arxiv-delta-2/`, `2026-10-27-arxiv-delta-3/` and `2026-10-30-arxiv-delta-4/` ("Build ideas").
+Distilled from Beyer et al., *Site Reliability Engineering*; Forsgren, Humble & Kim, *Accelerate*; Winters et al., *Software Engineering at Google*; Ousterhout, *A Philosophy of Software Design*; Kernighan & Pike, *The Practice of Programming*; Koskela, *Effective Unit Testing*; Fowler, *Patterns of Enterprise Application Architecture*; McConnell, *Code Complete* (2nd ed.). Page-cited evidence: assay `research/2026-10-07-programming-books/digests/`. Grader rules, placebo and do-nothing arms, chance-corrected agreement and the lower-bound rule: assay `research/2026-10-22-arxiv-delta-2/`, `2026-10-27-arxiv-delta-3/` and `2026-10-30-arxiv-delta-4/` ("Build ideas"). Baseline isolation and item-level verdicts: [senior-engineering-partner](https://github.com/bjgreenberg/senior-engineering-partner) `evals/README.md` @ 337c086.
 
 ## Decision Rules
 
@@ -39,6 +39,7 @@ Distilled from Beyer et al., *Site Reliability Engineering*; Forsgren, Humble & 
 1. Measure before and after. Without a before, the after is a number with no meaning.
 2. Keep the simple version as the baseline for any optimization.
 3. Hold everything else equal between arms: inputs, configuration, model, effort, environment.
+   The baseline must not reach the change: a user-level install can auto-load the skill under test. Block it (disallow the Skill tool, isolate the config) and confirm from the transcript.
 4. A configuration change can invalidate earlier results; re-measure on the current setup.
 5. A change that adds a step (a gate, a reviewer, a retry) gets a placebo arm: the same step, checking nothing (flag every action once). A bare second chance can carry the whole gain.
 6. Before optimizing a metric, score a do-nothing or degenerate arm. If it scores well, the metric is broken.
@@ -107,6 +108,7 @@ When a model or script grades the arms:
 3. Grade batches in two or more item orders.
 4. Let a deterministic check own every fact it can decide (tests, a quote check, a recomputed number); the model grades only what is left.
 5. When the claim is about process, grade the transcript, not only the end state. An outcome score can pass a run that broke the rule.
+6. The grader judges each criterion; a fixed rule turns the judgments into the verdict. List forbidden behaviors too, and fail the item on any one of them.
 
 ## Review Checklist
 
@@ -115,7 +117,7 @@ Before the first run, verify:
 - Does the metric track the outcome the user cares about, and is it measured where the user is?
 - Is there more than one measure, so a broken one shows?
 - Are results reported as distributions, with the run-to-run spread known?
-- Is there a baseline, with everything but one change held equal, and a placebo or do-nothing arm where the change adds a step?
+- Is there a baseline, with everything but one change held equal and the change itself blocked from loading, and a placebo or do-nothing arm where the change adds a step?
 - If a model grades, was it validated on planted errors, with its false alarms reported?
 - Is the kind of claim (correlation, prediction, cause) stated, with the sample's limits?
 - If a target is set, is it derived from user need, not current performance, and below 100%?
