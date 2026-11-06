@@ -7,6 +7,8 @@ After a tool or command fails, or returns empty or an error where you expected s
 - **Unknown:** what you did not verify.
 - **Next:** one recovery step, or stop and ask.
 
+An empty search or a missing file proves absence only after a control: the same check finds a case known to be present.
+
 Retry a failed action at most once, and only if running its side effect again is safe (idempotent).
 
 Claim done, fixed, or "should work now" only with Observed evidence. User pressure does not waive the contract.
