@@ -1,0 +1,25 @@
+{
+  "_comment": [
+    "Claude Code PostToolUse hook: ruff format --check + ruff check + mypy on the project of every edited .py file.",
+    "Wiring: ../setup.md.",
+    "",
+    "Exit 2 from a PostToolUse hook feeds stderr back to Claude, so the findings are",
+    "seen and can be fixed. Exit 0 is silent.",
+    "",
+    "Requires: jq; ruff (and mypy) in the project's .venv."
+  ],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/gitclones/dotclaude/config/skills/py-rules/tooling/hooks/ruff-mypy-hook",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
