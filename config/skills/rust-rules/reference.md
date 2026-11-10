@@ -65,7 +65,7 @@ Every change goes through this loop; each step ends on its criterion.
 1. **Baseline.** Measure the workload the user cares about in a release build: wall time (`hyperfine`), throughput (criterion / divan), or peak memory (`dhat-rs`, heaptrack, `/usr/bin/time -v`). *Done:* a number, the command that produced it, and the commit.
 2. **Locate.** Profile the same workload: a flamegraph for CPU, an allocation profile for memory, `size_of` (or nightly `-Zprint-type-sizes`) for hot types. *Done:* the hot function, allocation site, or type is named, with its share of the total.
 3. **Change one thing**, choosing from the levers below by expected payoff for this hot spot. *Done:* one change, Gate still green.
-4. **Re-measure** with the step 1 command. Keep the change only if the gain beats run-to-run noise, the spread of at least 2 baseline runs (hyperfine's σ, or min–max); otherwise revert it. *Done:* before → after numbers, reported with the commit.
+4. **Re-measure** with the step 1 command. Keep the change only if the gain beats run-to-run noise, measured as the `measure-design` skill's performance vetting requires (run count, spread, limiter); otherwise revert it. *Done:* before → after numbers, reported with the commit.
 
 ### Levers
 

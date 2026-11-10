@@ -52,7 +52,8 @@ Before each lens below, read its section of [reference.md](reference.md): integr
 - **correctness**: boundaries, null and empty, error paths, ordering and concurrency, state left half-updated, regressions at call sites, failures that are swallowed, object lifetimes (use after close, leaked handles), clock and timezone assumptions, a stale lock or lease holder writing without a fencing token
 - **tests**: changed behaviour no test exercises; tests that would pass even if the code were wrong
 - **integration**: every new call across a process or network boundary: a timeout, bounded retries with backoff, a breaker or fallback when the dependency is slow or down, a bounded result size, idempotency when the call is retried
-- **design**: name the red flag. Ousterhout's: shallow module, information leakage, temporal decomposition, overexposure, pass-through method, repetition, special-general mixture, conjoined methods, comment repeats code, implementation documentation contaminates interface, vague name, hard to pick name, hard to describe, nonobvious code. Also: an anemic model (getters and setters, logic in the callers), and a function that both answers and changes state. For Fowler's smells, the `refactoring-pass` skill. Each flag is a **decision** candidate: it survives only with the named move that removes it
+- **design**: name a flag from the Design Red Flags table in [reference.md](reference.md). Also: an anemic model (getters and setters, logic in the callers), and a function that both answers and changes state. For Fowler's smells, the `refactoring-pass` skill. Each flag is a **decision** candidate: it survives only with the named move that removes it
+- **blast radius**: what the change breaks outside the diff that a symbol search misses: the called library's own source at its pinned version (and any local patch), when code runs (async ordering, teardown), and readers of the data rather than the symbol (a returned JSON field, a DB column, a wire format, a feature flag, another program reading the same bytes). Name the one fact the change is safe because of; most risky-looking changes rest on a single one
 - **security**: untrusted input reaching a new sink, new paths without the authz their neighbours have, injection, secrets, unsafe deserialization
 - **decision**: for each meaningful change, name the choice the author made, then call it one of two things:
   - **holds**: it extends the helper, type, or module that already owns the concept
@@ -70,6 +71,8 @@ Try to refute each candidate.
 
 - A defect falls when a guard, a caller, a test, or a standard makes it harmless. Run a cheap check when one exists (an existing test, a one-line script, a grep).
 - A decision falls when the author's choice holds. Search for the existing owner before letting it survive (`rg` the concept, open that module). Drop the candidate when the codebase has no hook that absorbs the change, when the restructuring would add machinery, or when the patch matches the shape the surrounding code already uses.
+
+Grade the evidence for each surviving defect and for the safety fact, and say where it stopped: you said so (worthless alone), you pointed at the line, you walked the failure step by step, you ran it (a script or test that calls the real code and fails loud if you are wrong), you reproduced it in the running app. Push the safety fact to "ran it" when that is cheap; a script in the scratchpad keeps the review read-only.
 
 Then:
 
@@ -98,7 +101,7 @@ Done when every candidate is a finding, an open question, or dropped.
 ## Blockers
 1. [decision] `path:line`: Chose <what the author did>. This is a patch. <Existing symbol, or the restructure> already covers it and deletes <the new branches, flags, or wrapper>. Do <that>.
 1. [<lens>] `path:line`: <what breaks>
-   Trigger: <input or state>. Outcome: <what goes wrong>. Fix: <smallest change>.
+   Trigger: <input or state>. Outcome: <what goes wrong>. Evidence: <level reached>. Fix: <smallest change>.
 
 ## Should
 1. [<lens>] `path:line`: <issue>. Fix: <change>.
@@ -110,6 +113,7 @@ Done when every candidate is a finding, an open question, or dropped.
 - `path:line`: <what you could not settle, and what would settle it>
 
 ## Checked
+- Safe because: <the one fact>, <evidence level reached, with the command if run, or "unproven">
 - <lenses covered; each decision you defended, and why it holds; candidates you refuted that a reader might also suspect; anything you could not read>
 ```
 

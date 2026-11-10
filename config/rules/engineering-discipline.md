@@ -24,7 +24,9 @@ Before implementing:
 - If a thing is hard to name or to describe in one sentence, the design is not clear yet: settle
   the design, or ask, before writing the code.
 - Before bulk or unsafe actions (many files, many records, outbound calls), cap the batch,
-  dry-run first, and halt on the first unexpected result.
+  dry-run first, and halt on the first unexpected result. For edits beyond a few you can see at a
+  glance, write the script or codemod: do the first unit by hand, run the tool on it, and diff
+  the two before running it on the rest.
 
 ## 2. Simplicity First
 

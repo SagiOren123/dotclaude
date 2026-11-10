@@ -95,6 +95,8 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
 
+**Two failed fixes on one premise:** when two fixes that assume the same thing have both failed the same check, write that premise as one sentence and test it directly before a third fix. Each failed fix is evidence against it.
+
 **Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it; proceed with your ranking if the user is AFK.
 
 ## Phase 4: Instrument
@@ -116,6 +118,8 @@ Tool preference:
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
 
 A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
+
+**Fix the fault, not where it surfaced.** Ask whether the state that triggered the symptom is legitimate. If the system may be in that state, the code that broke on it is the fault: handle the state there. If the state should never exist, a check where it broke hides the bug: find what produced the state. Guards, retries, swallowed errors and clamped values are the usual hiding places. A bug that appears only after a restart points at persisted state first: config, caches, lock files.
 
 **If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Flag this for the next phase.
 
@@ -139,3 +143,4 @@ Required before declaring done:
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+- [ ] If the deciding fact took a deep dig, the cheap always-on signal (a log line, a metric, an assertion) that would have shown it at first look is proposed to the user

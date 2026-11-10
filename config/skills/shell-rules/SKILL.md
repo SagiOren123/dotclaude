@@ -67,6 +67,7 @@ A new script copies a template from `templates/`, and reuses `lib/` (copied next
 - **Never accept secrets via `argv`** (readable in `ps` and `/proc/PID/cmdline`, kept in shell history) **or environment variables** (inherited by every child, readable in `/proc/PID/environ`). Read them from a file (`--password-file`) or stdin; interactively with `read -r -s`.
 - Never `eval`, `bash -c "$x"`, `ssh host "$x"`, or `source` a string built from input. Build commands as arrays, dispatch with `case`, and quote with `printf '%q'` when a remote command string is unavoidable.
 - Temp files with `mktemp`, removed by a `trap` registered before anything can fail. Locks with `mkdir` (atomic), never a test-then-`touch`; a stale lock left by a crash is removed by hand, never broken by checking its PID, since PIDs are reused.
+- A command that changes state converges when rerun, including after a crash at any point (a stale lock excepted, as above): compare the current state with the goal and apply only the difference. Write a file to a `mktemp` path in the same directory and `mv` it into place, so a crash never leaves it half-written.
 - `--` before user-controlled operands, and normalize the operands `--` does not protect in the tools you call: a leading `-` for `find`, a bare `-` for `cat` ([why](reference.md#hostile-operands)).
 - Validate all input before anything irreversible happens. Anchor every regex (`^…$`). `umask 077` before creating anything secret.
 

@@ -17,8 +17,8 @@ Each section links its part of [reference.md](reference.md), which holds the rea
 
 - **`any` is a bug you have not diagnosed yet.** It disables checking for everything it touches and spreads silently. At an untyped edge use **`unknown`** and narrow; a deliberate `any` carries a comment saying why.
 - **Infer by default; annotate at boundaries**: function parameters, public return types, and exported values, the contracts other code binds to. A local assigned once is left to inference.
-- **Model so illegal states are unrepresentable**: one discriminated union instead of booleans that can contradict each other. A `never` check guards every switch that must handle each member.
-- **Narrow, don't assert.** `typeof`/`in`/`instanceof`/a discriminant/a type predicate keep the check; `as` past a union skips it.
+- **Model so illegal states are unrepresentable**: one discriminated union instead of booleans that can contradict each other. A `never` check guards every switch that must handle each member. Build the shape so the bad value cannot be written (`[T, ...T[]]` for non-empty, start plus duration so the end never precedes the start), and strengthen a type only where the loose one forces a `!`, a cast, or a "never happens" throw ([constructive types](reference.md#constructive-types)).
+- **Narrow, don't assert.** `typeof`/`in`/`instanceof`/a discriminant/a type predicate keep the check; `as` past a union skips it. A type predicate must check everything its `x is T` claims: one that lies is worse than `as`, because the name says the value is safe.
 - **An index access is `T | undefined`** under `noUncheckedIndexedAccess`: handle the `undefined` at every array and record access, never with a bare `!`.
 - **Nominal IDs are brands** (`Brand<string, 'UserId'>`) where the same runtime type must not mix, with the separation proven by `@ts-expect-error`.
 - **`interface` for object shapes that may be extended or implemented; `type` for unions, intersections, tuples, and mapped/conditional types.** One declaration per concept.

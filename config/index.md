@@ -28,11 +28,12 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| deepen | skill | [`skills/deepen`](skills/deepen) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/sharpen` @ de8ee15) | Make a task deeper, not bigger, then rewrite the prompt to ask for that |
 | grill-me | skill | [`skills/grill-me`](skills/grill-me) | [skills](https://github.com/mattpocock/skills) `skills/productivity/grill-me` @ d81f3a1 | A relentless interview to sharpen a plan or design. |
 | grill-with-docs | skill | [`skills/grill-with-docs`](skills/grill-with-docs) | [skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` @ d81f3a1 | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
 | grilling | skill | [`skills/grilling`](skills/grilling) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` @ 49dd158) | Grill the user relentlessly about a plan, decision, or idea. |
 | measure-design | skill | [`skills/measure-design`](skills/measure-design) | own | Fix claim, metric, baseline, win threshold and stop rule before a trial runs |
-| prototype | skill | [`skills/prototype`](skills/prototype) | [skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` @ d81f3a1 | Build a throwaway prototype to answer a design question. |
+| prototype | skill | [`skills/prototype`](skills/prototype) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` @ d81f3a1) | Build a throwaway prototype to answer a design question. |
 | to-questionnaire | skill | [`skills/to-questionnaire`](skills/to-questionnaire) | [skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` @ d81f3a1 | Turn a decision you cannot fully answer into a questionnaire for someone else to fill in. |
 | to-spec | skill | [`skills/to-spec`](skills/to-spec) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` @ d81f3a1) | Turn the current conversation into a spec on the issue tracker |
 | to-tickets | skill | [`skills/to-tickets`](skills/to-tickets) | [skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` @ 49dd158 | Break a plan into tracer-bullet tickets with declared blocking edges |
@@ -42,7 +43,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ a496f55 | Shared vocabulary for designing deep modules. |
+| codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ a496f55) | Shared vocabulary for designing deep modules. |
 | contract-first | skill | [`skills/contract-first`](skills/contract-first) | own | Written contract before the body; a hard-to-write contract stops the design |
 | diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ 49dd158) | Diagnosis loop for hard bugs and performance regressions. |
 | domain-modeling | skill | [`skills/domain-modeling`](skills/domain-modeling) | [skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` @ d81f3a1 | Build and sharpen a project's domain model. |
@@ -52,7 +53,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | research | skill | [`skills/research`](skills/research) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/research` @ d81f3a1) | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. |
 | tdd | skill | [`skills/tdd`](skills/tdd) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ 49dd158) | The red-green-refactor loop, and what makes a test worth keeping |
 | testing | skill | [`skills/testing`](skills/testing) | own | Language-neutral test rules: acceptance first, seen red, precise asserts, test-smell review |
-| verify | skill | [`skills/verify`](skills/verify) | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/verify` @ dc7ba1da4 | Verify that a change really works before you claim completion. |
+| verify | skill | [`skills/verify`](skills/verify) | own (from [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/verify` @ dc7ba1da4) | Verify that a change really works before you claim completion. |
 | writing-amazing-skills | skill | [`skills/writing-amazing-skills`](skills/writing-amazing-skills) | own | Write and edit skills that keep the decisions with you — the stance and the write/review steps; craft is `writing-for-agents` |
 | writing-for-agents | skill | [`skills/writing-for-agents`](skills/writing-for-agents) | [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1 | Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable. |
 
@@ -61,6 +62,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | clean-code | skill | [`skills/clean-code`](skills/clean-code) | own | Critical Uncle Bob — SOLID/boundaries/smells without cargo-cult |
+| correct | skill | [`skills/correct`](skills/correct) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/correct` @ de8ee15) | Make repeated agent mistakes impossible: architecture, then types or a check, then a test, then a rule |
 | decision-review | skill | [`skills/decision-review`](skills/decision-review) | own | Diff review: hunt breaking inputs and judge each decision as holds or patch |
 | legacy-code-changes | skill | [`skills/legacy-code-changes`](skills/legacy-code-changes) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `working-effectively-with-legacy-code` @ 893a88a) | Feathers-style legacy changes — characterization tests and seams before redesign |
 | make-pr-easy-to-review | skill | [`skills/make-pr-easy-to-review`](skills/make-pr-easy-to-review) | [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/make-pr-easy-to-review` @ c47b128 | Prepare PRs for review: clean noisy history, improve the description, add reviewer guidance, no behavior change |
@@ -74,6 +76,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | sharpen | skill | [`skills/sharpen`](skills/sharpen) | own | Wording-only pass on agent-facing text: hunt, stop for go, edit, blind meaning-shift check, self-proposed hunt-list fixes |
 | humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ 225a6f3) | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
+| technical-writing | skill | [`skills/technical-writing`](skills/technical-writing) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/technical-writing` @ de8ee15) | Docs standard: Diátaxis mode, Google developer style, STE instructions, Global English |
 | wait-what | skill | [`skills/wait-what`](skills/wait-what) | [skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` @ d81f3a1 | Stop and re-pitch the last message when it did not land — Simplified Technical English plus repo ubiquitous language. |
 
 ### Productivity

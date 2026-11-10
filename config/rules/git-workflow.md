@@ -26,6 +26,8 @@ Work in the current checkout, on the current branch, unless I ask for a worktree
 When creating PRs:
 1. Read every commit on the branch, not just the latest.
 2. Read all changes with `git diff <base-branch>...HEAD`.
-3. Write a PR summary covering every change.
+3. Write a PR summary covering every change: why (the problem), what changed, scope (what it
+   deliberately leaves out), and blast radius (what it touches, and why that is safe). Link long
+   logs and metric tables instead of pasting them.
 4. Add a test plan as a TODO checklist.
 5. Push with `-u` if the branch is new.

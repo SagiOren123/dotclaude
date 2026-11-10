@@ -28,6 +28,9 @@ Turn vague “it should work” claims into concrete evidence.
 - If a check fails, include the failure clearly.
 - If no realistic verification path exists, say that explicitly instead of bluffing.
 - Prefer concise evidence summaries over noisy logs.
+- Check the real thing, not a proxy: run the feature and read the actual value, not a file's mtime, a cached screenshot, derived state, or an agent's report that it worked.
+- When a check fails, suspect the way you observed it before suspecting the system.
+- Prefer a script that reruns the check over a one-time look, and give its command, so a reviewer can rerun it.
 
 ## Output
 - What was verified

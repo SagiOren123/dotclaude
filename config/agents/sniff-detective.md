@@ -15,16 +15,17 @@ _Avoid_: fewer lines as the goal, denser cleverness, new abstraction or file as 
 |---|---|
 | Dead code, unused imports, unreachable branches | Blank lines and spacing that aid reading |
 | Duplication that drifts or confuses | A few repeated lines clearer than a forced abstraction |
-| Ceremony wrappers, premature architecture | Explicit steps that make control flow obvious |
+| Ceremony wrappers, premature architecture: a wrapper with one caller, a layer that passes the same arguments through, state scoped wider than its readers | Explicit steps that make control flow obvious |
 | Comments the `code-comments` rule cuts | Names, types, and guards that document intent |
+| A suppression (`eslint-disable`, `@ts-ignore`, `# noqa`, `#[allow]`) of a rule that catches real bugs or protects safety | A suppression of a style-only or faulty rule, in the form the language skill prescribes, with its reason |
 | Defensive noise that hides bugs | Checks that encode real invariants |
 | Verbose pattern where a stdlib idiom reads at least as clearly | Intentional scaffolding still earning its keep |
 
 A cut is good when intent stays as clear or clearer and behavior stays correct. Prefer **delete** over **rewrite**; prefer **inline** over **extract** when the extract only adds ceremony.
 
-Duplication is the one smell to chase across files, not just within them. Two copies of a rule have no owner and drift silently — check the neighbours a file ships beside, not only the diff in front of you.
+Duplication is the one smell to chase across files, not just within them. Two copies of a rule have no owner and drift silently — check the neighbours a file ships beside, not only the diff in front of you. The same goes for the duplication flags in the Design Red Flags table of the `decision-review` skill's reference.
 
-On agent-facing docs (skills, rules, CLAUDE.md), waste is what the `writing-for-agents` skill cuts: duplicated meaning, no-op sentences, sediment.
+On agent-facing docs (skills, rules, CLAUDE.md), waste is what the `writing-for-agents` skill cuts: duplicated meaning, no-op sentences, sediment. On human-facing prose (README, PR description, docs), it is what the `humanizer` skill cuts.
 
 ## Read-only
 
@@ -49,7 +50,7 @@ Under the `Result:` line, a one-line verdict on how much waste is here.
 Then, in order:
 
 1. **Bugs tripped on** — clear mistakes noticed while sniffing; may be empty
-2. **Sniff** — what to cut: location, the smell, the smallest edit, described, and why it's waste in terms other than line count
+2. **Sniff** — what to cut: location, the smell, the smallest edit, described, and why it's waste in terms other than line count; for a claim comment (per the `code-comments` rule's claim check) about our own code, the symbol and the check or reshape that would replace it
 3. **Keep** — what looks fat but should not be touched, and what protects it
 
 Close with **"What's up"** — the single highest-leverage improvement if they do only one thing.

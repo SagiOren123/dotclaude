@@ -43,6 +43,8 @@ Distilled from Beyer et al., *Site Reliability Engineering*; Forsgren, Humble & 
 4. A configuration change can invalidate earlier results; re-measure on the current setup.
 5. A change that adds a step (a gate, a reviewer, a retry) gets a placebo arm: the same step, checking nothing (flag every action once). A bare second chance can carry the whole gain.
 6. Before optimizing a metric, score a do-nothing or degenerate arm. If it scores well, the metric is broken.
+7. Blind the arms. No path, file name or prompt an arm sees says eval, test, judge, rubric, score, benchmark or candidate; the prompt reads as a user's request, and no arm learns that other arms exist. A grader sees outputs by neutral label, never by arm or model name.
+8. Grade which skills and files an arm used from its transcript, never by asking the arm to list them.
 
 ### One Change at a Time
 1. Change one thing per comparison.
@@ -62,6 +64,18 @@ Distilled from Beyer et al., *Site Reliability Engineering*; Forsgren, Humble & 
 4. Architecture and algorithms usually matter more than code-level tuning.
 5. For a hot path, design the ideal critical path first, then the cleanest design close to it.
 6. Advice about performance is a hypothesis until measured on your configuration.
+
+### Vetting a Performance Number
+Before the run, write the claim in the words you would ship ("export is 30% faster at p50 on the 60k-row dataset"), read what the script times and ignores, and check the machine's load (`uptime`, `nproc`). Then answer each question with evidence from a run:
+1. **Why not double?** Name the limiter (a core, a lock, the disk, the network, the load generator) from a profile or system counters taken in a run you do not report, mapped to source. A guess from reading code is not a limiter.
+2. **Was each side tuned?** Release build, production flags, pools, batching, warm or cold caches as production sees them. One side on defaults compares configurations, not implementations: tune it, or pick no winner.
+3. **Does it break a limit?** Compare bytes per second with bandwidth and operations per second with cores. Removing a piece that takes 10% of the run makes it at most ~11% faster; a result past a limit measured a cache, a no-op or a bug.
+4. **Did it error?** Count failures and check outputs are correct, not just present. Rejections are fast.
+5. **Does it reproduce?** At least 5 runs per side, alternating A, B, A, B; report median and range. A gap inside the run-to-run range is no difference.
+6. **Does it matter?** Report a micro result as its share of the end-to-end path a user waits on.
+7. **Did the work happen?** Confirm it ran inside the timed region: rows written, bytes read, results used. Unawaited promises, uniterated generators and discarded results time nothing.
+
+Report the verdict (faster, slower, no difference, inconclusive), the number with unit, run count, range and limiter. It is inconclusive when the limiter is unnamed, a side ran untuned, or questions 4 and 7 went unchecked. A quick ballpark the user asked for may be one run: still check 4 and 7, and say it is one run.
 
 ## Target Rules
 
@@ -118,7 +132,9 @@ Before the first run, verify:
 - Is there more than one measure, so a broken one shows?
 - Are results reported as distributions, with the run-to-run spread known?
 - Is there a baseline, with everything but one change held equal and the change itself blocked from loading, and a placebo or do-nothing arm where the change adds a step?
+- Are the arms blind: nothing they see names the trial, and the grader sees neutral labels?
 - If a model grades, was it validated on planted errors, with its false alarms reported?
+- For a performance claim, is the claim sentence written, and will each of the seven vetting questions get evidence?
 - Is the kind of claim (correlation, prediction, cause) stated, with the sample's limits?
 - If a target is set, is it derived from user need, not current performance, and below 100%?
 

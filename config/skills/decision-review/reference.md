@@ -123,7 +123,7 @@ ORMs make the unsafe cycle the easy path; check every ORM load-modify-save.
 
 ## Design Red Flags
 
-Name the flag, then the move that removes it.
+Name the flag, then the move that removes it. Judge each design as if the next contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles: prefer the design where a change that looks right from one file is right for the whole repo.
 
 | Flag | Look for | Move |
 |---|---|---|
@@ -141,6 +141,10 @@ Name the flag, then the move that removes it.
 | Hard to pick name | No simple name gives a clear picture | Redesign; the abstraction is unclear |
 | Hard to describe | A simple, complete interface comment is hard to write | Redesign before writing more code |
 | Nonobvious code | Meaning or behaviour cannot be grasped on a quick read | Rename, restructure, or document the hidden fact |
+| Split ownership | More than one module writes the same state, or keeps its own copy | One owner per piece of state; others read it or ask the owner |
+| Two ways to do one task | The design supports more than one way to do the same task, so each keeps gaining callers | Keep one; move callers off the others and delete them in the same change |
+| Importable internals | A caller can import a module's internals, so they become interface | Make them unreachable from outside, so the import fails the build |
+| Hand-synced list | Two or more places list the same items, and adding one means editing each | Keep one list and derive the rest; if one cannot be derived, fail the build when they disagree |
 
 ### Layering and Coupling Rules
 1. Leak test: imagine a second front end (a CLI beside the web app). Logic it would have to duplicate has leaked into the presentation layer. Domain logic stays out of controllers, views and serialization code.

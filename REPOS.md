@@ -18,9 +18,8 @@ git clone --depth=1 https://github.com/EveryInc/compound-engineering-plugin.git
 git clone --depth=1 https://github.com/openprose/prose.git
 git clone --depth=1 https://github.com/blader/humanizer.git
 git clone --depth=1 https://github.com/humanlayer/skills.git humanlayer-skills
+git clone --depth=1 https://github.com/cursor/plugins.git cursor-plugins
 ```
-
-`make-pr-easy-to-review` and `thermo-nuclear-code-quality-review` come from Cursor's `cursor-team-kit` plugin, not from a clone here (their rows in `config/index.md` link to it).
 
 ## External tools
 

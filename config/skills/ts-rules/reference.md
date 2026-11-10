@@ -37,6 +37,24 @@ charge(userId);
 
 A plain alias (`type UserId = string`) or a JSDoc tag is erased and stops nothing. Use one shared `Brand` helper.
 
+### Constructive types
+
+Build the type from parts that are all legal, instead of a loose type plus a check every caller repeats:
+
+```ts
+type NonEmpty<T> = [T, ...T[]];
+const isNonEmpty = <T>(xs: T[]): xs is NonEmpty<T> => xs.length > 0;
+
+function newestSession(sessions: NonEmpty<Session>): Session {
+  return sessions[0]; // no `!`, no "never happens" throw
+}
+
+type TimeRange = { start: Date; durationMs: number }; // end before start cannot be written; durationMs >= 0 is still checked at parse
+type Pairs<T> = [T, T][];                              // even length by construction
+```
+
+Strengthen only where the loose type forces a lie at a use site: a `!`, `xs[0] as T`, or a throw that "should never happen". `sum(xs: number[])` stays `number[]`, because every operation on it is total. Weakening the result (`Session | undefined`) is the other honest signature.
+
 ### Object shapes
 
 - `interface` declaration-merges: two `interface Foo` in scope combine, which augmenting a library type wants and an accidental duplicate does not. `type` cannot be reopened.
