@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: Scan a codebase for deepening opportunities, present them as a Markdown report (HTML when asked), then grill through whichever one you pick.
 disable-model-invocation: true
 ---
 
@@ -24,7 +24,7 @@ Hold these while exploring and while writing — they are the difference between
 5. **The interface is the test surface.** Judge Locality / Leverage / Tests deeply when verifying — then express each as a ≤6-word Win, not "easier to maintain."
 6. **Verify before you write.** A false premise wastes the reader in the most expensive way: by sounding right.
 
-[HTML-REPORT.md](HTML-REPORT.md) owns the complete presentation contract: visual direction, scaffold CSS/JS (copy verbatim), and semantic markup recipes. This file owns the **review process**: explore → write report content → grill → revise.
+[HTML-REPORT.md](HTML-REPORT.md) owns the HTML presentation contract, used only when the user asks for HTML: visual direction, scaffold CSS/JS (copy verbatim), and semantic markup recipes. This file owns the **review process**: explore → write report content → grill → revise.
 
 ## Process
 
@@ -56,44 +56,48 @@ Apply the **deletion test** to anything you suspect is shallow: would deleting i
 
 A probe returning nothing is evidence about the probe, not about the codebase. "I looked and found nothing" is not "there is nothing" — write the latter only when the former was thorough.
 
-### 2. Present candidates as an HTML report
+### 2. Present candidates as a report
 
-Write a self-contained HTML file **outside the repo** — a review is not repo content and must never turn up in `git status`. It must also survive a reboot: a report records decisions, and (see step 4) reasoning that turned out wrong. Both are worth keeping.
+**Format: Markdown by default.** Write HTML only when the user asks for it: the request says HTML, or the path argument ends in `.html`.
+
+Write the report file **outside the repo** — a review is not repo content and must never turn up in `git status`. It must also survive a reboot: a report records decisions, and (see step 4) reasoning that turned out wrong. Both are worth keeping.
 
 Resolve the destination in this order:
 
-1. **A path the user passed as an argument.** `/improve-codebase-architecture ~/notes/review.html` writes exactly there. If the argument names a directory, write `<dir>/<repo>-architecture-review-<timestamp>.html` inside it.
+1. **A path the user passed as an argument.** `/improve-codebase-architecture ~/notes/review.md` writes exactly there. If the argument names a directory, write `<dir>/<repo>-architecture-review-<timestamp>.<ext>` inside it, where `<ext>` is `md`, or `html` for an HTML report.
 2. **Otherwise a persistent per-user directory**, created if absent:
    - Linux/BSD: `${XDG_DATA_HOME:-$HOME/.local/share}/architecture-reviews/`
    - macOS: `$HOME/Library/Application Support/architecture-reviews/`
    - Windows: `%LOCALAPPDATA%\architecture-reviews\`
 
-   Filename `<repo>-architecture-review-<YYYYMMDD-HHMMSS>.html`, so each run is a fresh file and reruns on one repo sort together.
+   Filename `<repo>-architecture-review-<YYYYMMDD-HHMMSS>.<ext>`, so each run is a fresh file and reruns on one repo sort together.
 
 Do **not** write to `$TMPDIR` or `/tmp`. They are cleared on reboot, and a report the user wanted to keep or share is then gone with no warning.
 
-Open it — `xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows — and tell them the absolute path. (Skip open when the user says there is no display; still print the path.)
+Tell the user the absolute path. For an HTML report, also open it — `xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows (skip open when the user says there is no display).
 
-Build the HTML from [HTML-REPORT.md](HTML-REPORT.md): follow its design contract, copy `<style>` and `<script type="module">` verbatim, and use its markup recipes and pre-ship checklist. Do not invent classes or layout chrome here.
+**Markdown shape:** one `##` heading per candidate, with its badges on the line below; Files as inline code; Before / After as consecutive fenced Mermaid (or plain-text) diagrams; the ADR callout as a `>` quote line; the Top recommendation links to the candidate's heading.
 
-**Content each candidate must carry** (markup shape lives in HTML-REPORT.md). Verify thoroughly (step 1), then write complete Problem/Solution prose — enough to decide, not an essay. Section order inside each card is fixed:
+**HTML shape:** build it from [HTML-REPORT.md](HTML-REPORT.md): follow its design contract, copy `<style>` and `<script type="module">` verbatim, and use its markup recipes and pre-ship checklist. Do not invent classes or layout chrome here.
+
+**Content each candidate must carry**, in either format (HTML markup shape lives in HTML-REPORT.md). Verify thoroughly (step 1), then write complete Problem/Solution prose — enough to decide, not an essay. Section order inside each card is fixed:
 
 - **Files** — path chips with line ranges where it helps
 - **Problem** — 2–4 sentences. Give the complete picture: the friction, where it bites, and why it matters (data loss, asymmetry, test pain). Concrete, not a slogan; not a wall of prose.
 - **Evidence** (only when `Reproduced`) — under Problem: a short callout with pasted CLI output; no interpretation essay
 - **Solution** — 2–4 sentences. Name the module and its narrow interface, say what moves behind the seam, and how the deletion test passes (or argue the rejection).
-- **Before / After** — side-by-side panels that confirm the prose; mix diagram styles across candidates (Mermaid, stacked mass, deep core, inline SVG). If a diagram needs a paragraph to be understood, redraw it.
+- **Before / After** — diagrams that confirm the prose (side-by-side panels in HTML); mix diagram styles across candidates (Mermaid; in HTML also stacked mass, deep core, inline SVG). If a diagram needs a paragraph to be understood, redraw it.
 - **Wins** — bullets, ≤6 words each, in glossary terms (e.g. "Tests hit one interface"). Never "easier to maintain" or "cleaner code."
 - **Recommendation strength** — tag the card `Strong`, `Worth exploring`, or `Speculative`; add `Reproduced` when a defect was verified live
 - **Dependency category** — second badge on every candidate: `in-process`, `local-substitutable`, `ports & adapters`, or `mock`
-- **ADR callout** (only when conflicting) — one amber line under Problem, e.g. _"contradicts ADR-0007 — but worth reopening because…"_
+- **ADR callout** (only when conflicting) — one line under Problem (amber in HTML), e.g. _"contradicts ADR-0007 — but worth reopening because…"_
 
 Also include, when relevant:
 
 - An **Also noted, not a candidate** card for deletion-test failures / out-of-scope flags — title + a few short bullets, not a write-up
 - A Speculative card **only when** an obvious line-count extraction genuinely tempts — reject it on the page so it stays rejected. Skip the card when nothing tempts; do not invent a ceremony trap.
 
-No introduction paragraph in the hero — repo, date, context chips, then straight into candidates.
+No introduction paragraph at the top — repo, date, context chips (a single line of facts in Markdown), then straight into candidates.
 
 End with a **Top recommendation**: candidate name as an anchor link to its card, one sentence on why (prefer reproduced defects), optional order if candidates chain, and ask which to explore. Not an essay.
 
@@ -101,7 +105,7 @@ End with a **Top recommendation**: candidate name as an anchor link to its card,
 
 **Tone lock** — use exactly: module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality. Never substitute: component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module). No hedging or throat-clearing.
 
-**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it with the one-line amber callout above. Don't list every theoretical refactor an ADR forbids.
+**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it with the one-line ADR callout above. Don't list every theoretical refactor an ADR forbids.
 
 Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
 
