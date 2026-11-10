@@ -142,6 +142,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| bash-lsp | plugin | [`plugins/bash-lsp`](plugins/bash-lsp) | own | Bash language server (bash-language-server) |
 | prompt | plugin | [`plugins/prompt`](plugins/prompt) | own | Prompt library, run as /prompt:<name> [input] |
 | pyrefly-lsp | plugin | [`plugins/pyrefly-lsp`](plugins/pyrefly-lsp) | own | Python language server (pyrefly) |
 

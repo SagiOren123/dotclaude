@@ -6,6 +6,11 @@
   },
   "plugins": [
     {
+      "name": "bash-lsp",
+      "source": "./config/plugins/bash-lsp",
+      "description": "Bash language server (bash-language-server)"
+    },
+    {
       "name": "prompt",
       "source": "./config/plugins/prompt",
       "description": "Prompt library: /prompt:<name> [input]"
