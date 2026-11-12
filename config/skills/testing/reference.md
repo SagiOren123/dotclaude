@@ -33,6 +33,7 @@ Distilled from Koskela, *Effective Unit Testing*; Tarlinder, *Developer Testing*
 2. Ask how the test knows the result is correct: a single value, a range, a set, a predicate, a cross-check, an inverse function. The expected value comes from a source independent of the code.
 3. Evident data: inputs with meaningful differences, never one constant for two meanings (3 + 4, not 2 + 2).
 4. Property and generative tests need a verification strategy: an inverse function, general properties (range, non-null, no exception), or an oracle separate from the code under test, so a bug is not repeated in both.
+5. Stateful code: per-step laws (read-after-write, commutation) can hold at every sampled state while the whole is wrong. Generate operation sequences of varied length, at least as long as the number of independent state fields, check the laws after every prefix, and check that two sequences the reference model maps to one state really reach it.
 
 ### Outside Knowledge
 1. Learning test: before first use of an external API, write a test of your understanding; rerun it on each new release.

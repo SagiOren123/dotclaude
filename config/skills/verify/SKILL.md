@@ -29,6 +29,7 @@ Turn vague “it should work” claims into concrete evidence.
 - If no realistic verification path exists, say that explicitly instead of bluffing.
 - Prefer concise evidence summaries over noisy logs.
 - Check the real thing, not a proxy: run the feature and read the actual value, not a file's mtime, a cached screenshot, derived state, or an agent's report that it worked.
+- A pass certifies only what the check tested. Before trusting it, say in one sentence what it actually checks ("asserts X for input Y only") and compare that with the behavior from step 1; if it is narrower or different, report it as such.
 - When a check fails, suspect the way you observed it before suspecting the system.
 - Prefer a script that reruns the check over a one-time look, and give its command, so a reviewer can rerun it.
 
@@ -37,4 +38,3 @@ Turn vague “it should work” claims into concrete evidence.
 - Which commands/tests were run
 - What passed
 - What failed or remains unverified
-

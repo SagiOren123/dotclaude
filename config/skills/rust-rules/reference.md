@@ -50,11 +50,14 @@ Sources: the Rustonomicon, the Reference (`behavior-considered-undefined`, `item
 
 - Never create a reference to uninitialised or unaligned data: `MaybeUninit<T>`, `&raw const` / `&raw mut` for a field pointer, `ptr::read_unaligned` for a packed field.
 - `&T` to `&mut T` by transmute or cast is always undefined behaviour: shared mutation goes through `UnsafeCell` (or `Cell`, `RefCell`, `Mutex`).
+- Never hold `&T` / `&mut T` over a C object's bytes across a call that lets C read or write them: the reference asserts aliasing and initialisation C does not respect. Keep the raw pointer (in a `FooRef<'a>` handle) and reach fields through `&raw` / `ptr::read`; if C writes concurrently, use atomics or `read_volatile` per C's contract.
 - An owning raw pointer is `NonNull<T>` plus `PhantomData<T>`; `unsafe impl Send/Sync` carries the `where T: Send` (or `Sync`) bounds the owned `T` would need, and a `// SAFETY:` comment.
 
 ### Test
 
 Run the tests under Miri: `cargo +nightly miri test`. It catches undefined behaviour ordinary tests pass (aliasing, uninitialised reads, out-of-bounds pointer arithmetic). By default it does not run foreign C code, so test the Rust side of the boundary with a Rust fake.
+
+For the real C side, also run the tests under AddressSanitizer, with the bundled C built `-fsanitize=address`: `RUSTFLAGS=-Zsanitizer=address RUSTDOCFLAGS=-Zsanitizer=address cargo +nightly test -Zbuild-std --target <host triple>` (Unstable Book, `compiler-flags/sanitizer`). It catches the use-after-free, double free, and out-of-bounds access across the boundary that Miri cannot reach.
 
 ## Performance
 
