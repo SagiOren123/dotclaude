@@ -75,7 +75,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | sharpen | skill | [`skills/sharpen`](skills/sharpen) | own | Wording-only pass on agent-facing text: hunt, stop for go, edit, blind meaning-shift check, self-proposed hunt-list fixes |
-| humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ 225a6f3) | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
+| humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ b48c832, keeping the no-invention rule 4.0.0 dropped) | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
 | technical-writing | skill | [`skills/technical-writing`](skills/technical-writing) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/technical-writing` @ de8ee15) | Docs standard: Diátaxis mode, Google developer style, STE instructions, Global English |
 | wait-what | skill | [`skills/wait-what`](skills/wait-what) | [skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` @ d81f3a1 | Stop and re-pitch the last message when it did not land — Simplified Technical English plus repo ubiquitous language. |
 
