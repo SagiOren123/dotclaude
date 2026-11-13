@@ -34,10 +34,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | grilling | skill | [`skills/grilling`](skills/grilling) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` @ 5863806) | Grill the user relentlessly about a plan, decision, or idea. |
 | measure-design | skill | [`skills/measure-design`](skills/measure-design) | own | Fix claim, metric, baseline, win threshold and stop rule before a trial runs |
 | prototype | skill | [`skills/prototype`](skills/prototype) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` @ d81f3a1) | Build a throwaway prototype to answer a design question. |
-| to-questionnaire | skill | [`skills/to-questionnaire`](skills/to-questionnaire) | [skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` @ d81f3a1 | Turn a decision you cannot fully answer into a questionnaire for someone else to fill in. |
-| to-spec | skill | [`skills/to-spec`](skills/to-spec) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` @ d81f3a1) | Turn the current conversation into a spec on the issue tracker |
-| to-tickets | skill | [`skills/to-tickets`](skills/to-tickets) | [skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` @ 49dd158 | Break a plan into tracer-bullet tickets with declared blocking edges |
-| wayfinder | skill | [`skills/wayfinder`](skills/wayfinder) | [skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` @ a496f55 | Map oversized work as decision tickets and resolve them one at a time |
 
 ### Engineering Workflow
 
@@ -45,10 +41,8 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ a496f55) | Shared vocabulary for designing deep modules. |
 | contract-first | skill | [`skills/contract-first`](skills/contract-first) | own | Written contract before the body; a hard-to-write contract stops the design |
-| diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ 49dd158) | Diagnosis loop for hard bugs and performance regressions. |
 | domain-modeling | skill | [`skills/domain-modeling`](skills/domain-modeling) | [skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` @ d81f3a1 | Build and sharpen a project's domain model. |
 | if-i-could-start-over | skill | [`skills/if-i-could-start-over`](skills/if-i-could-start-over) | own | Greenfield-hindsight triage — sort a codebase into Keep, Discard, Simplify, Do-differently, then re-evaluate against an unanchored second read |
-| implement | skill | [`skills/implement`](skills/implement) | [skills](https://github.com/mattpocock/skills) `skills/engineering/implement` @ 49dd158 | Implement a piece of work based on a spec or set of tickets. |
 | improve-codebase-architecture | skill | [`skills/improve-codebase-architecture`](skills/improve-codebase-architecture) | own | Scan for deepening opportunities, report as Markdown (HTML when asked), then grill the one you pick |
 | research | skill | [`skills/research`](skills/research) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/research` @ 5863806) | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. |
 | tdd | skill | [`skills/tdd`](skills/tdd) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ 49dd158) | The red-green-refactor loop, and what makes a test worth keeping |
@@ -77,7 +71,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | sharpen | skill | [`skills/sharpen`](skills/sharpen) | own | Wording-only pass on agent-facing text: hunt, stop for go, edit, blind meaning-shift check, self-proposed hunt-list fixes |
 | humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ b48c832, keeping the no-invention rule 4.0.0 dropped) | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
 | technical-writing | skill | [`skills/technical-writing`](skills/technical-writing) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/technical-writing` @ de8ee15) | Docs standard: Diátaxis mode, Google developer style, STE instructions, Global English |
-| wait-what | skill | [`skills/wait-what`](skills/wait-what) | [skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` @ d81f3a1 | Stop and re-pitch the last message when it did not land — Simplified Technical English plus repo ubiquitous language. |
 
 ### Productivity
 
@@ -85,8 +78,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|---|
 | handoff | skill | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ a496f55 | Compact the current conversation into a handoff document for another agent to pick up. |
 | session-retro | skill | [`skills/session-retro`](skills/session-retro) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/retro` @ 4588b32) | Retrospective on one coding session: suggests environment fixes (navigation, checks, standards, tool economy). Renamed from `retro` to avoid clashing with the own `retro` |
-| save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
-| cursor-rules-sync | skill | [`skills/cursor-rules-sync`](skills/cursor-rules-sync) | own | Copy `~/.claude/rules` into a project's `.cursor/rules/*.mdc` as alwaysApply rules. |
 | teach | skill | [`skills/teach`](skills/teach) | [skills](https://github.com/mattpocock/skills) `skills/productivity/teach` @ 49dd158 | Teach the user a new skill or concept, within this workspace. |
 
 ### Python Engineering

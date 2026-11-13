@@ -35,6 +35,10 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 |---|---|---|---|---|
 | architecture-decision-records | skill | [`skills/architecture-decision-records`](skills/architecture-decision-records) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/architecture-decision-records` @ ef648e01 | Capture decisions as structured ADRs with context and alternatives |
 | loop-me | skill | [`skills/loop-me`](skills/loop-me) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/loop-me` @ d81f3a1 | Grill me about specs for the workflows I want to build, within this workspace. |
+| to-questionnaire | skill | [`skills/to-questionnaire`](skills/to-questionnaire) | [skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` @ d81f3a1 | Turn a decision you cannot fully answer into a questionnaire for someone else to fill in. |
+| to-spec | skill | [`skills/to-spec`](skills/to-spec) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` @ d81f3a1) | Turn the current conversation into a spec on the issue tracker |
+| to-tickets | skill | [`skills/to-tickets`](skills/to-tickets) | [skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` @ 49dd158 | Break a plan into tracer-bullet tickets with declared blocking edges |
+| wayfinder | skill | [`skills/wayfinder`](skills/wayfinder) | [skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` @ a496f55 | Map oversized work as decision tickets and resolve them one at a time |
 
 ### Engineering Workflow
 
@@ -42,6 +46,8 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 |---|---|---|---|---|
 | ask-matt | skill | [`skills/ask-matt`](skills/ask-matt) | [skills](https://github.com/mattpocock/skills) `skills/engineering/ask-matt` @ d81f3a1 | Ask which skill or flow fits your situation. A router over the skills in this repo. |
 | codebase-onboarding | skill | [`skills/codebase-onboarding`](skills/codebase-onboarding) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/codebase-onboarding` @ ef648e01 | Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo |
+| diagnosing-bugs | skill | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ 49dd158) | Diagnosis loop for hard bugs and performance regressions. |
+| implement | skill | [`skills/implement`](skills/implement) | [skills](https://github.com/mattpocock/skills) `skills/engineering/implement` @ 49dd158 | Implement a piece of work based on a spec or set of tickets. |
 | lfg | skill | [`skills/lfg`](skills/lfg) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/lfg` @ 9af474a7 | Hands-off pipeline: plan, implement, review, commit, push, open a PR, watch CI |
 | mermaid-diagrams | skill | [`skills/mermaid-diagrams`](skills/mermaid-diagrams) | own | Evidence-traced Mermaid diagrams picked by subject shape |
 | orch-add-feature | skill | [`skills/orch-add-feature`](skills/orch-add-feature) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/orch-add-feature` @ ef648e01 | Orchestrate a new feature end to end, delegating each phase to an ECC agent |
@@ -80,6 +86,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | seo | skill | [`skills/seo`](skills/seo) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/seo` @ ef648e01 | Technical SEO, on-page, structured data, Core Web Vitals, and keyword mapping |
 | sharpening-wording | skill | [`skills/sharpening-wording`](skills/sharpening-wording) | own | Sharpen vague wording into precise phrasing; explicit invocation only. Superseded by the installed `sharpen` skill |
 | video-editing | skill | [`skills/video-editing`](skills/video-editing) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/video-editing` @ ef648e01 | AI-assisted video editing from raw capture through FFmpeg, Remotion, and polish |
+| wait-what | skill | [`skills/wait-what`](skills/wait-what) | [skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` @ d81f3a1 | Stop and re-pitch the last message when it did not land — Simplified Technical English plus repo ubiquitous language. |
 | writing-beats | skill | [`skills/writing-beats`](skills/writing-beats) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/writing-beats` @ d81f3a1 | Writing, exploit — assemble raw material into a journey of beats, grounding each term before a beat leans on it. |
 | writing-fragments | skill | [`skills/writing-fragments`](skills/writing-fragments) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/writing-fragments` @ d81f3a1 | Writing, explore — mine raw fragments, no structure yet. |
 | writing-shape | skill | [`skills/writing-shape`](skills/writing-shape) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/writing-shape` @ d81f3a1 | Writing, exploit — shape raw material into an article, paragraph by paragraph. |
@@ -91,6 +98,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | action-log | skill | [`skills/action-log`](skills/action-log) | own | Append-only action log for long agent tasks, for audit and resume (trial) |
 | ck | skill | [`skills/ck`](skills/ck) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/ck` @ ef648e01 | Per-project memory that auto-loads context and tracks sessions with git activity |
 | claude-handoff | skill | [`skills/claude-handoff`](skills/claude-handoff) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/claude-handoff` @ d81f3a1 | Hand the current conversation off to a fresh background agent that picks up the work immediately. |
+| cursor-rules-sync | skill | [`skills/cursor-rules-sync`](skills/cursor-rules-sync) | own | Copy `~/.claude/rules` into a project's `.cursor/rules/*.mdc` as alwaysApply rules. |
 | github-top-starred-repos-scan | skill | [`skills/github-top-starred-repos-scan`](skills/github-top-starred-repos-scan) | own | Sweep GitHub by stars and topics, then judge every hit against what you already star, clone and wrote by hand |
 | knowledge-ops | skill | [`skills/knowledge-ops`](skills/knowledge-ops) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/knowledge-ops` @ ef648e01 | Ingest, sync, and search a knowledge base across files, MCP memory, and vectors |
 | obsidian-syntax | skill | [`skills/obsidian-syntax`](skills/obsidian-syntax) | own | Write and audit Obsidian Flavored Markdown — wikilinks, embeds, callouts, tags |
@@ -99,6 +107,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | remember | skill | [`skills/remember`](skills/remember) | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/remember` @ dc7ba1da4 | Review reusable project knowledge and decide what belongs in project memory, notepad, or durable docs. |
 | research-ops | skill | [`skills/research-ops`](skills/research-ops) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/research-ops` @ ef648e01 | Evidence-first current-state research workflow for ECC. |
 | retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`; skill runs and mentions: `scripts/skill-activations`); each decision (script / rule / lint / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
+| save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
 | search-first | skill | [`skills/search-first`](skills/search-first) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/search-first` @ ef648e01 | Search for existing tools and libraries before writing custom code |
 | trip-planner | skill | [`skills/trip-planner`](skills/trip-planner) | own | Plan a trip — interview, parallel Haiku research agents, then a self-contained responsive HTML itinerary with legs, hikes and booking deadlines |
 
