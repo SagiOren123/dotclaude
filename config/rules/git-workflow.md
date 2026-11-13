@@ -5,15 +5,18 @@ Work in the current checkout, on the current branch, unless I ask for a worktree
 ## Commit Message Format
 
 ```
-<area>: <Summary in the imperative>
+<type>(<area>): <Summary in the imperative>
 
 <Body: the problem, and why this change solves it.>
 ```
 
-- **Area** names what the commit changes: a skill, rule, or top-level path (`rust-rules:`,
-  `git-workflow:`, `sync.sh:`). Omit it only for a repo-wide change.
-- **Subject:** imperative ("Add"), capitalized after the area, no period. It completes "If
-  applied, this commit will …". Aim for 50 characters; 72 is the limit, area included.
+- **Type:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`, or `revert`.
+- **Area** names what the commit changes: a skill, rule, or top-level path (`docs(rust-rules):`,
+  `fix(sync.sh):`). Omit it, with its parentheses, only for a repo-wide change (`chore:`).
+- **Subject:** imperative ("Add"), capitalized after the prefix, no period. It completes "If
+  applied, this commit will …". Aim for 50 characters; 72 is the limit, prefix included.
+- **Breaking change:** a `!` before the colon (`feat(sync.sh)!:`, `refactor!:`) marks a commit
+  that breaks existing use, of any type. The body says what breaks and how to adapt.
 - **One change per commit.** A subject that needs "and" or ", " for a second change is two
   commits (engineering-discipline: one goal per change).
 - **Body**, when the subject alone doesn't say why: the problem, and why this approach. Leave
