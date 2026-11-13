@@ -84,7 +84,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | handoff | skill | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ a496f55 | Compact the current conversation into a handoff document for another agent to pick up. |
-| retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`; skill runs and mentions: `scripts/skill-activations`); each decision (script / rule / lint / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
 | session-retro | skill | [`skills/session-retro`](skills/session-retro) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/retro` @ 4588b32) | Retrospective on one coding session: suggests environment fixes (navigation, checks, standards, tool economy). Renamed from `retro` to avoid clashing with the own `retro` |
 | save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
 | cursor-rules-sync | skill | [`skills/cursor-rules-sync`](skills/cursor-rules-sync) | own | Copy `~/.claude/rules` into a project's `.cursor/rules/*.mdc` as alwaysApply rules. |
@@ -138,7 +137,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| feedback-surface.sh | hook | [`hooks/feedback-surface.sh`](hooks/feedback-surface.sh) | own | SessionStart hook: prints at most 5 lines when `/retro` candidates are open (nothing otherwise) and refreshes `~/.claude/logs/feedback-candidates.md` in the background, at most every 6 h |
 | skill-telemetry.sh | hook | [`hooks/skill-telemetry.sh`](hooks/skill-telemetry.sh) | own | PostToolUse hook appending one JSONL row per Skill invocation, to measure which skills actually fire |
 
 ## Plugins

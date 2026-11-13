@@ -98,6 +98,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | obsidian-vault | skill | [`skills/obsidian-vault`](skills/obsidian-vault) | own | Search, create, and manage notes in the Obsidian vault with wikilinks and index notes. |
 | remember | skill | [`skills/remember`](skills/remember) | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/remember` @ dc7ba1da4 | Review reusable project knowledge and decide what belongs in project memory, notepad, or durable docs. |
 | research-ops | skill | [`skills/research-ops`](skills/research-ops) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/research-ops` @ ef648e01 | Evidence-first current-state research workflow for ECC. |
+| retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`; skill runs and mentions: `scripts/skill-activations`); each decision (script / rule / lint / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
 | search-first | skill | [`skills/search-first`](skills/search-first) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/search-first` @ ef648e01 | Search for existing tools and libraries before writing custom code |
 | trip-planner | skill | [`skills/trip-planner`](skills/trip-planner) | own | Plan a trip — interview, parallel Haiku research agents, then a self-contained responsive HTML itinerary with legs, hikes and booking deadlines |
 
@@ -320,5 +321,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| feedback-surface.sh | hook | [`hooks/feedback-surface.sh`](hooks/feedback-surface.sh) | own | SessionStart hook: prints at most 5 lines when `/retro` candidates are open (nothing otherwise) and refreshes `~/.claude/logs/feedback-candidates.md` in the background, at most every 6 h |
 | skill-index-refresh.sh | hook | [`hooks/skill-index-refresh.sh`](hooks/skill-index-refresh.sh) | own | SessionStart(compact) hook re-emitting the model-invocable skill listing, which compaction does not restore |
 | ssot-guard.sh | hook | [`hooks/ssot-guard.sh`](hooks/ssot-guard.sh) | own | PreToolUse hook warning when a catalog-deployed copy under ~/.claude is edited instead of its source in this repo |

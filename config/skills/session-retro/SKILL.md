@@ -10,7 +10,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 1. Call the Skill tool with `writing-for-agents` for the writing style guide.
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one. List the skill runs it holds with `~/.claude/skills/retro/scripts/skill-activations --days <n>` (filter by session; `--skill <name>` for one skill across sessions). Each activation row carries a soft span: read from its start and decide where the run really ended. A `mention` row is feedback on a run given in another session; read it with the run it links.
+2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
 
 3. Look for candidates for improvement in these categories.
 

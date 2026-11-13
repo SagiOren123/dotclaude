@@ -16,7 +16,7 @@ A skill whose name promises one job and whose body does three has widened its ow
 
 ### Transcript
 
-Source each rule from the record first: `git log -S '<phrase>'` finds the commit that added it, and `~/.claude/skills/retro/scripts/skill-activations --skill <name>` finds the sessions that ran or discussed the skill. Ask the human only about rules the record leaves unsourced: what run made you write this? Rules nobody can source are the cheapest thing in the file to cut and the most expensive to keep — they run every time and fix nothing.
+Source each rule from the record first: `git log -S '<phrase>'` finds the commit that added it. Ask the human only about rules the record leaves unsourced: what run made you write this? Rules nobody can source are the cheapest thing in the file to cut and the most expensive to keep — they run every time and fix nothing.
 
 Sort the file's rules into three piles and report them that way: **sourced**, **approved speculation**, **unsourced**.
 
@@ -53,7 +53,7 @@ Report the failures as quotations. The `writing-for-agents` skill has the full s
 
 ### Framework capture
 
-Look up its runs first: `~/.claude/skills/retro/scripts/skill-activations --skill <name>`. Then two questions to the human:
+Two questions to the human:
 
 1. Can this task still be done without the skill?
 2. Did you read what it did the last time it ran?
