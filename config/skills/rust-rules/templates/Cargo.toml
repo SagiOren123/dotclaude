@@ -5,7 +5,7 @@
 name = "example"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.99"  # Stable as of 2026-10; lower to the oldest toolchain you support (let chains need 1.88).
+rust-version = "1.100"  # Stable as of 2026-11; lower to the oldest toolchain you support (let chains need 1.88).
 
 [dependencies]
 

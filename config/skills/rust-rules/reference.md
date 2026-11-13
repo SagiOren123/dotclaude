@@ -118,7 +118,7 @@ Known stale spots:
 
 - **API Guidelines** (<https://rust-lang.github.io/api-guidelines/>) predate 2021: they name `error-chain` and `try!`, say "object-safe" (now "dyn-compatible"), and say to implement `Copy` eagerly.
 - **microsoft/RustTraining** (@278f1d7) still shows `edition = "2021"` and says libraries should not commit `Cargo.lock`; the Cargo FAQ now says to commit it.
-- **The Reference's master branch** (a git clone, or `/nightly/reference/`) can describe a feature stable `rustc` still rejects: in 2026-10 it shows `Result<u32, !>`, which 1.99 rejects with E0658.
+- **The Reference's master branch** (a git clone, or `/nightly/reference/`) can describe a feature stable `rustc` still rejects.
 - **The Unstable Book** features (`try` blocks, default field values, deref patterns) are absent from stable code.
 - **The error index** shows pre-2024 syntax (`addr_of!`, and the forms in [Edition 2024](#edition-2024)): rewrite an example before using it.
 - **The Command Line Applications in Rust book** was written for Rust 2018: its crate list holds up; its code (which drops `writeln!` results) is not a model.

@@ -13,7 +13,7 @@ Details and evidence: [reference.md](reference.md). When unsure of an API, lint,
 
 ## Baseline
 
-- **Edition 2024**, stable toolchain, `rust-version` = the oldest toolchain you support (let chains need 1.88). Use `let` chains, std `LazyLock`/`OnceLock`, `use<..>` to narrow RPIT captures, `cfg_select!` (1.95+). Traps that compile: [Edition 2024](reference.md#edition-2024).
+- **Edition 2024**, stable toolchain, `rust-version` = the oldest toolchain you support (let chains need 1.88). Use `let` chains, std `LazyLock`/`OnceLock`, `use<..>` to narrow RPIT captures, `cfg_select!` (1.95+), `std::mem::DropGuard` for a scope guard (1.100+). Traps that compile: [Edition 2024](reference.md#edition-2024).
 - **Lints are the rules:** [templates/lints.toml](templates/lints.toml) and [templates/clippy.toml](templates/clippy.toml). Fix the code a lint flags. To quiet one on one item: `#[expect(lint, reason = "…")]`, never `#[allow]`.
   - New crate (fresh `cargo new`, or `src/` holding only a stub) with no `[lints]`: from its root, `cat <skill dir>/templates/lints.toml >> Cargo.toml && cat <skill dir>/templates/clippy.toml >> clippy.toml`. Workspace: at the root, `sed 's/^\[lints\./[workspace.lints./' <skill dir>/templates/lints.toml >> Cargo.toml`, the same `clippy.toml` append, and `printf '\n[lints]\nworkspace = true\n' >> Cargo.toml` in each member.
   - Existing code: keep its `[lints]`. With none, gate on its own config and propose the lints in the hand-back: appending them would flag code the task never touched.

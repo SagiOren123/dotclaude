@@ -1,5 +1,6 @@
 [lints.rust]
 unsafe_code = "deny"  # Not forbid: an FFI module must be able to #[expect] it.
+unreachable_pub = "warn"  # pub only on what the crate exports; pub(crate) inside (uv, ruff, clap, rustls).
 # missing_docs = "warn"  # Libraries: every public item, and the crate root, documented.
 # missing_debug_implementations = "warn"  # Libraries: every public type is Debug.
 
@@ -31,3 +32,6 @@ unchecked_time_subtraction = "deny"  # Instant - Duration panics on underflow; u
 # no clippy.toml key exempts them.
 # Noisy pedantic lints most real repos allow (uv, ruff).
 must_use_candidate = "allow"
+
+[lints.cargo]
+unused_dependencies = "deny"  # Cargo lint (1.100+): `-- -D warnings` never reaches it.
