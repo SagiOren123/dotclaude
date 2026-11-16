@@ -230,7 +230,7 @@ type InferShape<S extends Shape> = Prettify<
 - A public function takes at most two required positional parameters; the rest go in one options object.
 - `discriminatedUnion(key, variants)` indexes variants by their literal tag instead of trying each parser, with a `never` fallback.
 - Split the source by constructor family (`schema.ts` for `Schema`/`Infer`/`Brand`/`InferShape`, `primitives.ts`, `object.ts`, `combinators.ts`, `errors.ts`/`result.ts`). The usual failure is extracting a 25-line `errors.ts` and leaving `schema.ts` at 400+ lines. `index.ts` exports the public API only, and every type named in an exported signature is exported too.
-- Before release, run `tsd` on the built `.d.ts`.
+- Before release, run `tsd` on the built `.d.ts`, then `npx publint` and `npx @arethetypeswrong/cli --pack . --profile esm-only` on the package; both pack it first and catch broken `exports` and type resolution that `tsd` never sees. `esm-only` skips the `node10` resolution TS 7 removed. attw packs with npm only: under pnpm or yarn, pack first and pass the tarball.
 
 ### Done when
 
