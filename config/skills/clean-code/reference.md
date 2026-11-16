@@ -245,7 +245,6 @@ Read-only review runs report findings; they do not rewrite the tree unless the u
 | Characterization, seams, weak tests | `legacy-code-changes` |
 | Diff correctness + decision judgment | `decision-review` |
 | Full merge/PR verdict | `code-review` |
-| Ambitious maintainability / code judo | `thermo-nuclear-code-quality-review` |
 | Waste already in the tree | `sniff-detective` agent |
 | Sufficiency for a goal | `minimalist` agent |
 

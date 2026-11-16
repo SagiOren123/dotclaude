@@ -72,6 +72,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | receipts | skill | [`skills/receipts`](skills/receipts) | own | Audit a named corpus so every claim shows its receipts — backed and stated once |
 | static-hotpath-audit | skill | [`skills/static-hotpath-audit`](skills/static-hotpath-audit) | own |  |
 | static-hotpath-audit-v2 | skill | [`skills/static-hotpath-audit-v2`](skills/static-hotpath-audit-v2) | own |  |
+| thermo-nuclear-code-quality-review | skill | [`skills/thermo-nuclear-code-quality-review`](skills/thermo-nuclear-code-quality-review) | own (from [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/thermo-nuclear-code-quality-review` @ c47b128) | Extremely strict maintainability review: abstraction quality, giant files, spaghetti-condition growth |
 | verify-this | skill | [`skills/verify-this`](skills/verify-this) | own |  |
 
 ### Content & Writing
