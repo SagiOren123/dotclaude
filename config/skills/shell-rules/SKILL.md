@@ -11,7 +11,7 @@ Each section links its part of [reference.md](reference.md), which holds the tra
 
 ## Read before you run
 
-Read a script before executing it, even to pass `--help`: a script that never parses its arguments runs its payload on `--help` ([case](reference.md#read-before-you-run)). Execute it only when every argument you will pass (`--help`, `--version`, an unknown option such as `--bogus`) reaches a branch that exits before any work, and every destructive line is unreachable from those branches; even then prefer a container or a copied fixture. Otherwise work statically and say so: a static review is a complete review.
+Read a script before executing it, even to pass `--help`: a script that never parses its arguments runs its payload on `--help` ([case](reference.md#read-before-you-run)). Execute it only when every argument you will pass (`--help`, `--version`, an unknown option such as `--bogus`) reaches a branch that exits before any work, and every destructive line is unreachable from those branches; even then prefer a read-only sandbox ([bwrap](reference.md#read-before-you-run)), a container, or a copied fixture. Otherwise work statically and say so: a static review is a complete review.
 
 ## Start here
 
