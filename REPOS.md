@@ -47,6 +47,7 @@ git clone --depth=1 https://github.com/The-PR-Agent/pr-agent.git
 git clone --depth=1 https://github.com/repowise-dev/repowise.git
 git clone --depth=1 https://github.com/sentrux/sentrux.git
 git clone --depth=1 https://github.com/duriantaco/skylos.git
+git clone --depth=1 https://github.com/trimstray/the-book-of-secret-knowledge.git   # cli-tools.md candidates, read 2026-11-16 at 7d37069
 # Rust: reference reading for rust-rules (config/); Cargo.toml template precedent read 2026-10-13 at ripgrep@3fce3b5 fd@14dcd92 uv@59e5912 ruff@350c634 bun@f66ed6fa serde@6693a89 clap@ccc89b8 rustls@8fa0dc5 helix@ba40e54 deno@a18ce337 polars@cd2e67a
 git clone --depth=1 https://github.com/microsoft/RustTraining.git
 git clone --depth=1 https://github.com/BurntSushi/ripgrep.git
