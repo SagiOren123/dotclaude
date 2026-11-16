@@ -66,6 +66,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | ce-code-review | skill | [`skills/ce-code-review`](skills/ce-code-review) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/ce-code-review` @ 9af474a7 | Structured review for bugs, regressions, tests, and standards |
+| clean-code | skill | [`skills/clean-code`](skills/clean-code) | own | Critical Uncle Bob — SOLID, Clean Code smells, Clean Architecture boundaries, without cargo-cult. Use for Robert C. Martin, SOLID, Clean Code, or Clean Architecture judgment; Fowler moves: refactoring-pass; blocked by missing tests/seams: legacy-code-changes. |
 | code-review | skill | [`skills/code-review`](skills/code-review) | [skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` @ d81f3a1 | Dual-axis review of a branch or PR: repo standards plus originating spec |
 | cold-warm-review | skill | [`skills/cold-warm-review`](skills/cold-warm-review) | own | Parallel cold and warm review of a diff before shipping, merged by severity |
 | pr-review | skill | [`skills/pr-review`](skills/pr-review) | own |  |
