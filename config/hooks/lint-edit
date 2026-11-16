@@ -1,0 +1,225 @@
+#!/usr/bin/env bash
+#
+# Claude Code PostToolUse hook: lint the file Claude just wrote or edited, with the
+# checks the matching language skill's Gate runs. --help lists them and prints the
+# settings.json entry that wires the hook; sync.sh warns when it is not wired.
+#
+# Claude Code passes the tool invocation as JSON on stdin. There is no $FILE_PATH
+# environment variable; read the path out of the JSON.
+#
+# Tests: tests/lint-edit.bats in the dotclaude repo.
+
+set -euo pipefail
+
+readonly PROGNAME='lint-edit'
+readonly VERSION='1.0.0'
+readonly INVOKED_AS="${0##*/}"
+
+readonly EX_OK=0
+readonly HOOK_BLOCK=2
+readonly EX_USAGE=64
+readonly EX_DATAERR=65
+readonly EX_UNAVAILABLE=69
+
+usage() {
+    cat <<EOF
+Usage: $INVOKED_AS [OPTION] < HOOK_INPUT
+
+Claude Code PostToolUse hook: read the tool call as JSON on stdin, and lint the
+edited file when it is a shell script (shellcheck, shfmt), a .py file in a
+pyproject.toml project (ruff, mypy from the project's .venv), or a .rs file in a
+crate (cargo fmt, cargo clippy). Any other file is ignored.
+
+Example:
+  printf '{"tool_input":{"file_path":"%s"}}' "\$PWD/script" | $INVOKED_AS
+
+Wiring, under "hooks" in ~/.claude/settings.json (the 120 s timeout covers a
+whole-project mypy or clippy run):
+  "PostToolUse": [{"matcher": "Write|Edit", "hooks": [{"type": "command",
+    "command": "~/.claude/hooks/lint-edit", "timeout": 120}]}]
+
+Options:
+  -h, --help      display this help and exit
+  -V, --version   output version information and exit
+
+Exit status:
+  0    nothing to report, or not a file this hook lints
+  2    findings on stderr, which Claude Code feeds back to Claude
+  64   usage error
+  65   bad hook JSON on stdin
+  69   jq, or the linter for the edited file's language, not found
+EOF
+}
+
+usage_error() {
+    printf '%s: error: %s\n' "$INVOKED_AS" "$*" >&2
+    printf "Try '%s --help' for more information.\n" "$INVOKED_AS" >&2
+    exit "$EX_USAGE"
+}
+
+unavailable() { # unavailable <message>
+    printf '%s: %s; hook skipped\n' "$INVOKED_AS" "$1" >&2
+    exit "$EX_UNAVAILABLE"
+}
+
+main() {
+    # Claude Code passes no arguments; these exist for a human at a terminal,
+    # where reading stdin first would hang.
+    if [[ $# -gt 0 ]]; then
+        case "$1" in
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            *) usage_error "unexpected argument: $1" ;;
+        esac
+    fi
+
+    command -v jq >/dev/null || unavailable "jq not found"
+
+    local file
+    file=$(jq -r '.tool_input.file_path // empty') || {
+        printf '%s: bad hook JSON on stdin\n' "$INVOKED_AS" >&2
+        exit "$EX_DATAERR"
+    }
+    [[ -n $file && -f $file ]] || exit "$EX_OK"
+
+    case "$file" in
+        *.py) check_python "$file" ;;
+        *.rs) check_rust "$file" ;;
+        *) if is_shell "$file"; then check_shell "$file"; fi ;;
+    esac
+    exit "$EX_OK"
+}
+
+check_shell() { # check_shell <file> — exits
+    local file=$1 tool status=$EX_OK dir
+    # Checked only for a shell file, so other edits stay silent without the linters.
+    for tool in shellcheck shfmt; do
+        command -v "$tool" >/dev/null || unavailable "$tool not found"
+    done
+    dir=$(dirname -- "$file")
+
+    # -P lets `-x` resolve `. "$LIB/foo.sh"` relative to the script and its parent.
+    # Without it, every sourced file is SC1091 "not following" and the constants it
+    # defines are then reported as SC2034 "unused".
+    # -o: the optional checks the Gate in shell-rules SKILL.md runs.
+    if ! shellcheck -x -P "$dir" -P "$dir/.." -o require-double-brackets,avoid-nullary-conditions,deprecate-which "$file" >&2; then
+        status=$HOOK_BLOCK
+    fi
+
+    if ! shfmt -i 4 -ci -d "$file" >&2; then
+        printf '\nshfmt would reformat %s. Run: shfmt -i 4 -ci -w %s\n' "$file" "$file" >&2
+        status=$HOOK_BLOCK
+    fi
+
+    exit "$status"
+}
+
+check_python() { # check_python <file> — exits
+    local file=$1 root status=$EX_OK
+    root=$(find_up "$(dirname -- "$file")" pyproject.toml) || exit "$EX_OK"
+
+    # The project's own tools, never a global copy: their versions are the Gate's.
+    local bin=$root/.venv/bin
+    [[ -x $bin/ruff ]] || unavailable "no ruff in $bin; run uv sync there"
+
+    cd -- "$root"
+
+    if ! "$bin/ruff" format --check --quiet >&2; then
+        printf '\nruff format --check failed (diff above). To format: uv run ruff format\n' >&2
+        status=$HOOK_BLOCK
+    fi
+
+    if ! "$bin/ruff" check --quiet --no-fix --output-format concise >&2; then
+        status=$HOOK_BLOCK
+    fi
+
+    # A bare mypy with no files configured is a usage error, not a finding.
+    if [[ -x $bin/mypy ]] && mypy_has_files "$bin/python"; then
+        if ! "$bin/mypy" --no-error-summary >&2; then
+            status=$HOOK_BLOCK
+        fi
+    fi
+
+    exit "$status"
+}
+
+check_rust() { # check_rust <file> — exits
+    local file=$1 root manifest status=$EX_OK
+    root=$(find_up "$(dirname -- "$file")" Cargo.toml) || exit "$EX_OK"
+    manifest=$root/Cargo.toml
+
+    # Checked only for a .rs file in a crate, so other edits stay silent without cargo.
+    if ! cargo fmt --version >/dev/null 2>&1 || ! cargo clippy --version >/dev/null 2>&1; then
+        unavailable "cargo with rustfmt and clippy not found"
+    fi
+
+    if ! cargo fmt --manifest-path "$manifest" --check -- --color=never >&2; then
+        printf '\ncargo fmt --check failed (diff or error above). To format: cargo fmt --manifest-path %s\n' "$manifest" >&2
+        status=$HOOK_BLOCK
+    fi
+
+    # Lints come from the crate's own [lints] table; -D warnings makes any of them block.
+    if ! cargo clippy --manifest-path "$manifest" --all-targets --quiet --color=never \
+        --message-format=short -- -D warnings >&2; then
+        status=$HOOK_BLOCK
+    fi
+
+    exit "$status"
+}
+
+# find_up <dir> <name> — print the nearest directory at or above <dir> holding <name>.
+find_up() {
+    local dir name=$2
+    dir=$(cd -- "$1" && pwd) || return 1
+    while [[ $dir != / ]]; do
+        if [[ -f $dir/$name ]]; then
+            printf '%s\n' "$dir"
+            return 0
+        fi
+        dir=$(dirname -- "$dir")
+    done
+    return 1
+}
+
+# mypy_has_files <python> — succeed when ./pyproject.toml sets [tool.mypy] files.
+mypy_has_files() {
+    "$1" -I -c '
+import sys, tomllib
+with open("pyproject.toml", "rb") as f:
+    sys.exit(0 if "files" in tomllib.load(f).get("tool", {}).get("mypy", {}) else 1)
+' 2>/dev/null
+}
+
+# is_shell <path> — true for .sh/.bash, or any file whose shebang names a shell.
+#
+# Matching only on *.sh would miss every conforming executable the shell-rules skill describes:
+# the rule is that final executables carry no extension.
+#
+# Two file types end in .sh (or look like shell) but are NOT bash. Linting them
+# produces spurious errors, and shfmt destroys their indentation:
+#   *_spec.sh — ShellSpec DSL. A bare '' on its own line is SC2286.
+#   *.bats    — Bats DSL.
+#
+# (A comment line must not begin with the word "shellcheck": it is parsed as a
+# directive and fails with SC1072/SC1073.)
+is_shell() {
+    local file=$1 first
+
+    case "$file" in
+        *_spec.sh | *.bats) return 1 ;;
+        *.sh | *.bash) return 0 ;;
+    esac
+
+    # Peek first: `read` would scan a large file without a shebang up to its first newline.
+    [[ $(head -c 2 -- "$file") == '#!' ]] || return 1
+    IFS= read -r first <"$file" || true
+    [[ $first =~ (/|\ )(ba)?sh(\ |$) ]]
+}
+
+main "$@"

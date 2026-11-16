@@ -342,7 +342,7 @@ That is why SKILL.md gives `-` one slot only: in a mixed operand list a literal 
 
 - **ShellSpec** without a `.shellspec` at the project root warns `Not a shellspec project directory` and runs specs under `/bin/sh` (dash on Debian and Ubuntu), so bashisms fail for reasons unrelated to the script. Wrap the script in a function so `When run` can call it: `greet() { "${SHELLSPEC_PROJECT_ROOT}/examples/greet" "$@"; }`. `The output` merges both streams.
 - Both DSLs break the linters: ShellCheck reports SC2286 on a ShellSpec `''` line, and `shfmt` strips the indentation both rely on.
-- Starting points: `templates/example.bats` and `templates/example_spec.sh` (the interface contract, green against `examples/greet`), `.shellspec` and `.shellcheckrc` (copy to the project root; the second sets `source-path` and the Gate's three `-o` checks, so a plain `shellcheck -x` matches the Gate), and `tests/lib.bats` (a real suite, including the `INT` and `TERM` tests). `tooling/` holds a sample pre-commit config and a hook that runs the checks on every shell file Claude Code edits; `sync.sh` wires neither, and `tooling/setup.md` explains both.
+- Starting points: `templates/example.bats` and `templates/example_spec.sh` (the interface contract, green against `examples/greet`), `.shellspec` and `.shellcheckrc` (copy to the project root; the second sets `source-path` and the Gate's three `-o` checks, so a plain `shellcheck -x` matches the Gate), and `tests/lib.bats` (a real suite, including the `INT` and `TERM` tests). `tooling/` holds a sample pre-commit config; the shared `~/.claude/hooks/lint-edit` hook runs the checks on every shell file Claude Code edits. `tooling/setup.md` explains both.
 
 ## Man pages and READMEs
 

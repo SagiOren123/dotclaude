@@ -126,6 +126,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
+| lint-edit | hook | [`hooks/lint-edit`](hooks/lint-edit) | own (from the `shell-rules`, `py-rules` and `rust-rules` tooling hooks) | PostToolUse(Write\|Edit) hook: shellcheck + shfmt on a shell file, ruff + mypy on a `.py` project, cargo fmt + clippy on a crate; findings exit 2 back to Claude |
 | skill-telemetry.sh | hook | [`hooks/skill-telemetry.sh`](hooks/skill-telemetry.sh) | own | PostToolUse hook appending one JSONL row per Skill invocation, to measure which skills actually fire |
 
 ## Plugins

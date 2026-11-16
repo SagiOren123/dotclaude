@@ -64,9 +64,9 @@ A related trap when writing the tooling itself: **a comment line must not begin 
 
 ## The Claude Code hook
 
-`hooks/shellcheck-hook` runs `shellcheck -x` with the Gate's three `-o` checks, and `shfmt -i 4 -ci -d` on every shell file Claude writes or edits. Findings go to stderr with exit 2, which feeds them back to Claude.
+`~/.claude/hooks/lint-edit` runs `shellcheck -x` with the Gate's three `-o` checks, and `shfmt -i 4 -ci -d` on every shell file Claude writes or edits. Findings go to stderr with exit 2, which feeds them back to Claude.
 
-`sync.sh` does not wire it. To enable it, copy the `hooks` block from `hooks/settings.json` into `.claude/settings.json` (project) or `~/.claude/settings.json` (global); its path already points at this repo.
+It is wired globally in `~/.claude/settings.json`; `lint-edit --help` prints the entry, and `sync.sh` warns when it is missing.
 
 Two details that are easy to get wrong:
 
@@ -76,9 +76,8 @@ Two details that are easy to get wrong:
 Test it without wiring anything:
 
 ```bash
-printf '{"tool_input":{"file_path":"%s"}}' "$PWD/some-script" | tooling/hooks/shellcheck-hook
+printf '{"tool_input":{"file_path":"%s"}}' "$PWD/some-script" | ~/.claude/hooks/lint-edit
 echo "exit=$?"    # 0 = clean or not shell, 2 = findings on stderr, 65/69 = bad JSON / a tool missing
-bats tooling/tests/   # the hook's own tests
 ```
 
 ## Pre-commit
