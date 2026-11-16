@@ -17,8 +17,8 @@ Each section links its part of [reference.md](reference.md), which holds the rea
 
 - **Python 3.14**, the system interpreter here (3.15 is out since October 2026). Write current syntax, with no compatibility shims for older versions.
 - **Lints are the rules:** [templates/tools.toml](templates/tools.toml), the ruff selection plus `mypy` strict and its opt-ins. Fix the code a lint flags. To quiet one on one line, give its code and the reason: `# noqa: TID251  # why`, `# type: ignore[arg-type]  # why`.
-  - New project (empty dir, or a fresh `uv init` stub with no `[tool.*]` tables: skip the `uv init`): `uv init --package --python 3.14 && cat <skill dir>/templates/tools.toml >> pyproject.toml && uv add --dev mypy pytest ruff && mkdir tests && touch tests/conftest.py`.
-  - Existing code: keep its config and its strict checker (`pyright`/`basedpyright` strict stays). With no lint config, gate on its own config and propose the tables in the hand-back: appending them would flag code the task never touched.
+  - New project (an empty dir; or a fresh `uv init` stub with no `[tool.*]` tables, where you skip the `uv init`): `uv init --package --python 3.14 && cat <skill dir>/templates/tools.toml >> pyproject.toml && uv add --dev mypy pytest ruff && mkdir tests && touch tests/conftest.py`.
+  - Existing code: keep its config and its strict checker (`pyright`/`basedpyright` strict stays). With no lint config, run the Gate on its config as it stands and propose the tables in the hand-back: appending them would flag code the task never touched.
 - **`uv`** manages the interpreter, env, and lockfile; **`ruff`** lints and formats; **`pytest`** runs tests. Not `pip` + `venv` + `black` + `isort` + `flake8`. `pyproject.toml` is the only config file.
 - **`src` layout**, tests under `tests/`, so tests import the installed package, not the working directory.
 - **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand.

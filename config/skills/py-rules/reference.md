@@ -1,6 +1,6 @@
 # py-rules reference
 
-The reasons and worked cases behind each SKILL.md section, under the same headings. SKILL.md states the rules; this file adds the finer points (dataclass options, `NamedTuple`, `**kwargs`, pydantic-settings, import placement). Read the section a borderline case falls in, and the whole Typed libraries section before authoring one.
+The reasons and worked cases behind each SKILL.md section, under the same headings. SKILL.md states the rules; this file adds the finer points (dataclass options, `NamedTuple`, `**kwargs`, pydantic-settings, import placement). Read the whole Typed libraries section before authoring one.
 
 ## Baseline
 
