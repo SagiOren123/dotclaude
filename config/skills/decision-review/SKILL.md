@@ -85,13 +85,19 @@ Refuted means shown harmless under the intent, or the decision defended. Hidden 
 
 Done when every candidate is a finding, an open question, or dropped.
 
-## 6. Rank
+## 6. Sweep for gaps
+
+Re-read the diff and the enclosing functions once more, looking only for defects not yet on the list; leave the existing ones alone. Aim at what the first pass tends to miss: a lock scope that shrank, test setup without matching teardown, a config default that flipped. Run each new candidate through §5.
+
+Done when every changed hunk has been re-read and each new candidate is a finding, an open question, or dropped. An empty sweep is a valid result.
+
+## 7. Rank
 
 - **blocker**: merging ships a defect (wrong result, data loss, a security hole, the intent not met), or ships a patch when a concrete better move is visible in the current codebase or as a behavior-preserving restructure
 - **should**: a real cost that stands on its own without blocking. A missing test for changed behaviour, a standards breach, a decomposition larger than this change
 - **nit**: taste inside the repo's norms. At most five. Omit nits when any blocker exists
 
-## 7. Report
+## 8. Report
 
 ```markdown
 # Code review: <fixed point>..HEAD (<n> files, +<a>/−<d>)
