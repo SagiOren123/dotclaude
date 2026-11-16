@@ -12,7 +12,7 @@
 set -euo pipefail
 
 readonly PROGNAME="sync.sh"
-readonly VERSION="1.1.0"
+readonly VERSION="1.2.0"
 readonly INVOKED_AS="${0##*/}"
 readonly EX_USAGE=64 EX_DATAERR=65
 
@@ -34,9 +34,12 @@ help() {
 Symlink the installed set in config/ into CLAUDE_HOME, prune links to anything
 no longer in config/, then reinstall each local plugin in config/plugins/<name>/
 so its edits land. Marketplace plugins are managed by Claude Code, not here.
-Every run also warns (and changes nothing) when config/index.md or
-archive/index.md is missing a row or points at a missing path, or when a hook
-in config/hooks/ and the hooks in settings.json disagree.
+Every run rewrites the Description cell of each skill, agent and plugin row in
+config/index.md from that item's frontmatter (plugin.json for a plugin); with
+--dry-run it only lists the rows that would change. It also warns (and changes
+nothing) when config/index.md or archive/index.md is missing a row or points at
+a missing path, or when a hook in config/hooks/ and the hooks in settings.json
+disagree.
 
   config/skills/**/<name>/SKILL.md   ->  skills/<name>
   config/{rules,agents,hooks}/*      ->  {rules,agents,hooks}/*
@@ -181,12 +184,72 @@ for target in "$CLAUDE_HOME"/*; do
     fi
 done
 
-# --- validate (read-only; warns, never blocks the sync) ---------------------------
 n_warn=0
 warn() {
     say "! $*"
     n_warn=$((n_warn + 1))
 }
+
+# --- config/index.md descriptions: generated from each item's own frontmatter ------
+# description_of <index path> <var> — set <var> to the item's description on one line,
+# or to nothing when it has none; warn when its frontmatter or plugin.json is unreadable.
+description_of() {
+    local path=$1 src d
+    local -a reader=(yq --front-matter=extract '.description // ""')
+    printf -v "$2" '%s' ''
+    case "$path" in
+        skills/*) src="$CONFIG/$path/SKILL.md" ;;
+        agents/*.md) src="$CONFIG/$path" ;;
+        plugins/*)
+            src="$CONFIG/$path/.claude-plugin/plugin.json"
+            reader=(jq -r '.description // empty')
+            ;;
+        *) return 0 ;;
+    esac
+    [[ -f "$src" ]] || return 0
+    if ! d=$("${reader[@]}" "$src" 2>/dev/null); then
+        warn "index.md: cannot read the description in config/${src#"$CONFIG"/}"
+        return 0
+    fi
+    d=${d//$'\n'/ }
+    d=${d%"${d##*[![:space:]]}"}
+    printf -v "$2" '%s' "${d//|/\\|}"
+}
+
+n_desc=0
+index="$CONFIG/index.md"
+if [[ -f "$index" ]] && command -v yq >/dev/null && command -v jq >/dev/null; then
+    out=""
+    # A row's first link is its Path cell; description_of decides which kinds have one.
+    path_re='^\|[^]]*\]\(([^)]*)\)'
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        if [[ "$line" =~ $path_re ]]; then
+            path=${BASH_REMATCH[1]}
+            description_of "$path" desc
+            body=${line%|}
+            new="${body% | *} | $desc |"
+            if [[ -n "$desc" && "$new" != "$line" ]]; then
+                say "~ index.md: $path description"
+                n_desc=$((n_desc + 1))
+                line=$new
+            fi
+        fi
+        out+="$line"$'\n'
+    done <"$index"
+    if ((! DRY && n_desc > 0)); then
+        tmp=$(mktemp "$index.XXXXXX")
+        trap 'rm -f -- "$tmp"' EXIT
+        trap 'exit 130' INT
+        trap 'exit 143' TERM
+        printf '%s' "$out" >"$tmp"
+        chmod --reference="$index" -- "$tmp"
+        mv -- "$tmp" "$index"
+    fi
+else
+    warn "config/index.md or yq/jq missing — index descriptions not generated"
+fi
+
+# --- validate (read-only; warns, never blocks the sync) ---------------------------
 
 # index.md: every item in <root>/ has a row, and every row points at something that exists.
 for root in "$CONFIG" "$ROOT/archive"; do
@@ -238,7 +301,7 @@ fi
 
 suffix=""
 ((DRY)) && suffix=" (dry run)"
-say "linked=$n_link unchanged=$n_same pruned=$n_prune skipped=$n_skip warnings=$n_warn$suffix"
+say "linked=$n_link unchanged=$n_same pruned=$n_prune skipped=$n_skip descriptions=$n_desc warnings=$n_warn$suffix"
 
 # --- local plugins (config/plugins/<name>/.claude-plugin) ------------------------
 ((PLUGINS)) || exit 0

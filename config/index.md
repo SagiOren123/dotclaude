@@ -28,48 +28,48 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| deepen | skill | [`skills/deepen`](skills/deepen) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/sharpen` @ de8ee15) | Make a task deeper, not bigger, then rewrite the prompt to ask for that |
+| deepen | skill | [`skills/deepen`](skills/deepen) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/sharpen` @ de8ee15) | Make a task deeper, not bigger, then rewrite the prompt to ask for that. |
 | grill-me | skill | [`skills/grill-me`](skills/grill-me) | [skills](https://github.com/mattpocock/skills) `skills/productivity/grill-me` @ d81f3a1 | A relentless interview to sharpen a plan or design. |
 | grill-with-docs | skill | [`skills/grill-with-docs`](skills/grill-with-docs) | [skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` @ d81f3a1 | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
-| grilling | skill | [`skills/grilling`](skills/grilling) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` @ 5863806) | Grill the user relentlessly about a plan, decision, or idea. |
-| measure-design | skill | [`skills/measure-design`](skills/measure-design) | own | Fix claim, metric, baseline, win threshold and stop rule before a trial runs |
-| prototype | skill | [`skills/prototype`](skills/prototype) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` @ d81f3a1) | Build a throwaway prototype to answer a design question. |
+| grilling | skill | [`skills/grilling`](skills/grilling) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` @ 5863806) | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. |
+| measure-design | skill | [`skills/measure-design`](skills/measure-design) | own | Fix how a claim will be measured before running the trial. Use before a skill or prompt trial, a with/without comparison, a performance claim, or a research protocol that will claim one option is better. |
+| prototype | skill | [`skills/prototype`](skills/prototype) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` @ d81f3a1) | Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, explore what a UI should look like, or see what code actually does at runtime. |
 
 ### Engineering Workflow
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ a496f55) | Shared vocabulary for designing deep modules. |
-| contract-first | skill | [`skills/contract-first`](skills/contract-first) | own | Written contract before the body; a hard-to-write contract stops the design |
-| domain-modeling | skill | [`skills/domain-modeling`](skills/domain-modeling) | [skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` @ d81f3a1 | Build and sharpen a project's domain model. |
-| if-i-could-start-over | skill | [`skills/if-i-could-start-over`](skills/if-i-could-start-over) | own | Greenfield-hindsight triage — sort a codebase into Keep, Discard, Simplify, Do-differently, then re-evaluate against an unanchored second read |
-| improve-codebase-architecture | skill | [`skills/improve-codebase-architecture`](skills/improve-codebase-architecture) | own | Scan for deepening opportunities, report as Markdown (HTML when asked), then grill the one you pick |
-| research | skill | [`skills/research`](skills/research) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/research` @ 5863806) | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. |
-| tdd | skill | [`skills/tdd`](skills/tdd) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ 49dd158) | The red-green-refactor loop, and what makes a test worth keeping |
-| testing | skill | [`skills/testing`](skills/testing) | own | Language-neutral test rules: acceptance first, seen red, precise asserts, test-smell review |
-| verify | skill | [`skills/verify`](skills/verify) | own (from [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/verify` @ dc7ba1da4) | Verify that a change really works before you claim completion. |
-| writing-amazing-skills | skill | [`skills/writing-amazing-skills`](skills/writing-amazing-skills) | own | Write and edit skills that keep the decisions with you — the stance and the write/review steps; craft is `writing-for-agents` |
-| writing-for-agents | skill | [`skills/writing-for-agents`](skills/writing-for-agents) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1) | Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable. |
+| codebase-design | skill | [`skills/codebase-design`](skills/codebase-design) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` @ a496f55) | Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary. |
+| contract-first | skill | [`skills/contract-first`](skills/contract-first) | own | Write a function's or module's contract before its body. Use when adding a new module, a public API, or an interface other modules call, or when changing one's contract. |
+| domain-modeling | skill | [`skills/domain-modeling`](skills/domain-modeling) | [skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` @ d81f3a1 | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. |
+| if-i-could-start-over | skill | [`skills/if-i-could-start-over`](skills/if-i-could-start-over) | own | Greenfield-hindsight triage — sort a codebase into Keep, Discard, Simplify, and Do-differently-if-rebuilding, then re-evaluate against an unanchored second read. Read-only; stops for your picks. |
+| improve-codebase-architecture | skill | [`skills/improve-codebase-architecture`](skills/improve-codebase-architecture) | own | Scan a codebase for deepening opportunities, present them as a Markdown report (HTML when asked), then grill through whichever one you pick. |
+| research | skill | [`skills/research`](skills/research) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/research` @ 5863806) | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. |
+| tdd | skill | [`skills/tdd`](skills/tdd) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` @ 49dd158) | Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests. |
+| testing | skill | [`skills/testing`](skills/testing) | own | Language-neutral rules for writing and reviewing tests. Use when writing tests, deciding what to test, or reviewing agent-written tests. Language tooling: py-rules, ts-rules, shell-rules, rust-rules; red-green loop and test anti-patterns: tdd. |
+| verify | skill | [`skills/verify`](skills/verify) | own (from [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/verify` @ dc7ba1da4) | Verify that a change really works before you claim it done. Use when asked to prove or confirm a fix, feature, or refactor works. |
+| writing-amazing-skills | skill | [`skills/writing-amazing-skills`](skills/writing-amazing-skills) | own | Write and edit skills that keep the decisions with you — the stance and the write/review steps. Craft is the `writing-for-agents` skill. |
+| writing-for-agents | skill | [`skills/writing-for-agents`](skills/writing-for-agents) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1) | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. |
 
 ### Code Quality & Review
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| clean-code | skill | [`skills/clean-code`](skills/clean-code) | own | Critical Uncle Bob — SOLID/boundaries/smells without cargo-cult |
-| correct | skill | [`skills/correct`](skills/correct) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/correct` @ de8ee15) | Make repeated agent mistakes impossible: architecture, then types or a check, then a test, then a rule |
-| decision-review | skill | [`skills/decision-review`](skills/decision-review) | own | Diff review: hunt breaking inputs and judge each decision as holds or patch |
-| legacy-code-changes | skill | [`skills/legacy-code-changes`](skills/legacy-code-changes) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `working-effectively-with-legacy-code` @ 893a88a) | Feathers-style legacy changes — characterization tests and seams before redesign |
-| make-pr-easy-to-review | skill | [`skills/make-pr-easy-to-review`](skills/make-pr-easy-to-review) | [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/make-pr-easy-to-review` @ c47b128 | Prepare PRs for review: clean noisy history, improve the description, add reviewer guidance, no behavior change |
-| refactoring-pass | skill | [`skills/refactoring-pass`](skills/refactoring-pass) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `refactoring` @ 893a88a) | Fowler-style refactoring — small-step, behavior-preserving |
-| static-performance | skill | [`skills/static-performance`](skills/static-performance) | own | Static hot-path cost with evidence, scaling, and a cheaper form |
+| clean-code | skill | [`skills/clean-code`](skills/clean-code) | own | Critical Uncle Bob — SOLID, Clean Code smells, Clean Architecture boundaries, without cargo-cult. Use for Robert C. Martin, SOLID, Clean Code, or Clean Architecture judgment; Fowler moves: refactoring-pass; blocked by missing tests/seams: legacy-code-changes. |
+| correct | skill | [`skills/correct`](skills/correct) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/correct` @ de8ee15) | Find the mistakes agents keep repeating in this repo and make each one impossible, at the highest level that works. |
+| decision-review | skill | [`skills/decision-review`](skills/decision-review) | own | Review a diff against a fixed point: hunt inputs that break it, and judge each decision as the right change or a patch the codebase already answers better. Use to review a branch, work in progress, 'review since X', or as another skill's quality gate. Not for GitHub PR merge decisions (code-review) or proving tests pass (verify). |
+| legacy-code-changes | skill | [`skills/legacy-code-changes`](skills/legacy-code-changes) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `working-effectively-with-legacy-code` @ 893a88a) | Feathers-style legacy changes — characterization tests and seams before redesign. Use when behavior is unclear, tests are weak/missing, or seams are blocked; use refactoring-pass once tests exist. |
+| make-pr-easy-to-review | skill | [`skills/make-pr-easy-to-review`](skills/make-pr-easy-to-review) | [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `skills/make-pr-easy-to-review` @ c47b128 | Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff". |
+| refactoring-pass | skill | [`skills/refactoring-pass`](skills/refactoring-pass) | own (from [agent-rules-books](https://github.com/ciembor/agent-rules-books) `refactoring` @ 893a88a) | Fowler-style refactoring — small-step, behavior-preserving. Use for a refactoring pass, cleanup around a change, or structural friction; use legacy-code-changes first if tests are weak. |
+| static-performance | skill | [`skills/static-performance`](skills/static-performance) | own | Static performance analysis: material hot-path costs with execution evidence, a scaling cost model, and a cheaper form. Use for static performance review, optimization audit, or candidates before profiling. Not for profilers, benchmarks, waste hunts, or generic code review. |
 
 ### Content & Writing
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| sharpen | skill | [`skills/sharpen`](skills/sharpen) | own | Wording-only pass on agent-facing text: hunt, stop for go, edit, blind meaning-shift check, self-proposed hunt-list fixes |
-| humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ b48c832, keeping the no-invention rule 4.0.0 dropped) | Rewrite AI-sounding prose (PRs, READMEs, docs) to remove AI tells without changing what it says |
-| technical-writing | skill | [`skills/technical-writing`](skills/technical-writing) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/technical-writing` @ de8ee15) | Docs standard: Diátaxis mode, Google developer style, STE instructions, Global English |
+| sharpen | skill | [`skills/sharpen`](skills/sharpen) | own | Sharpen agent-facing wording (skills, rules, prompts, CLAUDE.md) without changing what it says. |
+| humanizer | skill | [`skills/humanizer`](skills/humanizer) | own (from [humanizer](https://github.com/blader/humanizer) `.` @ b48c832, keeping the no-invention rule 4.0.0 dropped) | Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. |
+| technical-writing | skill | [`skills/technical-writing`](skills/technical-writing) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/technical-writing` @ de8ee15) | Technical-writing standard for docs people read: Diátaxis mode, Google developer style, STE instructions, Global English. Use when writing or reviewing a README, how-to, reference, design doc, RFC, or PR description. |
 
 ### Productivity
 
@@ -118,9 +118,9 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| minimalist | agent | [`agents/minimalist.md`](agents/minimalist.md) | own | Sufficiency — enough for the goal; minimal arch that still works; reports only (not waste cleanup) |
-| onboarding-audit | agent | [`agents/onboarding-audit.md`](agents/onboarding-audit.md) | own | Cold-start audit: build, test and run a repo from its own docs, report each blocker |
-| sniff-detective | agent | [`agents/sniff-detective.md`](agents/sniff-detective.md) | own | Waste hunt — existing dead code/ceremony/mistakes; reports only (not sufficiency redesign) |
+| minimalist | agent | [`agents/minimalist.md`](agents/minimalist.md) | own | Sufficiency. Use when scoping a feature, choosing between approaches, or asking "what's the smallest change?", "what shape should this take?", or "is this overbuilt?" — forward goal/design, not cleanup of existing waste. |
+| onboarding-audit | agent | [`agents/onboarding-audit.md`](agents/onboarding-audit.md) | own | Cold-start audit of a repo. Use when inheriting a repo, or to check that a repo can be built, tested, and run from its own docs by someone with no prior knowledge. |
+| sniff-detective | agent | [`agents/sniff-detective.md`](agents/sniff-detective.md) | own | Waste. Use proactively after writing or modifying code, when reviewing diffs, or when asked to deslop — existing waste/mistakes in the tree, not "what's enough for the goal". |
 
 ## Hooks
 
@@ -133,9 +133,9 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
-| bash-lsp | plugin | [`plugins/bash-lsp`](plugins/bash-lsp) | own | Bash language server (bash-language-server) |
-| prompt | plugin | [`plugins/prompt`](plugins/prompt) | own | Prompt library, run as /prompt:<name> [input] |
-| pyrefly-lsp | plugin | [`plugins/pyrefly-lsp`](plugins/pyrefly-lsp) | own | Python language server (pyrefly) |
+| bash-lsp | plugin | [`plugins/bash-lsp`](plugins/bash-lsp) | own | Bash language server (bash-language-server) with ShellCheck diagnostics and code intelligence |
+| prompt | plugin | [`plugins/prompt`](plugins/prompt) | own | Prompt library: one skill per proven prompt, run as /prompt:<name> [input] |
+| pyrefly-lsp | plugin | [`plugins/pyrefly-lsp`](plugins/pyrefly-lsp) | own | Python language server (pyrefly) for type checking and code intelligence |
 
 ## Scripts
 
