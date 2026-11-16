@@ -147,7 +147,7 @@ for target in "${!want[@]}"; do
         fi
         run rm "$target"
     elif [[ -e "$target" ]]; then
-        if ((!ADOPT)); then
+        if ((! ADOPT)); then
             say "! ${target#"$CLAUDE_HOME"/} exists and is not a symlink — skipped (re-run with --adopt to back it up and replace it)"
             n_skip=$((n_skip + 1))
             continue
