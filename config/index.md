@@ -49,7 +49,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | testing | skill | [`skills/testing`](skills/testing) | own | Language-neutral test rules: acceptance first, seen red, precise asserts, test-smell review |
 | verify | skill | [`skills/verify`](skills/verify) | own (from [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) `skills/verify` @ dc7ba1da4) | Verify that a change really works before you claim completion. |
 | writing-amazing-skills | skill | [`skills/writing-amazing-skills`](skills/writing-amazing-skills) | own | Write and edit skills that keep the decisions with you — the stance and the write/review steps; craft is `writing-for-agents` |
-| writing-for-agents | skill | [`skills/writing-for-agents`](skills/writing-for-agents) | [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1 | Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable. |
+| writing-for-agents | skill | [`skills/writing-for-agents`](skills/writing-for-agents) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1) | Reference for writing documents agents consume — skills, AGENTS.md, CLAUDE.md — so the process stays predictable. |
 
 ### Code Quality & Review
 
