@@ -21,6 +21,7 @@ A comment earns its place by saying what the code cannot show: the reason, a con
 - Confirmed, and caused by something outside our control (a vendor, platform, or protocol quirk): keep it.
 - Confirmed, in our own code: propose the test, type, or lint that enforces it, or the rename, extract, or type that makes it obvious; the comment goes once that lands.
 - Refuted by the code: cut it.
+- Neither confirmed nor refuted by the code (it rests on runtime behavior, an outside system, or history): keep it and flag it in the hand-back.
 - A workaround in our own code that needs a paragraph to justify it: the fix belongs in the code; keep the comment until the fix lands.
 
 When cleaning comments, change only comments. Leave the code, names, and formatting as they are.
