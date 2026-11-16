@@ -21,7 +21,7 @@ Each section links its part of [reference.md](reference.md), which holds the rea
   - Existing code: keep its config and its strict checker (`pyright`/`basedpyright` strict stays). With no lint config, run the Gate on its config as it stands and propose the tables in the hand-back: appending them would flag code the task never touched.
 - **`uv`** manages the interpreter, env, and lockfile; **`ruff`** lints and formats; **`pytest`** runs tests. Not `pip` + `venv` + `black` + `isort` + `flake8`. `pyproject.toml` is the only config file.
 - **`src` layout**, tests under `tests/`, so tests import the installed package, not the working directory.
-- **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand.
+- **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand. Before a release, audit it and import the built wheel outside the project ([how](reference.md#tooling)).
 
 ## Gate
 
