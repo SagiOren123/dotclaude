@@ -76,7 +76,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Type | Path | Source | Description |
 |---|---|---|---|---|
 | handoff | skill | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ a496f55 | Compact the current conversation into a handoff document for another agent to pick up. |
-| session-retro | skill | [`skills/session-retro`](skills/session-retro) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/retro` @ 4588b32) | Retrospective on one coding session: suggests environment fixes (navigation, checks, standards, tool economy). Renamed from `retro` to avoid clashing with the own `retro` |
 | teach | skill | [`skills/teach`](skills/teach) | [skills](https://github.com/mattpocock/skills) `skills/productivity/teach` @ 49dd158 | Teach the user a new skill or concept, within this workspace. |
 
 ### Python Engineering

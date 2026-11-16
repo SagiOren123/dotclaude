@@ -110,6 +110,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | retro | skill | [`skills/retro`](skills/retro) | own | Weekly review of repeated failures, repeated commands and user corrections mined from past transcripts (`scripts/feedback-mine`; skill runs and mentions: `scripts/skill-activations`); each decision (script / rule / lint / hook / dismiss) goes in `feedback/LEDGER.md`. Design: assay `research/2026-10-04-mistake-log/` |
 | save-session | skill | [`skills/save-session`](skills/save-session) | own | Write a session summary + full conversation log to the Obsidian vault. |
 | search-first | skill | [`skills/search-first`](skills/search-first) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/search-first` @ ef648e01 | Search for existing tools and libraries before writing custom code |
+| session-retro | skill | [`skills/session-retro`](skills/session-retro) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/retro` @ 4588b32) | Retrospective on one coding session: suggests environment fixes (navigation, checks, standards, tool economy). Renamed from `retro` to avoid clashing with the own `retro` |
 | trip-planner | skill | [`skills/trip-planner`](skills/trip-planner) | own | Plan a trip — interview, parallel Haiku research agents, then a self-contained responsive HTML itinerary with legs, hikes and booking deadlines |
 
 ### Testing
