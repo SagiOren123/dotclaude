@@ -66,10 +66,10 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 ## Tests
 
 - Helpers in `tests/` and the tests that call them return `Result` and use `?`: `allow-unwrap-in-tests` skips `tests/` helpers.
-- Assert values, so a failure prints them: `assert_eq!(v, [])` for an empty collection, `r?` or `r.unwrap()` for a `Result`, never `assert!(v.is_empty())` or `assert!(r.is_ok())`.
+- Assert values, so a failure prints them: `assert_eq!(v, [])` for an empty collection, never `assert!(v.is_empty())`.
 - `proptest` for parser and conversion invariants; `insta` (or `snapbox`/`trycmd`) for CLI output. A parser of untrusted bytes also gets a `cargo fuzz` target (`cargo fuzz init`, then `cargo +nightly fuzz run <target>`).
-- Test seam: an injected trait (`trait Clock`) with a fake. No `cfg(test)` branches in production code.
-- `env::set_var` races across test threads: pass config in.
+- Test seam: pass in what the code reads. A value read once (`today`, a seed) is a parameter; I/O is `impl BufRead` / `impl Write` (tests pass `&b"…"[..]` and `&mut Vec<u8>`); something that changes during the run is an injected trait (`trait Clock`) with a fake. No `cfg(test)` branches in production code.
+- `env::set_var` and fixed file paths race across test threads: pass config in, and give each test its own `tempfile::tempdir()`, also for a path that must not exist.
 
 ## Unsafe and FFI
 
