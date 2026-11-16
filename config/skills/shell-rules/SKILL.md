@@ -73,7 +73,7 @@ A new script copies a template from `templates/`, and reuses `lib/` (copied next
 
 ## Output
 
-- Disable color when stdout/stderr is not a TTY, when `NO_COLOR` is set non-empty, when `TERM=dumb`, or on `--no-color` (`lib/color.sh`). No animation or spinner when output is not interactive.
+- Disable color when stdout/stderr is not a TTY, when `NO_COLOR` is set non-empty, when `TERM=dumb`, or on `--no-color` (`lib/color.sh`). Show an animation or spinner only when output is interactive.
 - Machine-readable output whenever the output is records another program may parse: `--plain` (one record per line, tab-separated) or `--json`. Column alignment is never the only field separator (`lib/table.sh`).
 - If you change state, say so on stderr; `-q`/`--quiet` silences it.
 - An error says what failed and what to do: `backup: error: 'rsync' is required but not installed. Try: pacman -S rsync`.

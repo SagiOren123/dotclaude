@@ -92,7 +92,7 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-`types_or: [shell]` matches by content rather than extension, which is what the no-`.sh` rule requires. `*_spec.sh` and `*.bats` are excluded — they are DSLs, not bash.
+`types_or: [shell]` matches by content rather than extension, which is what the no-`.sh` rule requires.
 
 ## No CI
 

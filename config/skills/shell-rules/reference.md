@@ -171,7 +171,7 @@ done
 exit "$failed"
 ```
 
-Cron, CI, and any caller checking `$?` cannot tell "all succeeded" from "some failed" without scraping stderr. Printing a message is not reporting failure.
+Cron, CI, and any caller checking `$?` cannot tell "all succeeded" from "some failed" without scraping stderr.
 
 ### Signals
 
