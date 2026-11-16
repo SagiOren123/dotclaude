@@ -58,7 +58,7 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 
 - Helpers in `tests/` and the tests that call them return `Result` and use `?`: `allow-unwrap-in-tests` skips `tests/` helpers.
 - Assert values, so a failure prints them: `assert_eq!(v, [])` for an empty collection, `r?` or `r.unwrap()` for a `Result`, never `assert!(v.is_empty())` or `assert!(r.is_ok())`.
-- `proptest` for parser and conversion invariants; `insta` (or `snapbox`/`trycmd`) for CLI output.
+- `proptest` for parser and conversion invariants; `insta` (or `snapbox`/`trycmd`) for CLI output. A parser of untrusted bytes also gets a `cargo fuzz` target (`cargo fuzz init`, then `cargo +nightly fuzz run <target>`).
 - Test seam: an injected trait (`trait Clock`) with a fake. No `cfg(test)` branches in production code.
 - `env::set_var` races across test threads: pass config in.
 
