@@ -51,7 +51,7 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 ## Binaries
 
 - `main` returns `ExitCode` or `anyhow::Result<()>` (an `Err` prints its chain, exits 1). Never `process::exit` in `main` either, where `clippy::exit` is blind: `process::exit` skips destructors, so a stdout `BufWriter` loses output.
-- Output: `writeln!` to `io::stdout().lock()`, in a `BufWriter` for many lines. `ErrorKind::BrokenPipe` is a clean exit (`tool | head`). Flush it before returning ([I/O](#io)).
+- Output: `writeln!` to `io::stdout().lock()`, in a `BufWriter` for many lines. `ErrorKind::BrokenPipe` is a clean exit (`tool | head`). Flush the writer before returning ([I/O](#io)).
 - Streams, exit codes, color, `--help`: the shell-rules skill.
 
 ## Types
