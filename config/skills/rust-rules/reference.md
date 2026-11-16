@@ -24,6 +24,8 @@ These compile, but behave or read differently:
 For a library other crates depend on. Source: the Cargo SemVer guide, <https://doc.rust-lang.org/cargo/reference/semver.html>.
 
 - Before each release: `cargo semver-checks`. It does not catch every type change.
+- Before each release: `cargo deny check` (after a one-time `cargo deny init` writes `deny.toml`), which runs advisories, bans, licenses, and sources.
+- Prove the declared lower bounds: `cargo +nightly update -Z direct-minimal-versions && cargo check --all-targets`, then `git checkout Cargo.lock`. A failure means a `Cargo.toml` requirement older than the code needs: raise it.
 - `#[non_exhaustive]` on a public enum, or a struct with all-pub fields, that may grow, set when the type is first published: adding it later is a major change. Always on one with a `cfg(feature)` variant or field.
 - A dependency's type in your public API makes its major bump yours: keep it internal (newtype, `impl Trait`), or re-export the crate (`pub use dep;`) and release a major version when it does.
 - Uncomment both `# Libraries:` lints in [templates/lints.toml](templates/lints.toml). Derive `Clone`, `PartialEq` (`Eq`, `Hash`, `Ord`, `Default` where they mean something) on public types; `Copy` only on a type that will stay a plain value: removing a derive is a major change.
