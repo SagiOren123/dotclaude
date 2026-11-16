@@ -1,11 +1,9 @@
 ---
 name: verify
-description: Verify that a change really works before you claim completion
+description: Verify that a change really works before you claim it done. Use when asked to prove or confirm a fix, feature, or refactor works.
 ---
 
 # Verify
-
-Use this skill when the user wants confidence that a feature, fix, or refactor actually works.
 
 ## Goal
 Turn vague “it should work” claims into concrete evidence.
