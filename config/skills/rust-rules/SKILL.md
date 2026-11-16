@@ -37,13 +37,21 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 | Application: a binary and its internal crates | `anyhow::Result` | `.context()` / `.with_context(\|\| …)` on each `?` across I/O or parsing, naming what failed |
 
 - **Untrusted input:** parse it once at the boundary (`FromStr`/`TryFrom`) into a newtype with a private field, getters, and no `DerefMut`. Then `.get()`, not indexing; `checked_*` (or `saturating_*`/`wrapping_*` where intended) on sizes and arithmetic: release builds wrap silently.
+- **Every `Err` is propagated (`?`) or handled** in an `else` or `match` arm. These drop it silently: `if let Ok(x) = f()` with no `else`; `filter_map(Result::ok)` or `.flatten()` over `Result`s from `lines()`, `read_dir`, or WalkDir; and the `map_while(Result::ok)` that clippy's `lines_filter_map_ok` suggests, which stops at the first error.
 - **Broken invariant** the types can't rule out (poisoned lock, a literal that must parse): `.expect("why it holds")` under `#[expect(clippy::expect_used, reason = "…")]`. Never mask it with `unwrap_or_default` or `PoisonError::into_inner`.
 - **`# Panics`** on every public fn that can panic, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`.
+
+## I/O
+
+- **Text input:** `lines()` strips `\n`/`\r\n`, and it and `read_line` fail on non-UTF-8 bytes. To keep bytes exact, `read_until(b'\n', &mut buf)` into one `Vec<u8>` cleared before each call, then `strip_suffix(b"\n")` (`trim_ascii_end()` also eats trailing whitespace).
+- **Paths** stay `PathBuf`/`&Path` end to end, `.display()` only in messages: a `String` can't hold a non-UTF-8 name.
+- **Directory order** from `read_dir` and WalkDir depends on the platform and filesystem: sort before output or assertions (`WalkDir::sort_by_file_name()`).
+- **Flush** every buffering writer (`BufWriter`, `csv::Writer`) before it drops: `Drop` discards write errors.
 
 ## Binaries
 
 - `main` returns `ExitCode` or `anyhow::Result<()>` (an `Err` prints its chain, exits 1). Never `process::exit` in `main` either, where `clippy::exit` is blind: `process::exit` skips destructors, so a stdout `BufWriter` loses output.
-- Output: `writeln!` to `io::stdout().lock()`, in a `BufWriter` for many lines. `ErrorKind::BrokenPipe` is a clean exit (`tool | head`). `flush()` before returning: `Drop` discards write errors.
+- Output: `writeln!` to `io::stdout().lock()`, in a `BufWriter` for many lines. `ErrorKind::BrokenPipe` is a clean exit (`tool | head`). Flush it before returning ([I/O](#io)).
 - Streams, exit codes, color, `--help`: the shell-rules skill.
 
 ## Types
