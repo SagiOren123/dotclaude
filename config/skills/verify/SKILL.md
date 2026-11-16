@@ -22,9 +22,6 @@ Turn vague “it should work” claims into concrete evidence.
 4. Manual or interactive validation
 
 ## Rules
-- Do not say a change is complete without evidence.
-- If a check fails, include the failure clearly.
-- If no realistic verification path exists, say that explicitly instead of bluffing.
 - Prefer concise evidence summaries over noisy logs.
 - Check the real thing, not a proxy: run the feature and read the actual value, not a file's mtime, a cached screenshot, derived state, or an agent's report that it worked.
 - A pass certifies only what the check tested. Before trusting it, say in one sentence what it actually checks ("asserts X for input Y only") and compare that with the behavior from step 1; if it is narrower or different, report it as such.
