@@ -77,6 +77,7 @@ A library whose *callers* depend on the types it infers has a stricter bar: a pr
 - **Exact matchers; never `toExtend` on a possible `any`.** `toExtend` passes against `any`; `toEqualTypeOf` and `.toBe*()` reject it. Guard with `.not.toBeAny()` where `any` could leak. When an exact match fails only because the result is an intersection, use `.branded.toEqualTypeOf`.
 - **Rejection cases sit in a never-called function**, one call per `@ts-expect-error`, each with a reason: `tsc` checks them, nothing runs them.
 - **An expected failure is tested through the returned `Err`**; `toThrow` and `rejects` only on a bug path.
+- **`fast-check`** where a property holds across an input space: round-trips, invariants, agreement with a slow oracle (`fc.assert(fc.property(…))`).
 
 ## Gate
 
