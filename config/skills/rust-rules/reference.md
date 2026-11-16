@@ -19,6 +19,17 @@ These compile, but behave or read differently:
 | A member's `default-features = false` overrides the inherited workspace dependency (Rust 1.99+) | Turn default features off in the member. Older cargo rejects it: below `rust-version = "1.99"`, set it in `[workspace.dependencies]` instead |
 | Doctests merged into one binary | Each still runs in its own process, but line numbers shift: mark a doctest that checks `line!()` or `Location::caller()` `standalone_crate` |
 
+## Published crate
+
+For a library other crates depend on. Source: the Cargo SemVer guide, <https://doc.rust-lang.org/cargo/reference/semver.html>.
+
+- Before each release: `cargo semver-checks`. It does not catch every type change.
+- `#[non_exhaustive]` on a public enum, or a struct with all-pub fields, that may grow, set when the type is first published: adding it later is a major change. Always on one with a `cfg(feature)` variant or field.
+- A dependency's type in your public API makes its major bump yours: keep it internal (newtype, `impl Trait`), or re-export the crate (`pub use dep;`) and release a major version when it does.
+- Uncomment both `# Libraries:` lints in [templates/lints.toml](templates/lints.toml). Derive `Clone`, `PartialEq` (`Eq`, `Hash`, `Ord`, `Default` where they mean something) on public types; `Copy` only on a type that will stay a plain value: removing a derive is a major change.
+- Features are additive: enabling one never removes an item or disables functionality (Cargo unifies features across the graph). CI: `cargo hack check --feature-powerset --workspace` (`--each-feature` when the powerset is large). Moving existing code behind a feature is a major change.
+- `rust-version` below current stable: CI also runs `cargo hack check --rust-version --workspace --all-targets --ignore-private`. Raising `rust-version` is a minor release.
+
 ## Unsafe and FFI
 
 Sources: the Rustonomicon, the Reference (`behavior-considered-undefined`, `items/external-blocks`, `type-layout`), the Cargo book (`build-scripts`). The Reference wins where they disagree.
