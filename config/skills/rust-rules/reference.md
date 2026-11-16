@@ -43,7 +43,7 @@ Sources: the Rustonomicon, the Reference (`behavior-considered-undefined`, `item
 
 ### Panic and leak safety
 
-- Unsafe code that calls caller code (`clone`, `Ord::cmp`, a closure) while its state is transiently invalid stays sound if that call panics: set `len` after the loop, or hold a drop guard that restores the invariant.
+- Unsafe code that calls caller code (`clone`, `Ord::cmp`, a closure) while its state is transiently invalid stays sound if that call panics or a `?` returns early: set `len` after the loop, or hold a drop guard that restores the invariant.
 - `mem::forget` is safe, so a destructor may never run. Soundness never depends on `Drop`; make the state safe up front (a draining `Vec` sets its length to 0 first).
 
 ### The C boundary
@@ -53,6 +53,7 @@ Sources: the Rustonomicon, the Reference (`behavior-considered-undefined`, `item
 - A panic that reaches an `extern "C"` fn aborts the process, even when the caller wrapped the call in `catch_unwind`. Wrap the body in `std::panic::catch_unwind` inside the exported fn and return an error code; use `"C-unwind"` only when unwinding must cross.
 - An opaque C struct is `#[repr(C)] pub struct Foo { _data: (), _marker: PhantomData<(*mut u8, PhantomPinned)> }`, used only behind pointers. A nullable C fn pointer from C is `Option<unsafe extern "C" fn(..)>`; a safe `extern "C" fn` only for a Rust fn you pass to C.
 - Strings: `c"…"` literals for constants (`&'static CStr`), `CString` to build one, `CStr::from_ptr` to borrow one. Bound any reference made from a raw pointer by the wrapper fn's signature; an unbounded lifetime outlives the data.
+- Free memory with the allocator that made it: C memory with the C library's free fn; a `CString::into_raw` / `Box::into_raw` pointer only by its `from_raw`, inside a Rust fn you export for C to call.
 - In `unsafe extern "C" { … }`, mark an item `safe fn` only when the C function is sound for every argument value.
 - Prefer `bindgen` / `cbindgen` over hand-written declarations for a real header.
 - Build bundled C with the `cc` crate in `build.rs`. Print `cargo::rerun-if-changed=` for each input (without one, any change in the package reruns the script), write only under `OUT_DIR`, and read the target from `CARGO_CFG_TARGET_*`: `cfg!` in a build script describes the host.
@@ -62,11 +63,11 @@ Sources: the Rustonomicon, the Reference (`behavior-considered-undefined`, `item
 - Never create a reference to uninitialised or unaligned data: `MaybeUninit<T>`, `&raw const` / `&raw mut` for a field pointer, `ptr::read_unaligned` for a packed field.
 - `&T` to `&mut T` by transmute or cast is always undefined behaviour: shared mutation goes through `UnsafeCell` (or `Cell`, `RefCell`, `Mutex`).
 - Never hold `&T` / `&mut T` over a C object's bytes across a call that lets C read or write them: the reference asserts aliasing and initialisation C does not respect. Keep the raw pointer (in a `FooRef<'a>` handle) and reach fields through `&raw` / `ptr::read`; if C writes concurrently, use atomics or `read_volatile` per C's contract.
-- An owning raw pointer is `NonNull<T>` plus `PhantomData<T>`; `unsafe impl Send/Sync` carries the `where T: Send` (or `Sync`) bounds the owned `T` would need, and a `// SAFETY:` comment.
+- An owning raw pointer is `NonNull<T>` plus `PhantomData<T>`; `unsafe impl Send/Sync` carries the `where T: Send` (or `Sync`) bounds the owned `T` would need, and a `// SAFETY:` comment. Implement `Send`/`Sync` for a foreign handle only where the C library documents that thread-safety; a raw-pointer field already makes the wrapper `!Send + !Sync`.
 
 ### Test
 
-Run the tests under Miri: `cargo +nightly miri test`. It catches undefined behaviour ordinary tests pass (aliasing, uninitialised reads, out-of-bounds pointer arithmetic). By default it does not run foreign C code, so test the Rust side of the boundary with a Rust fake.
+Run the tests under Miri: `cargo +nightly miri test`. It catches undefined behaviour ordinary tests pass (aliasing, uninitialised reads, out-of-bounds pointer arithmetic). By default it does not run foreign C code: test the Rust side of the boundary with a Rust fake, and mark tests that reach C `#[cfg_attr(miri, ignore)]`.
 
 For the real C side, also run the tests under AddressSanitizer, with the bundled C built `-fsanitize=address`: `RUSTFLAGS=-Zsanitizer=address RUSTDOCFLAGS=-Zsanitizer=address cargo +nightly test -Zbuild-std --target <host triple>` (Unstable Book, `compiler-flags/sanitizer`). It catches the use-after-free, double free, and out-of-bounds access across the boundary that Miri cannot reach.
 
