@@ -57,7 +57,7 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 ## Types
 
 - A meaningful argument is an enum (`Mode::Overwrite`), never a `bool` or `Option` flag. Closed set: `enum`, matched exhaustively. One type per call site: generics. Open, heterogeneous set: `dyn Trait`.
-- Hand-write `Debug` to redact a secret field.
+- Hold a secret in `secrecy::SecretString` (redacted `Debug`, zeroized on drop), or hand-write `Debug` to redact it.
 - `Drop` never panics; fallible teardown is `close(self) -> Result`.
 - Library: one path per public item. `mod db; pub use db::Connection;`, never `pub mod db` plus a re-export.
 - `#[must_use]` on a result that is a bug to ignore (validator, builder, guard).
