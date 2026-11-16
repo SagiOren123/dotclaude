@@ -1,6 +1,6 @@
 # ts-rules reference
 
-The reasons and worked cases behind each SKILL.md section, under the same headings. Read the section a borderline case falls in.
+The reasons and worked cases behind each SKILL.md section, under the same headings.
 
 ## Types
 
@@ -66,7 +66,7 @@ Strengthen only where the loose type forces a lie at a use site: a `!`, `xs[0] a
 Name the error before reaching for `as`:
 
 - **Excess property check.** Only a *fresh* object literal assigned directly rejects extra keys; the same object through a variable passes. `as` silences the typo-catcher. A real extra key means the type should be wider.
-- **`Object.keys(obj)` is `string[]`**, because `obj` may carry extra keys at runtime. Narrowing it to `keyof T` is genuinely unsound: a commented cast or helper.
+- **`Object.keys(obj)` is `string[]`**, because `obj` may carry extra keys at runtime. Narrowing it to `keyof T` is genuinely unsound: when you narrow it, use a commented cast or a helper.
 - **Evolving `any`.** `let x;` or `const xs = []` follows each write, so a stray assignment changes the type without an error. Annotate or initialize.
 - **Type vs value.** "X refers to a value but is being used as a type": the worlds were mixed; `typeof v` crosses from value to type. A `class` or `enum` is both.
 - **`this`.** A callback type with no `this` parameter checks nothing: bind or wrap in an arrow. Type a `this`-dependent function with an explicit `this` parameter.
