@@ -10,6 +10,6 @@
 - Use `jq` / `yq` for JSON / YAML, not grep, sed, or a Python one-off.
 - Also installed: `gron` `jc` `mlr` `duckdb` `rga` `hurl` `htmlq` `lychee` `actionlint` `sponge` `strace` `lsof` `hexyl`.
   When to use each: `~/.claude/cli-tools.md` — read it before reaching for awk or regex on structured data.
-- `~/.claude/bin/` scripts for batched text edits and Markdown tables: see `~/.claude/bin/index.md`.
+- `~/.claude/bin/` scripts for Markdown tables: see `~/.claude/bin/index.md`.
 - Prefer non-interactive, machine-readable output.
 - Files over ~20KB: locate with `rg -n` first, then Read only that range (`offset`/`limit`).
