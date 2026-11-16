@@ -90,6 +90,7 @@ Every change goes through this loop; each step ends on its criterion.
 - **Algorithm** in the hot loop: invert the lookup (iterate the small side); CSR (offsets + one edge array) instead of `Vec<Vec<_>>` for a graph built once; write output directly instead of building an intermediate object; a trie or perfect hash only after benchmarking it against `HashMap` and `match`.
 - **Bounds checks:** leave them unless a profile names them; LLVM vectorizes around many (the Goose entry's `blur` in [measured-cases.md](measured-cases.md)).
 - **Build:** `[profile.release]` in [templates/Cargo.toml](templates/Cargo.toml). `lto = false`, the default, still runs thin-local LTO; only `"off"` disables it. `panic = "abort"` if nothing uses `catch_unwind` (tests, benches, build scripts, and proc macros ignore the setting); `opt-level = "s"`/`"z"` for size; PGO when you have a representative workload, BOLT on top; `-C target-cpu=native` only for binaries that never leave the machine.
+- **Monomorphization** (binary size, compile time): find the bloat with `cargo llvm-lines`; in a generic fn taking `impl AsRef<Path>`/`Into<String>`, convert, then call a non-generic inner fn, as `std::fs::read` does.
 - **Allocator,** in binaries only, never libraries, when RSS ratchets up from fragmentation: `tikv-jemallocator` 0.7 (gated `#[cfg(not(target_env = "msvc"))]`) or `mimalloc` 0.1 (its `secure` feature costs about 10%). Measure RSS and throughput under real load.
 
 ### Tools
