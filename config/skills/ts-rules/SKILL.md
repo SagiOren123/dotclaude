@@ -55,7 +55,7 @@ Rust's defaults, written into the types. [reference: Errors and values](referenc
 - **Annotate, then `satisfies`, then `as` — stop at the first that works.** Annotate when the value should just *be* `T`, including a `let` you reassign and an empty seed; `satisfies` only when you use the narrow inferred type afterwards (literal keys, exact members); `as const satisfies` for a frozen table that must match a shape.
 - **`as` and the non-null `!` are escape hatches.** Every use carries a comment saying why you know better. **Never `as any`**; `as unknown as T` only at a genuinely unsound boundary you name.
 - **`@ts-expect-error` with a reason, never bare `@ts-ignore`, never `@ts-nocheck`.**
-- **Name a confusing error before working around it** (excess property check, type vs value; [names](reference.md#the-weird-parts)): fix the type or the key, never cast past it.
+- **Name a confusing error, then fix its cause** (excess property check, type vs value; [names](reference.md#the-weird-parts)): change the type or the key, never cast past it.
 
 ## Config and modules
 
