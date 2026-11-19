@@ -3,7 +3,7 @@
 Default: no comment. Before writing one, move the fact into code or an ADR when that costs no more than the comment:
 
 - Can be read from the code: write nothing.
-- A constraint (ordering, race, edge case): a test whose name states it.
+- A constraint (ordering, race, edge case): its home on the invariant ladder in the `engineering-discipline` rule.
 - A quirk hit in more than one place: an adapter whose name says it.
 - A design decision: the project's ADR or decision log, if it keeps one.
 
@@ -11,7 +11,7 @@ Otherwise a comment is allowed only as one of these, at most one per logical blo
 
 - **Contract**, at a public or non-obvious head: only what the name and signature don't show. Never restate a parameter. Use the language's doc syntax and its sections (`# Errors`, `# Safety`, `Raises:`).
 - **Why**, anywhere: a reason the code can't show. One line; two only when the second carries a new fact.
-- **Workaround** you can't remove in this change: one line naming its removal condition.
+- **Workaround**: a shim, flag, or workaround you can't remove in this change needs one line naming its removal condition.
 - **Tag:** `SAFETY:`, a `TODO:` that names the task, a lint directive with its reason, a license header.
 
 Cut: step narration, labels, banners, end markers, history, notes about this change or session, and usage text that `--help` or a README already shows.
@@ -19,7 +19,7 @@ Cut: step narration, labels, banners, end markers, history, notes about this cha
 A claim comment (`do not remove`, `must run before X`): check it against the code.
 
 - Confirmed, caused outside our control: keep.
-- Confirmed, in our code: enforce it with a test, type, or lint; cut the comment once that lands.
+- Confirmed, in our code: enforce it on the invariant ladder (type, test, or lint); cut the comment once that lands.
 - Refuted: cut.
 - Unverifiable from the code: keep, and flag it in the hand-back.
 

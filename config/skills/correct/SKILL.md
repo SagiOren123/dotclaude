@@ -14,7 +14,7 @@ Judge the repo the way the Design Red Flags table in the `decision-review` skill
 
    Done when each class has at least two cited instances (commit hash, `file:line`, or review comment).
 
-2. **Pick the level for each class**: the strongest home it fits, per the `engineering-discipline` rule's §5 ladder, applied to a mistake class:
+2. **Pick the level for each class**: the strongest home it fits, per the `engineering-discipline` rule's invariant ladder, applied to a mistake class:
    1. **Architecture removes it.** Apply the move for its flag in that Design Red Flags table. Delete the old ways and dead code an agent would copy.
    2. **Types or a check reject it.** If the bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
    3. **A test catches it.** Fix or delete any test that still passes when its behavior breaks, or fails when only internals change.
