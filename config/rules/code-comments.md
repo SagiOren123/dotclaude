@@ -1,27 +1,26 @@
 # code-comments
 
-What a code comment may say, and how long it may run. Applies when writing, editing, or reviewing comments.
+Default: no comment. Before writing one, move the fact into code or an ADR when that costs no more than the comment:
 
-A comment earns its place by saying what the code cannot show: the reason, a constraint, an edge case, a contract, a workaround, a security or performance cost, a legal notice. Never strip one of those, unless the claim check below retires it.
+- Can be read from the code: write nothing.
+- A constraint (ordering, race, edge case): a test whose name states it.
+- A quirk hit in more than one place: an adapter whose name says it.
+- A design decision: the project's ADR or decision log, if it keeps one.
 
-**Cut:**
-- Restating the line, declaration, or signature (`// Initialize count`, `@param price The price.`).
-- Step narration (`// Step 1: …`, `// First … Finally …`) and a comment on every line.
-- Empty labels (`// Main logic`, `// Helper function`, `// Note: important`).
-- TODOs that name no task. Keep a TODO only if it says what and why.
-- Banners (`// ===== AUTH =====`), ALL CAPS labels, emoji, end markers (`} // end if`).
+Otherwise a comment is allowed only as one of these, at most one per logical block:
 
-**Shape:**
-- One comment per logical block, not per line. A block that needs none gets none.
-- One line; two only when the second carries a new fact. Drop "because X, so Y, therefore Z" chains, and issue numbers or version history unless a removal condition needs them.
-- Short, sentence case, plain voice: `// Validate credentials before issuing a token.`
-- Doc comments (rustdoc, docstrings, JSDoc) follow the language's convention: a one-line summary plus the contract sections it needs (`# Errors`, `# Panics`, `# Safety`, `Raises:`). `SAFETY:` and `TODO:` are tags, not ALL CAPS labels.
+- **Contract**, at a public or non-obvious head: only what the name and signature don't show. Never restate a parameter. Use the language's doc syntax and its sections (`# Errors`, `# Safety`, `Raises:`).
+- **Why**, anywhere: a reason the code can't show. One line; two only when the second carries a new fact.
+- **Workaround** you can't remove in this change: one line naming its removal condition.
+- **Tag:** `SAFETY:`, a `TODO:` that names the task, a lint directive with its reason, a license header.
 
-**A claim comment** (`do not remove`, `must run before X`, `fine for now`, a paragraph justifying a workaround) states a constraint the code does not enforce: check it against the code.
-- Confirmed, and caused by something outside our control (a vendor, platform, or protocol quirk): keep it.
-- Confirmed, in our own code: propose the test, type, or lint that enforces it, or the rename, extract, or type that makes it obvious; the comment goes once that lands.
-- Refuted by the code: cut it.
-- Neither confirmed nor refuted by the code (it rests on runtime behavior, an outside system, or history): keep it and flag it in the hand-back.
-- A workaround in our own code that needs a paragraph to justify it: the fix belongs in the code; keep the comment until the fix lands.
+Cut: step narration, labels, banners, end markers, history, notes about this change or session, and usage text that `--help` or a README already shows.
 
-When cleaning comments, change only comments. Leave the code, names, and formatting as they are.
+A claim comment (`do not remove`, `must run before X`): check it against the code.
+
+- Confirmed, caused outside our control: keep.
+- Confirmed, in our code: enforce it with a test, type, or lint; cut the comment once that lands.
+- Refuted: cut.
+- Unverifiable from the code: keep, and flag it in the hand-back.
+
+Cut a Cut-list or refuted comment at once; any other only once the code, test, or ADR that carries its fact exists. Outside a comment task, apply this rule only to code you change. When asked only to clean comments, change only comments, and list each move into code or an ADR as a proposal.

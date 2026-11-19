@@ -105,7 +105,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Path | Source | Description |
 |---|---|---|---|
-| code-comments.md | [`rules/code-comments.md`](rules/code-comments.md) | own (from [anti-slop](https://github.com/miqdadbadjuber/anti-slop) `skills/antislop-code` @ 388cbe3) | What a code comment may say and how long; cut restatement, narration, banners |
+| code-comments.md | [`rules/code-comments.md`](rules/code-comments.md) | own (from [anti-slop](https://github.com/miqdadbadjuber/anti-slop) `skills/antislop-code` @ 388cbe3) | Default no comment: move facts into code; allowed kinds, cut list, claim check |
 | delegation.md | [`rules/delegation.md`](rules/delegation.md) | own | Subagent brief, readback before launch, fixed hand-back result, check before relaying |
 | engineering-discipline.md | [`rules/engineering-discipline.md`](rules/engineering-discipline.md) | own | Think before coding, minimum code, surgical changes, verifiable goals, validate at boundaries |
 | failure-evidence.md | [`rules/failure-evidence.md`](rules/failure-evidence.md) | own | Evidence contract after tool failure — no false success |
