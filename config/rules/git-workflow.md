@@ -1,6 +1,6 @@
 # Git Workflow
 
-Work in the current checkout, on the current branch, unless I ask for a worktree, a new branch, or a PR.
+Work in the current checkout, on the current branch, the default branch included, unless I ask for a worktree, a new branch, or a PR.
 
 ## Commit Message Format
 
@@ -18,7 +18,7 @@ Work in the current checkout, on the current branch, unless I ask for a worktree
 - **Breaking change:** a `!` before the colon (`feat(sync.sh)!:`, `refactor!:`) marks a commit
   that breaks existing use, of any type. The body says what breaks and how to adapt.
 - **One change per commit.** A subject that needs "and" or ", " for a second change is two
-  commits (engineering-discipline: one goal per change).
+  commits (the `engineering-discipline` rule: one goal per change).
 - **Body**, when the subject alone doesn't say why: the problem, and why this approach. Leave
   out what the diff shows. Wrap at 72; never break a URL or a trailer line.
 - **Refer to a commit** by its 12-char hash and quoted subject: `<hash> ("<subject>")`. A
