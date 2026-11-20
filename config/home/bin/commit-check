@@ -1,0 +1,153 @@
+#!/usr/bin/env bash
+#
+# commit-check - check a commit message against the git-workflow rule
+
+set -euo pipefail
+
+readonly PROGNAME='commit-check'
+readonly VERSION='0.1.0'
+readonly INVOKED_AS="${0##*/}"
+
+readonly EX_FINDINGS=1
+readonly EX_USAGE=64
+readonly EX_NOINPUT=66
+
+readonly TYPES='feat|fix|refactor|docs|test|chore|perf|ci|revert'
+readonly SUBJECT_RE="^(${TYPES})(\([^)]+\))?!?: [A-Z]"
+readonly FIXES_RE='^Fixes: [0-9a-f]{12} \(".+"\)$'
+readonly TRAILER_RE='^[A-Z][A-Za-z-]*: '
+readonly SCISSORS='# ------------------------ >8 ------------------------'
+readonly MAX=72
+
+usage() {
+    cat <<USAGE
+Usage: $INVOKED_AS [OPTION]... [FILE]
+
+Check a commit message against the git-workflow rule. Read FILE, or stdin
+when FILE is - or absent. Lines starting with # and everything below git's
+scissors line are ignored, as git strips them. A Merge, fixup! or squash!
+subject skips the subject checks.
+
+Print each finding to stdout as "[rule] line N: detail".
+
+Rules:
+  empty           the message has no text
+  subject-format  subject is not "<type>(<area>): <Capitalized summary>"
+                  or "<type>: ...", with an optional ! before the colon
+  subject-length  subject is longer than $MAX characters
+  subject-period  subject ends with a period
+  blank-line      the line after the subject is not blank
+  body-wrap       a body line is longer than $MAX characters and is
+                  neither a trailer nor a line holding a URL
+  fixes-format    a Fixes: line is not 'Fixes: <12-char hash> ("<subject>")'
+
+Examples:
+  $INVOKED_AS .git/COMMIT_EDITMSG
+  git log -1 --format=%B | $INVOKED_AS
+
+Options:
+  -h, --help      display this help and exit
+  -V, --version   output version information and exit
+
+Exit status:
+  0   no findings
+  1   one or more findings
+  64  usage error
+  66  FILE cannot be read
+USAGE
+}
+
+usage_error() {
+    printf '%s: error: %s\n' "$INVOKED_AS" "$*" >&2
+    printf "Try '%s --help' for more information.\n" "$INVOKED_AS" >&2
+    exit "$EX_USAGE"
+}
+
+# Reads the message into the global MESSAGE array, without comments.
+_read_message() {
+    local src=$1 line
+    MESSAGE=()
+    while IFS= read -r line || [[ -n $line ]]; do
+        [[ $line == "$SCISSORS" ]] && break
+        [[ $line == '#'* ]] && continue
+        MESSAGE+=("$line")
+    done <"$src"
+}
+
+check() {
+    local -a findings=()
+    local n=${#MESSAGE[@]} i line subject
+
+    while ((n > 0)) && [[ -z ${MESSAGE[n - 1]//[[:space:]]/} ]]; do
+        n=$((n - 1))
+    done
+    if ((n == 0)); then
+        printf '[empty] line 0: the message has no text\n'
+        return "$EX_FINDINGS"
+    fi
+
+    subject=${MESSAGE[0]}
+    if [[ ! $subject =~ ^(Merge\ |fixup!\ |squash!\ ) ]]; then
+        [[ $subject =~ $SUBJECT_RE ]] ||
+            findings+=("[subject-format] line 1: '$subject'")
+        ((${#subject} <= MAX)) ||
+            findings+=("[subject-length] line 1: ${#subject} > $MAX characters")
+        [[ $subject != *. ]] ||
+            findings+=("[subject-period] line 1: ends with a period")
+    fi
+    if ((n > 1)) && [[ -n ${MESSAGE[1]} ]]; then
+        findings+=("[blank-line] line 2: not blank")
+    fi
+
+    for ((i = 1; i < n; i++)); do
+        line=${MESSAGE[i]}
+        if ((${#line} > MAX)) && [[ ! $line =~ $TRAILER_RE && $line != *://* ]]; then
+            findings+=("[body-wrap] line $((i + 1)): ${#line} > $MAX characters")
+        fi
+        if [[ $line == Fixes:* && ! $line =~ $FIXES_RE ]]; then
+            findings+=("[fixes-format] line $((i + 1)): '$line'")
+        fi
+    done
+
+    ((${#findings[@]} == 0)) && return 0
+    printf '%s\n' "${findings[@]}"
+    return "$EX_FINDINGS"
+}
+
+main() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -) break ;;
+            -*) usage_error "unknown option: $1" ;;
+            *) break ;;
+        esac
+    done
+    (($# <= 1)) || usage_error "expected at most one FILE, got $#"
+
+    local name=${1:--} src
+    src=$name
+    [[ $src == - ]] && src=/dev/stdin
+    if [[ ! -r $src || -d $src ]]; then
+        printf "%s: error: cannot read '%s'\n" "$INVOKED_AS" "$name" >&2
+        exit "$EX_NOINPUT"
+    fi
+
+    _read_message "$src"
+    local status=0
+    check || status=$?
+    exit "$status"
+}
+
+main "$@"
