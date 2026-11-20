@@ -116,10 +116,11 @@ ORMs make the unsafe cycle the easy path; check every ORM load-modify-save.
 
 ## Compatibility Rules
 
-1. Safe changes: require a subset, accept a superset, return a superset.
-2. Once live, the implementation is the specification. Tightening validation on a field that used to accept anything is a breaking change.
-3. A change that needs provider and caller deployed together is a coupling defect.
-4. Schema changes go expand, roll out, contract. New constraints arrive only after the old version is gone.
+1. Safe changes: require a subset, accept a superset, return a superset, except a closed set a client switches on: a new enum value, status or error kind is breaking unless the field said from the start that it may grow.
+2. Loosening validation breaks other readers of the data; changing what a default means is breaking. Data written by the new version must not break the old one after a rollback.
+3. Once live, the implementation is the specification. Tightening validation on a field that used to accept anything is a breaking change.
+4. A change that needs provider and caller deployed together is a coupling defect.
+5. Schema changes go expand, roll out, contract. New constraints arrive only after the old version is gone.
 
 ## Design Red Flags
 
