@@ -4,7 +4,6 @@ Plugins here are served by the local `dotclaude` marketplace. Its manifest is [`
 
 | Plugin | Run as | Instructions |
 |---|---|---|
-| `prompt` | `/prompt:<name> [input]` | [prompt/README.md](prompt/README.md) |
 
 Use a plugin only when you want the `<plugin>:` namespace. Everything else in `config/` is installed flat by `./sync.sh`.
 

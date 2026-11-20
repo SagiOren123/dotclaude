@@ -26,6 +26,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 - [Rules](#rules)
 - [Agents](#agents)
 - [Hooks](#hooks)
+- [Plugins](#plugins)
 
 ## Skills
 
@@ -60,7 +61,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | triage | [`skills/triage`](skills/triage) | [skills](https://github.com/mattpocock/skills) `skills/engineering/triage` @ d81f3a1 | Move issues and external PRs through triage roles into agent-ready briefs |
 | wizard | [`skills/wizard`](skills/wizard) | [skills](https://github.com/mattpocock/skills) `skills/engineering/wizard` @ d81f3a1 | Generate a bash wizard that walks a human through a manual procedure |
 | writing-great-skills | [`skills/writing-great-skills`](skills/writing-great-skills) | [skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` @ d81f3a1 | Renamed upstream to writing-for-agents — kept so sync removes the old install path. |
-| zoom-out | [`skills/zoom-out`](skills/zoom-out) | own | Tell the agent to zoom out and give broader context or a higher-level perspective |
 
 ### Code Quality & Review
 
@@ -337,3 +337,9 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | feedback-surface.sh | [`hooks/feedback-surface.sh`](hooks/feedback-surface.sh) | own | SessionStart hook: prints at most 5 lines when `/retro` candidates are open (nothing otherwise) and refreshes `~/.claude/logs/feedback-candidates.md` in the background, at most every 6 h |
 | skill-index-refresh.sh | [`hooks/skill-index-refresh.sh`](hooks/skill-index-refresh.sh) | own | SessionStart(compact) hook re-emitting the model-invocable skill listing, which compaction does not restore |
 | ssot-guard.sh | [`hooks/ssot-guard.sh`](hooks/ssot-guard.sh) | own | PreToolUse hook warning when a catalog-deployed copy under ~/.claude is edited instead of its source in this repo |
+
+## Plugins
+
+| Name | Path | Source | Description |
+|---|---|---|---|
+| prompt | [`plugins/prompt`](plugins/prompt) | own | Prompt library: one skill per proven prompt, run as /prompt:<name> [input] |

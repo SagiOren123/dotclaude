@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "[the task or prompt, or omit to use the last request]"
 ---
 
-# Deepen
+<!-- Source: pstack (https://github.com/cursor/plugins/tree/main/pstack) skills/sharpen @ de8ee15, rewritten; untested here. -->
 
 I want a deeper version of this task, not a bigger one. Before rewriting it, answer four questions:
 

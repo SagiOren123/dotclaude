@@ -11,11 +11,6 @@
       "description": "Bash language server (bash-language-server)"
     },
     {
-      "name": "prompt",
-      "source": "./config/plugins/prompt",
-      "description": "Prompt library: /prompt:<name> [input]"
-    },
-    {
       "name": "pyrefly-lsp",
       "source": "./config/plugins/pyrefly-lsp",
       "description": "Python language server (pyrefly)"
