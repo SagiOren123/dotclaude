@@ -105,7 +105,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|
 | code-comments.md | [`rules/code-comments.md`](rules/code-comments.md) | own (from [anti-slop](https://github.com/miqdadbadjuber/anti-slop) `skills/antislop-code` @ 388cbe3) | Default no comment: move facts into code; allowed kinds, cut list, claim check |
 | delegation.md | [`rules/delegation.md`](rules/delegation.md) | own | Subagent brief carrying the hand-back shape, progress slices, parallel write targets, fan-out cost |
-| engineering-discipline.md | [`rules/engineering-discipline.md`](rules/engineering-discipline.md) | own | Think before coding and when to ask (readback), minimum code, surgical changes, boundaries and the invariant ladder |
+| engineering-discipline.md | [`rules/engineering-discipline.md`](rules/engineering-discipline.md) | own | When to ask (readback), bulk-action safety, the reuse ladder, one goal per change, boundaries and the invariant ladder |
 | evidence.md | [`rules/evidence.md`](rules/evidence.md) | own | Proof before done, failure report contract, absence control, retry limit, root-cause candidates |
 | git-workflow.md | [`rules/git-workflow.md`](rules/git-workflow.md) | own (from [cbea.ms/git-commit](https://cbea.ms/git-commit/), [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and the kernel's [submitting-patches](https://docs.kernel.org/process/submitting-patches.html)) | Work on the current branch, commit message format, and the PR workflow |
 | information-report.md | [`rules/information-report.md`](rules/information-report.md) | own | Concise chat replies and the hand-back shape (`Result:` line first); excludes code, commits, briefs |
