@@ -30,7 +30,9 @@ When creating PRs:
 1. Read every commit on the branch, not just the latest.
 2. Read all changes with `git diff <base-branch>...HEAD`.
 3. Write a PR summary covering every change: why (the problem), what changed, scope (what it
-   deliberately leaves out), and blast radius (what it touches, and why that is safe). Link long
-   logs and metric tables instead of pasting them.
+   deliberately leaves out), blast radius (what it touches, and why that is safe), evidence
+   (before and after output, taken from the verify baseline and treatment rather than collected
+   again), and door (whether merging is a one-way or two-way door). Link long logs and metric
+   tables instead of pasting them.
 4. Add a test plan as a TODO checklist.
 5. Push with `-u` if the branch is new.
