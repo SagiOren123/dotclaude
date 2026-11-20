@@ -45,9 +45,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | codebase-onboarding | [`skills/codebase-onboarding`](skills/codebase-onboarding) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/codebase-onboarding` @ ef648e01 | Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo |
 | implement | [`skills/implement`](skills/implement) | [skills](https://github.com/mattpocock/skills) `skills/engineering/implement` @ 49dd158 | Implement a piece of work based on a spec or set of tickets. |
 | lfg | [`skills/lfg`](skills/lfg) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/lfg` @ 9af474a7 | Hands-off pipeline: plan, implement, review, commit, push, open a PR, watch CI |
-| mermaid-diagrams | [`skills/mermaid-diagrams`](skills/mermaid-diagrams) | own | Evidence-traced Mermaid diagrams picked by subject shape |
 | orch-add-feature | [`skills/orch-add-feature`](skills/orch-add-feature) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/orch-add-feature` @ ef648e01 | Orchestrate a new feature end to end, delegating each phase to an ECC agent |
-| rollout-plan | [`skills/rollout-plan`](skills/rollout-plan) | own | Expand, migrate, contract for data, schema, API and deploy changes, with rollback and a watch signal per step |
 | scaffold-exercises | [`skills/scaffold-exercises`](skills/scaffold-exercises) | [skills](https://github.com/mattpocock/skills) `skills/misc/scaffold-exercises` @ d81f3a1 | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. |
 | setup-matt-pocock-skills | [`skills/setup-matt-pocock-skills`](skills/setup-matt-pocock-skills) | [skills](https://github.com/mattpocock/skills) `skills/engineering/setup-matt-pocock-skills` @ d81f3a1 | One-time repo setup for the engineering skills — tracker, labels, doc layout |
 | setup-pre-commit | [`skills/setup-pre-commit`](skills/setup-pre-commit) | [skills](https://github.com/mattpocock/skills) `skills/misc/setup-pre-commit` @ d81f3a1 | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. |
@@ -63,7 +61,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | ce-code-review | [`skills/ce-code-review`](skills/ce-code-review) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/ce-code-review` @ 9af474a7 | Structured review for bugs, regressions, tests, and standards |
 | clean-code | [`skills/clean-code`](skills/clean-code) | own | Critical Uncle Bob — SOLID, Clean Code smells, Clean Architecture boundaries, without cargo-cult. Use for Robert C. Martin, SOLID, Clean Code, or Clean Architecture judgment; Fowler moves: refactoring-pass; blocked by missing tests/seams: legacy-code-changes. |
 | code-review | [`skills/code-review`](skills/code-review) | [skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` @ d81f3a1 | Dual-axis review of a branch or PR: repo standards plus originating spec |
-| cold-warm-review | [`skills/cold-warm-review`](skills/cold-warm-review) | own | Parallel cold and warm review of a diff before shipping, merged by severity |
 | pr-review | [`skills/pr-review`](skills/pr-review) | own |  |
 | receipts | [`skills/receipts`](skills/receipts) | own | Audit a named corpus so every claim shows its receipts — backed and stated once |
 | static-hotpath-audit | [`skills/static-hotpath-audit`](skills/static-hotpath-audit) | own |  |
@@ -273,7 +270,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | Name | Path | Source | Description |
 |---|---|---|---|
 | feedback-surface.sh | [`hooks/feedback-surface.sh`](hooks/feedback-surface.sh) | own | SessionStart hook: prints at most 5 lines when `/retro` candidates are open (nothing otherwise) and refreshes `~/.claude/logs/feedback-candidates.md` in the background, at most every 6 h |
-| skill-index-refresh.sh | [`hooks/skill-index-refresh.sh`](hooks/skill-index-refresh.sh) | own | SessionStart(compact) hook re-emitting the model-invocable skill listing, which compaction does not restore |
 | ssot-guard.sh | [`hooks/ssot-guard.sh`](hooks/ssot-guard.sh) | own | PreToolUse hook warning when a catalog-deployed copy under ~/.claude is edited instead of its source in this repo |
 
 ## Plugins
