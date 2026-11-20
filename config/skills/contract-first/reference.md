@@ -93,6 +93,13 @@ Distilled from Meyer, *Object-Oriented Software Construction* (2nd ed.); Ousterh
 2. A typed argument removes a precondition and a check from every caller.
 3. Push durable business rules into invariants and preconditions; put rules likely to change behind a named query instead.
 
+## Cross-Process Rules
+
+When the interface crosses a process or team boundary (HTTP, events, RPC, a payload another service decodes):
+1. The contract is one version-controlled, machine-checkable artifact: OpenAPI for HTTP, AsyncAPI for events, Protocol Buffers for RPC, JSON Schema for a standalone payload. A shared typed interface is enough only when every side builds and deploys together.
+2. It states what consumers depend on: operation names, request and response shapes, required and optional fields, nullability, defaults, enum values, error responses, and the compatibility rule.
+3. Provider and consumer both check against that artifact, mocks included. A wiki page, mock file or prose copy of the shape is a cache: generate it or link to it.
+
 ## Evolution Rules
 
 ### Subcontracting
