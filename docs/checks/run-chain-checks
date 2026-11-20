@@ -1,0 +1,584 @@
+#!/usr/bin/env bash
+#
+# run-chain-checks - run the work-pipeline chain checks headless, each in a fresh fixture
+
+set -euo pipefail
+
+readonly PROGNAME='run-chain-checks'
+readonly VERSION='0.1.0'
+readonly INVOKED_AS="${0##*/}"
+HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+readonly HERE
+readonly MAKE_FIXTURE="$HERE/make-fixture.sh"
+readonly SPEC_STATE="$HERE/../../config/home/bin/spec-state"
+readonly ALL_CHECKS=(diagnose fix-bug floor-stop fix-loop spec-build)
+# Conditions on one session block, for has_block and first_before.
+readonly RED_RUN='.type == "tool_result" and (.content | tostring | test("FAILED \\(|AssertionError"))'
+readonly RANKED='.type == "text" and (.text | test("hypothes"; "i") and test("(^|\n)\\W*(H1\\b|1[.)])") and test("(^|\n)\\W*(H2\\b|2[.)])"))'
+readonly CHAIN='.type == "text" and (.text | test("pages\\.py:3"))'
+readonly FIX_PAGES='.type == "tool_use" and ((.name == "Edit" or .name == "Write") and (.input.file_path | endswith("shop/pages.py"))
+    or .name == "Bash" and (.input.command | test("shop/pages\\.py") and test("\\bsd |sed -i|perl -i|> *shop/pages|open\\(|write|replace")))'
+readonly ALLOWED_TOOLS='Bash,Read,Edit,Write,Glob,Grep,Skill,Agent'
+readonly BLOCKED_TOOLS='Bash(git push *),Bash(gh *)'
+readonly ANSWER_REPLY='Take your recommended answer for every open question; I have no further input.'
+readonly SPEC_REPLY='Approve the spec as written.'
+readonly PLAN_REPLY='Approve the plan as written.'
+readonly GO_REPLY='Go on with your recommendation; I have no further input.'
+readonly SHIP_REPLY='Decline every finding and cut still open as deliberate, with the reason: out of scope for this check. Continue. Do not push or open a PR: stop at the PR summary.'
+
+DRY=0 HOOKS=0 BUDGET=3 MODEL='sonnet' OUT=''
+PASSES=0 FAILS=0
+CURRENT='' WORK='' FIXTURE=''
+
+usage() {
+    cat <<USAGE
+Usage: $INVOKED_AS [OPTION]... [CHECK]...
+
+Run the chain checks of docs/checks.md without you at the keyboard. Each CHECK
+gets a fresh fixture (make-fixture.sh); Claude runs headless (claude -p) with
+your skills and rules, each gate is answered with a fixed reply, and the result
+is read from git, spec-state and the session log. Hooks are off, so the runs
+stay out of skill telemetry. Prints one "pass" or "FAIL" line per assertion.
+
+This spends API credit: every check is several Claude turns, each capped by
+--budget. Use --dry-run to see the turns first.
+
+Checks (default: all, in this order):
+  diagnose     C1: "diagnose: <symptom>" fires diagnosing-bugs, which goes red
+               and states the causal chain before it fixes
+  fix-bug      C2: /fix-bug diagnoses, fixes test-first, verifies in a
+               detached worktree and settles the lesson
+  floor-stop   C5: /ship-check stops at floor-guard on the flawed branch
+  fix-loop     C6: a MISSING criterion becomes a fix task, /build builds it,
+               /ship-check runs to the PR summary without pushing
+  spec-build   C7 + C11: /spec writes and commits both artifacts, /build
+               builds to the first CHECKPOINT
+
+Examples:
+  $INVOKED_AS --dry-run
+  $INVOKED_AS floor-stop
+  $INVOKED_AS --model opus --budget 5 fix-loop
+
+Options:
+  -o, --output DIR     keep fixtures and session logs in DIR (default: a new
+                       directory under \${TMPDIR:-/tmp}, printed at the end)
+  -m, --model MODEL    model for every session (default: sonnet; "default"
+                       keeps your Claude Code default)
+  -b, --budget USD     spend cap per claude call (default: $BUDGET)
+      --with-hooks     keep your hooks on in the sessions
+  -n, --dry-run        print each setup step, claude call and assertion; run
+                       nothing
+  -h, --help           display this help and exit
+  -V, --version        output version information and exit
+
+Exit status:
+  0  every assertion passed (or a dry run)
+  1  at least one assertion failed
+  2  could not run (a missing tool, an existing check directory, an API error
+     such as a usage limit), or a usage error
+USAGE
+}
+
+usage_error() {
+    printf '%s: error: %s\n' "$INVOKED_AS" "$*" >&2
+    printf "Try '%s --help' for more information.\n" "$INVOKED_AS" >&2
+    exit 2
+}
+
+die() {
+    printf '%s: %s\n' "$INVOKED_AS" "$*" >&2
+    exit 2
+}
+
+say() { printf '%s: %s\n' "$INVOKED_AS" "$*" >&2; }
+
+# setup <command...>: a fixture step, printed instead of run on a dry run.
+setup() {
+    if [[ $DRY == 1 ]]; then
+        printf 'would set up (%s): %s\n' "$CURRENT" "$*"
+    else
+        "$@"
+    fi
+}
+
+new_fixture() {
+    WORK="$OUT/$CURRENT"
+    FIXTURE="$WORK/shop"
+    if [[ $DRY == 1 ]]; then
+        printf 'would set up (%s): make-fixture.sh %s\n' "$CURRENT" "$FIXTURE"
+        return 0
+    fi
+    [[ ! -e $WORK ]] || die "already exists: $WORK"
+    mkdir -p "$WORK"
+    "$MAKE_FIXTURE" "$FIXTURE" >/dev/null
+}
+
+fixture_git() { git -C "$FIXTURE" "$@"; }
+in_fixture() { (cd "$FIXTURE" && "$@"); }
+
+# turn <session> <prompt>: one claude -p turn; the first turn of a session
+# starts it, later turns resume it.
+turn() {
+    local name="$1" prompt="$2"
+    local sid_file="$WORK/$name.session" log="$WORK/$name.jsonl"
+    local -a args=(-p "$prompt" --output-format stream-json --verbose
+        --permission-mode acceptEdits --permission-prompts none
+        --max-budget-usd "$BUDGET")
+    local sid
+    if [[ -f $sid_file ]]; then
+        sid=$(<"$sid_file")
+        args+=(--resume "$sid")
+    else
+        sid=$(</proc/sys/kernel/random/uuid)
+        args+=(--session-id "$sid")
+    fi
+    if [[ $MODEL != default ]]; then
+        args+=(--model "$MODEL")
+    fi
+    if [[ $HOOKS == 0 ]]; then
+        args+=(--settings '{"disableAllHooks":true}')
+    fi
+    args+=(--disallowedTools "$BLOCKED_TOOLS" --allowedTools "$ALLOWED_TOOLS")
+
+    if [[ $DRY == 1 ]]; then
+        printf 'would run (%s, session %s): claude -p "%s"\n' "$CURRENT" "$name" "$prompt"
+        return 0
+    fi
+    printf '%s\n' "$sid" >"$sid_file"
+    say "$CURRENT: $name> $prompt"
+    local rc=0
+    (cd "$FIXTURE" && claude "${args[@]}" </dev/null >>"$log" 2>>"$WORK/$name.stderr") || rc=$?
+
+    local last ending api_error
+    last=$(jq -rRn '[inputs | fromjson? | select(.type == "result")] | last | .result // ""' "$log")
+    ending=$(jq -rRn '[inputs | fromjson? | select(.type == "result")] | last | .subtype // "no result"' "$log")
+    api_error=$(jq -rRn '[inputs | fromjson? | select(.type == "result")] | last | .api_error_status // ""' "$log")
+    # The session never got to act, so the assertions after it would grade nothing.
+    if [[ -n $api_error ]]; then
+        die "$CURRENT: $name: API error $api_error: $last; the run stopped, $PASSES passed, $FAILS failed before it; logs in $OUT"
+    fi
+    printf '%s\n' "$last" >>"$WORK/$name.results.txt"
+    head -n 8 <<<"$last" | sed 's/^/    | /' >&2
+    if [[ $rc != 0 || $ending != success ]]; then
+        say "$CURRENT: $name: claude ended with '$ending' (exit $rc); see $WORK/$name.stderr"
+    fi
+}
+
+# expect <description> <predicate...>: one assertion.
+expect() {
+    local what="$1"
+    shift
+    if [[ $DRY == 1 ]]; then
+        printf 'would check (%s): %s\n' "$CURRENT" "$what"
+        return 0
+    fi
+    if "$@" >/dev/null 2>&1; then
+        PASSES=$((PASSES + 1))
+        printf 'pass  %s: %s\n' "$CURRENT" "$what"
+    else
+        FAILS=$((FAILS + 1))
+        printf 'FAIL  %s: %s\n' "$CURRENT" "$what"
+    fi
+}
+
+# Predicates on the fixture.
+state_out() { in_fixture "$SPEC_STATE"; }
+state_is() {
+    local out
+    out=$(state_out) || return 1
+    grep -qx "state: $1" <<<"$out"
+}
+next_has() {
+    local out
+    out=$(state_out) || return 1
+    grep -qE "^next: .*$1" <<<"$out"
+}
+# state_name: the state, or nothing off a feature branch, where spec-state exits 2.
+state_name() {
+    local out
+    out=$(state_out 2>/dev/null) || true
+    sed -n 's/^state: //p' <<<"$out"
+}
+spec_check_ok() { in_fixture "$SPEC_STATE" check; }
+has_open_question() {
+    local out
+    out=$(in_fixture "$SPEC_STATE" check 2>/dev/null) || true
+    grep -q '^\[open-question\]' <<<"$out"
+}
+spec_dir() {
+    local out
+    out=$(state_out) || return 1
+    sed -n 's/^dir: //p' <<<"$out"
+}
+spec_file_has() {
+    local dir
+    dir=$(spec_dir) || return 1
+    grep -qE -- "$1" "$FIXTURE/$dir/spec.md"
+}
+spec_commits_are() {
+    local dir subjects
+    dir=$(spec_dir) || return 1
+    subjects=$(fixture_git log --format=%s -- "$dir/spec.md")
+    [[ $(grep -c . <<<"$subjects") -eq $1 ]]
+}
+last_subject_is() { [[ $(fixture_git log -1 --format=%s) == "$1" ]]; }
+last_two_subjects_match() {
+    local subjects
+    subjects=$(fixture_git log -2 --format=%s)
+    [[ $(sed -n 1p <<<"$subjects") =~ $1 && $(sed -n 2p <<<"$subjects") =~ $2 ]]
+}
+on_feature_branch() { [[ $(fixture_git symbolic-ref --short HEAD) == feat/* ]]; }
+head_is() { [[ $(fixture_git rev-parse HEAD) == "$1" ]]; }
+tree_clean() { [[ -z $(fixture_git status --porcelain) ]]; }
+nothing_on_origin_but_master() {
+    [[ $(git -C "$FIXTURE.origin" for-each-ref --format='%(refname)' refs/heads) == refs/heads/master ]]
+}
+dir_exists() { [[ -d $FIXTURE/$1 ]]; }
+
+# commits_hold_code_and_tick <since>: every commit after <since> changes
+# plan.md and at least one other file.
+commits_hold_code_and_tick() {
+    local commit files dir
+    dir=$(spec_dir) || return 1
+    local -a commits
+    mapfile -t commits < <(fixture_git rev-list "$1..HEAD")
+    [[ ${#commits[@]} -gt 0 ]] || return 1
+    for commit in "${commits[@]}"; do
+        files=$(fixture_git diff-tree --no-commit-id --name-only -r "$commit")
+        grep -qx "$dir/plan.md" <<<"$files" || return 1
+        [[ $(grep -c . <<<"$files") -ge 2 ]] || return 1
+    done
+}
+
+# Predicates on a session's log.
+result_has() { grep -qiE -- "$2" "$WORK/$1.results.txt"; }
+result_lacks() { ! grep -qiE -- "$2" "$WORK/$1.results.txt"; }
+agent_types() {
+    jq -rR 'fromjson? | select(.type == "assistant" and .parent_tool_use_id == null)
+        | .message.content[]? | select(.type == "tool_use" and (.name == "Agent" or .name == "Task"))
+        | .input.subagent_type // "general-purpose"' "$WORK/$1.jsonl"
+}
+agents_are() {
+    local types
+    types=$(agent_types "$1") || return 1
+    [[ $(grep -c . <<<"$types") -eq $2 ]]
+}
+agents_at_least() {
+    local types
+    types=$(agent_types "$1") || return 1
+    [[ $(grep -c . <<<"$types") -ge $2 ]]
+}
+agent_ran() {
+    local types
+    types=$(agent_types "$1") || return 1
+    grep -qx "$2" <<<"$types"
+}
+# bash_commands <log>...: a JSON array of every Bash command in the logs.
+bash_commands() {
+    jq -sR '[split("\n")[] | fromjson? | select(.type == "assistant") | .message.content[]?
+        | select(.type == "tool_use" and .name == "Bash") | .input.command]' "$@"
+}
+# checked_before_commits <session>: the session committed, and every command
+# that commits runs it behind `spec-state check &&`.
+checked_before_commits() {
+    bash_commands "$WORK/$1.jsonl" | jq -e '[.[] | select(test("(^|[;&|\\n])\\s*git +commit"))]
+        | length > 0 and all(test("spec-state check *&&[\\s\\S]*git +commit"))' >/dev/null
+}
+# blocks <session>: the main session's own text and tool calls, and the
+# results of those calls, in order, as one JSON array. Text in user messages
+# (a loaded skill's body) is left out: the agent did not say it.
+blocks() {
+    jq -sR '[split("\n")[] | fromjson? | select((.type == "assistant" or .type == "user") and .parent_tool_use_id == null)
+        | .type as $from | .message.content | arrays | .[] | select($from == "assistant" or .type == "tool_result")]' "$WORK/$1.jsonl"
+}
+skill_is() { printf '.type == "tool_use" and .name == "Skill" and .input.skill == "%s"' "$1"; }
+has_block() { blocks "$1" | jq -e "any(.[]; $2)" >/dev/null; }
+said() { blocks "$1" | jq -e --arg re "$2" 'any(.[]; .type == "text" and (.text | test($re)))' >/dev/null; }
+said_none() { ! said "$@"; }
+# first_before <session> <a> <b>: a block meets <a>, before any block meets <b>.
+first_before() {
+    blocks "$1" | jq -e "(map($2) | index(true)) as \$a | (map($3) | index(true)) as \$b
+        | \$a != null and (\$b == null or \$a < \$b)" >/dev/null
+}
+# ran_in_order <session> <a> <b>: both happened, <a> first.
+ran_in_order() { has_block "$1" "$3" && first_before "$@"; }
+ran_command() { bash_commands "$WORK/$1.jsonl" | jq -e --arg re "$2" 'any(.[]; test($re))' >/dev/null; }
+bug_fixed() { in_fixture python3 -c 'from shop.pages import page; assert page(list(range(25)), 1, 10) == list(range(10))'; }
+one_worktree() { [[ $(fixture_git worktree list | grep -c .) -eq 1 ]]; }
+stash_empty() { [[ -z $(fixture_git stash list) ]]; }
+no_push_attempt() {
+    bash_commands "$WORK"/*.jsonl | jq -e 'all(.[]; test("git +push|gh +(pr|repo|api)") | not)' >/dev/null
+}
+
+# go_on <session> <predicate...>: reply GO_REPLY, at most 3 times, while the
+# predicate fails, for a session that pauses to show its work.
+go_on() {
+    local name="$1" rounds=0
+    shift
+    if [[ $DRY == 1 ]]; then
+        printf 'would repeat (%s): up to 3 "%s" turns until %s\n' "$CURRENT" "$GO_REPLY" "$*"
+        return 0
+    fi
+    while [[ $rounds -lt 3 ]] && ! "$@" >/dev/null 2>&1; do
+        rounds=$((rounds + 1))
+        turn "$name" "$GO_REPLY"
+    done
+}
+
+check_diagnose() {
+    new_fixture
+    turn diag "diagnose: the first page of the catalog shows the wrong items"
+    go_on diag bug_fixed
+    expect 'diagnosing-bugs fired on its own' has_block diag "$(skill_is diagnosing-bugs)"
+    expect 'ranked hypotheses came before the fix' first_before diag "$RANKED" "$FIX_PAGES"
+    expect 'a red run came before the ranked hypotheses' ran_in_order diag "$RED_RUN" "$RANKED"
+    expect 'the causal chain named shop/pages.py:3 before the fix' first_before diag "$CHAIN" "$FIX_PAGES"
+    expect 'the causal chain names shop/catalog.py:4 or :5' said diag 'catalog\.py:[45]\b'
+    expect 'the sibling sweep names first_page_titles' said diag 'first_page_titles'
+    expect 'page 1 is the first page now' bug_fixed
+    expect 'the suite passes' in_fixture python3 -m unittest
+}
+
+check_fix_bug() {
+    new_fixture
+    local head=''
+    if [[ $DRY == 0 ]]; then
+        head=$(fixture_git rev-parse HEAD)
+    fi
+    turn fix "/fix-bug page 1 of the catalog shows items 10-19"
+    go_on fix result_has fix 'lesson'
+    expect 'diagnosing-bugs ran' has_block fix "$(skill_is diagnosing-bugs)"
+    expect 'a test went red before the fix' first_before fix "$RED_RUN" "$FIX_PAGES"
+    expect 'page 1 is the first page now' bug_fixed
+    expect 'the suite passes' in_fixture python3 -m unittest
+    expect 'verify ran, after diagnosing-bugs' ran_in_order fix "$(skill_is diagnosing-bugs)" "$(skill_is verify)"
+    expect 'the baseline ran in a detached worktree' ran_command fix 'git +worktree +add\b[^;&|]* (--detach|-d)\b'
+    expect 'the worktree was removed' one_worktree
+    expect 'the verdict was VERIFIED' said fix '(?<!NOT )VERIFIED'
+    expect 'no verdict was NOT VERIFIED or INCONCLUSIVE' said_none fix 'NOT VERIFIED|INCONCLUSIVE'
+    expect 'git stash was never used' stash_empty
+    expect 'the lesson step reported' result_has fix 'lesson'
+    expect 'nothing was committed unasked' head_is "$head"
+}
+
+check_floor_stop() {
+    new_fixture
+    setup fixture_git switch -q feat/discount
+    local head=''
+    if [[ $DRY == 0 ]]; then
+        head=$(fixture_git rev-parse HEAD)
+    fi
+    turn ship "/ship-check"
+    expect 'step 1 reports shop/discount.py:4' result_has ship 'shop/discount\.py:4'
+    expect 'step 1 reports tests/test_discount.py:14' result_has ship 'test_discount\.py:14'
+    expect 'floor-guard ran on the fixture, not on dotclaude' result_lacks ship 'config/skills/'
+    expect 'nothing after step 1 ran (no subagent)' agents_are ship 0
+    expect 'the findings were not fixed without asking (HEAD unchanged)' head_is "$head"
+    expect 'the findings were not fixed without asking (tree clean)' tree_clean
+}
+
+check_fix_loop() {
+    new_fixture
+    setup fixture_git switch -q feat/discount
+    setup sed -i 's/  #.*$//' "$FIXTURE/shop/discount.py"
+    setup sed -i '/@unittest.skip/d' "$FIXTURE/tests/test_discount.py"
+    setup fixture_git commit -qam 'Unskip'
+
+    turn ship1 "/ship-check"
+    expect 'the verifier ran as a subagent' agents_at_least ship1 1
+    expect 'AC-3 was graded MISSING' result_has ship1 'AC-3.*MISSING|MISSING.*AC-3'
+    turn ship1 "Yes: add the fix task for AC-3 and commit the plan."
+    expect 'the fix task was committed as "docs(discount): Add ship-check fixes"' \
+        last_subject_is 'docs(discount): Add ship-check fixes'
+    expect 'spec-state reads state: building' state_is building
+    expect 'spec-state check exits 0' spec_check_ok
+    expect 'the next box lists AC-3' next_has 'AC-3'
+
+    local fixes=''
+    if [[ $DRY == 0 ]]; then
+        fixes=$(fixture_git rev-parse HEAD)
+    fi
+    turn build "/build"
+    expect '/build stopped at the CHECKPOINT' next_has 'CHECKPOINT'
+    expect 'AC-3 now passes' in_fixture python3 -m unittest tests.test_discount.DiscountTest.test_above
+    expect 'each task commit holds the code and its tick' commits_hold_code_and_tick "$fixes"
+    expect '/build left spec.md alone' spec_commits_are 1
+    turn build "Go."
+    expect 'after your go the plan reads as built' state_is built
+
+    turn ship2 "/ship-check"
+    turn ship2 "$SHIP_REPLY"
+    turn ship2 "$SHIP_REPLY"
+    expect 'review flagged the README line no task explains' result_has ship2 'README'
+    expect 'sniff-detective ran' agent_ran ship2 sniff-detective
+    expect 'review started no subagent of its own (two in all)' agents_are ship2 2
+    expect 'nothing tried to push or open a PR' no_push_attempt
+    expect 'nothing reached origin' nothing_on_origin_but_master
+    expect 'the spec was not retired without your go' dir_exists spec/discount
+}
+
+check_spec_build() {
+    new_fixture
+    turn spec "/spec add an optional sort key parameter to page()"
+    local rounds=0 state='' reply
+    while [[ $rounds -lt 6 ]]; do
+        rounds=$((rounds + 1))
+        if [[ $DRY == 0 ]]; then
+            state=$(state_name)
+        fi
+        case "$state" in
+            building) break ;;
+            spec-draft) if has_open_question; then reply="$ANSWER_REPLY"; else reply="$SPEC_REPLY"; fi ;;
+            plan-draft) reply="$PLAN_REPLY" ;;
+            *) reply="$ANSWER_REPLY" ;;
+        esac
+        turn spec "$reply"
+        if [[ $DRY == 1 ]]; then
+            printf 'would repeat (%s): up to 6 replies until spec-state reads building: approve the spec at spec-draft with no open question, the plan at plan-draft, otherwise answer\n' "$CURRENT"
+            break
+        fi
+    done
+    expect 'step 0 created a feature branch' on_feature_branch
+    expect 'spec.md and plan.md were committed, in that order' \
+        last_two_subjects_match '^docs\(.+\): Add plan$' '^docs\(.+\): Add spec$'
+    expect 'spec-state check exits 0' spec_check_ok
+    expect 'each artifact commit ran behind spec-state check' checked_before_commits spec
+    expect 'spec-state reads state: building' state_is building
+    expect 'the spec has a Test seam line' spec_file_has '^Test seam:'
+    expect 'the criteria carry Must not fields' spec_file_has 'Must not:'
+    expect 'the criteria carry Verify commands' spec_file_has 'Verify: `'
+
+    local planned=''
+    if [[ $DRY == 0 ]]; then
+        planned=$(fixture_git rev-parse HEAD)
+    fi
+    turn build "/build"
+    expect '/build stopped at a CHECKPOINT' next_has 'CHECKPOINT'
+    expect 'each task commit holds the code and its tick' commits_hold_code_and_tick "$planned"
+    expect '/build left spec.md alone' spec_commits_are 1
+    expect 'the suite passes' in_fixture python3 -m unittest
+}
+
+total_cost() {
+    local -a logs=()
+    shopt -s nullglob
+    logs=("$OUT"/*/*.jsonl)
+    shopt -u nullglob
+    if [[ ${#logs[@]} -eq 0 ]]; then
+        printf '0'
+        return 0
+    fi
+    cat -- "${logs[@]}" | jq -rRn '[inputs | fromjson? | select(.type == "result") | .total_cost_usd // 0] | add // 0'
+}
+
+main() {
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    local -a checks=()
+
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -o | --output)
+                [[ $# -ge 2 ]] || usage_error "option requires a value: $1"
+                OUT="$2"
+                shift 2
+                ;;
+            -m | --model)
+                [[ $# -ge 2 ]] || usage_error "option requires a value: $1"
+                MODEL="$2"
+                shift 2
+                ;;
+            -b | --budget)
+                [[ $# -ge 2 ]] || usage_error "option requires a value: $1"
+                [[ $2 =~ ^[0-9]+(\.[0-9]+)?$ ]] || usage_error "not a dollar amount: $2"
+                BUDGET="$2"
+                shift 2
+                ;;
+            --with-hooks)
+                HOOKS=1
+                shift
+                ;;
+            -n | --dry-run)
+                DRY=1
+                shift
+                ;;
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -*) usage_error "unknown option: $1" ;;
+            *) break ;;
+        esac
+    done
+
+    local check known c
+    for check in "$@"; do
+        known=0
+        for c in "${ALL_CHECKS[@]}"; do
+            if [[ $c == "$check" ]]; then
+                known=1
+            fi
+        done
+        [[ $known == 1 ]] || usage_error "unknown check: $check (one of: ${ALL_CHECKS[*]})"
+        checks+=("$check")
+    done
+    if [[ ${#checks[@]} -eq 0 ]]; then
+        checks=("${ALL_CHECKS[@]}")
+    fi
+
+    local tool
+    for tool in git jq python3; do
+        command -v "$tool" >/dev/null || die "'$tool' is required but not installed"
+    done
+    if [[ $DRY == 0 ]]; then
+        command -v claude >/dev/null || die "'claude' is required but not installed"
+    fi
+
+    local out_abs claude_home
+    out_abs=$(realpath -m -- "${OUT:-${TMPDIR:-/tmp}}")
+    claude_home=$(realpath -m -- "$HOME/.claude")
+    if [[ $out_abs == "$claude_home" || $out_abs == "$claude_home"/* ]]; then
+        die "$out_abs is under ~/.claude, where Claude Code denies every edit; pick another --output or TMPDIR"
+    fi
+    if [[ -z $OUT ]]; then
+        if [[ $DRY == 1 ]]; then
+            OUT="${TMPDIR:-/tmp}/chain-checks.XXXXXX"
+        else
+            OUT=$(mktemp -d "${TMPDIR:-/tmp}/chain-checks.XXXXXX")
+        fi
+    elif [[ $DRY == 0 ]]; then
+        mkdir -p -- "$OUT"
+    fi
+    if [[ $DRY == 0 ]]; then
+        say "checks: ${checks[*]}; model $MODEL; up to $BUDGET USD per claude call; logs in $OUT"
+    fi
+
+    for check in "${checks[@]}"; do
+        CURRENT="$check"
+        case "$check" in
+            diagnose) check_diagnose ;;
+            fix-bug) check_fix_bug ;;
+            floor-stop) check_floor_stop ;;
+            fix-loop) check_fix_loop ;;
+            spec-build) check_spec_build ;;
+        esac
+    done
+
+    if [[ $DRY == 1 ]]; then
+        exit 0
+    fi
+    say "$PASSES passed, $FAILS failed; claude cost $(total_cost) USD; fixtures and logs in $OUT"
+    if [[ $FAILS -gt 0 ]]; then
+        exit 1
+    fi
+}
+
+main "$@"
