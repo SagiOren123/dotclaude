@@ -10,6 +10,7 @@ Personal Claude Code setup. The folder a tool sits in decides whether it is inst
 | `config/home/` | Files linked to the top level of `~/.claude` (`CLAUDE.md`, `cli-tools.md`, `statusline.sh`, `bin/` scripts) |
 | `config/plugins/` | Local plugins, served by the `dotclaude` marketplace ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)) |
 | `repos/` | Gitignored upstream clones that `config/` and `archive/` vendor from. Clone list: [`REPOS.md`](REPOS.md) |
+| `docs/` | The work pipeline: its flow map ([`docs/flow.md`](docs/flow.md)) and its checks ([`docs/checks.md`](docs/checks.md)) |
 
 ## Working here
 
