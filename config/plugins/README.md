@@ -25,7 +25,7 @@ After editing a plugin, run `./sync.sh`, then start a new session or `/reload-pl
 ## Remove a plugin
 
 1. Run `claude plugin uninstall <name>@dotclaude`. `sync.sh` doesn't uninstall plugins.
-2. Delete its entry from `marketplace.json`, and move the folder to `archive/plugins/` along with its index row.
+2. Delete its entry from `marketplace.json`, then delete the folder and its index row.
 
 ## Marketplace commands
 

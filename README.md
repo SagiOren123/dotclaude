@@ -9,17 +9,20 @@ My Claude Code setup: the skills, rules, agents, hooks and local plugins I use. 
 
 ## Install and uninstall
 
-What is installed is decided by folder:
+Everything in `config/` is installed. Browse it in [`config/index.md`](config/index.md).
 
-- `config/` is installed. Browse it in [`config/index.md`](config/index.md).
-- `archive/` is kept but never installed. Browse it in [`archive/index.md`](archive/index.md).
+To uninstall a tool, delete it and its `index.md` row, then run `./sync.sh`. Git history keeps it.
 
-To install something, move it from `archive/` to the same path under `config/`, then run `./sync.sh`. To uninstall it, move it back and run `./sync.sh` again. A language package such as the archived `java-engineering` moves as one folder.
+To restore an archived tool, find the commit that deleted it and restore from that commit's parent:
 
 ```bash
-mv archive/skills/java-engineering config/skills/   # install the Java package
+git log --oneline --diff-filter=D -- '*/java-engineering/*'   # find the deleting commit
+git restore --source=<hash>^ -- archive/skills/java-engineering
+mv archive/skills/java-engineering config/skills/   # if it was under archive/
 ./sync.sh
 ```
+
+The tag `archive-final` marks the last tree with the old `archive/` folder; `git show archive-final:archive/index.md` lists what it held.
 
 `./sync.sh -n` shows what would change without changing anything. `./sync.sh --help` lists every option.
 
@@ -35,7 +38,6 @@ mv archive/skills/java-engineering config/skills/   # install the Java package
 | Path | Contents |
 |---|---|
 | `config/` | Installed skills, rules, agents, hooks, `CLAUDE.md`, statusline and local plugins |
-| `archive/` | The same layout, never installed |
 | `sync.sh` | The installer |
 | `repos/` | Gitignored upstream clones that vendored items come from |
 

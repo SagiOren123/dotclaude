@@ -1,6 +1,6 @@
 # dotclaude
 
-A personal Claude Code toolkit: the skills, agents, rules, hooks and plugins installed into `~/.claude`, and the archived ones, kept but not installed.
+A personal Claude Code toolkit: the skills, agents, rules, hooks and plugins installed into `~/.claude`, and the archived ones, removed but kept in git history.
 
 ## Language
 
@@ -15,7 +15,7 @@ A tool that sits in `config/`, which makes it active in every session.
 _Avoid_: enabled, active
 
 **Archived**:
-A tool kept in `archive/`: available to install, never active.
+A tool deleted from `config/` and kept only in git history, where it can be restored from.
 _Avoid_: disabled, removed, shelved
 
 ### The software factory

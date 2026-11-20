@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install config/ into ~/.claude by symlinking it. Presence in config/ is what
-# installs an item: move it to archive/ and re-run to uninstall. Only symlinks
+# installs an item: delete it and re-run to uninstall. Only symlinks
 # that point into this repo are created or removed; anything else in ~/.claude
 # is left alone unless --adopt is given.
 #
@@ -37,7 +37,7 @@ so its edits land. Marketplace plugins are managed by Claude Code, not here.
 Every run rewrites the Description cell of each skill, agent and plugin row in
 config/index.md from that item's frontmatter (plugin.json for a plugin); with
 --dry-run it only lists the rows that would change. It also warns (and changes
-nothing) when config/index.md or archive/index.md is missing a row or points at
+nothing) when config/index.md is missing a row or points at
 a missing path, or when a hook in config/hooks/ and the hooks in settings.json
 disagree.
 
@@ -251,31 +251,28 @@ fi
 
 # --- validate (read-only; warns, never blocks the sync) ---------------------------
 
-# index.md: every item in <root>/ has a row, and every row points at something that exists.
-for root in "$CONFIG" "$ROOT/archive"; do
-    index="$root/index.md"
-    name=${root#"$ROOT"/}
-    if [[ ! -f "$index" ]]; then
-        if [[ -d "$root" ]]; then warn "$name/index.md is missing"; fi
-        continue
-    fi
+# index.md: every item in config/ has a row, and every row points at something that exists.
+index="$CONFIG/index.md"
+if [[ ! -f "$index" ]]; then
+    warn "config/index.md is missing"
+else
     links=$(grep -o '](\(skills\|rules\|agents\|hooks\|plugins\)/[^)]*)' "$index" | sed 's/^](//; s/)$//') || true
     while IFS= read -r item; do
         [[ -n "$item" ]] || continue
         # a parent folder such as rules/ecc is covered by rows for its sub-paths
         grep -qxF -e "$item" <<<"$links" || grep -q "^$item/" <<<"$links" ||
-            warn "$name/$item has no row in $name/index.md"
+            warn "config/$item has no row in config/index.md"
     done < <(
-        cd "$root" && {
+        cd "$CONFIG" && {
             find skills -name SKILL.md -printf '%h\n' 2>/dev/null
             find rules agents hooks -mindepth 1 -maxdepth 1 2>/dev/null
             find plugins -mindepth 1 -maxdepth 1 -type d 2>/dev/null
         } | sort -u
     )
     while IFS= read -r link; do
-        [[ -z "$link" || -e "$root/$link" ]] || warn "$name/index.md row points at missing $name/$link"
+        [[ -z "$link" || -e "$CONFIG/$link" ]] || warn "config/index.md row points at missing config/$link"
     done <<<"$links"
-done
+fi
 
 # hooks: a script in config/hooks/ should be wired in settings.json, and every
 # wired ~/.claude/hooks/ script should exist.

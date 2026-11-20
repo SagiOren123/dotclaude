@@ -1,7 +1,6 @@
 # Lint staged scripts before commit. Setup: `pre-commit install`.
 # Local hooks only: uses the system shellcheck/shfmt and uvx, no network fetch.
-# archive/ is never installed, so it is not linted.
-exclude: ^(archive|repos)/
+exclude: ^repos/
 
 repos:
   - repo: local

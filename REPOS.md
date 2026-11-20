@@ -8,7 +8,7 @@ mkdir -p repos && cd repos
 
 ## Vendored upstreams
 
-`config/` and `archive/` hold copies from these repos. Each copy's index row records its upstream path and commit. To refresh one, `git -C repos/<repo> pull`, copy the path again over the vendored copy, and update the commit in its `index.md` row.
+`config/` holds copies from these repos. Each copy's index row records its upstream path and commit. To refresh one, `git -C repos/<repo> pull`, copy the path again over the vendored copy, and update the commit in its `index.md` row.
 
 ```bash
 git clone --depth=1 https://github.com/affaan-m/everything-claude-code.git
