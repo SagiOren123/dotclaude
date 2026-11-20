@@ -15,7 +15,6 @@ git clone --depth=1 https://github.com/affaan-m/everything-claude-code.git
 git clone --depth=1 https://github.com/mattpocock/skills.git
 git clone --depth=1 https://github.com/Yeachan-Heo/oh-my-claudecode.git
 git clone --depth=1 https://github.com/EveryInc/compound-engineering-plugin.git
-git clone --depth=1 https://github.com/openprose/prose.git
 git clone --depth=1 https://github.com/blader/humanizer.git
 git clone --depth=1 https://github.com/humanlayer/skills.git humanlayer-skills
 git clone --depth=1 https://github.com/cursor/plugins.git cursor-plugins
