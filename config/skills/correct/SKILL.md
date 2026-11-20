@@ -10,7 +10,7 @@ I keep correcting agents in this repo for the same mistakes. Change the repo so 
 
 Judge the repo the way the Design Red Flags table in the `decision-review` skill's reference judges a design: for an agent that sees only the files it opened.
 
-1. **Find the mistake classes.** Read recent commits, reverts, review comments, the agent instruction files (`CLAUDE.md`, `AGENTS.md`, rules), and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
+1. **Find the mistake classes.** Read recent commits, reverts, review comments, the agent instruction files (`CLAUDE.md`, `AGENTS.md`, rules), comments that explain workarounds, and my corrections in this repo's session transcripts (`~/.claude/projects/<repo path, each character other than a letter or digit as ->/*.jsonl`): user turns that redirect the agent. Group the mistakes into classes. A class counts once it has happened twice.
 
    Done when each class has at least two cited instances (commit hash, `file:line`, or review comment).
 
