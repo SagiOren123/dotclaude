@@ -1,0 +1,278 @@
+#!/usr/bin/env bash
+#
+# spec-state - read the state of the current branch's spec and plan from git
+
+set -euo pipefail
+
+readonly PROGNAME='spec-state'
+readonly VERSION='0.1.0'
+readonly INVOKED_AS="${0##*/}"
+
+usage() {
+    cat <<USAGE
+Usage: $INVOKED_AS [OPTION]... [COMMAND]
+
+Read the state of the current branch's spec: spec/<slug>/spec.md and
+spec/<slug>/plan.md, where <slug> is the branch name without its prefix
+(feat/csv-export gives csv-export). A file that is committed and unchanged
+is approved.
+
+Commands:
+  status   print the slug, the spec directory, the state and, while building,
+           the next open box with its skill and commands (the default)
+  check    check spec.md, and plan.md once it exists, against their formats;
+           print each finding as "[rule] file:line" (line 0: the whole file)
+
+States, the first that holds:
+  none           spec.md does not exist
+  spec-draft     spec.md is not committed, or has uncommitted changes
+  spec-approved  plan.md does not exist
+  plan-draft     plan.md is not committed, or has uncommitted changes
+  building       the plan has an open box
+  built          every box in the plan is ticked
+
+Check rules:
+  no-criteria               spec.md has no "- **AC-n**" criterion
+  duplicate-ac              a criterion id appears twice
+  missing-verify            a criterion has no "Verify: \`command\`" line
+  extra-verify              a criterion has a second Verify line, or a task
+                            that lists criteria has one of its own
+  open-question             a line left under "## Open questions"
+  no-suite                  plan.md has no "Suite: \`command\`" line
+  unknown-ac                a task lists a criterion the spec lacks
+  uncovered-ac              a criterion no task lists
+  shared-ac                 a criterion listed by two open tasks
+  no-skill                  a task has no "Skill:" line
+  no-proof                  a task lists no criterion and has no Verify line
+  bad-checkpoint            a CHECKPOINT that is not a "- [ ] CHECKPOINT" box
+  phase-without-checkpoint  a phase whose last box is not a CHECKPOINT
+  too-many-phases           a fifth "###" phase
+
+Examples:
+  $INVOKED_AS
+  $INVOKED_AS check
+
+Options:
+  -h, --help      display this help and exit
+  -V, --version   output version information and exit
+
+Exit status:
+  0  status printed, or check found nothing
+  1  check found at least one finding
+  2  could not run (no git work tree, not on a feature branch, no spec to
+     check), or a usage error
+USAGE
+}
+
+usage_error() {
+    printf '%s: error: %s\n' "$INVOKED_AS" "$*" >&2
+    printf "Try '%s --help' for more information.\n" "$INVOKED_AS" >&2
+    exit 2
+}
+
+die() {
+    printf '%s: %s\n' "$INVOKED_AS" "$*" >&2
+    exit 2
+}
+
+# Prints absent, draft or committed for a path relative to the top of the tree.
+artifact_state() {
+    local path="$1"
+    if [[ ! -f $path ]]; then
+        printf 'absent'
+    elif git cat-file -e "HEAD:$path" 2>/dev/null && git diff --quiet HEAD -- "$path"; then
+        printf 'committed'
+    else
+        printf 'draft'
+    fi
+}
+
+# Reads spec.md and, when it exists, plan.md. Mode check prints one
+# "[rule] file:line" per finding; mode next prints the next open box, or nothing.
+parse() {
+    local mode="$1" spec="$2" plan="$3"
+    local -a files=("$spec")
+    if [[ -f $plan ]]; then
+        files+=("$plan")
+    fi
+    awk -v mode="$mode" -v spec="$spec" -v plan="$plan" '
+    function flag(rule, f, n) { if (mode == "check") printf "[%s] %s:%d\n", rule, f, n }
+    function is_command(s) { return s ~ /: `[^`].*`[[:space:]]*$/ }
+    function command(s) { sub(/^[^`]*`/, "", s); sub(/`[[:space:]]*$/, "", s); return s }
+    function end_phase() {
+        if (phase_boxes && last_box != "checkpoint") flag("phase-without-checkpoint", plan, phase_line)
+        phase_boxes = 0; last_box = ""
+    }
+    function print_next(   i, t, k, a) {
+        for (i = 1; i <= nbox; i++) if (box_open[i]) break
+        if (i > nbox) return
+        printf "next: %s\n", box_text[i]
+        t = box_task[i]
+        if (t) {
+            printf "skill: %s\n", skill[t]
+            if (task_nac[t] == 0 && (t in tverify)) printf "verify: %s\n", tverify[t]
+            for (k = 1; k <= task_nac[t]; k++) {
+                a = task_ac[t, k]
+                if (a in verify) printf "verify: %s\n", verify[a]
+            }
+        }
+        printf "suite: %s\n", suite
+    }
+
+    FILENAME == spec && /^## / { sect = $0; sub(/[[:space:]]+$/, "", sect); ac = ""; next }
+    FILENAME == spec && sect == "## Acceptance criteria" && /^- \*\*AC-[0-9]+\*\*/ {
+        match($0, /AC-[0-9]+/); ac = substr($0, RSTART, RLENGTH)
+        if (ac in ac_line) flag("duplicate-ac", spec, FNR)
+        else { nac++; ac_name[nac] = ac; ac_line[ac] = FNR }
+        next
+    }
+    FILENAME == spec && ac != "" && /^[[:space:]]+- Verify:/ {
+        if (++nverify[ac] > 1) flag("extra-verify", spec, FNR)
+        else if (is_command($0)) verify[ac] = command($0)
+        next
+    }
+    FILENAME == spec && sect == "## Open questions" && /[^[:space:]]/ { flag("open-question", spec, FNR); next }
+
+    FILENAME == plan && /^Suite: `[^`].*`[[:space:]]*$/ { suite = command($0); next }
+    FILENAME == plan && /^## / {
+        if (in_tasks) end_phase()
+        in_tasks = ($0 ~ /^## Tasks[[:space:]]*$/); phase_line = FNR; task = 0
+        next
+    }
+    FILENAME == plan && in_tasks && /^### / {
+        end_phase()
+        if (++nphase == 5) flag("too-many-phases", plan, FNR)
+        phase_line = FNR; task = 0
+        next
+    }
+    FILENAME == plan && in_tasks && /^[-*] \[[ xX]\]/ {
+        text = $0; sub(/^[-*] \[[ xX]\][[:space:]]*/, "", text); sub(/[[:space:]]+$/, "", text)
+        nbox++; box_open[nbox] = ($0 ~ /^[-*] \[ \]/); box_text[nbox] = text; phase_boxes++
+        if (text ~ /^CHECKPOINT/) {
+            if (text != "CHECKPOINT") flag("bad-checkpoint", plan, FNR)
+            box_task[nbox] = 0; last_box = "checkpoint"; task = 0
+            next
+        }
+        task = ++ntask; box_task[nbox] = task; last_box = "task"
+        task_line[task] = FNR; task_open[task] = box_open[nbox]
+        rest = text
+        while (match(rest, /AC-[0-9]+/)) {
+            task_ac[task, ++task_nac[task]] = substr(rest, RSTART, RLENGTH)
+            rest = substr(rest, RSTART + RLENGTH)
+        }
+        next
+    }
+    FILENAME == plan && in_tasks && /^([-*][[:space:]]+)?CHECKPOINT[[:space:]]*$/ {
+        flag("bad-checkpoint", plan, FNR); last_box = "checkpoint"; task = 0
+        next
+    }
+    FILENAME == plan && task && /^[[:space:]]+- Skill:/ {
+        s = $0; sub(/^[[:space:]]+- Skill:[[:space:]]*/, "", s); sub(/[[:space:]]+$/, "", s); skill[task] = s
+        next
+    }
+    FILENAME == plan && task && /^[[:space:]]+- Verify:/ {
+        if (++tnverify[task] == 1 && is_command($0)) tverify[task] = command($0)
+        next
+    }
+
+    END {
+        if (in_tasks) end_phase()
+        if (mode == "next") { print_next(); exit }
+        if (nac == 0) flag("no-criteria", spec, 0)
+        for (i = 1; i <= nac; i++) if (!(ac_name[i] in verify)) flag("missing-verify", spec, ac_line[ac_name[i]])
+        if (ARGC < 3) exit
+        if (suite == "") flag("no-suite", plan, 0)
+        for (t = 1; t <= ntask; t++) {
+            if (skill[t] == "") flag("no-skill", plan, task_line[t])
+            if (task_nac[t] == 0 && !(t in tverify)) flag("no-proof", plan, task_line[t])
+            if ((task_nac[t] > 0 && tnverify[t] > 0) || tnverify[t] > 1) flag("extra-verify", plan, task_line[t])
+            for (k = 1; k <= task_nac[t]; k++) {
+                a = task_ac[t, k]
+                if (!(a in ac_line)) { flag("unknown-ac", plan, task_line[t]); continue }
+                listed[a] = 1
+                if (task_open[t] && ++open_listed[a] == 2) flag("shared-ac", plan, task_line[t])
+            }
+        }
+        for (i = 1; i <= nac; i++) if (!(ac_name[i] in listed)) flag("uncovered-ac", spec, ac_line[ac_name[i]])
+    }' "${files[@]}"
+}
+
+main() {
+    local cmd=status
+
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -*) usage_error "unknown option: $1" ;;
+            *) break ;;
+        esac
+    done
+    if [[ $# -gt 0 ]]; then
+        case "$1" in
+            status | check) cmd="$1" ;;
+            *) usage_error "unknown command: $1" ;;
+        esac
+        shift
+    fi
+    [[ $# -eq 0 ]] || usage_error "unexpected operand: $1"
+
+    local top branch slug
+    top=$(git rev-parse --show-toplevel 2>/dev/null) || die 'not inside a git work tree'
+    cd "$top"
+    branch=$(git symbolic-ref --short -q HEAD) || die 'not on a branch (HEAD is detached)'
+    [[ $branch == */* ]] || die "not on a feature branch: $branch (expected <prefix>/<slug>, such as feat/csv-export)"
+    slug="${branch#*/}"
+    [[ $slug =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || die "branch $branch gives no usable slug"
+
+    local dir="spec/$slug"
+    local spec="$dir/spec.md" plan="$dir/plan.md"
+
+    if [[ $cmd == check ]]; then
+        [[ -f $spec ]] || die "no spec to check: $spec"
+        local findings
+        findings=$(parse check "$spec" "$plan")
+        if [[ -z $findings ]]; then
+            printf '%s: %s is in format\n' "$INVOKED_AS" "$dir" >&2
+            exit 0
+        fi
+        printf '%s\n' "$findings"
+        printf '%s: %d finding(s) in %s. See --help for each rule.\n' \
+            "$INVOKED_AS" "$(wc -l <<<"$findings")" "$dir" >&2
+        exit 1
+    fi
+
+    local state next=''
+    if [[ $(artifact_state "$spec") == absent ]]; then
+        state='none'
+    elif [[ $(artifact_state "$spec") == draft ]]; then
+        state='spec-draft'
+    elif [[ $(artifact_state "$plan") == absent ]]; then
+        state='spec-approved'
+    elif [[ $(artifact_state "$plan") == draft ]]; then
+        state='plan-draft'
+    else
+        next=$(parse next "$spec" "$plan")
+        if [[ -n $next ]]; then
+            state='building'
+        else
+            state='built'
+        fi
+    fi
+    printf 'slug: %s\ndir: %s\nstate: %s\n' "$slug" "$dir" "$state"
+    if [[ -n $next ]]; then
+        printf '%s\n' "$next"
+    fi
+}
+
+main "$@"
