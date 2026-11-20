@@ -50,7 +50,7 @@ Start the `sniff-detective` agent on `git diff <base>...HEAD`. This is the one i
 
 ## 5. PR
 
-Call the Skill tool with "make-pr-easy-to-review", then write the summary the `git-workflow` rule asks for, with step 2's base and working-tree output as the evidence and each declined finding with its reason.
+Call the Skill tool with "pr", then write the summary the `git-workflow` rule asks for, with step 2's base and working-tree output as the evidence and each declined finding with its reason.
 
 Push or open the PR only after the user confirms. Then retire the spec: commit the deletion of `spec/<slug>/` (code and tests now hold what it said; git history keeps it) and push it.
 
