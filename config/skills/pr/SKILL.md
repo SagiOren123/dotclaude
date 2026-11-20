@@ -1,11 +1,11 @@
 ---
 name: pr
-description: Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff".
+description: Make a PR easy to review without changing code behavior. Regroup noisy commits with a tree-identity check, and bring the description in line with the diff. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff".
 ---
 
 # Make PR Easy to Review
 
-Prepare a PR so a reviewer can quickly understand the intent, important files, and risk. The default goal is reviewability without behavior changes.
+Prepare a PR so a reviewer can quickly understand the intent, important files, and risk. The default goal is reviewability without behavior changes. The `git-workflow` rule sets the commit and PR description format; this skill adds the safe way to reshape history.
 
 ## Workflow
 
@@ -43,17 +43,6 @@ git diff origin/<headRefName> --stat
 
 Do not push if the tree changed unintentionally.
 
-## Reviewer Guidance
-
-When code behavior should stay untouched, prefer PR description and review notes:
-
-- Add a TL;DR that matches the actual diff.
-- Separate core files from generated or mechanical files.
-- Call out risky behavior changes, migration order, rollout plan, and test coverage.
-- Link issue trackers, dashboards, or design docs when they explain intent.
-
 ## Guardrails
 
-- Never hide meaningful behavior changes inside "cleanup".
 - Do not bypass hooks unless the user explicitly asks.
-- If the PR is too large to make reviewable with notes, recommend splitting instead of polishing around the problem.
