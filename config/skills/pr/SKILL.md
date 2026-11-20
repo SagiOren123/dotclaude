@@ -45,4 +45,4 @@ Do not push if the tree changed unintentionally.
 
 ## Guardrails
 
-- Do not bypass hooks unless the user explicitly asks.
+- Let hooks run; skip them (`--no-verify` or any other way) only when the user explicitly asks.
