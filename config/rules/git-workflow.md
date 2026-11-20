@@ -3,8 +3,8 @@
 Work in the current checkout, on the current branch, the default branch included, unless I ask
 for a worktree, a new branch, or a PR.
 
-In a repo that is not mine, its contributing and commit-message docs override this file:
-read them whole before the first commit.
+In a repo that is not mine, its contributing and commit-message docs override this file and
+`commit-check`: read them whole before the first commit.
 
 ## Commits
 
@@ -40,6 +40,8 @@ read them whole before the first commit.
 - **Refer to a commit** by its 12-char hash and quoted subject: `<hash> ("<subject>")`. A
   commit that fixes an earlier one ends with a `Fixes:` line in that form. One that fixes a
   reported issue ends with `Closes: <issue URL or #N>`.
+- **Check:** before each commit, run `~/.claude/bin/commit-check` on the message; fix every
+  finding or say in the body why it stays.
 
 ## Pull Request Workflow
 
