@@ -109,7 +109,7 @@ When the interface crosses a process or team boundary (HTTP, events, RPC, a payl
 
 ### Change and Deprecation
 1. With enough callers, every observable behaviour is depended on, promised or not. Treat the implementation as the contract once it is live.
-2. A wrong interface is deprecated with a pointer to its replacement, implemented by calling the new one, and removed within one major release.
+2. A wrong interface is deprecated with a pointer to its replacement, implemented by calling the new one, and removed within one major release. The deprecated name keeps working and warns on each use, naming its replacement and removal release. The replacement is at least as stable as what it replaces. A bug fix that breaks callers who relied on the bug ships with a switch back to the old behavior.
 3. Deprecation never covers a bug.
 4. A library interface converges. If every new use adds a routine, redesign it.
 5. Reuse without a contract is folly: an assumption held in another document is an assumption nobody checks.
