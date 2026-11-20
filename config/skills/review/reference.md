@@ -180,6 +180,22 @@ Name the flag, then the move that removes it. Judge each design as if the next c
 4. Build filesystem paths from server-side identifiers, not client-supplied names. Fetch only URLs from an allow-list, never an arbitrary user-supplied one.
 5. Keep only the sensitive data you need, and purge it when it is no longer needed.
 
+## Common False Positives
+
+Candidates reviewers often raise that usually fall in §5. Drop one unless this codebase gives evidence against the reason:
+
+- **"Add error handling"** where the caller, the framework, or a top-level handler already owns the error path.
+- **"Validate the input"** in an internal function whose callers already validate. Trace one caller first.
+- **"Magic number"** for a well-known constant (an HTTP status, `1000` ms, `1024`, index `0` or `-1`) or a single-use local whose name says what it is.
+- **"Function too long"** for an exhaustive match, a config or test table, or generated code. Length is not complexity.
+- **"Possible null"** where a guard or a type narrowing in scope already rules it out.
+- **"N+1 query"** on a loop over a small fixed set, or on a path that already batches.
+- **"Missing await"** on a call that is deliberately detached (logging, metrics, a queue push) and marked as such.
+- **"Hardcoded value"** in a test fixture or an example. Tests should hardcode their expectations.
+- **Security theatre**: non-cryptographic randomness (jitter, sampling), or `eval` on a surface that exists to load code.
+
+The test for any candidate like these: would a senior engineer on this team change it in review?
+
 ## Review Checklist
 
 Before finishing the Discover pass, verify:

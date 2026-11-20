@@ -70,6 +70,8 @@ When the intent states acceptance criteria and no fresh-context reviewer is alre
 
 Try to refute each candidate.
 
+First check each candidate against the Common False Positives list in [reference.md](reference.md).
+
 - A defect falls when a guard, a caller, a test, or a standard makes it harmless. Run a cheap check when one exists (an existing test, a one-line script, a grep).
 - A decision falls when the author's choice holds. Search for the existing owner before letting it survive (`rg` the concept, open that module). Drop the candidate when the codebase has no hook that absorbs the change, when the restructuring would add machinery, or when the patch matches the shape the surrounding code already uses.
 
@@ -92,6 +94,8 @@ Re-read the diff and the enclosing functions once more, looking only for defects
 Done when every changed hunk has been re-read and each new candidate is a finding, an open question, or dropped. An empty sweep is a valid result.
 
 ## 7. Rank
+
+Merge findings that share one cause into one finding, listing every location.
 
 - **blocker**: merging ships a defect (wrong result, data loss, a security hole, the intent not met), or ships a patch when a concrete better move is visible in the current codebase or as a behavior-preserving restructure
 - **should**: a real cost that stands on its own without blocking. A missing test for changed behaviour, a standards breach, a decomposition larger than this change
