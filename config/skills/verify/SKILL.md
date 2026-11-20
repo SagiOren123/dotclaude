@@ -9,11 +9,12 @@ description: Verify that a change really works before you claim it done. Use whe
 Turn vague “it should work” claims into concrete evidence.
 
 ## Workflow
-1. Identify the exact behavior that must be proven.
-2. Prefer existing tests first.
-3. If coverage is missing, run the narrowest direct verification commands available.
-4. If direct automation is not enough, describe the manual validation steps and gather concrete observable evidence.
-5. Report only what was actually verified.
+1. Identify the exact behavior that must be proven, restated so it could be false: condition, metric, threshold.
+2. For a fix or a performance claim, capture a baseline from the old state (merge base, parent commit, the failing repro) and a treatment from the change, with the same command, data and environment.
+3. Prefer existing tests first.
+4. If coverage is missing, run the narrowest direct verification commands available.
+5. If direct automation is not enough, describe the manual validation steps and gather concrete observable evidence.
+6. Report only what was actually verified.
 
 ## Verification order
 1. Existing tests
@@ -29,6 +30,12 @@ Turn vague “it should work” claims into concrete evidence.
 - Prefer a script that reruns the check over a one-time look, and give its command, so a reviewer can rerun it.
 
 ## Output
+Open with exactly one verdict:
+- `VERIFIED`: the behavior moved in the predicted direction, by the threshold, with no confound.
+- `NOT VERIFIED`: unchanged, the wrong direction, or under the threshold.
+- `INCONCLUSIVE`: no valid baseline, a noisy signal, a failed measurement, or an environment difference.
+
+Report a negative result as it is. Then:
 - What was verified
 - Which commands/tests were run
 - What passed
