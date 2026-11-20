@@ -73,7 +73,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 | Name | Path | Source | Description |
 |---|---|---|---|
-| handoff | [`skills/handoff`](skills/handoff) | [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ a496f55 | Compact the current conversation into a handoff document for another agent to pick up. |
+| handoff | [`skills/handoff`](skills/handoff) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` @ a496f55; section list from [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `commands/save-session.md` @ 3f14a103) | Compact the current conversation into a handoff document for another agent to pick up. |
 | teach | [`skills/teach`](skills/teach) | [skills](https://github.com/mattpocock/skills) `skills/productivity/teach` @ 49dd158 | Teach the user a new skill or concept, within this workspace. |
 
 ### Python Engineering

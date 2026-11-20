@@ -7,7 +7,17 @@ disable-model-invocation: true
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+Use these sections, in order. A section with nothing to report says so in one line.
+
+- **Goal**: what the work is for, and what done looks like.
+- **What worked**: each result with its evidence (the command run, the output seen).
+- **What did not work**: each approach tried and the exact reason it failed, so the next session does not retry it.
+- **Not yet tried**: promising approaches, specific enough to start on.
+- **Files**: each touched file, marked complete, in progress, broken, or not started, with what is left.
+- **Decisions**: each choice made and why, so it is not reopened.
+- **Blockers and open questions**.
+- **Exact next step**: the one thing to do first on resuming.
+- **Suggested skills**: which skills the next agent should call the Skill tool for.
 
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
 
