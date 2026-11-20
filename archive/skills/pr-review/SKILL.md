@@ -16,7 +16,7 @@ Requires `git` and an authenticated `gh`.
 
 - `gh` is missing or not authenticated: say so, and stop
 - no PR resolves from the number, URL, or current branch the user gave
-- the user wants a review of local work with no PR: use `decision-review`
+- the user wants a review of local work with no PR: use `review`
 
 ## 1. Load the PR
 
@@ -35,9 +35,9 @@ Done when you hold the metadata, the diff, the check results, and every review t
 
 ## 2. Review the diff
 
-Run the `decision-review` skill with the PR's merge-base as the fixed point and the PR body plus linked issues as the intent source.
+Run the `review` skill with the PR's merge-base as the fixed point and the PR body plus linked issues as the intent source.
 
-If `decision-review` is not installed, do its core yourself: read each changed function, its callers, and the module that already owns the concept; go through intent, correctness, tests, security, and decision (right change, or a patch the current code already answers); try to refute every candidate before reporting it; rank survivors blocker, should, or nit. A decision blocker names the choice, the existing symbol or restructure that replaces it, and why. A defect blocker has `path:line`, trigger, and outcome. Write those findings in the same direct senior voice.
+If `review` is not installed, do its core yourself: read each changed function, its callers, and the module that already owns the concept; go through intent, correctness, tests, security, and decision (right change, or a patch the current code already answers); try to refute every candidate before reporting it; rank survivors blocker, should, or nit. A decision blocker names the choice, the existing symbol or restructure that replaces it, and why. A defect blocker has `path:line`, trigger, and outcome. Write those findings in the same direct senior voice.
 
 ## 3. Check the PR itself
 
@@ -68,7 +68,7 @@ Exactly one:
 1. <what blocks>. Why: <evidence>. Unblocks when: <condition>.
 
 ## Diff review
-<decision-review findings: blockers, should, nits, open questions>
+<review findings: blockers, should, nits, open questions>
 
 ## CI
 - <check>: <status>, <caused by this PR | pre-existing | unclear>

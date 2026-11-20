@@ -243,7 +243,7 @@ Read-only review runs report findings; they do not rewrite the tree unless the u
 |---|---|
 | Small-step behavior-preserving moves | `refactoring-pass` |
 | Characterization, seams, weak tests | `legacy-code-changes` |
-| Diff correctness + decision judgment | `decision-review` |
+| Diff correctness + decision judgment | `review` |
 | Full merge/PR verdict | `code-review` |
 | Waste already in the tree | `sniff-detective` agent |
 | Sufficiency for a goal | `minimalist` agent |

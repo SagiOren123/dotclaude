@@ -1,6 +1,6 @@
 # Rollout plan: full rule set
 
-The rules behind the six steps in `SKILL.md`: what counts as shared, which changes are safe, how to migrate data, how to deploy, how to back out, what to watch, and how to finish. The core compatibility, dual-write, append-only and migration-testing rules live in the `decision-review` skill's reference; this file adds only what planning needs beyond them.
+The rules behind the six steps in `SKILL.md`: what counts as shared, which changes are safe, how to migrate data, how to deploy, how to back out, what to watch, and how to finish. The core compatibility, dual-write, append-only and migration-testing rules live in the `review` skill's reference; this file adds only what planning needs beyond them.
 
 Distilled from Nygard, *Release It!* (2nd ed.); Humble & Farley, *Continuous Delivery*; Newman, *Building Microservices*; Kleppmann, *Designing Data-Intensive Applications*; Beyer et al., *Site Reliability Engineering*; Forsgren, Humble & Kim, *Accelerate*; Winters et al., *Software Engineering at Google*. Page-cited evidence: assay `research/2026-10-07-programming-books/digests/`.
 
@@ -14,7 +14,7 @@ Distilled from Nygard, *Release It!* (2nd ed.); Humble & Farley, *Continuous Del
 ## Compatibility Rules
 
 ### Safe Changes
-Start from the Compatibility Rules in the `decision-review` skill's reference, then:
+Start from the Compatibility Rules in the `review` skill's reference, then:
 1. Adding an optional field or endpoint is safe; removing, renaming, or changing the meaning of one is not.
 2. A field never gets a new meaning; add a new field.
 3. Readers are tolerant: read only the fields they need, by name, and ignore the rest.
@@ -45,7 +45,7 @@ Start from the Compatibility Rules in the `decision-review` skill's reference, t
 2. Every stage stays reversible while the old view exists.
 
 ### Testing Migrations
-Test on production data (the `decision-review` skill's reference), at production size, and measure how long it runs and what it locks.
+Test on production data (the `review` skill's reference), at production size, and measure how long it runs and what it locks.
 
 ## Deployment Rules
 

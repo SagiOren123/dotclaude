@@ -23,7 +23,7 @@ _Avoid_: fewer lines as the goal, denser cleverness, new abstraction or file as 
 
 A cut is good when intent stays as clear or clearer and behavior stays correct. Prefer **delete** over **rewrite**; prefer **inline** over **extract** when the extract only adds ceremony.
 
-Duplication is the one smell to chase across files, not just within them. Two copies of a rule have no owner and drift silently — check the neighbours a file ships beside, not only the diff in front of you. The same goes for the duplication flags in the Design Red Flags table of the `decision-review` skill's reference.
+Duplication is the one smell to chase across files, not just within them. Two copies of a rule have no owner and drift silently — check the neighbours a file ships beside, not only the diff in front of you. The same goes for the duplication flags in the Design Red Flags table of the `review` skill's reference.
 
 On agent-facing docs (skills, rules, CLAUDE.md), waste is what the `writing-for-agents` skill cuts: duplicated meaning, no-op sentences, sediment. On human-facing prose (README, PR description, docs), it is what the `humanizer` skill cuts.
 

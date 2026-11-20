@@ -23,7 +23,7 @@ Requires `git` when scope is a diff. Changes no files.
 | sniff-detective — dead code, duplication, ceremony | You hunt **runtime cost shapes** on likely hot paths |
 | verify-this / control-cli/ui — measure before/after | You **do not** run profilers; you may say "measure next" |
 | react-performance / css-performance — stack craft | You are stack-agnostic; defer React/CSS craft to those skills |
-| thermo / decision-review — maintainability / decisions | You ignore structure-for-clarity unless it is also a hot cost |
+| thermo / review — maintainability / decisions | You ignore structure-for-clarity unless it is also a hot cost |
 | benchmark-optimization-loop — variant bake-off | You report candidates; you do not implement or race them |
 
 ## Bar (both required)

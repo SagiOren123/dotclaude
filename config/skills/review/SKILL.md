@@ -1,5 +1,5 @@
 ---
-name: decision-review
+name: review
 description: "Review a diff against a fixed point: hunt inputs that break it, and judge each decision as the right change or a patch the codebase already answers better. Use to review a branch, work in progress, 'review since X', or as another skill's quality gate. Not for GitHub PR merge decisions (code-review) or proving tests pass (verify)."
 ---
 
