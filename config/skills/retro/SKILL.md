@@ -1,10 +1,10 @@
 ---
-name: correct
+name: retro
 description: Find the mistakes agents keep repeating in this repo and make each one impossible, at the highest level that works.
 disable-model-invocation: true
 ---
 
-# Correct
+# Retro
 
 I keep correcting agents in this repo for the same mistakes. Change the repo so the next agent cannot make them.
 
