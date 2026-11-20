@@ -42,3 +42,5 @@ Each sub-agent outputs:
 Screen each design against the Design Red Flags table in the `review` skill's reference and name every flag it raises. Present designs sequentially so the user can absorb each one, then compare them in prose. Contrast by **depth** (leverage at the interface), **locality** (where change concentrates), and **seam placement**.
 
 After comparing, give your own recommendation: which design you think is strongest and why. If elements from different designs would combine well, propose a hybrid. Be opinionated: the user wants a strong read, not a menu.
+
+Once the user picks, record the chosen design with each rejected one and the reason it lost, so a later session does not propose it again. When the choice is hard to reverse, record it as an ADR (the `domain-modeling` skill); otherwise in the plan or PR.
