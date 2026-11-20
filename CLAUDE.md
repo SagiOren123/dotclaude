@@ -1,6 +1,6 @@
 # dotclaude
 
-Personal Claude Code setup. The folder an item sits in decides whether it is installed.
+Personal Claude Code setup. The folder a tool sits in decides whether it is installed.
 
 | Path | What it is |
 |---|---|
@@ -13,9 +13,9 @@ Personal Claude Code setup. The folder an item sits in decides whether it is ins
 
 ## Working here
 
-- **Install / uninstall** = move the item (or a whole package folder) between `config/` and `archive/` at the same relative path, update both `index.md` rows, then run `./sync.sh`. Nothing else installs anything.
+- **Install / uninstall** = move the tool (or a whole package folder) between `config/` and `archive/` at the same relative path, update both `index.md` rows, then run `./sync.sh`. Nothing else installs anything.
 - **Edit in this repo.** `~/.claude/skills/<name>` etc. are symlinks here, so either path edits the same file. Local plugins are the exception: they run from a cached copy, so re-run `./sync.sh` after editing one.
-- **`index.md` is the only catalog.** Every item in `config/` or `archive/` has exactly one row, under the heading for its type: name, path, source, one-line description. Add, move or delete the row in the same change as the file. In `config/index.md`, `./sync.sh` writes the Description of each skill, agent and plugin row from its frontmatter (`plugin.json` for a plugin): change the description there, not in the row. Scripts in `config/home/bin/` are the exception: their catalog is `config/home/bin/index.md`.
+- **`index.md` is the only catalog.** Every tool in `config/` or `archive/` has exactly one row, under the heading for its type: name, path, source, one-line description. Add, move or delete the row in the same change as the file. In `config/index.md`, `./sync.sh` writes the Description of each skill, agent and plugin row from its frontmatter (`plugin.json` for a plugin): change the description there, not in the row. Scripts in `config/home/bin/` are the exception: their catalog is `config/home/bin/index.md`.
 - **Sources.** `own` means written here. A `repos/` source is a vendored copy at a recorded commit: refresh it by copying from the clone; if you edit it, change its source to `own (from <repo>)`. Upstream licenses: `config/LICENSES/`, `archive/LICENSES/`.
 - **Packages** (`config/skills/<pkg>/`, e.g. the archived `java-engineering`) install flat with no prefix and refer to their sibling skills by name. Move a package as one unit, or the name references break.
 - **Skills:** keep the frontmatter `description` short but keep its trigger keywords. Behavior that should always apply belongs in `config/rules/`, not in a skill.
