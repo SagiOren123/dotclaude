@@ -1,0 +1,8 @@
+# Findings floor-guard may drop here: RULE PATH REASON (see floor-guard --help).
+silenced-checker config/skills/ship-check/scripts/floor-guard the rule patterns themselves
+debug-log config/skills/ship-check/scripts/floor-guard the rule pattern and its help text
+silenced-checker config/skills/ship-check/scripts/floor-guard.bats test inputs written to trip each rule
+test-made-easier config/skills/ship-check/scripts/floor-guard.bats test inputs written to trip each rule
+unfinished-work config/skills/ship-check/scripts/floor-guard.bats test inputs written to trip each rule
+debug-log config/skills/ship-check/scripts/floor-guard.bats test inputs written to trip each rule
+silenced-checker docs/checks/make-fixture.sh the fixture plants a suppression for check C5

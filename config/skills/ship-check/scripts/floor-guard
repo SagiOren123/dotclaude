@@ -1,0 +1,265 @@
+#!/usr/bin/env bash
+#
+# floor-guard - flag the moves in a diff that lower the bar to green
+
+set -euo pipefail
+
+readonly PROGNAME='floor-guard'
+readonly VERSION='0.3.0'
+readonly INVOKED_AS="${0##*/}"
+readonly ALLOW_FILE='.floor-guard-allow'
+readonly RULES=' silenced-checker test-made-easier unfinished-work debug-log test-deleted assertion-removed '
+
+usage() {
+    cat <<USAGE
+Usage: $INVOKED_AS [OPTION]...
+
+Scan the diff from the merge base to the working tree, untracked files
+included, for moves that lower the bar: a silenced checker, a skipped or
+deleted test, assertions removed from a test, unfinished work, a tagged
+[DEBUG-...] log left in. Each finding is printed as "[rule] file:line" on
+stdout; the matched text is never shown. Prose files (.md, .rst, .txt, .adoc)
+and the allow file are not scanned.
+
+Rules:
+  silenced-checker  test-made-easier  unfinished-work  debug-log
+  test-deleted  assertion-removed
+
+Allow file:
+  $ALLOW_FILE at the top of the work tree, committed with the change, holds
+  the findings already accepted, one per line: RULE PATH REASON. It drops
+  every finding of RULE in PATH (exact, relative to the top, no whitespace).
+  Blank lines and lines starting with # are ignored. A line that matches no
+  finding is reported on stderr.
+
+Examples:
+  $INVOKED_AS
+  $INVOKED_AS --base origin/release
+  $INVOKED_AS --exclude 'vendor/**'
+
+Options:
+  -b, --base REF        diff against the merge base with REF
+                        (default: origin/HEAD)
+  -e, --exclude GLOB    skip paths matching GLOB (a git pathspec glob);
+                        repeatable
+  -h, --help            display this help and exit
+  -V, --version         output version information and exit
+
+Known gaps (not detected):
+  assertions removed from inline Rust #[cfg(test)] modules (only test
+  paths are read as tests); an except clause whose pass is on the next line;
+  a moved threshold (a lowered fail_under, a widened lint ignore list)
+
+Exit status:
+  0  no finding outside the allow file
+  1  at least one finding
+  2  the guard could not run (a malformed allow file included), or a usage
+     error
+USAGE
+}
+
+usage_error() {
+    printf '%s: error: %s\n' "$INVOKED_AS" "$*" >&2
+    printf "Try '%s --help' for more information.\n" "$INVOKED_AS" >&2
+    exit 2
+}
+
+die() {
+    printf '%s: %s\n' "$INVOKED_AS" "$*" >&2
+    exit 2
+}
+
+# Prints each "[rule] file:line" finding on stdin that no allow-file line drops.
+drop_allowed() {
+    local -a rules=() paths=() lines=() used=()
+    local line rule path reason n=0
+    if [[ -f $ALLOW_FILE ]]; then
+        while IFS= read -r line || [[ -n $line ]]; do
+            n=$((n + 1))
+            if [[ $line =~ ^[[:space:]]*(#|$) ]]; then
+                continue
+            fi
+            read -r rule path reason <<<"$line"
+            [[ $RULES == *" $rule "* ]] || die "$ALLOW_FILE:$n: unknown rule: $rule"
+            [[ -n $reason ]] || die "$ALLOW_FILE:$n: needs a rule, a path and a reason"
+            rules+=("$rule")
+            paths+=("$path")
+            lines+=("$n")
+            used+=(0)
+        done <"$ALLOW_FILE"
+    fi
+
+    local finding i allowed=0 kept
+    while IFS= read -r finding; do
+        [[ -n $finding ]] || continue
+        rule=${finding%%]*}
+        rule=${rule#[}
+        path=${finding#*] }
+        path=${path%:*}
+        kept=1
+        for i in "${!rules[@]}"; do
+            if [[ ${rules[i]} == "$rule" && ${paths[i]} == "$path" ]]; then
+                used[i]=1
+                kept=0
+                break
+            fi
+        done
+        if [[ $kept == 1 ]]; then
+            printf '%s\n' "$finding"
+        else
+            allowed=$((allowed + 1))
+        fi
+    done
+
+    for i in "${!rules[@]}"; do
+        if [[ ${used[i]} == 0 ]]; then
+            printf '%s: %s:%s matches no finding\n' "$INVOKED_AS" "$ALLOW_FILE" "${lines[i]}" >&2
+        fi
+    done
+    if [[ $allowed -gt 0 ]]; then
+        printf '%s: %d finding(s) allowed by %s\n' "$INVOKED_AS" "$allowed" "$ALLOW_FILE" >&2
+    fi
+}
+
+# Reads a unified diff on stdin; prints one "[rule] file:line" per finding.
+scan() {
+    awk -v allow_file="$ALLOW_FILE" '
+    function is_test(f) {
+        return f ~ /(^|\/)(tests?|__tests__)\// || f ~ /\.(test|spec)\.[^\/]*$/ ||
+               f ~ /_test\.[^\/]*$/ || f ~ /(^|\/)test_[^\/]*$/ || f ~ /\.bats$/
+    }
+    function is_assert(f, t) {
+        if (t ~ /(^|[^[:alnum:]_])(assert[[:alnum:]_]*!?|expect)[[:space:]]*\(/) return 1
+        if (t ~ /^[[:space:]]*assert[[:space:]]/) return 1
+        if (f !~ /\.bats$/) return 0
+        return t ~ /^[[:space:]]*\[\[? / || t ~ /^[[:space:]]*(assert|refute)(_[[:alnum:]_]+)?([[:space:]]|$)/
+    }
+    function flag(rule, f, n) { printf "[%s] %s:%d\n", rule, f, n }
+    /^diff / { header = 1; next }
+    header && /^rename from / { from = substr($0, 13); next }
+    header && /^rename to / { if (is_test(from) && !is_test(substr($0, 11))) deleted[from] = 1; next }
+    header && /^--- / { old = substr($0, 5); sub(/\t$/, "", old); sub(/^a\//, "", old); next }
+    header && /^\+\+\+ / {
+        new = substr($0, 5); sub(/\t$/, "", new); sub(/^b\//, "", new)
+        if (new == "/dev/null") { file = old; if (is_test(old)) deleted[old] = 1 }
+        else file = new
+        next
+    }
+    /^@@ / {
+        header = 0
+        split($2, o, ","); oldln = substr(o[1], 2) + 0
+        split($3, n, ","); newln = substr(n[1], 2) + 0
+        next
+    }
+    header { next }
+    /^[+-]/ && (file ~ /\.(md|markdown|rst|txt|adoc)$/ || file == allow_file) { next }
+    /^\+/ {
+        t = substr($0, 2)
+        if (t ~ /# *noqa|type: *ignore|pyright: *ignore|@ts-(ignore|expect-error|nocheck)|(eslint|oxlint)-disable|biome-ignore|#!?\[(allow|expect)\(|shellcheck +disable/)
+            flag("silenced-checker", file, newln)
+        if (t ~ /pytest\.mark\.(skip|xfail)|pytest\.skip\(|skipTest\(|#\[ignore([]=[:space:]])|t\.Skip\(/ ||
+            (is_test(file) && t ~ /\.(skip|todo|only)\(|(^|[^[:alnum:]_])(xit|xdescribe|xtest)\(/) ||
+            (file ~ /\.bats$/ && t ~ /^[[:space:]]*skip([[:space:]]|$)/))
+            flag("test-made-easier", file, newln)
+        if (t ~ /todo!\(|unimplemented!\(|raise[[:space:]]+NotImplementedError|catch[[:space:]]*(\([^)]*\))?[[:space:]]*\{[[:space:]]*\}|except[^:]*:[[:space:]]*pass[[:space:]]*$/)
+            flag("unfinished-work", file, newln)
+        if (t ~ /\[DEBUG-/)
+            flag("debug-log", file, newln)
+        if (is_test(file) && is_assert(file, t)) added_asserts[file]++
+        newln++
+        next
+    }
+    /^-/ {
+        t = substr($0, 2)
+        if (is_test(file) && is_assert(file, t)) {
+            removed_asserts[file]++
+            if (!(file in first_removed)) first_removed[file] = oldln
+        }
+        oldln++
+        next
+    }
+    END {
+        for (f in deleted) flag("test-deleted", f, 0)
+        for (f in removed_asserts)
+            if (!(f in deleted) && removed_asserts[f] > added_asserts[f] + 0)
+                flag("assertion-removed", f, first_removed[f])
+    }'
+}
+
+main() {
+    local base='' rc=0
+    local -a excludes=()
+
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -b | --base)
+                [[ $# -ge 2 ]] || usage_error "option requires a value: $1"
+                base="$2"
+                shift 2
+                ;;
+            -e | --exclude)
+                [[ $# -ge 2 ]] || usage_error "option requires a value: $1"
+                excludes+=(":(exclude,glob)$2")
+                shift 2
+                ;;
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            -V | --version)
+                printf '%s %s\n' "$PROGNAME" "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -*) usage_error "unknown option: $1" ;;
+            *) usage_error "unexpected operand: $1" ;;
+        esac
+    done
+    [[ $# -eq 0 ]] || usage_error "unexpected operand: $1"
+
+    local top
+    top=$(git rev-parse --show-toplevel 2>/dev/null) || die 'not inside a git work tree'
+    cd "$top"
+
+    if [[ -z $base ]]; then
+        git rev-parse --verify --quiet origin/HEAD >/dev/null || die 'no origin/HEAD: pass --base REF'
+        base=origin/HEAD
+    fi
+    local merge_base
+    merge_base=$(git merge-base "$base" HEAD 2>/dev/null) || die "no merge base with $base"
+
+    local diff untracked file part
+    diff=$(git -c core.quotePath=false diff --no-color --no-ext-diff -M --unified=0 "$merge_base" -- . "${excludes[@]}") ||
+        die "could not diff against $merge_base"
+    untracked=$(git -c core.quotePath=false ls-files -z --others --exclude-standard -- . "${excludes[@]}" | tr '\0' '\n') ||
+        die 'could not list untracked files'
+    while IFS= read -r file; do
+        [[ -n $file ]] || continue
+        if [[ -d $file ]]; then
+            printf '%s: skipped %s (a nested repository)\n' "$INVOKED_AS" "$file" >&2
+            continue
+        fi
+        [[ -f $file ]] || die "could not read untracked file: $file"
+        rc=0
+        part=$(git -c core.quotePath=false diff --no-color --no-ext-diff --no-index --unified=0 /dev/null "$file") || rc=$?
+        [[ $rc -le 1 ]] || die "could not diff untracked file: $file"
+        diff+=$'\n'"$part"
+    done <<<"$untracked"
+
+    local findings
+    findings=$(scan <<<"$diff")
+    findings=$(drop_allowed <<<"$findings")
+    if [[ -z $findings ]]; then
+        printf '%s: clean against %s\n' "$INVOKED_AS" "$base" >&2
+        exit 0
+    fi
+    printf '%s\n' "$findings"
+    printf '%s: %d finding(s) against %s. Each lowers the bar: fix the code, or accept it in %s with a reason.\n' \
+        "$INVOKED_AS" "$(wc -l <<<"$findings")" "$base" "$ALLOW_FILE" >&2
+    exit 1
+}
+
+main "$@"
