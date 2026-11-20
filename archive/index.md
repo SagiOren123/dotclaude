@@ -34,6 +34,7 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 | Name | Path | Source | Description |
 |---|---|---|---|
 | architecture-decision-records | [`skills/architecture-decision-records`](skills/architecture-decision-records) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/architecture-decision-records` @ ef648e01 | Capture decisions as structured ADRs with context and alternatives |
+| grill-me | [`skills/grill-me`](skills/grill-me) | [skills](https://github.com/mattpocock/skills) `skills/productivity/grill-me` @ d81f3a1 | A relentless interview to sharpen a plan or design. |
 | loop-me | [`skills/loop-me`](skills/loop-me) | [skills](https://github.com/mattpocock/skills) `skills/in-progress/loop-me` @ d81f3a1 | Grill me about specs for the workflows I want to build, within this workspace. |
 | to-questionnaire | [`skills/to-questionnaire`](skills/to-questionnaire) | [skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` @ d81f3a1 | Turn a decision you cannot fully answer into a questionnaire for someone else to fill in. |
 | to-spec | [`skills/to-spec`](skills/to-spec) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` @ d81f3a1) | Turn the current conversation into a spec on the issue tracker |

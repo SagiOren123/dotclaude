@@ -29,7 +29,6 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | Name | Path | Source | Description |
 |---|---|---|---|
 | deepen | [`skills/deepen`](skills/deepen) | own (from [pstack](https://github.com/cursor/plugins/tree/main/pstack) `skills/sharpen` @ de8ee15) | Make a task deeper, not bigger, then rewrite the prompt to ask for that. |
-| grill-me | [`skills/grill-me`](skills/grill-me) | [skills](https://github.com/mattpocock/skills) `skills/productivity/grill-me` @ d81f3a1 | A relentless interview to sharpen a plan or design. |
 | grill-with-docs | [`skills/grill-with-docs`](skills/grill-with-docs) | [skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` @ d81f3a1 | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
 | grilling | [`skills/grilling`](skills/grilling) | own (from [skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` @ 5863806) | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. |
 | measure-design | [`skills/measure-design`](skills/measure-design) | own | Fix how a claim will be measured before running the trial. Use before a skill or prompt trial, a with/without comparison, a performance claim, or a research protocol that will claim one option is better. |

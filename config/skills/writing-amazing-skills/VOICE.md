@@ -18,8 +18,8 @@ One sentence naming what the skill _is_, before any heading. The body then earns
 ## Thin orchestrator, thick discipline
 
 ```markdown
-# grill-me (orchestrator) — entire body
-Call the Skill tool with "grilling".
+# grill-with-docs (orchestrator) — entire body
+Call the Skill tool twice, for "grilling" and "domain-modeling".
 ```
 
 ```markdown
