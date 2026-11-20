@@ -673,7 +673,7 @@ Check the design contract above and these mechanical requirements:
       <header id="top" class="shell hero">
         <p class="hero-eyebrow">Architecture review · {{date}}</p>
         <h1 class="hero-title">{{repo}}</h1>
-        <div class="chip-row"><span class="ctx">CONTEXT.md</span><span class="ctx">no ADRs</span></div>
+        <div class="chip-row"><span class="ctx">GLOSSARY.md</span><span class="ctx">no ADRs</span></div>
       </header>
 
       <main class="shell stack">
