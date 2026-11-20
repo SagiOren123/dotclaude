@@ -3,8 +3,8 @@
 Work in the current checkout, on the current branch, the default branch included, unless I ask
 for a worktree, a new branch, or a PR.
 
-In a repo that is not mine, its contributing and commit-message docs override this file and
-`commit-check`: read them whole before the first commit.
+In a repo that is not mine, its contributing, commit-message and PR-template docs override
+this file and `commit-check`: read them whole before the first commit.
 
 ## Commits
 
@@ -43,15 +43,59 @@ In a repo that is not mine, its contributing and commit-message docs override th
 - **Check:** before each commit, run `~/.claude/bin/commit-check` on the message; fix every
   finding or say in the body why it stays.
 
-## Pull Request Workflow
+## Pull requests
 
-When creating PRs:
-1. Read every commit on the branch, not just the latest.
-2. Read all changes with `git diff <base-branch>...HEAD`.
-3. Write a PR summary covering every change: why (the problem), what changed, scope (what it
-   deliberately leaves out), blast radius (what it touches, and why that is safe), evidence
-   (before and after output, taken from the verify baseline and treatment rather than collected
-   again), and door (whether merging is a one-way or two-way door). Link long logs and metric
-   tables instead of pasting them.
-4. Add a test plan as a TODO checklist.
-5. Push with `-u` if the branch is new.
+When creating or updating your PR:
+- Read every commit and `git diff <base-branch>...HEAD`.
+- Size: one goal per PR, or one batch of small changes of one kind (upkeep, fixes found along
+  the way) that don't depend on each other, each its own commit. Past about 15 commits, split it
+  into a stack of PRs, each based on the one below.
+- Title: commit-subject format, with `!` if anything breaks; a batch's title names its kind
+  (`chore(skills)!: Batch skill upkeep`).
+
+### Description
+
+A heading appears only when its section has content; a small PR can be the opening lines, an
+Evidence section of one line, and the checklist when steps are left.
+
+```markdown
+<The problem and why this change fixes it, 1–3 sentences; for a batch, also why these
+ changes travel together. In a stack, add a line: its place and merge order ("Base of #32,
+ #33; merge first."), and what happens to any PR it replaces.>
+
+## Changes
+- **Breaking:** what breaks and how to adapt; a manual step goes under Requires
+- **Requires:** any manual step outside the repo
+- grouped by topic (`old` → `new` for renames)
+- Not here: <what it deliberately leaves out>
+
+## Approach
+Why this way, what it costs, which alternative lost. Only when there was a real choice.
+
+## Risk
+What else it could break, and why that is safe. Undo: how to revert it, or why it can't be
+(data, public API, anything shipped).
+
+## Evidence
+One line per check: what you ran and what it showed. Take it from the `verify` skill's run,
+not run again; with no such run, run the checks the change needs and report those. Before
+and after output when behavior changes. A scripted, autofix or bulk edit names the command
+that made it, so a reviewer can rerun it and diff. Not verified: <list, or none>.
+
+## Where to look
+For a PR over about 15 files: core files first, mechanical ones last.
+
+- [ ] steps left for the reviewer to run
+```
+
+Link long logs and metric tables instead of pasting them. The description must stand alone,
+like a commit body.
+
+### Review rounds
+
+- Reply to every review comment: fixed (commit or `path:line`), or not, with the reason. List
+  the comments still open. When a comment is unclear or you disagree, ask me before you change
+  code.
+- A question that changed no code gets its answer in the description or the code.
+- After review changes the code, rewrite the description to match the new diff. What changed
+  since the last round goes in a PR comment, not the description.
