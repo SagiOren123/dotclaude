@@ -48,7 +48,6 @@ Source `own` = written here. A `repos/` source is a vendored copy at that commit
 |---|---|---|---|
 | ask-matt | [`skills/ask-matt`](skills/ask-matt) | [skills](https://github.com/mattpocock/skills) `skills/engineering/ask-matt` @ d81f3a1 | Ask which skill or flow fits your situation. A router over the skills in this repo. |
 | codebase-onboarding | [`skills/codebase-onboarding`](skills/codebase-onboarding) | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) `skills/codebase-onboarding` @ ef648e01 | Generate an onboarding guide and starter CLAUDE.md for an unfamiliar repo |
-| diagnosing-bugs | [`skills/diagnosing-bugs`](skills/diagnosing-bugs) | own (from [skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` @ 49dd158) | Diagnosis loop for hard bugs and performance regressions. |
 | implement | [`skills/implement`](skills/implement) | [skills](https://github.com/mattpocock/skills) `skills/engineering/implement` @ 49dd158 | Implement a piece of work based on a spec or set of tickets. |
 | lfg | [`skills/lfg`](skills/lfg) | [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `skills/lfg` @ 9af474a7 | Hands-off pipeline: plan, implement, review, commit, push, open a PR, watch CI |
 | mermaid-diagrams | [`skills/mermaid-diagrams`](skills/mermaid-diagrams) | own | Evidence-traced Mermaid diagrams picked by subject shape |

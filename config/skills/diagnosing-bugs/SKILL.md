@@ -1,11 +1,11 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: Diagnosis loop for bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken, wrong, throwing, failing or slow.
 ---
 
 # Diagnosing Bugs
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+A discipline for diagnosing bugs. Skip phases only when explicitly justified.
 
 The rules behind each phase (Agans's nine rules), clue-hunting, phantom bugs, production incidents and postmortems: [reference.md](reference.md). Read it when the loop resists or the bug is in production.
 
@@ -99,6 +99,8 @@ If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen
 
 **Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it; proceed with your ranking if the user is AFK.
 
+**Rank by evidence, not plausibility.** A controlled repro or a discriminating artifact outranks a log line, which outranks an inference from reading code. For the top two hypotheses, name the cheapest probe whose result would favour one over the other, and run it first.
+
 ## Phase 4: Instrument
 
 Each probe must map to a specific prediction from Phase 3. **Change one variable at a time.**
@@ -115,6 +117,8 @@ Tool preference:
 
 ## Phase 5: Fix + regression test
 
+**Causal chain first.** Before any fix, state the chain from trigger to symptom, each link with file:line. "Somehow X leads to Y" is a gap: keep instrumenting. Only the user can approve a fix on a chain with a gap.
+
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
 
 A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
@@ -127,6 +131,7 @@ If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
 2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
+   When you commit, the failing test lands in its own commit before the fix, so history shows red before green.
 3. Apply the fix.
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
