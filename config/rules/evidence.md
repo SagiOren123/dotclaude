@@ -10,6 +10,7 @@ What counts as proof: before claiming done, after a failure, and before naming a
   - **Unknown:** what you did not verify.
   - **Next:** one recovery step, or stop and ask.
 - **Absence:** an empty search or a missing file proves absence only after a control: the same check finds a case known to be present.
+- **Not mine:** call a failure pre-existing, unrelated or flaky only after the same command fails the same way on the base commit. Otherwise it is mine.
 - **Retry:** at most once, and only if running its side effect again is safe (idempotent). After a second failure, or a result you can't explain, return to the last green state and redo the step smaller, or stop and report. A failed subagent task follows the same limit: one unchanged relaunch, then shrink it or stop.
 - **Cause:** before claiming a root cause, list 2–4 candidates and what each predicts; then answer "what else could explain this?" and "what does my cause not explain?".
 - **Escaped bug:** fixed when a guard (type, lint, test, or assertion) on the invariant ladder in the `engineering-discipline` rule would have caught it, and one line says why it escaped.
