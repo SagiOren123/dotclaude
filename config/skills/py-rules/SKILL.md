@@ -70,7 +70,7 @@ A library whose *callers* depend on the types it infers has a stricter bar. [ref
 
 ## Testing
 
-[reference: Testing](reference.md#testing), [templates/example_test.py](templates/example_test.py). Language-neutral test rules are the `testing` skill's.
+[reference: Testing](reference.md#testing), [templates/example_test.py](templates/example_test.py). Language-neutral test rules are the `tdd` skill's.
 
 - **pytest**: plain `assert`, fixtures for setup, `@pytest.mark.parametrize` for input/output variation, `tmp_path`/`monkeypatch` instead of the real filesystem or environment.
 - **`assert_type` pins public return types** and fails on `Any`, which a typed assignment (`x: User = untyped()`) silently accepts.

@@ -1,6 +1,6 @@
 # Contract first: full rule set
 
-What a contract states, who checks each part, how errors are classified, and how a contract may change. `SKILL.md` carries the steps; tests derived from a contract live in `testing`.
+What a contract states, who checks each part, how errors are classified, and how a contract may change. `SKILL.md` carries the steps; tests derived from a contract live in `tdd`.
 
 Distilled from Meyer, *Object-Oriented Software Construction* (2nd ed.); Ousterhout, *A Philosophy of Software Design*; Thomas & Hunt, *The Pragmatic Programmer* (20th anniv. ed.); Tarlinder, *Developer Testing*; McConnell, *Code Complete* (2nd ed.); Winters et al., *Software Engineering at Google*. Page-cited evidence: assay `research/2026-10-07-programming-books/digests/`.
 

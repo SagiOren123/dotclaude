@@ -1,6 +1,6 @@
-# Testing: full rule set
+# TDD and testing: full rule set
 
-The detail behind `SKILL.md`: choosing cases, the smell catalog for reviewing tests, failure diagnostics and suite health. What a good test is, when to mock and which doubles to use, and the core anti-patterns (implementation-coupled, tautological, horizontal slicing) live in the `tdd` skill.
+The detail behind `SKILL.md`: choosing cases, the smell catalog for reviewing tests, failure diagnostics and suite health. What a good test is and the core anti-patterns (implementation-coupled, tautological, horizontal slicing) are in `SKILL.md`; when to mock and which doubles to use, in [mocking.md](mocking.md).
 
 Distilled from Koskela, *Effective Unit Testing*; Tarlinder, *Developer Testing*; Beck, *Test-Driven Development: By Example*; Freeman & Pryce, *Growing Object-Oriented Software, Guided by Tests*; Winters et al., *Software Engineering at Google*. Page-cited evidence: assay `research/2026-10-07-programming-books/digests/`.
 
@@ -41,7 +41,7 @@ Distilled from Koskela, *Effective Unit Testing*; Tarlinder, *Developer Testing*
 
 ## Review Smells
 
-Walk each test against every table here and the `tdd` skill's mocking rules; a finding names the smell and the line.
+Walk each test against every table here and the doubles smells in [mocking.md](mocking.md); a finding names the smell and the line.
 
 ### Trust: can it fail for the right reason?
 
@@ -111,7 +111,7 @@ Walk each test against every table here and the `tdd` skill's mocking rules; a f
 ## Review Checklist
 
 Before finishing a test review, verify:
-- Was every test walked against every Review Smells table and the `tdd` mocking rules?
+- Was every test walked against every Review Smells table and the doubles smells in [mocking.md](mocking.md)?
 - Can each test fail, and was it seen to fail?
 - Does each assert check the exact expected value from an independent source?
 - Does each failure message name expected, actual and context?

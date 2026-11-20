@@ -70,7 +70,7 @@ A library whose *callers* depend on the types it infers has a stricter bar: a pr
 
 ## Testing
 
-[reference: Testing](reference.md#testing), [example.test.ts](reference.md#exampletestts). What makes any test good is the `testing` skill's.
+[reference: Testing](reference.md#testing), [example.test.ts](reference.md#exampletestts). What makes any test good is the `tdd` skill's.
 
 - **Type-level assertions are part of the suite** wherever the product is a type (generics, derived and utility types, overloads, schema-inferred types): `expectTypeOf` for what it accepts, `@ts-expect-error` for what it rejects. A public type change breaks a test, not a consumer.
 - **`tsc` must see the tests.** `expectTypeOf` does nothing at runtime, and `vitest --typecheck` skips `.test.ts` files by default — include the tests in the type-check ([why](reference.md#which-checker-runs-them)).
