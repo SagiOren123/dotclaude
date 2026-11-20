@@ -32,7 +32,7 @@ argument-hint: "What the argument is" # only if the skill takes one
 
 The folder is the skill: `<name>/SKILL.md`, with any reference files beside it, reached by relative markdown link.
 
-**Where to write it:** wherever the host repo's `CLAUDE.md` puts skills, with its catalog and install steps. With no such rule, `~/.claude/skills/<name>/` (personal) or `.claude/skills/<name>/` (project).
+**Where to write it:** wherever the host repo's `CLAUDE.md` puts skills, with its index and install steps. With no such rule, `~/.claude/skills/<name>/` (personal) or `.claude/skills/<name>/` (project).
 
 **Done when** the frontmatter parses and `name` equals the folder name.
 

@@ -140,7 +140,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 
 ## Scripts
 
-Linked to `~/.claude/bin/`. Catalog: [`home/bin/index.md`](home/bin/index.md).
+Linked to `~/.claude/bin/`. Index: [`home/bin/index.md`](home/bin/index.md).
 
 ## External tools (not managed by sync.sh)
 

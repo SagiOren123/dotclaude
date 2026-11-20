@@ -7,7 +7,7 @@ A personal Claude Code toolkit: the skills, agents, rules, hooks and plugins ins
 ### The toolkit
 
 **Tool**:
-Anything with one row in the catalog: a skill, agent, rule, hook, plugin or script.
+Anything with one row in an `index.md`: a skill, agent, rule, hook, plugin or script.
 _Avoid_: asset, item, extension
 
 **Installed**:

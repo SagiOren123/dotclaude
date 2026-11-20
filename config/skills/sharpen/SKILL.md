@@ -9,7 +9,7 @@ argument-hint: "[files or folder, or omit to use the conversation]"
 
 Change the wording, never the meaning. Every section, list, threshold, rank, and required-or-optional status survives the pass; a fix that needs more than rewording is listed, not made.
 
-1. **Load and scope.** Load the `writing-for-agents` skill. Resolve the target: the given files or folder, else the text under discussion. If the target is a vendored copy (its catalog row names an upstream source, not `own`), say so now.
+1. **Load and scope.** Load the `writing-for-agents` skill. Resolve the target: the given files or folder, else the text under discussion. If the target is a vendored copy (its `index.md` row names an upstream source, not `own`), say so now.
 
    Done when the target file list is stated.
 
