@@ -39,6 +39,7 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 - **Untrusted input:** parse it once at the boundary (`FromStr`/`TryFrom`) into a newtype with a private field, getters, and no `DerefMut`. Then `.get()`, not indexing; `checked_*` (or `saturating_*`/`wrapping_*` where intended) on sizes and arithmetic: release builds wrap silently.
 - **Every `Err` is propagated (`?`) or handled** in an `else` or `match` arm. These drop it silently: `if let Ok(x) = f()` with no `else`; `filter_map(Result::ok)` or `.flatten()` over `Result`s from `lines()`, `read_dir`, or WalkDir; and the `map_while(Result::ok)` that clippy's `lines_filter_map_ok` suggests, which stops at the first error.
 - **Broken invariant** the types can't rule out (poisoned lock, a literal that must parse): `.expect("why it holds")` under `#[expect(clippy::expect_used, reason = "…")]`. Never mask it with `unwrap_or_default` or `PoisonError::into_inner`.
+- **No `panic::catch_unwind`** except inside an exported `extern "C"` fn ([Unsafe and FFI](reference.md#unsafe-and-ffi)): it does nothing under `panic = "abort"`, so never rely on it to recover.
 - **`# Panics`** on every public fn that can panic, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`.
 
 ## I/O
@@ -61,6 +62,7 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 - `Drop` never panics; fallible teardown is `close(self) -> Result`.
 - Library: one path per public item. `mod db; pub use db::Connection;`, never `pub mod db` plus a re-export.
 - Publishing a library: first read [Published crate](reference.md#published-crate).
+- Annotate the binding when a call's return type is generic (`.into()`, `.parse()`, `.collect()`) or a long iterator chain ends in a value: `let port: u16 = s.parse()?`, not `s.parse::<u16>()?`. Where the compiler forces a turbofish, `collect::<Vec<_>>()` is fine.
 - `#[must_use]` on a result that is a bug to ignore (validator, builder, guard).
 
 ## Tests
