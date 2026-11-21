@@ -22,6 +22,7 @@ Each section links its part of [reference.md](reference.md), which holds the rea
 - **An index access is `T | undefined`** under `noUncheckedIndexedAccess`: handle the `undefined` at every array and record access, never with a bare `!`.
 - **Nominal IDs are brands** (`Brand<string, 'UserId'>`) where the same runtime type must not mix, with the separation proven by `@ts-expect-error`.
 - **`interface` for object shapes that may be extended or implemented; `type` for unions, intersections, tuples, and mapped/conditional types.** One declaration per concept.
+- **A type alias never includes `| undefined` or `| null`**: add it where the type is used (`getLatte(): Coffee | undefined`), so each absence is visible at the signature that produces it.
 - **An object of unknown shape is `Record<string, unknown>`**; `{}` means "any non-nullish value".
 
 ## Errors and values
@@ -54,14 +55,14 @@ Rust's defaults, written into the types. [reference: Errors and values](referenc
 
 - **Annotate, then `satisfies`, then `as` — stop at the first that works.** Annotate when the value should just *be* `T`, including a `let` you reassign and an empty seed; `satisfies` only when you use the narrow inferred type afterwards (literal keys, exact members); `as const satisfies` for a frozen table that must match a shape.
 - **`as` and the non-null `!` are escape hatches.** Every use carries a comment saying why you know better. **Never `as any`**; `as unknown as T` only at a genuinely unsound boundary you name.
-- **`@ts-expect-error` with a reason, never bare `@ts-ignore`, never `@ts-nocheck`.**
+- **`@ts-expect-error` only in tests**, for a rejection case, with a reason. In source, fix the type, or cast one expression with `as` and a comment (a dependency's wrong types: link the upstream issue): the directive hides every error on its line. Never `@ts-ignore` or `@ts-nocheck`.
 - **Name a confusing error, then fix its cause** (excess property check, type vs value; [names](reference.md#the-weird-parts)): change the type or the key, never cast past it.
 
 ## Config and modules
 
 - **A new tsconfig starts from the TS 7 base** in [reference: Config and modules](reference.md#the-base), and any config change passes its [Verify](reference.md#verify) step. That section also owns `module` and emit, and the options TS 7 rejects.
 - **`types` defaults to `[]`.** "Cannot find name 'process'" with `@types/node` installed means the tsconfig lacks `"types": ["node"]`.
-- **Never weaken a strict flag to clear errors.** Fix the code, or suppress the one line with `@ts-expect-error` and a reason.
+- **Never weaken a strict flag to clear errors.** Fix the code; where it can't be fixed, the [Assertions](#assertions) rules decide the escape hatch.
 - **ES module syntax only, with named exports** (`export default` only where a tool requires it; [why](reference.md#es-module-syntax-only)).
 
 ## Typed libraries (schema, codec, builder)
