@@ -21,6 +21,7 @@ select = [
     "TID251",  # the banned-api table below
     "FBT001", "FBT002",  # a positional bool flag; take a Literal or an Enum
     "PT",      # pytest style; PT011 with the setting below: every pytest.raises has match=
+    "S101",    # `assert` outside tests: `python -O` strips it, so a precondition raises instead
     "S602", "S605", "S608",  # a shell string or SQL built from input
     "DTZ",     # a naive datetime: now(), today(), or a constructor without tzinfo
     "PLW0603", # `global`: module-level state is immutable
@@ -29,10 +30,10 @@ select = [
     "PIE794", "PIE796",    # a class field defined twice; an Enum value used twice
 ]
 ignore = ["E501"]  # The formatter owns line length.
-# A service: add "S" (bandit), and "S101" to the tests ignore below for asserts.
+# A service: add "S" (bandit).
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["FBT001"]  # A parametrized bool argument is test data, not a flag.
+"tests/**" = ["FBT001", "S101"]  # A parametrized bool is test data, not a flag; S101: pytest uses plain `assert`.
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 "__future__.annotations".msg = "PEP 649 defers annotations already; this import turns them into strings."

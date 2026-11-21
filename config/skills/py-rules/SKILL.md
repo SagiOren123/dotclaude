@@ -59,6 +59,8 @@ CI: `uv sync --locked`, then `ruff format --check` and `ruff check` without `--f
 [reference: Code](reference.md#code)
 
 - **`try` wraps the one operation that can fail** and catches the specific exception it raises.
+- **No `assert` outside tests** for a precondition or anything the code relies on: `python -O` strips it. Raise (`ValueError` for a violated precondition); ruff `S101` enforces it.
+- **An error message states the exact condition that failed and marks each interpolated value** (`f"not a probability: {p=}"`), so it is true, unambiguous, and greppable. Never guess the cause: an `OSError` from `rmdir` is "could not remove", not "already deleted".
 - **Test `is None`, not truthiness,** wherever `0`, `""`, or `[]` is a valid value.
 - **Untrusted input never gets string-built into SQL, HTML, or shell**: driver parameters, an argument list, or a t-string-aware API.
 - **No work at import time**: no I/O, network, `print`, or heavy computation at module level; a script runs under `if __name__ == "__main__":`. Module-level state is immutable.
