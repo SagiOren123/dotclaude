@@ -48,8 +48,7 @@ this file and `commit-check`: read them whole before the first commit.
 When creating or updating your PR:
 - Read every commit and `git diff <base-branch>...HEAD`.
 - Size: one goal per PR, or one batch of small changes of one kind (upkeep, fixes found along
-  the way) that don't depend on each other, each its own commit. Past about 15 commits, split it
-  into a stack of PRs, each based on the one below.
+  the way) that don't depend on each other, each its own commit.
 - Title: commit-subject format, with `!` if anything breaks; a batch's title names its kind
   (`chore(skills)!: Batch skill upkeep`).
 
@@ -83,7 +82,7 @@ and after output when behavior changes. A scripted, autofix or bulk edit names t
 that made it, so a reviewer can rerun it and diff. Not verified: <list, or none>.
 
 ## Where to look
-For a PR over about 15 files: core files first, mechanical ones last.
+List core files first, mechanical ones last.
 
 - [ ] steps left for the reviewer to run
 ```
