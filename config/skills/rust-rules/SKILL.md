@@ -27,7 +27,7 @@ Done when this passes. Run it as one command; rerun all of it after each fix:
 cargo fmt --all && cargo clippy --workspace --all-targets --message-format short -q -- -D warnings && cargo test --workspace -q && RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps -q
 ```
 
-CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warnings` on the command line, never in `#![deny(warnings)]`: a new toolchain lint then breaks your CI, not your users' builds.
+CI: `cargo fmt --all --check`, and `--locked` on the other three. A crate with features also runs clippy with `--all-features`. Code under `cfg(windows)`/`cfg(target_os = …)` gets `cargo check --target <triple>` (after `rustup target add <triple>`) for each platform you ship: the host never type-checks it. Keep `-D warnings` on the command line, never in `#![deny(warnings)]` or a `warnings` or group entry set to `deny` in `[lints]`: a new toolchain lint then breaks only your CI, not a build from a clone or a path dependency.
 
 ## Errors and untrusted input
 
@@ -36,11 +36,12 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 | Published library, internals included | `thiserror` (or hand-written) enum, `#[non_exhaustive]`, `Error + Send + Sync + 'static` | `Display` lowercase, no trailing period |
 | Application: a binary and its internal crates | `anyhow::Result` | `.context()` / `.with_context(\|\| …)` on each `?` across I/O or parsing, naming what failed |
 
-- **Untrusted input:** parse it once at the boundary (`FromStr`/`TryFrom`) into a newtype with a private field, getters, and no `DerefMut`. Then `.get()`, not indexing; `checked_*` (or `saturating_*`/`wrapping_*` where intended) on sizes and arithmetic: release builds wrap silently.
+- **Untrusted input:** parse it once at the boundary (`FromStr`/`TryFrom`) into a newtype with a private field and getters. Then `.get()`, not indexing; `checked_*` (or `saturating_*`/`wrapping_*` where intended) on sizes and arithmetic: release builds wrap silently. Deserializing with serde: first read [Deserializing](reference.md#deserializing).
 - **Every `Err` is propagated (`?`) or handled** in an `else` or `match` arm. These drop it silently: `if let Ok(x) = f()` with no `else`; `filter_map(Result::ok)` or `.flatten()` over `Result`s from `lines()`, `read_dir`, or WalkDir; and the `map_while(Result::ok)` that clippy's `lines_filter_map_ok` suggests, which stops at the first error.
+- **An error variant with a cause** (`#[source]`/`#[from]`) leaves the cause out of its `#[error("…")]` text, or is `#[error(transparent)]`: chain printers (`{:#}`, `Caused by:`) print it again.
 - **Broken invariant** the types can't rule out (poisoned lock, a literal that must parse): `.expect("why it holds")` under `#[expect(clippy::expect_used, reason = "…")]`. Never mask it with `unwrap_or_default` or `PoisonError::into_inner`.
-- **No `panic::catch_unwind`** except inside an exported `extern "C"` fn ([Unsafe and FFI](reference.md#unsafe-and-ffi)): it does nothing under `panic = "abort"`, so never rely on it to recover.
-- **`# Panics`** on every public fn that can panic, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`.
+- **`panic::catch_unwind` only inside an exported `extern "C"` fn** ([Unsafe and FFI](reference.md#unsafe-and-ffi)): it does nothing under `panic = "abort"`, so never rely on it to recover.
+- **`# Panics`** on every public fn that can panic, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`, ending in a hidden `# Ok::<(), Box<dyn std::error::Error>>(())` line.
 
 ## I/O
 
@@ -53,13 +54,19 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 
 - `main` returns `ExitCode` or `anyhow::Result<()>` (an `Err` prints its chain, exits 1). Never `process::exit` in `main` either, where `clippy::exit` is blind: `process::exit` skips destructors, so a stdout `BufWriter` loses output.
 - Output: `writeln!` to `io::stdout().lock()`, in a `BufWriter` for many lines. `ErrorKind::BrokenPipe` is a clean exit (`tool | head`). Flush the writer before returning ([I/O](#io)).
+- Run a subprocess as `Command::new(prog).args(..)`, never `sh -c` on a built string.
 - Streams, exit codes, color, `--help`: the shell-rules skill.
 
 ## Types
 
-- A meaningful argument is an enum (`Mode::Overwrite`), never a `bool` or `Option` flag. Closed set: `enum`, matched exhaustively. One type per call site: generics. Open, heterogeneous set: `dyn Trait`.
-- Hold a secret in `secrecy::SecretString` (redacted `Debug`, zeroized on drop), or hand-write `Debug` to redact it.
+- A meaningful argument is an enum (`Mode::Overwrite`), never a `bool` or `Option` flag. Closed set: `enum`, matched exhaustively, with no `_` arm on your own enums to absorb new variants. One type per call site: generics. Open, heterogeneous set: `dyn Trait`.
+- Absent or invalid is `Option` or `Result`, never a sentinel (`-1`, `0xFFFF`, `""`): convert at the boundary.
+- An id, unit, or quantity a bare primitive can't tell apart is a newtype (`Celsius(f64)`, `UserId(u64)`), never a type alias, which checks nothing. A float newtype rejects NaN in its constructor (`is_finite`) or compares with `total_cmp`: NaN fails every `<` and `>=`, so a threshold chain falls through to its last branch.
+- Hold a secret in `secrecy::SecretString` (redacted `Debug`, zeroized on drop), or hand-write `Debug` to redact it. Compare secrets with `subtle::ConstantTimeEq`, not `==`.
 - `Drop` never panics; fallible teardown is `close(self) -> Result`.
+- `Deref` only on a smart pointer. To reuse an inner type's methods, forward them by hand: a `Deref` wrapper gets none of the inner type's traits.
+- Designing or reviewing a type (typestate, tokens, teardown, `RefCell`, closures, compile-time checks, units, `trybuild`): also read [Types](reference.md#types).
+- Threads, channels, or atomics: first read [Concurrency](reference.md#concurrency).
 - Library: one path per public item. `mod db; pub use db::Connection;`, never `pub mod db` plus a re-export.
 - Publishing a library: first read [Published crate](reference.md#published-crate).
 - Annotate the binding when a call's return type is generic (`.into()`, `.parse()`, `.collect()`) or a long iterator chain ends in a value: `let port: u16 = s.parse()?`, not `s.parse::<u16>()?`. Where the compiler forces a turbofish, `collect::<Vec<_>>()` is fine.
@@ -69,9 +76,11 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. Keep `-D warni
 
 - Helpers in `tests/` and the tests that call them return `Result` and use `?`: `allow-unwrap-in-tests` skips `tests/` helpers.
 - Assert values, so a failure prints them: `assert_eq!(v, [])` for an empty collection, never `assert!(v.is_empty())`.
-- `proptest` for parser and conversion invariants; `insta` (or `snapbox`/`trycmd`) for CLI output. A parser of untrusted bytes also gets a `cargo fuzz` target (`cargo fuzz init`, then `cargo +nightly fuzz run <target>`).
+- An invariant a type enforces (no `Clone`, a typestate, a sealed trait) gets a test that misuse fails to compile: a `compile_fail` doctest, or `trybuild` with `tests/ui/*.rs` when several cases need their error text checked. A `compile_fail` doctest passes on any error, a typo included: keep each to one misuse.- `proptest` for parser and conversion invariants (arbitrary bytes into a boundary parser give `Ok` or `Err`, never a panic); `insta` (or `snapbox`/`trycmd`) for CLI output. A parser of untrusted bytes also gets a `cargo fuzz` target (`cargo fuzz init`, then `cargo +nightly fuzz run <target>`).
 - Test seam: pass in what the code reads. A value read once (`today`, a seed) is a parameter; I/O is `impl BufRead` / `impl Write` (tests pass `&b"…"[..]` and `&mut Vec<u8>`); something that changes during the run is an injected trait (`trait Clock`) with a fake. No `cfg(test)` branches in production code.
-- `env::set_var` and fixed file paths race across test threads: pass config in, and give each test its own `tempfile::tempdir()`, also for a path that must not exist.
+- `env::set_var` and fixed file paths race across test threads: pass config in, and give each test its own `tempfile::tempdir()`, also for a path that must not exist. State a test observes (a drop flag) is per test (`Arc<AtomicBool>`), never a `static` plus `--test-threads=1`.
+- Floats: exact `assert_eq!` where the result is exact; otherwise a relative tolerance, never `f64::EPSILON`, which is the gap at 1.0.
+- With `cargo nextest`, also run `cargo test --doc`: nextest skips doctests.
 
 ## Unsafe and FFI
 
@@ -89,7 +98,7 @@ Only where FFI forces it: `#[expect(unsafe_code, reason = "…")]` on that one m
 
 For someone else's Rust, or your own diff before calling it done:
 
-1. Run `git diff -U0 -- '*.rs' | rg -n '^\+.*(\.clone\(\)|unwrap_or_default|into_inner|pub mod |dyn |unsafe|process::exit|\w\[|\s[-+*/%]=?\s)'` (whole code: `rg -n --type rust '<same pattern>'`). Justify each hit by a rule above, or rewrite it.
+1. Run `git diff -U0 -- '*.rs' | rg -n '^\+.*(\.clone\(\)|unwrap_or_default|into_inner|pub mod |dyn |unsafe|process::exit|SeqCst|Deref for|\w\[|\s[-+*/%]=?\s)'` (whole code: `rg -n --type rust '<same pattern>'`). Justify each hit by a rule above, or rewrite it.
 2. Walk every rule in each section the diff touches. Each finding names the rule and the line.
 
 Done when every hit is resolved, every touched section is walked, and, for your own change, the Gate passes.
