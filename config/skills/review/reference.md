@@ -109,6 +109,9 @@ ORMs make the unsafe cycle the easy path; check every ORM load-modify-save.
 ### Stored Data
 1. Code that destructively overwrites data turns a bad deploy into lost data. Prefer append-only records and compensating entries where recovery matters.
 2. Every accumulator needs a drain: logs, caches, tables and temp files that grow need a purge or a cap. Caches need a memory limit and an invalidation strategy.
+3. A cache key covers every input that shapes the output (target, config, origin, credentials); a false hit is worse than a miss. A file-keyed cache includes mtime and size, or a content hash.
+4. Write a completion marker only after the last mutation. Any change to cached or serialized output bumps its format version.
+5. For each state a script or process persists, resume handles a crash right after that write, held locks and stale completion markers included. Acknowledgements come after the durable commit.
 
 ### Concurrency Primitives
 1. Use proven primitives in known patterns. No home-made pool, queue, lock scheme or service discovery.
@@ -158,7 +161,7 @@ Name the flag, then the move that removes it. Judge each design as if the next c
 
 ## Operability Rules
 
-1. Logs serve the operator. ERROR means someone must act; user-input errors are warnings at most; every message carries a trace ID.
+1. Logs serve the operator. ERROR means someone must act; user-input errors are logged as warnings at most (the operation still fails); every message carries a trace ID.
 2. Configuration is an operator interface. Name properties by function, keep per-environment values in one place each, and keep them out of the source tree.
 3. New integrations ship with a switch to disable them, and controls for pool sizes and timeouts.
 4. No self-destruct button: a production control that flushes or deletes everything needs a guard.
@@ -180,6 +183,9 @@ Name the flag, then the move that removes it. Judge each design as if the next c
 3. Authorize every request. Possessing a URL or an ID is not permission; to an unauthorized caller the resource does not exist.
 4. Build filesystem paths from server-side identifiers, not client-supplied names. Fetch only URLs from an allow-list, never an arbitrary user-supplied one.
 5. Keep only the sensitive data you need, and purge it when it is no longer needed.
+6. Checks fail closed: a missing prerequisite or a failed setup fails the operation, never falls back to a laxer default.
+7. Attack the guard with degenerate input: an empty value that short-circuits it is a bypass (`[].every(f)` is true). Enforce limits on the bytes received, not a declared size, and check them before allocating or decompressing.
+8. A new or changed regex runs in linear time: no nested or adjacent unbounded quantifiers that can match the same characters, no unbounded leading quantifier in an unanchored search. A user-supplied pattern or glob gets a length cap before it is compiled.
 
 ## Common False Positives
 

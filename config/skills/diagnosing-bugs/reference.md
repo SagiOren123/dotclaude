@@ -65,6 +65,7 @@ Before deep work, confirm the bug is real:
 1. The build is fresh.
 2. The binary that runs is the one you built.
 3. The test checks what it claims.
+4. A reported bug matches the code it was seen on: compare the report's date with the last release, the main tip and the branch, so you know whether it applies to released, merged-but-unreleased, or in-flight code.
 
 Non-deterministic behaviour means the code uses information that changes each run, such as the time, a random value or uninitialized memory.
 

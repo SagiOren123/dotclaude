@@ -17,7 +17,7 @@ Call the Skill tool with "diagnosing-bugs" and run it through Phase 6.
 
 ## 2. Verify
 
-Call the Skill tool with "verify". The claim: the original repro no longer reproduces. Baseline: the Phase 1 loop on the tree before the fix, in a detached worktree (`git worktree add --detach <tmp dir> <ref>`) of the red commit. While nothing is committed, use `HEAD` and copy in the uncommitted test files the loop runs, so the baseline fails on the bug and not on a missing file. Remove the worktree when done. Treatment: the fixed working tree.
+Call the Skill tool with "verify". The claim: the original repro no longer reproduces. Baseline: the Phase 1 loop on the tree before the fix, in a detached worktree (`git worktree add --detach <tmp dir> <ref>`) of the commit before the fix. While nothing is committed, use `HEAD` and copy in the uncommitted test files the loop runs, so the baseline fails on the bug and not on a missing file. Remove the worktree when done. Treatment: the fixed working tree.
 
 *Done:* the verdict is VERIFIED. NOT VERIFIED goes back to step 1 with the output; INCONCLUSIVE stops and reports.
 

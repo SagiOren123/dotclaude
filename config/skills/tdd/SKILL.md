@@ -43,11 +43,11 @@ Done when the seams are confirmed, the test list exists, and each case names the
 
 ## Rules of the loop
 
-- **Red before green.** Write the failing test first and watch it fail, then only enough code to pass it. A test not seen red proves nothing: when the code already exists, break it on purpose and watch the test fail. Don't anticipate future tests or add speculative features.
+- **Red before green.** Write the failing test first and watch it fail, then only enough code to pass it. A test not seen red proves nothing: when the code already exists, break it on purpose and watch the test fail. For a fix, delete each load-bearing clause in turn: some test must fail each time, or that clause is untested. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Red stays red until the code is right.** A failing test is fixed in the code, or the test is shown wrong and the user agrees. Weakening, skipping, or deleting it to get green is a fabricated result.
 - **Stronger, not more.** Coverage percentage and test count are never targets: an agent handed a number reaches it with tests that check nothing. Add a test only for a behaviour no existing test would catch breaking.
-- **Precise asserts.** Assert the concrete expected value. A truthiness check, a "does not throw", or a snapshot of everything is vacuous when a value exists.
+- **Precise asserts.** Assert the concrete expected value. A truthiness check, a "does not throw", or a snapshot of everything is vacuous when a value exists. Read a snapshot before committing it: one taken from buggy code certifies the bug.
 - **Test pain is design feedback.** Heavy setup or a wall of mocks means the design is wrong; fix the design, and leave the mocks unwritten. Logic tangled with UI or I/O moves into a plain object the test can reach (Humble Object); the shell stays thin.
 - **Refactoring is not part of the loop.** It belongs to the review stage (the `refactoring-pass` skill), once the tests are green.
 

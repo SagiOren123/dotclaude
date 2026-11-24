@@ -18,11 +18,13 @@ Distilled from Koskela, *Effective Unit Testing*; Tarlinder, *Developer Testing*
 5. Collections: 0, 1, many.
 6. Partition by business meaning too (a loyal customer, an amount over a limit), not only by data type.
 7. Where many inputs map to few outputs, bugs hide; test more there.
+8. Empty, zero and unset are three states: test each separately.
 
 ### Structured Rules
 1. Draw the states and transitions of a state machine to find missing or invalid ones.
 2. Turn a decision table into a parameterized test.
 3. Many parameters: first give every value of every parameter one test, then cover all pairs. Pairwise tools cut thousands of combinations to tens of tests.
+4. Variant matrix for a fix: every entry point that receives it (CLI flag and API, sync and async), both states of every flag the fix reads. Add each variant beside the existing tests; never change an existing test's input to the new case. Add a variant only when it exercises behavior specific to the change: not one per flag alias, spelling, or unrelated option combination. Test shared parsing and rendering at the layer that owns them.
 
 ### Order
 1. Degenerate case, one happy path, then tests that teach something new, then error paths.
@@ -85,6 +87,7 @@ Walk each test against every table here and the doubles smells in [mocking.md](m
 | Sleep | A fixed sleep waiting for something to happen | Wait on a signal: latch, callback, or polled state with one shared timeout |
 | Not hermetic | Absolute or user-specific paths; resources away from the test | A fresh checkout passes; resources sit next to the test |
 | Shared temp file | Fixed names, leftover files | Delete first, use unique names, state whether the file should exist; better, no physical file |
+| Cleanup after asserts | Teardown placed after the expectations, so the first failure leaks the resource into later tests | Register cleanup before the asserts: `using`, `defer`, try/finally, fixture teardown |
 | Order dependence | Tests chained create → query → delete, or relying on another's cleanup | Each test sets up everything it needs |
 
 ## Failure Diagnostics

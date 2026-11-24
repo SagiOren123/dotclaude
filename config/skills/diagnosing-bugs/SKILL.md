@@ -131,12 +131,12 @@ If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
 2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
-   When you commit, the failing test lands in its own commit before the fix, so history shows red before green.
+   When you commit, follow the `git-workflow` rule: a test pinning the current behavior lands before the fix, and the fix commit flips its expectation; the red run stays local. When no passing test can pin the current behavior (a crash, a hang), the test lands with the fix.
 3. Apply the fix.
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
-With or without a seam, sweep for siblings: `rg` the bug's shape and the fixed function's callers. A sibling with the same root cause on the same code path is part of this fix: fix it under the same test discipline. List every other sibling for the user.
+With or without a seam, sweep for siblings: `rg` the bug's shape and the fixed function's callers. A sibling of the same bug class (the `engineering-discipline` rule, §4) is part of this fix: fix it under the same test discipline. List every sibling you leave out, and why.
 
 ## Phase 6: Cleanup
 
