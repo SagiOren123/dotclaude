@@ -12,5 +12,5 @@ rust-version = "1.100"  # Stable as of 2026-11; lower to the oldest toolchain yo
 [profile.release]
 lto = true
 codegen-units = 1
-strip = true  # Profilers and BOLT need the symbols: set strip = false in their profile.
+# strip = true  # Smaller binary; panic backtraces and profilers lose function names.
 # panic = "abort"  # Smaller, faster binary; only if nothing uses catch_unwind.

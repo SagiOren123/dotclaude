@@ -144,7 +144,7 @@ Versions as of 2026-10-13; **[nightly]** needs a nightly toolchain.
 |---|---|
 | criterion 0.8 | `[[bench]] harness = false`. Use `std::hint::black_box`, not `criterion::black_box`; the book online still shows 0.3 |
 | divan 0.1 | `#[divan::bench(args = […])]`; `AllocProfiler` counts allocations |
-| `cargo flamegraph` | Run `cargo flamegraph --profile profiling` (below): release strips symbols. With lld (the x86_64 Linux default since 1.90) or mold, add `-C link-arg=-Wl,--no-rosegment` or stack traces break |
+| `cargo flamegraph` | Run `cargo flamegraph --profile profiling` (below) for line info. With lld (the x86_64 Linux default since 1.90) or mold, add `-C link-arg=-Wl,--no-rosegment` or stack traces break |
 | samply, perf, Cachegrind | Prefer Cachegrind's instruction counts when wall time is noisy |
 | dhat-rs 0.3 | Behind a `dhat-heap` feature; one profiler at a time; `process::exit` skips its output |
 | heaptrack | Linux; profile the built binary, not `cargo run` |
@@ -152,9 +152,9 @@ Versions as of 2026-10-13; **[nightly]** needs a nightly toolchain.
 | cargo-show-asm | `cargo asm --lib <path::fn>` (`--rust` interleaves source); a generic fn shows only through a `pub` `#[inline(never)]` monomorphic wrapper |
 | `RUSTFLAGS=-Zprint-type-sizes` | Full layout, padding, and enum variants. **[nightly]** |
 
-A `[profile.profiling]` with `inherits = "release"`, `debug = "line-tables-only"`, and `strip = false` keeps line info and symbols without changing release; without `strip = false` it inherits release's `strip = true` and profilers get no symbols. `-C force-frame-pointers=yes` gives better stacks at a small runtime cost.
+A `[profile.profiling]` with `inherits = "release"`, and `debug = "line-tables-only"` keeps line info without changing release; if release sets `strip`, add `strip = false`, or profilers get no symbols. `-C force-frame-pointers=yes` gives better stacks at a small runtime cost.
 
-PGO with cargo-pgo 0.3: `cargo pgo build`, `cargo pgo run` (or `test`/`bench`) on a representative workload, `cargo pgo optimize`. BOLT (experimental): `cargo pgo bolt build --with-pgo`, run the `-bolt-instrumented` binary on the workload, then `cargo pgo bolt optimize --with-pgo`. BOLT fails with linker errors on a stripped binary: build with `CARGO_PROFILE_RELEASE_STRIP=false`. Plain rustc: `-Cprofile-generate=/abs/dir`, run, `llvm-profdata merge` (from `rustup component add llvm-tools`), `-Cprofile-use=merged.profdata`. An unrepresentative workload can make the binary slower, and `cargo install` builds get no PGO. Your own flags go in `.cargo/config.toml` under `[target.<triple>] rustflags`, which cargo-pgo combines with its own; cargo-pgo overrides `[build] rustflags`.
+PGO with cargo-pgo 0.3: `cargo pgo build`, `cargo pgo run` (or `test`/`bench`) on a representative workload, `cargo pgo optimize`. BOLT (experimental): `cargo pgo bolt build --with-pgo`, run the `-bolt-instrumented` binary on the workload, then `cargo pgo bolt optimize --with-pgo`. If release sets `strip`, BOLT fails with linker errors: build with `CARGO_PROFILE_RELEASE_STRIP=false`. Plain rustc: `-Cprofile-generate=/abs/dir`, run, `llvm-profdata merge` (from `rustup component add llvm-tools`), `-Cprofile-use=merged.profdata`. An unrepresentative workload can make the binary slower, and `cargo install` builds get no PGO. Your own flags go in `.cargo/config.toml` under `[target.<triple>] rustflags`, which cargo-pgo combines with its own; cargo-pgo overrides `[build] rustflags`.
 
 ## Concurrency
 
