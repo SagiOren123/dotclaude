@@ -10,7 +10,7 @@ Default: no comment. Before writing one, move the fact into code or an ADR when 
 Otherwise a comment is allowed only as one of these, at most one per logical block:
 
 - **Contract**, at a public or non-obvious head: only what the name and signature don't show. Never restate a parameter. Use the language's doc syntax and its sections (`# Errors`, `# Safety`, `Raises:`).
-- **Why**, anywhere: a reason the code can't show. One line; two only when the second carries a new fact.
+- **Why**, anywhere: a reason the code can't show, stated as the current constraint, not past-facing ("preserve the existing behavior"). One line; two only when the second carries a new fact.
 - **Workaround**: a shim, flag, or workaround you can't remove in this change needs one line naming its removal condition.
 - **Tag:** `SAFETY:`, a `TODO:` that names the task, a lint directive with its reason, a license header.
 

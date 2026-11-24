@@ -29,7 +29,11 @@ this file and `commit-check`: read them whole before the first commit.
   or reformats code leaves behavior unchanged and lands before the change it prepares. Run
   formatters on the lines you changed, not the whole file. New code is used in the commit that
   adds it: a series that lands unused layers and switches them on last makes `git bisect`
-  blame the switch.
+  blame the switch. For a change to existing behavior, a test that pins the current behavior
+  lands first and passes; the fix commit then updates its expectation, so its diff shows the
+  change (run the new expectation red against the unfixed code first; that run stays local).
+  When no passing test can pin the current behavior (a crash, a hang), the test lands with the
+  fix.
 - **Body**, when the subject alone doesn't say why: open with the problem, as the user sees it
   (the symptom, the error text trimmed to the lines that matter), then why this approach and
   any cost that isn't obvious. A performance claim carries its numbers. Leave out what the diff
