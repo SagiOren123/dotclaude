@@ -20,8 +20,7 @@ this file and `commit-check`: read them whole before the first commit.
 - **Area** names what the commit changes: a skill, rule, or top-level path (`docs(rust-rules):`,
   `fix(sync.sh):`). Omit it, with its parentheses, only for a repo-wide change (`chore:`).
 - **Subject:** imperative ("Add"), capitalized after the prefix, no period. It completes "If
-  applied, this commit will …" and says what changes, not which file. Aim for 50 characters; 72
-  is the limit, prefix included.
+  applied, this commit will …" and says what changes, not which file.
 - **Breaking change:** a `!` before the colon (`feat(sync.sh)!:`, `refactor!:`) marks a commit
   that breaks existing use, of any type. The body says what breaks and how to adapt.
 - **One change per commit.** A subject that needs "and" or ", " for a second change is two
@@ -34,7 +33,7 @@ this file and `commit-check`: read them whole before the first commit.
 - **Body**, when the subject alone doesn't say why: open with the problem, as the user sees it
   (the symptom, the error text trimmed to the lines that matter), then why this approach and
   any cost that isn't obvious. A performance claim carries its numbers. Leave out what the diff
-  shows. Wrap at 72; never break a URL or a trailer line.
+  shows. Wrap the body; never break a URL or a trailer line.
 - **Self-contained:** the body must make sense with every link dead. Summarize the discussion
   or issue it rests on, then link it with a `Link:` trailer.
 - **Refer to a commit** by its 12-char hash and quoted subject: `<hash> ("<subject>")`. A
@@ -58,7 +57,7 @@ A heading appears only when its section has content; a small PR can be the openi
 Evidence section of one line, and the checklist when steps are left.
 
 ```markdown
-<The problem and why this change fixes it, 1–3 sentences; for a batch, also why these
+<The problem and why this change fixes it; for a batch, also why these
  changes travel together. In a stack, add a line: its place and merge order ("Base of #32,
  #33; merge first."), and what happens to any PR it replaces.>
 
