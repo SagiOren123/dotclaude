@@ -21,7 +21,7 @@ Change the wording, never the meaning. Every section, list, threshold, rank, and
 
    Done when the diff exists and the shift list is written, before step 4 starts.
 
-4. **Blind verify.** Spawn a fresh subagent with only the original files (`git show HEAD:<path>`) and the diff, not your shift list. It reports each changed line whose meaning shifted, with minor or material. Show both lists side by side, and name every material shift only the subagent found.
+4. **Blind verify.** Spawn a fresh subagent with only the original files (`git show HEAD:<path>`) and the diff, not your shift list. It reports each changed line whose meaning shifted, with minor or material. Show both lists side by side, and name every material shift only the subagent found. Before accepting a material rating for a deletion the subagent calls lost, search for the instruction's home in other words: it searches by the old wording and misses a paraphrase.
 
    Done when both lists are shown.
 
