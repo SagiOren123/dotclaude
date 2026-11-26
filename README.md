@@ -28,7 +28,7 @@ The tag `archive-final` marks the last tree with the old `archive/` folder; `git
 
 ## What sync.sh does not do
 
-- It never touches files in `~/.claude` that it didn't link. Tools installed by their own setup guides (codegraph, graphify, archify) and Claude Code's own `skills/synced/` stay as they are.
+- It never touches files in `~/.claude` that it didn't link.
 - It doesn't manage marketplace plugins such as hookify; enable and disable those in Claude Code.
 - It doesn't wire hooks into `~/.claude/settings.json`. It links the hook scripts; adding them to `settings.json` is manual.
 - It doesn't update vendored skills. To refresh one, copy it again from its clone in `repos/` (see [`REPOS.md`](REPOS.md)).

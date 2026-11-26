@@ -20,16 +20,6 @@ git clone --depth=1 https://github.com/humanlayer/skills.git humanlayer-skills
 git clone --depth=1 https://github.com/cursor/plugins.git cursor-plugins
 ```
 
-## External tools
-
-These are installed with each project's own setup guide, not by `sync.sh`. The clones are for reading the docs and source.
-
-```bash
-git clone --depth=1 https://github.com/colbymchenry/codegraph.git
-git clone --depth=1 https://github.com/Graphify-Labs/graphify.git
-git clone --depth=1 https://github.com/tt-a1i/archify.git
-```
-
 ## Reference only
 
 Reading material; nothing is copied from these.

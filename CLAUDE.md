@@ -20,4 +20,4 @@ Personal Claude Code setup. The folder a tool sits in decides whether it is inst
 - **Packages** (`config/skills/<pkg>/`) install flat with no prefix and refer to their sibling skills by name. Move a package as one unit, or the name references break.
 - **Skills:** keep the frontmatter `description` short but keep its trigger keywords. Behavior that should always apply belongs in `config/rules/`, not in a skill.
 - **Links:** inside installable files, refer to another skill by its name ("the `py-rules` skill"), never by a repo path. A relative path breaks once the file is read through `~/.claude/`.
-- **Not managed here:** codegraph, graphify and archify (each installed by its own setup guide), marketplace plugins (managed in Claude Code), and `~/.claude/skills/synced/` (claude.ai account skills). See the External tools section of [`config/index.md`](config/index.md).
+- **Not managed here:** marketplace plugins (managed in Claude Code) and `~/.claude/skills/synced/` (claude.ai account skills).
