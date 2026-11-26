@@ -47,9 +47,10 @@ The **done question** is what observable result the user will accept as finished
 2. Write `spec/<slug>/plan.md`.
 3. Probe each claim the Design makes about how existing code, a library or the language behaves: read its source, or run a one-line probe (`python3 -c 'print(round(2.5))'` prints `2`, so `round` does not round half up). Rewrite every claim the probe refutes, and the tasks built on it.
 4. Review each task before the user sees it, and fix what fails: its skill matches the table in plan-format.md; it fits one fresh context; its place in the order is forced; it should not merge with or split from a neighbour. A criterion no task can turn green means the spec is wrong: return to step 2.
-5. Run `spec-state check` and fix each finding.
-6. Show the plan, name any review answer you were unsure of, and ask: approve, or revise.
-7. Commit the approved `plan.md` alone, behind the check, in one command: `~/.claude/bin/spec-state check && git add spec/<slug>/plan.md && git commit -m 'docs(<slug>): Add plan'`.
+5. Start one subagent briefed with [reader.md](reader.md), its placeholders filled. Handle each finding as the `delegation` rule says; if one shows the spec is wrong, return to step 2.
+6. Run `spec-state check` and fix each finding.
+7. Show the plan, the reader's paraphrase, each reader finding you did not fix with its reason, and any review answer you were unsure of, and ask: approve, or revise.
+8. Commit the approved `plan.md` alone, behind the check, in one command: `~/.claude/bin/spec-state check && git add spec/<slug>/plan.md && git commit -m 'docs(<slug>): Add plan'`.
 
 *Done:* `spec-state` prints `state: building` with `next:` the first task, and `spec-state check` exits 0.
 

@@ -41,6 +41,7 @@ Near-miss pair: renaming a field across its call sites is a direct edit (behavio
 
 ## Rules
 
+- A task leaves no design choice to `/build`: a signature, data shape, error strategy or dependency it needs is in Design or in the task.
 - Each task is a vertical slice: a narrow path through every layer it touches (schema, API, UI, tests) that its commands check on their own. Size it to fit one fresh context.
 - A wide refactor (one mechanical change across many call sites) cannot land as a green slice: expand (add the new form beside the old), migrate the call sites in batches, one task per batch and each green, then contract (delete the old form) once no caller remains.
 - Order: interfaces before implementations, fixtures before the tests that use them, a change that makes the next one easy before that change.

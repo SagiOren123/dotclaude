@@ -9,7 +9,7 @@ Short. No implementation detail: that belongs in `plan.md`. `spec-state check` e
 <2-3 sentences: who has the problem, the problem, and what will be true for them when it is solved.>
 
 ## Decisions
-- <decision the user settled> — <why>
+- <decision the user settled> — <why>; rejected: <alternative> (<concrete trade-off>)
 
 ## Assumptions
 - <default the spec relies on that the user has not confirmed> — <why this default>
