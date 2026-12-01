@@ -2,7 +2,7 @@
 
 Everything in `config/` is installed: `./sync.sh` symlinks it into `~/.claude/`. A file's presence here is what installs it; this index records what each item is and where it came from. To uninstall, delete the item (or a whole package folder) and its row, and re-run `./sync.sh`.
 
-Source `own` = written or kept here. A `repos/` source is a vendored copy of that upstream at that commit; refresh by copying from the clone in `repos/` (see `REPOS.md`). Upstream licenses: `LICENSES/`.
+Source `own` = written or kept here. A `repos/` source is a vendored copy of that upstream at that commit; refresh by copying from the clone in `repos/` (see `REPOS.md`). Upstream licenses: [`THIRD_PARTY_LICENSES.md`](../THIRD_PARTY_LICENSES.md).
 
 - [Installed](#installed)
   - [Skills](#skills)
