@@ -110,6 +110,26 @@ done
     exit "$EX_DATAERR"
 }
 
+# --- tool types: where each one links in CLAUDE_HOME ----------------------------
+# LINK_DIR: the directory its link goes in ("." = top level, empty = not linked).
+declare -rA LINK_DIR=([skill]=skills [rule]=rules [agent]=agents [hook]=hooks [home]=.)
+
+# tools — print "<type><TAB><path under config/>" for every tool in config/ that links.
+tools() (
+    cd "$CONFIG" || exit
+    shopt -s nullglob
+    find skills -name SKILL.md -printf 'skill\t%h\n'
+    local type entry
+    for type in rule agent hook; do
+        for entry in "${type}s"/*; do
+            printf '%s\t%s\n' "$type" "$entry"
+        done
+    done
+    for entry in home/*; do
+        printf 'home\t%s\n' "$entry"
+    done
+)
+
 # --- build the wanted set: target path -> source path --------------------------
 declare -A want=()
 add() { # add <target> <source>
@@ -120,19 +140,13 @@ add() { # add <target> <source>
     want[$1]=$2
 }
 
-while IFS= read -r -d '' skill_md; do
-    dir=$(dirname "$skill_md")
-    add "$CLAUDE_HOME/skills/$(basename "$dir")" "$dir"
-done < <(find "$CONFIG/skills" -name SKILL.md -print0)
-
-for kind in rules agents hooks; do
-    for f in "$CONFIG/$kind"/*; do
-        [[ -e "$f" ]] && add "$CLAUDE_HOME/$kind/$(basename "$f")" "$f"
-    done
-done
-for f in "$CONFIG/home"/*; do
-    [[ -e "$f" ]] && add "$CLAUDE_HOME/$(basename "$f")" "$f"
-done
+inventory=$(tools)
+while IFS=$'\t' read -r type path; do
+    dir=${LINK_DIR[$type]:-}
+    [[ -n "$dir" ]] || continue
+    target="$CLAUDE_HOME/$dir/${path##*/}"
+    add "${target/\/.\//\/}" "$CONFIG/$path"
+done <<<"$inventory"
 
 # --- link ------------------------------------------------------------------------
 for target in "${!want[@]}"; do
@@ -166,8 +180,11 @@ for target in "${!want[@]}"; do
 done
 
 # --- prune repo symlinks that are no longer wanted -------------------------------
-for dir in skills rules agents hooks; do
+mapfile -t link_dirs < <(printf '%s\n' "${LINK_DIR[@]}" | sort -u)
+for dir in "${link_dirs[@]}"; do
+    [[ -n "$dir" ]] || continue
     for target in "$CLAUDE_HOME/$dir"/*; do
+        target=${target/\/.\//\/}
         [[ -L "$target" ]] || continue
         [[ "$(readlink "$target")" == "$ROOT"/* ]] || continue
         [[ -n "${want[$target]:-}" ]] && continue
@@ -175,13 +192,6 @@ for dir in skills rules agents hooks; do
         say "- ${target#"$CLAUDE_HOME"/}"
         n_prune=$((n_prune + 1))
     done
-done
-for target in "$CLAUDE_HOME"/*; do
-    if [[ -L "$target" && "$(readlink "$target")" == "$ROOT"/* && -z "${want[$target]:-}" ]]; then
-        run rm "$target"
-        say "- ${target#"$CLAUDE_HOME"/}"
-        n_prune=$((n_prune + 1))
-    fi
 done
 
 n_warn=0

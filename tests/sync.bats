@@ -131,6 +131,14 @@ sync() {
     [[ ! -e "$CLAUDE_HOME/skills" ]]
 }
 
+@test "an empty type folder still syncs the rest" {
+    rm -r "${C:?}/home" "${C:?}/hooks"
+    sed -i '/hooks\/h1/d' "$C/index.md"
+    sync
+    [[ "$status" -eq 0 ]]
+    [[ "$stderr" == *"linked=4 "* ]]
+}
+
 @test "a missing config/skills exits 65" {
     rm -r "$C/skills"
     sync
