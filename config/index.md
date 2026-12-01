@@ -113,6 +113,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 | evidence.md | [`rules/evidence.md`](rules/evidence.md) | own | Proof before done, failure report contract, absence control, retry limit, root-cause candidates |
 | git-workflow.md | [`rules/git-workflow.md`](rules/git-workflow.md) | own (from [cbea.ms/git-commit](https://cbea.ms/git-commit/), [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and the kernel's [submitting-patches](https://docs.kernel.org/process/submitting-patches.html); PR evidence and door from [skills](https://github.com/mattpocock/skills) `skills/engineering/pr` @ abeeaf9) | Work on the current branch, commit message format, and the PR workflow |
 | information-report.md | [`rules/information-report.md`](rules/information-report.md) | own | Concise chat replies and the hand-back shape (`Result:` line first); excludes code, commits, briefs |
+| pushback.md | [`rules/pushback.md`](rules/pushback.md) | own | Object before acting: counter-proposal first, report wrong earlier decisions, hold position without new facts |
 | single-source-of-truth.md | [`rules/single-source-of-truth.md`](rules/single-source-of-truth.md) | own | One meaning, one place — edit the canonical source; treat restatements as caches |
 
 ## Agents
