@@ -1,10 +1,10 @@
-# OBEY Refactoring by Martin Fowler
+# Refactoring (Martin Fowler)
 
 Full unabridged rule set. Source: [agent-rules-books/refactoring](https://github.com/ciembor/agent-rules-books/tree/main/refactoring), `full` release version. `SKILL.md` in this directory carries the `mini` version for everyday use — read this only for deep audits or when the mini version doesn't resolve an edge case.
 
 ## Purpose
 
-This repository follows the discipline of **Refactoring** in the sense of Martin Fowler:
+Code you change follows the discipline of **Refactoring** in the sense of Martin Fowler:
 improve the internal structure of code **without changing its observable behavior**.
 
 All code generation, edits, and reviews must optimize for:

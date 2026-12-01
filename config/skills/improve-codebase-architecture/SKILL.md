@@ -10,7 +10,7 @@ Surface architectural friction and propose **deepening opportunities** — refac
 
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
-- Run the `/codebase-design` skill for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion — don't drift into "component," "service," "API," or "boundary."
+- Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion — don't drift into "component," "service," "API," or "boundary."
 - The domain language in `GLOSSARY.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command must not re-litigate.
 
 ## Review premises
@@ -52,7 +52,7 @@ Apply the **deletion test** to anything you suspect is shallow: would deleting i
 - **"X is untested"** — grep *every* file the test could live in, not the one named after the code. A cross-cutting test usually lives on the other side of the seam. Then run the suite and read the test names. Prefer "the corpus is too kind" over "no test exists" when round-trips exist but fixtures are benign.
 - **"These N call sites do the same thing"** — read all N. Shared *comments* are not shared *code*; the surrounding logic is where they diverge, and divergence is what decides whether the extraction is deep or shallow. Downgrade or narrow the candidate when only a subset is identical.
 - **"This is broken"** — reproduce it at the CLI, in a temp dir, and **paste the actual output into the card**. A reproduced bug is worth more than five inferred ones.
-- **"This is pre-existing"** — check out the old version (`git show <ref>:<path>`) and run it. Do not rely on `git stash`, which can fail silently and leave you testing the new code twice.
+- **"This is pre-existing"** — run the old version in a detached worktree (`git worktree add --detach <tmp dir> <ref>`), removed when done. Do not rely on `git stash`, which can fail silently and leave you testing the new code twice.
 
 A probe returning nothing is evidence about the probe, not about the codebase. "I looked and found nothing" is not "there is nothing" — write the latter only when the former was thorough.
 
@@ -101,7 +101,7 @@ No introduction paragraph at the top — repo, date, context chips (a single lin
 
 End with a **Top recommendation**: candidate name as an anchor link to its card, one sentence on why (prefer reproduced defects), optional order if candidates chain, and ask which to explore. Not an essay.
 
-**Use GLOSSARY.md vocabulary for the domain, and the `/codebase-design` vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service." If GLOSSARY.md / ADRs are absent, say so in header chips; invent no parallel glossary.
+**Use GLOSSARY.md vocabulary for the domain, and the `codebase-design` skill's vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service." If GLOSSARY.md / ADRs are absent, say so in header chips; invent no parallel glossary.
 
 **Tone lock** — use exactly: module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality. Never substitute: component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module). No hedging or throat-clearing.
 
@@ -111,14 +111,14 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, run the `/grilling` skill to walk the decision tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, call the Skill tool with "grilling" to walk the decision tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
-Side effects happen inline as decisions crystallize — run the `/domain-modeling` skill to keep the domain model current as you go:
+Side effects happen inline as decisions crystallize — call the Skill tool with "domain-modeling" to keep the domain model current as you go:
 
 - **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to `GLOSSARY.md`. Create the file lazily if it doesn't exist.
 - **Sharpening a fuzzy term during the conversation?** Update `GLOSSARY.md` right there.
 - **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing — skip ephemeral reasons ("not worth it right now") and self-evident ones.
-- **Want to explore alternative interfaces for the deepened module?** Run the `/codebase-design` skill and use its design-it-twice parallel sub-agent pattern.
+- **Want to explore alternative interfaces for the deepened module?** Call the Skill tool with "codebase-design" and use its design-it-twice parallel sub-agent pattern.
 
 ### 4. Revise the report once the work lands
 

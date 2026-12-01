@@ -80,7 +80,7 @@ Kill if cold, bounded trivial, already batched, required, immaterial, alternativ
 **P0** — unbounded growth, missing backpressure, blocking shared workers / event-loop, starvation, retry amplification, severe concurrency/resource hazard.
 **P1** — O(n²)+, N+1, repeated full aggregate/sort, multiplicative remote work, excessive data movement.
 **P2** — material hot-path churn/copy/parse (needs strong hot evidence).
-Rank P0–P2 only. Cap **7** findings; prefer fewer.
+Rank P0–P2 only. Report at most **7** findings, highest rank first; list any further finding that clears the Bar in one line under Measure next.
 
 ```markdown
 # Static performance analysis: <scope>

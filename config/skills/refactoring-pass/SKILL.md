@@ -3,7 +3,7 @@ name: refactoring-pass
 description: Fowler-style refactoring — small-step, behavior-preserving. Use for a refactoring pass, cleanup around a change, or structural friction; use legacy-code-changes first if tests are weak.
 ---
 
-# OBEY Refactoring by Martin Fowler
+# Refactoring (Martin Fowler)
 
 ## Primary bias to correct
 

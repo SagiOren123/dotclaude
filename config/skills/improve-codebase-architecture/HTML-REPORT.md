@@ -1084,7 +1084,7 @@ In `.reco-body`, code spans use `<span class="code">`.
 
 ## Tone
 
-Plain English, concise — architectural nouns and verbs come straight from `/codebase-design`. Concision is not an excuse to drift.
+Plain English, concise — architectural nouns and verbs come straight from the `codebase-design` skill. Concision is not an excuse to drift.
 
 **Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
 

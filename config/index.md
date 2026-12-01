@@ -122,7 +122,7 @@ Source `own` = written or kept here. A `repos/` source is a vendored copy of tha
 |---|---|---|---|
 | minimalist | [`agents/minimalist.md`](agents/minimalist.md) | own | Sufficiency. Use when scoping a feature, choosing between approaches, or asking "what's the smallest change?", "what shape should this take?", or "is this overbuilt?" — forward goal/design, not cleanup of existing waste. |
 | onboarding-audit | [`agents/onboarding-audit.md`](agents/onboarding-audit.md) | own | Cold-start audit of a repo. Use when inheriting a repo, or to check that a repo can be built, tested, and run from its own docs by someone with no prior knowledge. |
-| sniff-detective | [`agents/sniff-detective.md`](agents/sniff-detective.md) | own | Waste. Use proactively after writing or modifying code, when reviewing diffs, or when asked to deslop — existing waste/mistakes in the tree, not "what's enough for the goal". |
+| sniff-detective | [`agents/sniff-detective.md`](agents/sniff-detective.md) | own | Waste. Use when reviewing a diff or a finished change for waste, or when asked to deslop — existing waste/mistakes in the tree, not "what's enough for the goal". |
 
 ## Hooks
 

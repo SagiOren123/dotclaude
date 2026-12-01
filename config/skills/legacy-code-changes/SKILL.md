@@ -3,7 +3,7 @@ name: legacy-code-changes
 description: Feathers-style legacy changes — characterization tests and seams before redesign. Use when behavior is unclear, tests are weak/missing, or seams are blocked; use refactoring-pass once tests exist.
 ---
 
-# OBEY Working Effectively with Legacy Code by Michael Feathers
+# Working Effectively with Legacy Code (Michael Feathers)
 
 ## Primary bias to correct
 

@@ -1,10 +1,10 @@
-# OBEY Working Effectively with Legacy Code by Michael Feathers
+# Working Effectively with Legacy Code (Michael Feathers)
 
 Full unabridged rule set. Source: [agent-rules-books/working-effectively-with-legacy-code](https://github.com/ciembor/agent-rules-books/tree/main/working-effectively-with-legacy-code), `full` release version. `SKILL.md` in this directory carries the `mini` version for everyday use — read this only for deep audits or when the mini version doesn't resolve an edge case.
 
 ## Purpose
 
-This repository follows the discipline of **Working Effectively with Legacy Code** in the sense of Michael Feathers:
+Code you change follows the discipline of **Working Effectively with Legacy Code** in the sense of Michael Feathers:
 make risky existing code changeable by gaining understanding, creating seams, and establishing tests.
 
 All code generation, edits, and reviews must optimize for:

@@ -23,4 +23,4 @@ Readers of the data rather than the symbol (a returned JSON field, a DB column, 
 ## Rules
 
 - Every claim is certain, likely, unlikely, or unverified, with its reason in the same sentence.
-- The report edits no code; a break found this way goes back to Build.
+- The report edits no code; a break found this way is fixed as its own change.

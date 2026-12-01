@@ -14,7 +14,8 @@ What to settle before writing code, and how far a change may reach.
     or the config): read it back first.
 - **Readback:** the question in one line and what result would answer it, checked against where the
   task came from (my words, the note it was spun out of), not only the task text. Then wait for go.
-  Why: a brief that carried a task missing my intent ran a whole trial on the wrong question.
+  Why: task text can carry the task but not my intent, and a brief built from it spends the whole run
+  on the wrong question.
 - Bulk or unsafe actions (many files, many records, outbound calls): cap the batch, dry-run first, halt on the
   first unexpected result. For edits beyond a few you can see at a glance, script it: do the first unit by
   hand, run the script on it, diff the two, then run the rest.
