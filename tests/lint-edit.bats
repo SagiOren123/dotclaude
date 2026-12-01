@@ -7,7 +7,9 @@ setup() {
     HOOK="${BATS_TEST_DIRNAME}/../config/hooks/lint-edit"
     STUBS="$BATS_TEST_TMPDIR/stubs"
     cd "$BATS_TEST_TMPDIR" || exit 1
+    # shellcheck disable=SC2016 # literal script text, not an expansion
     printf '#!/usr/bin/env bash\nset -euo pipefail\nprintf "%%s\\n" "$1"\n' >clean
+    # shellcheck disable=SC2016 # literal script text, not an expansion
     printf '#!/usr/bin/env bash\necho $1\n' >lint
     printf '# notes\n' >README.md
 }
@@ -130,6 +132,7 @@ stub() {
 
 @test "a ruff finding exits 2 with the finding on stderr" {
     mkdir -p py/src && : >py/pyproject.toml && printf 'import os\n' >py/src/m.py
+    # shellcheck disable=SC2016 # literal stub script text, not an expansion
     stub py/.venv/bin/ruff '[[ $1 == check ]] && { printf "src/m.py:1:8: F401 unused\n"; exit 1; }; exit 0'
     hook_input py/src/m.py
     run --separate-stderr "$HOOK" <in.json
@@ -155,6 +158,7 @@ stub() {
 
 @test "a clippy finding exits 2 with the finding on stderr" {
     mkdir -p rs/src && : >rs/Cargo.toml && printf 'fn main() { let x = 1; }\n' >rs/src/main.rs
+    # shellcheck disable=SC2016 # literal stub script text, not an expansion
     stub "$STUBS/cargo" '[[ $1 == clippy && $2 != --version ]] && { printf "src/main.rs:1:17: error: unused variable\n" >&2; exit 101; }; exit 0'
     hook_input rs/src/main.rs
     run --separate-stderr env PATH="$STUBS:$(path_without)" "$HOOK" <in.json

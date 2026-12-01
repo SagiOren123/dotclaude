@@ -254,6 +254,7 @@ MD
 
 @test "a criterion whose Verify is not a command is flagged at the criterion" {
     write_spec
+    # shellcheck disable=SC2016 # literal Markdown text, not an expansion
     sed -i 's/^  - Verify: `python3 -m unittest tests.test_discount.DiscountTest.test_above`/  - Verify: observe the error/' spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
     [[ "$status" -eq 1 ]]
@@ -263,6 +264,7 @@ MD
 
 @test "a second Verify on one criterion is flagged" {
     write_spec
+    # shellcheck disable=SC2016 # literal Markdown text, not an expansion
     sed -i '11a\  - Verify: `true`' spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
     [[ "$status" -eq 1 ]]
@@ -389,10 +391,12 @@ MD
 @test "a fifth phase is flagged" {
     write_spec
     {
+        # shellcheck disable=SC2016 # literal Markdown text, not an expansion
         printf '# Plan: Discount\n\nSuite: `true`\n\n## Tasks\n'
         printf '\n### Phase %s\n- [ ] T%s: Step %s (AC-1)\n  - Skill: tdd\n- [ ] CHECKPOINT\n' 1 1 1
         local n
         for n in 2 3 4 5; do
+            # shellcheck disable=SC2016 # literal Markdown text, not an expansion
             printf '\n### Phase %s\n- [ ] T%s: Step %s\n  - Skill: direct edit\n  - Verify: `true`\n- [ ] CHECKPOINT\n' "$n" "$n" "$n"
         done
     } >spec/discount/plan.md
@@ -404,6 +408,7 @@ MD
 
 @test "findings name the location, never the text" {
     write_spec
+    # shellcheck disable=SC2016 # literal Markdown text, not an expansion
     sed -i 's/^  - Verify: `python3 -m unittest tests.test_discount.DiscountTest.test_above`/  - Verify: hunter2/' spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
     [[ "$status" -eq 1 ]]

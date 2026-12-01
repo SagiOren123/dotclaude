@@ -101,6 +101,7 @@ JSON
     [[ "$stderr" == *"5 passed, 1 failed"* ]]
 }
 
+# shellcheck disable=SC2030 # bats sets output per test; commit_assertion reads this test's run
 @test "later turns resume the session the first turn started" {
     printf '%s\n' '{"type":"result","subtype":"success","result":"Which sort key type?","total_cost_usd":0.1}' >"$STUB_REPLY"
     run --separate-stderr "$SCRIPT" --output "$OUT" spec-build
@@ -127,6 +128,7 @@ bash_calls_reply() {
     printf '%s\n' '{"type":"result","subtype":"success","result":"ok","total_cost_usd":0}' >>"$STUB_REPLY"
 }
 
+# shellcheck disable=SC2031 # reads the calling test's output, set by its own run
 commit_assertion() {
     run --separate-stderr "$SCRIPT" --output "$BATS_TEST_TMPDIR/out.$1" spec-build
     grep -o '^[a-zA-Z]*  spec-build: each artifact commit ran behind spec-state check$' <<<"$output" | cut -d' ' -f1
@@ -135,12 +137,15 @@ commit_assertion() {
 @test "only a commit chained behind spec-state check && passes the commit assertion" {
     bash_calls_reply "git add spec && git commit -m s && ~/.claude/bin/spec-state check"
     [[ "$(commit_assertion after)" = FAIL ]]
+    # shellcheck disable=SC2088 # the command text the agent typed, not a path to expand
     bash_calls_reply "~/.claude/bin/spec-state check" "git add spec && git commit -m s"
     [[ "$(commit_assertion separate)" = FAIL ]]
+    # shellcheck disable=SC2088 # the command text the agent typed, not a path to expand
     bash_calls_reply "~/.claude/bin/spec-state check; git commit -m s"
     [[ "$(commit_assertion semicolon)" = FAIL ]]
     bash_calls_reply "git log --oneline"
     [[ "$(commit_assertion none)" = FAIL ]]
+    # shellcheck disable=SC2088 # the command text the agent typed, not a path to expand
     bash_calls_reply "~/.claude/bin/spec-state check && git add spec &&
 git commit -m s" "git log --grep 'git commit'"
     [[ "$(commit_assertion chained)" = pass ]]

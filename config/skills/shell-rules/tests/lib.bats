@@ -1,10 +1,10 @@
 #!/usr/bin/env bats
 # Tests for lib/. Run: bats tests/lib.bats
+# shellcheck disable=SC1091 # lib/ is sourced through $LIB, which shellcheck cannot follow
 
 bats_require_minimum_version 1.5.0
 setup() {
     LIB="${BATS_TEST_DIRNAME}/../lib"
-    # shellcheck source=/dev/null
     . "$LIB/sysexits.sh"
     . "$LIB/color.sh"
     . "$LIB/log.sh"
@@ -126,15 +126,15 @@ require_lock "$d/lock"
 bash -c 'touch "\$1/started"; sleep 1; if [[ -d \$1/lock ]]; then echo held; else echo released; fi > "\$1/seen"' _ "$d"
 EOF
     bash "$d/s.sh" &
-    local pid=$! st=0 i
-    for i in {1..50}; do
+    local pid=$! st=0
+    for _ in {1..50}; do
         [[ -e "$d/started" ]] && break
         sleep 0.1
     done
     kill -TERM "$pid"
     wait "$pid" 2>/dev/null || st=$?
     # Without the TERM trap the script exits at once and the child outlives it.
-    for i in {1..30}; do
+    for _ in {1..30}; do
         [[ -e "$d/seen" ]] && break
         sleep 0.1
     done

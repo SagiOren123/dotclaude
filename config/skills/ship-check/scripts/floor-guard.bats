@@ -251,6 +251,7 @@ setup() {
 }
 
 @test "a pattern quoted in prose is not a finding" {
+    # shellcheck disable=SC2016 # literal Markdown text, not an expansion
     printf 'Add `# noqa` and `it.skip(` only with a reason; never `todo!()`.\n' >tests/NOTES.md
     printf 'skip\n' >notes.txt
     run --separate-stderr "$SCRIPT" --base base
