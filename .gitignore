@@ -3,3 +3,5 @@
 repos/*
 research/*
 AGENTS.md
+
+config/home/settings.json

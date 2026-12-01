@@ -6,7 +6,7 @@ Personal Claude Code setup. The folder a tool sits in decides whether it is inst
 |---|---|
 | `config/` | The installed set. `./sync.sh` symlinks it into `~/.claude`. Index: [`config/index.md`](config/index.md) |
 | `sync.sh` | Links `config/` into `~/.claude`, prunes links whose target left `config/`, reinstalls local plugins. `./sync.sh --help` |
-| `config/home/` | Files linked to the top level of `~/.claude` (`CLAUDE.md`, `cli-tools.md`, `statusline.sh`, `bin/` scripts) |
+| `config/home/` | Files linked to the top level of `~/.claude` (`CLAUDE.md`, `cli-tools.md`, `statusline.sh`, `bin/` scripts, and your own `settings.json` if present: gitignored) |
 | `config/plugins/` | Local plugins, served by the `dotclaude` marketplace ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)) |
 | `repos/` | Gitignored upstream clones that `config/` vendors from. Clone list: [`REPOS.md`](REPOS.md) |
 | `docs/` | The work pipeline: its flow map ([`docs/flow.md`](docs/flow.md)) and its checks ([`docs/checks.md`](docs/checks.md)) |

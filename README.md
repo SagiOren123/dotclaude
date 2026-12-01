@@ -30,7 +30,7 @@ The tag `archive-final` marks the last tree with the old `archive/` folder; `git
 
 - It never touches files in `~/.claude` that it didn't link.
 - It doesn't manage marketplace plugins such as hookify; enable and disable those in Claude Code.
-- It doesn't wire hooks into `~/.claude/settings.json`. It links the hook scripts; adding them to `settings.json` is manual.
+- It doesn't wire hooks. It links the hook scripts, and your own `config/home/settings.json` if present (gitignored); add a hook to `settings.json` by hand. Each run warns when a script in `config/hooks/` and the hooks in `settings.json` disagree.
 - It doesn't update vendored skills. To refresh one, copy it again from its clone in `repos/` (see [`REPOS.md`](REPOS.md)).
 
 ## Layout
