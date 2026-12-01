@@ -1,0 +1,6 @@
+# The shell-rules skill's Gate, so the pre-commit hook's plain `shellcheck -x` matches the lint-edit hook.
+source-path=SCRIPTDIR
+source-path=SCRIPTDIR/..
+enable=require-double-brackets
+enable=avoid-nullary-conditions
+enable=deprecate-which
