@@ -16,8 +16,11 @@ git clone --depth=1 https://github.com/mattpocock/skills.git
 git clone --depth=1 https://github.com/Yeachan-Heo/oh-my-claudecode.git
 git clone --depth=1 https://github.com/EveryInc/compound-engineering-plugin.git
 git clone --depth=1 https://github.com/blader/humanizer.git
-git clone --depth=1 https://github.com/humanlayer/skills.git humanlayer-skills
 git clone --depth=1 https://github.com/cursor/plugins.git cursor-plugins
+git clone --depth=1 https://github.com/ciembor/agent-rules-books.git
+git clone --depth=1 https://github.com/miqdadbadjuber/anti-slop.git
+git clone --depth=1 https://github.com/addyosmani/agent-skills.git
+git clone --depth=1 https://github.com/google/elephant-goldfish-model.git
 ```
 
 ## Reference only
@@ -25,10 +28,7 @@ git clone --depth=1 https://github.com/cursor/plugins.git cursor-plugins
 Reading material; nothing is copied from these.
 
 ```bash
-git clone --depth=1 https://github.com/ciembor/agent-rules-books.git   # sources for refactoring-pass and legacy-code-changes (config/)
-git clone --depth=1 https://github.com/miqdadbadjuber/anti-slop.git     # source for the code-comments rule (config/)
-git clone --depth=1 https://github.com/addyosmani/agent-skills.git       # floor-guard and eval ideas
-git clone --depth=1 https://github.com/google/elephant-goldfish-model.git # sources for the spec reader brief and the delegation findings rule (config/)
+git clone --depth=1 https://github.com/humanlayer/skills.git humanlayer-skills
 git clone --depth=1 https://github.com/agentskills/agentskills          # Agent Skills spec
 git clone --depth=1 https://github.com/karpathy/autoresearch.git
 git clone --depth=1 https://github.com/danyuchn/asd-ste100-skill.git    # evaluated, not adopted: the one-line prompt ties it
