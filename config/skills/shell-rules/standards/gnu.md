@@ -44,8 +44,8 @@ Operands are inputs. Outputs are flags. This prevents the `cp`-style ambiguity w
 
 If the program is part of a larger package, name the package in parentheses: `emacsserver (GNU Emacs) 19.30`.
 
-The bash idiom `PROGNAME="$(basename "$0")"` suits usage and error messages, where the user needs to see what they typed, and is wrong for `--version`. The three-constant pattern: [Help and version](../reference.md#help-and-version).
+The bash idiom `PROGNAME="$(basename "$0")"` suits usage and error messages, where the user needs to see what they typed, and is wrong for `--version`. The three-constant pattern: [Help and version](../reference/interface.md#help-and-version).
 
 ## `getopts` cannot do this
 
-Bash's `getopts` builtin implements POSIX Guideline 3: single alphanumeric option names only. TLCL, ch. 32: "`getopts` does not (easily) support long-format options." Bare `getopts` therefore cannot satisfy the GNU mandate for `--help` and `--version`. The two ways out, with tested code: [Argument parsing](../reference.md#argument-parsing).
+Bash's `getopts` builtin implements POSIX Guideline 3: single alphanumeric option names only. TLCL, ch. 32: "`getopts` does not (easily) support long-format options." Bare `getopts` therefore cannot satisfy the GNU mandate for `--help` and `--version`. The two ways out, with tested code: [Argument parsing](../reference/interface.md#argument-parsing).

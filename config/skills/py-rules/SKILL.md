@@ -9,11 +9,11 @@ Non-negotiable means you never drop one of these rules on your own judgement. Wh
 
 **Scope: the Python language, its type system, and its standard toolchain.** Web frameworks (FastAPI/Django/Flask) and their request/response typing are out; these rules hold in a CLI, a library, a data pipeline, or a service.
 
-Each section links its part of [reference.md](reference.md), which holds the reasons and worked examples; read that part when a case is borderline. Before stating a version, a PEP guarantee, or a tool option as fact, check it against [Sources](reference.md#sources).
+Each section links its part of [reference.md](reference.md), which holds the reasons and worked examples; read that part when a case is borderline. Before stating a version, a PEP guarantee, or a tool option as fact, check it against [Sources](reference/sources.md).
 
 ## Baseline
 
-[reference: Baseline](reference.md#baseline), [Tooling](reference.md#tooling)
+[reference: Baseline](reference/baseline.md), [Tooling](reference/tooling.md)
 
 - **Python 3.14**, the system interpreter here (3.15 is out since October 2026). Write the newest syntax the project's `requires-python` floor allows (3.14 for a new project), with no compatibility shims for older versions.
 - **Lints are the rules:** [templates/tools.toml](templates/tools.toml), the ruff selection plus `mypy` strict and its opt-ins. Fix the code a lint flags. To quiet one on one line, give its code and the reason: `# noqa: TID251  # why`, `# type: ignore[arg-type]  # why`.
@@ -21,7 +21,7 @@ Each section links its part of [reference.md](reference.md), which holds the rea
   - Existing code: keep its config and its strict checker (`pyright`/`basedpyright` strict stays). With no lint config, run the Gate on its config as it stands and propose the tables in the hand-back: appending them would flag code the task never touched.
 - **`uv`** manages the interpreter, env, and lockfile; **`ruff`** lints and formats; **`pytest`** runs tests. Not `pip` + `venv` + `black` + `isort` + `flake8`. `pyproject.toml` is the only config file.
 - **`src` layout**, tests under `tests/`, so tests import the installed package, not the working directory.
-- **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand. Before a release, audit it and import the built wheel outside the project ([how](reference.md#tooling)).
+- **Commit `uv.lock`**; change dependencies with `uv add`/`uv remove`, never by hand. Before a release, audit it and import the built wheel outside the project ([how](reference/tooling.md)).
 
 ## Gate
 
@@ -35,28 +35,28 @@ CI: `uv sync --locked`, then `ruff format --check` and `ruff check` without `--f
 
 ## Types
 
-[reference: Types](reference.md#types)
+[reference: Types](reference/types.md)
 
-- **At an untyped edge take `object` (or `dict[str, object]`) and narrow.** `Any` from an untyped call (`json.loads`) spreads silently, and no lint sees it ([Any vs object](reference.md#any-vs-object)).
+- **At an untyped edge take `object` (or `dict[str, object]`) and narrow.** `Any` from an untyped call (`json.loads`) spreads silently, and no lint sees it ([Any vs object](reference/types.md#any-vs-object)).
 - **Annotate at boundaries; infer locals**: parameters, public return types, and module-level or exported values.
-- **Read-only parameters take the widest abstract type** (`Sequence`, `Iterable`, `Mapping`); a `list[Sub]` is not a `list[Base]` ([why](reference.md#read-only-parameters)). Return the concrete type. A callback whose result you ignore is `Callable[..., object]`, not `Callable[..., None]`.
+- **Read-only parameters take the widest abstract type** (`Sequence`, `Iterable`, `Mapping`); a `list[Sub]` is not a `list[Base]` ([why](reference/types.md#read-only-parameters)). Return the concrete type. A callback whose result you ignore is `Callable[..., object]`, not `Callable[..., None]`.
 - **`Protocol` for structural contracts** when you only need the methods you call, not a base class.
-- **Narrow** with `isinstance`/`match`/`is None`/`TypeIs`. `TypeIs` over `TypeGuard`, unless the check is partial or the target is not a subtype of the parameter ([why](reference.md#generics-and-narrowing-notes)).
+- **Narrow** with `isinstance`/`match`/`is None`/`TypeIs`. `TypeIs` over `TypeGuard`, unless the check is partial or the target is not a subtype of the parameter ([why](reference/types.md#generics-and-narrowing-notes)).
 - **`Literal` for bare flags at a boundary, `Final` for constants, `NewType` for IDs** that share a runtime type but must not mix (`UserId` vs `OrderId`).
 
 ## Data modeling
 
-[reference: Data modeling](reference.md#data-modeling)
+[reference: Data modeling](reference/data-modeling.md)
 
-- **Model so illegal states are unrepresentable.** Booleans and optionals that can contradict each other are a union of variants, matched exhaustively. mypy's `exhaustive-match` fails a missing case; where a project lacks it, end the `match` in `assert_never` ([example](reference.md#exhaustive-unions)).
-- **Internal records are `@dataclass(frozen=True, slots=True)`**; mutability is a decision you justify. Never put `functools.cached_property` on such a record: a slotted class rejects it at runtime, and mypy misses it ([fix](reference.md#dataclass-and-enum-notes)).
+- **Model so illegal states are unrepresentable.** Booleans and optionals that can contradict each other are a union of variants, matched exhaustively. mypy's `exhaustive-match` fails a missing case; where a project lacks it, end the `match` in `assert_never` ([example](reference/data-modeling.md#exhaustive-unions)).
+- **Internal records are `@dataclass(frozen=True, slots=True)`**; mutability is a decision you justify. Never put `functools.cached_property` on such a record: a slotted class rejects it at runtime, and mypy misses it ([fix](reference/data-modeling.md#dataclass-and-enum-notes)).
 - **A named value set with behavior, or one you match exhaustively, is an `Enum`/`StrEnum`**, compared by member (`status is Status.OPEN`): a plain `Enum` member never equals its raw value.
 - **No untyped `dict` as a record**: a dataclass when you own the type, a `TypedDict` when you annotate a dict you don't.
-- **Validate external data once, at the boundary**, with pydantic v2, into a trusted internal type. pydantic does not leak into core signatures, and nothing downstream re-validates. A discriminated union is parsed with `TypeAdapter` (or a `RootModel`), never `.model_validate` on the union alias ([why](reference.md#pydantic-at-the-boundary)).
+- **Validate external data once, at the boundary**, with pydantic v2, into a trusted internal type. pydantic does not leak into core signatures, and nothing downstream re-validates. A discriminated union is parsed with `TypeAdapter` (or a `RootModel`), never `.model_validate` on the union alias ([why](reference/data-modeling.md#pydantic-at-the-boundary)).
 
 ## Code
 
-[reference: Code](reference.md#code)
+[reference: Code](reference/code.md)
 
 - **`try` wraps the one operation that can fail** and catches the specific exception it raises.
 - **No `assert` outside tests** for a precondition or anything the code relies on: `python -O` strips it. Raise (`ValueError` for a violated precondition); ruff `S101` enforces it.
@@ -68,11 +68,11 @@ CI: `uv sync --locked`, then `ruff format --check` and `ruff check` without `--f
 
 ## Typed libraries (schema, codec, builder)
 
-A library whose *callers* depend on the types it infers has a stricter bar. [reference: Typed libraries](reference.md#typed-libraries) owns it, with [templates/result.py](templates/result.py), and its [Done when](reference.md#done-when) list is the done-check.
+A library whose *callers* depend on the types it infers has a stricter bar. [reference: Typed libraries](reference/typed-libraries.md) owns it, with [templates/result.py](templates/result.py), and its [Done when](reference/typed-libraries.md#done-when) list is the done-check.
 
 ## Testing
 
-[reference: Testing](reference.md#testing), [templates/example_test.py](templates/example_test.py). Language-neutral test rules are the `tdd` skill's.
+[reference: Testing](reference/testing.md), [templates/example_test.py](templates/example_test.py). Language-neutral test rules are the `tdd` skill's.
 
 - **pytest**: plain `assert`, fixtures for setup, `@pytest.mark.parametrize` for input/output variation, `tmp_path`/`monkeypatch` instead of the real filesystem or environment.
 - **`assert_type` pins public return types** and fails on `Any`, which a typed assignment (`x: User = untyped()`) silently accepts.

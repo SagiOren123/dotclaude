@@ -9,11 +9,11 @@ Non-negotiable: never drop a rule on your own judgement. Where the project's con
 
 **Scope:** the language, std, and cargo, for CLIs and small libraries. For code bound to an async runtime or framework, say so and apply only Gate and Errors.
 
-Details and evidence: [reference.md](reference.md). When unsure of an API, lint, or edition fact, check [Sources](reference.md#sources).
+Details and evidence: [reference.md](reference.md). When unsure of an API, lint, or edition fact, check [Sources](reference/sources.md).
 
 ## Baseline
 
-- **Edition 2024**, stable toolchain, `rust-version` = the oldest toolchain you support (let chains need 1.88). Use `let` chains, std `LazyLock`/`OnceLock`, `use<..>` to narrow RPIT captures, `cfg_select!` (1.95+), `std::mem::DropGuard` for a scope guard (1.100+). Traps that compile: [Edition 2024](reference.md#edition-2024).
+- **Edition 2024**, stable toolchain, `rust-version` = the oldest toolchain you support (let chains need 1.88). Use `let` chains, std `LazyLock`/`OnceLock`, `use<..>` to narrow RPIT captures, `cfg_select!` (1.95+), `std::mem::DropGuard` for a scope guard (1.100+). Traps that compile: [Edition 2024](reference/edition-2024.md).
 - **Lints are the rules:** [templates/lints.toml](templates/lints.toml) and [templates/clippy.toml](templates/clippy.toml). Fix the code a lint flags. To quiet one on one item: `#[expect(lint, reason = "…")]`, never `#[allow]`.
   - New crate (fresh `cargo new`, or `src/` holding only a stub) with no `[lints]`: from its root, `cat <skill dir>/templates/lints.toml >> Cargo.toml && cat <skill dir>/templates/clippy.toml >> clippy.toml`. Workspace: at the root, `sed 's/^\[lints\./[workspace.lints./' <skill dir>/templates/lints.toml >> Cargo.toml`, the same `clippy.toml` append, and `printf '\n[lints]\nworkspace = true\n' >> Cargo.toml` in each member.
   - Existing code: keep its `[lints]`. With none, run the Gate on its config as it stands and propose the lints in the hand-back: appending them would flag code the task never touched.
@@ -36,11 +36,11 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. A crate with f
 | Published library, internals included | `thiserror` (or hand-written) enum, `#[non_exhaustive]`, `Error + Send + Sync + 'static` | `Display` lowercase, no trailing period |
 | Application: a binary and its internal crates | `anyhow::Result` | `.context()` / `.with_context(\|\| …)` on each `?` across I/O or parsing, naming what failed |
 
-- **Untrusted input:** parse it once at the boundary (`FromStr`/`TryFrom`) into a newtype with a private field and getters. Then `.get()`, not indexing; `checked_*` (or `saturating_*`/`wrapping_*` where intended) on sizes and arithmetic: release builds wrap silently. Deserializing with serde: first read [Deserializing](reference.md#deserializing).
+- **Untrusted input:** parse it once at the boundary (`FromStr`/`TryFrom`) into a newtype with a private field and getters. Then `.get()`, not indexing; `checked_*` (or `saturating_*`/`wrapping_*` where intended) on sizes and arithmetic: release builds wrap silently. Deserializing with serde: first read [Deserializing](reference/deserializing.md).
 - **Every `Err` is propagated (`?`) or handled** in an `else` or `match` arm. These drop it silently: `if let Ok(x) = f()` with no `else`; `filter_map(Result::ok)` or `.flatten()` over `Result`s from `lines()`, `read_dir`, or WalkDir; and the `map_while(Result::ok)` that clippy's `lines_filter_map_ok` suggests, which stops at the first error.
 - **An error variant with a cause** (`#[source]`/`#[from]`) leaves the cause out of its `#[error("…")]` text, or is `#[error(transparent)]`: chain printers (`{:#}`, `Caused by:`) print it again.
 - **Broken invariant** the types can't rule out (poisoned lock, a literal that must parse): `.expect("why it holds")` under `#[expect(clippy::expect_used, reason = "…")]`. Never mask it with `unwrap_or_default` or `PoisonError::into_inner`.
-- **`panic::catch_unwind` only inside an exported `extern "C"` fn** ([Unsafe and FFI](reference.md#unsafe-and-ffi)): it does nothing under `panic = "abort"`, so never rely on it to recover.
+- **`panic::catch_unwind` only inside an exported `extern "C"` fn** ([Unsafe and FFI](reference/unsafe-and-ffi.md)): it does nothing under `panic = "abort"`, so never rely on it to recover.
 - **`# Panics`** on every public fn that can panic, indexing and division included: `missing_panics_doc` sees only explicit panics. Doc examples use `?`, ending in a hidden `# Ok::<(), Box<dyn std::error::Error>>(())` line.
 
 ## I/O
@@ -65,10 +65,10 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. A crate with f
 - Hold a secret in `secrecy::SecretString` (redacted `Debug`, zeroized on drop), or hand-write `Debug` to redact it. Compare secrets with `subtle::ConstantTimeEq`, not `==`.
 - `Drop` never panics; fallible teardown is `close(self) -> Result`.
 - `Deref` only on a smart pointer. To reuse an inner type's methods, forward them by hand: a `Deref` wrapper gets none of the inner type's traits.
-- Designing or reviewing a type (typestate, tokens, teardown, `RefCell`, closures, compile-time checks, units, `trybuild`): also read [Types](reference.md#types).
-- Threads, channels, or atomics: first read [Concurrency](reference.md#concurrency).
+- Designing or reviewing a type (typestate, tokens, teardown, `RefCell`, closures, compile-time checks, units, `trybuild`): also read [Types](reference/types.md).
+- Threads, channels, or atomics: first read [Concurrency](reference/concurrency.md).
 - Library: one path per public item. `mod db; pub use db::Connection;`, never `pub mod db` plus a re-export.
-- Publishing a library: first read [Published crate](reference.md#published-crate).
+- Publishing a library: first read [Published crate](reference/published-crate.md).
 - Annotate the binding when a call's return type is generic (`.into()`, `.parse()`, `.collect()`) or a long iterator chain ends in a value: `let port: u16 = s.parse()?`, not `s.parse::<u16>()?`. Where the compiler forces a turbofish, `collect::<Vec<_>>()` is fine.
 - `#[must_use]` on a result that is a bug to ignore (validator, builder, guard).
 
@@ -85,7 +85,7 @@ CI: `cargo fmt --all --check`, and `--locked` on the other three. A crate with f
 
 ## Unsafe and FFI
 
-Only where FFI forces it: `#[expect(unsafe_code, reason = "…")]` on that one module, and a `// SAFETY:` comment on each `unsafe` block. First read [Unsafe and FFI](reference.md#unsafe-and-ffi).
+Only where FFI forces it: `#[expect(unsafe_code, reason = "…")]` on that one module, and a `// SAFETY:` comment on each `unsafe` block. First read [Unsafe and FFI](reference/unsafe-and-ffi.md).
 
 ## Performance
 
@@ -93,7 +93,7 @@ Only where FFI forces it: `#[expect(unsafe_code, reason = "…")]` on that one m
 - Workload or metric (wall time, peak memory) unstated: propose one and ask. With no answer, use the main CLI path and wall time, and say so.
 - Compare in one call, old binary copied aside: `hyperfine -N -w 1 -r 5 './old args' './new args'` (no `-N` for pipes or redirects).
 - A win measured elsewhere is a hypothesis: label it, and cite its case in [measured-cases.md](measured-cases.md).
-- Before the first change, read [Performance](reference.md#performance). Claim design: the `measure-design` skill. Read-only suspect list: the `static-performance` skill.
+- Before the first change, read [Performance](reference/performance.md). Claim design: the `measure-design` skill. Read-only suspect list: the `static-performance` skill.
 
 ## Review
 

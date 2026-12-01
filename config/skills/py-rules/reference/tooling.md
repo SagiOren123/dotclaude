@@ -1,0 +1,7 @@
+# Tooling
+
+- `uv init` scaffolds the `src` layout with a `[build-system]` (current uv makes `--package` the default); `--no-package` gives the flat layout these rules avoid. `uv sync --locked` fails when `uv.lock` is out of date with `pyproject.toml`; `--frozen` skips that check. `uvx <tool>` runs a tool in a throwaway env, without adding it to the project.
+- A flat layout passes tests against files sitting in the working directory that would be missing once packaged (an `__init__`, data files, entry points).
+- Before a release, import the built wheel outside the project: `uv build && uv run --isolated --no-project --with dist/<pkg>-<ver>-py3-none-any.whl python -c 'import <pkg>'`. Audit the locked dependencies: `uv export --format requirements.txt --no-hashes --no-emit-project -o "$tmp/req.txt" && uvx pip-audit -r "$tmp/req.txt"` exits 1 on a known vulnerability. pip-audit does not read `uv.lock`, hence the export.
+- pyright (powers Pylance) and pyrefly are fast and serve the editor over LSP; `basedpyright` is a stricter pyright fork. A healthy split is one of them in the editor and `mypy --strict` in CI. pyright strict is `[tool.pyright] typeCheckingMode = "strict"` with `pythonVersion = "3.14"`.
+- pyrefly strict is `[tool.pyrefly] preset = "strict"`, as in the template. `pyrefly init` migrates `[tool.mypy]` but writes `preset = "legacy"` plus an `[errors]` table; replace both with `strict`. pyrefly finds the project `.venv` itself; with none it silently resolves imports from the system interpreter's site-packages, so `uv sync` first.
