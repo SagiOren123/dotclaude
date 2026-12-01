@@ -1,6 +1,6 @@
 # dotclaude
 
-My Claude Code setup, kept as code. The folder a tool sits in decides whether it is installed: everything under `config/` is symlinked into `~/.claude` by `./sync.sh`, and deleting a file from `config/` uninstalls it on the next run. Git history is the archive.
+My Claude Code setup, kept as code. The folder a tool sits in decides whether it is installed: everything under `config/` is symlinked into `~/.claude` by `./sync.sh`, and deleting a file from `config/` uninstalls it on the next run.
 
 ## What's inside
 
