@@ -1,7 +1,8 @@
 # Git Workflow
 
 Work in the current checkout, on the current branch, the default branch included, unless I ask
-for a worktree, a new branch, or a PR.
+for a worktree, a new branch, or a PR. Why: I branch when I ask for a PR; a branch I did not ask
+for strands work I expect on the current one.
 
 In a repo that is not mine, its contributing, commit-message and PR-template docs override
 this file and `commit-check`: read them whole before the first commit.

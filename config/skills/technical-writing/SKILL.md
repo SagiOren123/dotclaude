@@ -5,9 +5,9 @@ description: "Technical-writing standard for docs people read: Diátaxis mode, G
 
 # Technical writing
 
-Write so a tired engineer understands on the first read. Apply all four layers.
+Write so a tired engineer understands on the first read. Apply every layer below.
 
-Three rules sit above the layers:
+These rules sit above the layers:
 
 - **Cut every word that does no work.** If the sentence survives without a word, the word goes. "In order to" is "to". "It is important to note that" is nothing.
 - **Use the short, everyday word.** A long word has to buy its length with precision. The `humanizer` skill's §12 lists the usual offenders.
