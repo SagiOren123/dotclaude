@@ -58,7 +58,7 @@ shfmt -i 4 -ci -w file      # rewrite in place
 
 **`shellcheck -x` resolves `source=` paths from the current directory.** A template that does `. "$CLI_LIB/log.sh"` yields eight `SC1091` "not following" findings when linted from the repo root — and then reports every constant those files define as `SC2034` unused. Give it the script's directory with `-P SCRIPTDIR`, as the Gate does. The skill's own templates sit one level below `lib/`, so its `.shellcheckrc` adds `source-path=SCRIPTDIR/..`; that keeps the repo's pre-commit, which runs plain `shellcheck -x`, green.
 
-**ShellSpec and Bats files are DSLs, not bash.** The `shell-rules` skill's Testing rules keep them out of `shellcheck` and `shfmt` (its `reference.md` gives the reasons); run them under `shellspec` and `bats` instead. The hook and the pre-commit config both exclude them.
+**ShellSpec files are a DSL, not bash.** The `shell-rules` skill's Testing rules keep `*_spec.sh` out of `shellcheck` and `shfmt` (its `reference.md` gives the reasons); run them under `shellspec` instead. The hook and the pre-commit config both exclude them. Bats files are linted like any script: both tools read their dialect from the `.bats` extension.
 
 A related trap when writing the tooling itself: **a comment line must not begin with the word `shellcheck`.** It is parsed as a directive and fails with `SC1072`/`SC1073`.
 
@@ -104,7 +104,7 @@ bats --tap tests/
 scdoc < page.1.scd > page.1 && groff -man -Tutf8 -ww -z page.1 && lexgrog ./page.1
 ```
 
-Wire them through `pre-commit`, or through the Claude Code hook above. If a CI workflow is wanted later, it must discover shell files by **shebang** rather than extension, and exclude `*_spec.sh` and `*.bats` — for the same reasons the hook does.
+Wire them through `pre-commit`, or through the Claude Code hook above. If a CI workflow is wanted later, it must discover shell files by **shebang** rather than extension, and exclude `*_spec.sh` — for the same reason the hook does.
 
 ## Ordering
 

@@ -12,7 +12,7 @@
 set -euo pipefail
 
 readonly PROGNAME='lint-edit'
-readonly VERSION='1.0.0'
+readonly VERSION='1.1.0'
 readonly INVOKED_AS="${0##*/}"
 
 readonly EX_OK=0
@@ -26,9 +26,9 @@ usage() {
 Usage: $INVOKED_AS [OPTION] < HOOK_INPUT
 
 Claude Code PostToolUse hook: read the tool call as JSON on stdin, and lint the
-edited file when it is a shell script (shellcheck, shfmt), a .py file in a
-pyproject.toml project (ruff, mypy from the project's .venv), or a .rs file in a
-crate (cargo fmt, cargo clippy). Any other file is ignored.
+edited file when it is a shell script or a .bats file (shellcheck, shfmt), a .py
+file in a pyproject.toml project (ruff, mypy from the project's .venv), or a .rs
+file in a crate (cargo fmt, cargo clippy). Any other file is ignored.
 
 Example:
   printf '{"tool_input":{"file_path":"%s"}}' "\$PWD/script" | $INVOKED_AS
@@ -196,15 +196,13 @@ with open("pyproject.toml", "rb") as f:
 ' 2>/dev/null
 }
 
-# is_shell <path> — true for .sh/.bash, or any file whose shebang names a shell.
+# is_shell <path> — true for .sh/.bash/.bats, or any file whose shebang names a shell.
 #
 # Matching only on *.sh would miss every conforming executable the shell-rules skill describes:
 # the rule is that final executables carry no extension.
 #
-# Two file types end in .sh (or look like shell) but are NOT bash. Linting them
-# produces spurious errors, and shfmt destroys their indentation:
-#   *_spec.sh — ShellSpec DSL. A bare '' on its own line is SC2286.
-#   *.bats    — Bats DSL.
+# A .bats file is linted too: shellcheck and shfmt both read its dialect from the extension.
+# A *_spec.sh file is not: ShellSpec's DSL fails shellcheck (a bare '' line is SC2286).
 #
 # (A comment line must not begin with the word "shellcheck": it is parsed as a
 # directive and fails with SC1072/SC1073.)
@@ -212,8 +210,8 @@ is_shell() {
     local file=$1 first
 
     case "$file" in
-        *_spec.sh | *.bats) return 1 ;;
-        *.sh | *.bash) return 0 ;;
+        *_spec.sh) return 1 ;;
+        *.sh | *.bash | *.bats) return 0 ;;
     esac
 
     # Peek first: `read` would scan a large file without a shebang up to its first newline.

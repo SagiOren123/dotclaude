@@ -89,7 +89,7 @@ A new script copies a template from `templates/`, and reuses `lib/` (copied next
 - bats by default; ShellSpec when parameterized cases help. Point every test at a fixture in `$BATS_TEST_TMPDIR`, never at real data.
 - Test the interface contract first: the Gate's three probes as assertions, a missing required operand as a usage error, `script -- -weird` taking `-weird` as an operand, `script "two words"` keeping one word. Then the data path, then edge cases: empty string, embedded newline, leading hyphen, a path with a space.
 - Assert stdout and stderr separately: `run --separate-stderr` in bats, `The stdout`/`The stderr` in ShellSpec.
-- `bats_require_minimum_version 1.5.0` atop a file that uses `run --separate-stderr`. ShellSpec needs a `.shellspec` holding `--shell bash` at the project root. Keep `*.bats` and `*_spec.sh` out of `shellcheck` and `shfmt`: they are DSLs ([why](reference.md#tests)).
+- `bats_require_minimum_version 1.5.0` atop a file that uses `run --separate-stderr`. ShellSpec needs a `.shellspec` holding `--shell bash` at the project root. Lint `*.bats` like any script; keep `*_spec.sh` out of `shellcheck` and `shfmt` ([why](reference.md#tests)).
 - A destructive script takes an override for every root it touches (`--config-path`), so its tests aim it at the fixture, never at `$HOME`.
 - Coverage means every flag exercised, every exit code produced, every error branch reached; an error branch no test can reach is a finding.
 

@@ -10,14 +10,14 @@ repos:
         entry: shellcheck -x
         language: system
         types: [shell]
-        exclude: '(_spec\.sh|\.bats)$'
+        exclude: '_spec\.sh$'  # ShellSpec's DSL fails shellcheck (SC2286); .bats is linted
 
       - id: shfmt
         name: shfmt
         entry: shfmt -i 4 -ci -d
         language: system
         types: [shell]
-        exclude: '(_spec\.sh|\.bats)$'
+        exclude: '_spec\.sh$'  # shfmt strips the indentation ShellSpec's DSL relies on; .bats is formatted
 
       - id: ruff
         name: ruff check

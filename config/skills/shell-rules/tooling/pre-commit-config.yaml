@@ -12,14 +12,14 @@ repos:
     hooks:
       - id: shellcheck
         args: [-x, -o, "require-double-brackets,avoid-nullary-conditions,deprecate-which"]
-        exclude: '(_spec\.sh|\.bats)$'   # ShellSpec and Bats are DSLs, not bash
+        exclude: '_spec\.sh$'   # ShellSpec's DSL fails shellcheck (SC2286); .bats is linted
 
   - repo: https://github.com/scop/pre-commit-shfmt
     rev: v3.13.1-1
     hooks:
       - id: shfmt
         args: [-i, "4", -ci, -d]
-        exclude: '(_spec\.sh|\.bats)$'   # shfmt destroys DSL indentation
+        exclude: '_spec\.sh$'   # shfmt strips the indentation ShellSpec's DSL relies on; .bats is formatted
 
   - repo: local
     hooks:

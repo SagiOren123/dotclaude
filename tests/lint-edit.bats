@@ -46,7 +46,7 @@ stub() {
 @test "--version prints the constant name" {
     run --separate-stderr "$HOOK" --version
     [[ "$status" -eq 0 ]]
-    [[ "$output" = "lint-edit 1.0.0" ]]
+    [[ "$output" = "lint-edit 1.1.0" ]]
 }
 
 @test "an unknown argument is a usage error" {
@@ -106,12 +106,20 @@ stub() {
     [[ -z "$stderr" ]]
 }
 
-@test "a .bats file is not linted as shell" {
-    printf '#!/usr/bin/env bats\n@test "x" {\n  true\n}\n' >t.bats
+@test "a clean .bats file passes in the bats dialect" {
+    printf '#!/usr/bin/env bats\n\n@test "x" {\n    [[ 1 -eq 1 ]]\n}\n' >t.bats
     hook_input t.bats
     run --separate-stderr "$HOOK" <in.json
     [[ "$status" -eq 0 ]]
     [[ -z "$stderr" ]]
+}
+
+@test "a .bats file gets the Gate's optional checks" {
+    printf '#!/usr/bin/env bats\n\n@test "x" {\n    [ 1 -eq 1 ]\n}\n' >t.bats
+    hook_input t.bats
+    run --separate-stderr "$HOOK" <in.json
+    [[ "$status" -eq 2 ]]
+    [[ "$stderr" == *SC2292* ]]
 }
 
 @test "a .py file outside any project stays silent" {
