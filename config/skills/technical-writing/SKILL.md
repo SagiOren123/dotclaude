@@ -87,7 +87,7 @@ Don't mix modes: no reference tables inside a tutorial, no tutorial hand-holding
 ## Voice and repo specifics
 
 - Run the `humanizer` skill over every doc this skill touches. It owns the AI-tell catalog: AI vocabulary, filler, hedging, formatting tells.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them, and the `git-workflow` rule sets their format. A PR body is a briefing a reviewer reads in under a minute.
+- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them, the `git-workflow` rule sets the commit format, and the `pr` skill the PR description format. A PR body is a briefing a reviewer reads in under a minute.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
 
