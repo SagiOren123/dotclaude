@@ -34,7 +34,7 @@ Suite: `<the project's full test command>`
 |---|---|
 | Adds or changes behavior | `tdd` |
 | Adds a public interface or a module others call | `contract-first, tdd` |
-| Changes behavior in code with no tests around it | `legacy-code-changes, tdd` |
+| Changes behavior in code with no tests around it | `refactoring, tdd` |
 | Changes no behavior: config wiring, docs, a mechanical rename or batch of an expand–contract | `direct edit` |
 
 Near-miss pair: renaming a field across its call sites is a direct edit (behavior unchanged); raising a default timeout in config is `tdd` (behavior changed, so a test goes red first).

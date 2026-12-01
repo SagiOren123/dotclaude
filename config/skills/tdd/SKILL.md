@@ -51,7 +51,7 @@ Done when the seams are confirmed, the test list exists, and each case names the
 - **Stronger, not more.** Coverage percentage and test count are never targets: an agent handed a number reaches it with tests that check nothing. Add a test only for a behaviour no existing test would catch breaking.
 - **Precise asserts.** Assert the concrete expected value. A truthiness check, a "does not throw", or a snapshot of everything is vacuous when a value exists. Read a snapshot before committing it: one taken from buggy code certifies the bug.
 - **Test pain is design feedback.** Heavy setup or a wall of mocks means the design is wrong; fix the design, and leave the mocks unwritten. Logic tangled with UI or I/O moves into a plain object the test can reach (Humble Object); the shell stays thin.
-- **Refactoring is not part of the loop.** A refactoring that prepares the change lands before the loop starts, and cleanup lands after it, each on green tests (the `refactoring-pass` skill).
+- **Refactoring is not part of the loop.** A refactoring that prepares the change lands before the loop starts, and cleanup lands after it, each on green tests (the `refactoring` skill).
 
 ## Reviewing tests
 

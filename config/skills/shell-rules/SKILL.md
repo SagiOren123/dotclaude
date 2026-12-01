@@ -84,7 +84,7 @@ A new script copies a template from `templates/`, and reuses `lib/` (copied next
 
 ## Testing
 
-[reference: Tests](reference/tests.md). What makes any test good is the `tdd` skill's; pinning an untested script before changing it is the `legacy-code-changes` skill's.
+[reference: Tests](reference/tests.md). What makes any test good is the `tdd` skill's; pinning an untested script before changing it is the `refactoring` skill's legacy loop.
 
 - bats by default; ShellSpec when parameterized cases help. Point every test at a fixture in `$BATS_TEST_TMPDIR`, never at real data.
 - Test the interface contract first: the Gate's three probes as assertions, a missing required operand as a usage error, `script -- -weird` taking `-weird` as an operand, `script "two words"` keeping one word. Then the data path, then edge cases: empty string, embedded newline, leading hyphen, a path with a space.

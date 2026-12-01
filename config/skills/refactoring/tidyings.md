@@ -61,7 +61,7 @@ Tidy only code the current change touches, or code the user asked to tidy. Anyth
 2. Find coupling in history: files that keep appearing in the same commits are coupled.
 3. Increase cohesion one element at a time: move coupled elements into one container, uncoupled ones out.
 4. Reducing coupling for one kind of change can raise it for another. Do not try to remove all of it.
-5. Before unifying duplicated code, apply the true-duplication test in [reference.md](reference.md#duplicated-code). For new code, unify only once both copies are stable.
+5. Before unifying duplicated code, apply the true-duplication test in [fowler.md](fowler.md#duplicated-code). For new code, unify only once both copies are stable.
 
 ## Compiler Safety Rules
 
