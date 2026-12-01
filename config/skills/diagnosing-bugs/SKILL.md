@@ -143,7 +143,7 @@ With or without a seam, sweep for siblings: `rg` the bug's shape and the fixed f
 Required before declaring done:
 
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
-- [ ] Regression test passes (or absence of seam is documented)
+- [ ] Regression test passes, and its seam is named for the user (or absence of seam is documented)
 - [ ] Sibling sweep done: each instance of the bug pattern fixed or listed
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
