@@ -63,62 +63,62 @@ tick() {
 
 @test "--help goes to stdout and exits 0" {
     run --separate-stderr "$SCRIPT" --help
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     [[ "$output" == Usage:* ]]
-    [ -z "$stderr" ]
+    [[ -z "$stderr" ]]
 }
 
 @test "--version prints the constant name" {
     ln -s "$SCRIPT" renamed
     run --separate-stderr ./renamed --version
-    [ "$status" -eq 0 ]
-    [ "$output" = "spec-state 0.1.0" ]
+    [[ "$status" -eq 0 ]]
+    [[ "$output" = "spec-state 0.1.0" ]]
 }
 
 @test "an unknown option is a usage error, exit 2" {
     run --separate-stderr "$SCRIPT" --bogus
-    [ "$status" -eq 2 ]
-    [ -z "$output" ]
-    [ "$stderr" = "spec-state: error: unknown option: --bogus"$'\n'"Try 'spec-state --help' for more information." ]
+    [[ "$status" -eq 2 ]]
+    [[ -z "$output" ]]
+    [[ "$stderr" = "spec-state: error: unknown option: --bogus"$'\n'"Try 'spec-state --help' for more information." ]]
 }
 
 @test "an unknown command is a usage error" {
     run --separate-stderr "$SCRIPT" next
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"unknown command: next"* ]]
 }
 
 @test "outside a git work tree it cannot run, exit 2" {
     cd "$BATS_TEST_TMPDIR"
     run --separate-stderr "$SCRIPT"
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"not inside a git work tree"* ]]
 }
 
 @test "on a branch without a prefix it cannot run" {
     git switch -q master
     run --separate-stderr "$SCRIPT"
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"not on a feature branch: master"* ]]
 }
 
 @test "on a detached HEAD it cannot run" {
     git switch -q --detach
     run --separate-stderr "$SCRIPT"
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"not on a branch"* ]]
 }
 
 @test "no spec is state none" {
     run --separate-stderr "$SCRIPT"
-    [ "$status" -eq 0 ]
-    [ "$output" = $'slug: discount\ndir: spec/discount\nstate: none' ]
+    [[ "$status" -eq 0 ]]
+    [[ "$output" = $'slug: discount\ndir: spec/discount\nstate: none' ]]
 }
 
 @test "an uncommitted spec is a draft" {
     write_spec
     run --separate-stderr "$SCRIPT"
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     [[ "$output" == *"state: spec-draft" ]]
 }
 
@@ -160,14 +160,14 @@ tick() {
     write_plan
     commit_all both
     run --separate-stderr "$SCRIPT"
-    [ "$status" -eq 0 ]
-    [ "$output" = "slug: discount
+    [[ "$status" -eq 0 ]]
+    [[ "$output" = "slug: discount
 dir: spec/discount
 state: building
 next: T1: Apply the discount (AC-1)
 skill: tdd
 verify: python3 -m unittest tests.test_discount.DiscountTest.test_inside
-suite: python3 -m unittest" ]
+suite: python3 -m unittest" ]]
 }
 
 @test "a ticked task moves next to the following box" {
@@ -198,7 +198,7 @@ suite: python3 -m unittest" ]
     tick CHECKPOINT
     commit_all both
     run --separate-stderr "$SCRIPT"
-    [ "$output" = $'slug: discount\ndir: spec/discount\nstate: built' ]
+    [[ "$output" = $'slug: discount\ndir: spec/discount\nstate: built' ]]
 }
 
 @test "a task with no criteria brings its own verify command" {
@@ -234,7 +234,7 @@ MD
 
 @test "check with no spec cannot run" {
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"no spec to check: spec/discount/spec.md"* ]]
 }
 
@@ -242,22 +242,22 @@ MD
     write_spec
     write_plan
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 0 ]
-    [ -z "$output" ]
+    [[ "$status" -eq 0 ]]
+    [[ -z "$output" ]]
 }
 
 @test "check reads the spec alone while there is no plan" {
     write_spec
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
 }
 
 @test "a criterion whose Verify is not a command is flagged at the criterion" {
     write_spec
     sed -i 's/^  - Verify: `python3 -m unittest tests.test_discount.DiscountTest.test_above`/  - Verify: observe the error/' spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[missing-verify] spec/discount/spec.md:12" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[missing-verify] spec/discount/spec.md:12" ]]
     [[ "$stderr" == *"1 finding(s)"* ]]
 }
 
@@ -265,31 +265,31 @@ MD
     write_spec
     sed -i '11a\  - Verify: `true`' spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[extra-verify] spec/discount/spec.md:12" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[extra-verify] spec/discount/spec.md:12" ]]
 }
 
 @test "a repeated criterion id is flagged" {
     write_spec
     sed -i '13a\- **AC-1** The system shall do it again.' spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[duplicate-ac] spec/discount/spec.md:14" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[duplicate-ac] spec/discount/spec.md:14" ]]
 }
 
 @test "anything left under Open questions is flagged" {
     write_spec
     printf '%s\n' '- Should 100 be allowed?' >>spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[open-question] spec/discount/spec.md:16" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[open-question] spec/discount/spec.md:16" ]]
 }
 
 @test "a spec with no criteria is flagged" {
     printf '# Discount\n\n## Acceptance criteria\n' >spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[no-criteria] spec/discount/spec.md:0" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[no-criteria] spec/discount/spec.md:0" ]]
 }
 
 @test "a plan without a suite command is flagged" {
@@ -297,8 +297,8 @@ MD
     write_plan
     sed -i '/^Suite:/d' spec/discount/plan.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[no-suite] spec/discount/plan.md:0" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[no-suite] spec/discount/plan.md:0" ]]
 }
 
 @test "a criterion no task lists, and a task listing an unknown one, are flagged" {
@@ -306,8 +306,8 @@ MD
     write_plan
     sed -i 's/(AC-2)/(AC-9)/' spec/discount/plan.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = $'[unknown-ac] spec/discount/plan.md:11\n[uncovered-ac] spec/discount/spec.md:12' ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = $'[unknown-ac] spec/discount/plan.md:11\n[uncovered-ac] spec/discount/spec.md:12' ]]
 }
 
 @test "two open tasks listing one criterion are flagged" {
@@ -315,8 +315,8 @@ MD
     write_plan
     sed -i 's/(AC-2)/(AC-1, AC-2)/' spec/discount/plan.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[shared-ac] spec/discount/plan.md:11" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[shared-ac] spec/discount/plan.md:11" ]]
 }
 
 @test "a fix task may list a criterion a ticked task already lists" {
@@ -325,7 +325,7 @@ MD
     tick T1
     sed -i 's/^- \[ \] CHECKPOINT/- [ ] T3: Fix the rounding (AC-1)\n  - Skill: tdd\n- [ ] CHECKPOINT/' spec/discount/plan.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
 }
 
 @test "a task without a skill, without a proof, or with a second proof is flagged" {
@@ -347,8 +347,8 @@ Suite: `python3 -m unittest`
 - [ ] CHECKPOINT
 MD
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = $'[no-skill] spec/discount/plan.md:8\n[no-proof] spec/discount/plan.md:9\n[extra-verify] spec/discount/plan.md:11' ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = $'[no-skill] spec/discount/plan.md:8\n[no-proof] spec/discount/plan.md:9\n[extra-verify] spec/discount/plan.md:11' ]]
 }
 
 @test "a CHECKPOINT that is not a box, and a phase that does not end in one, are flagged" {
@@ -373,8 +373,8 @@ CHECKPOINT
 - none
 MD
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = $'[bad-checkpoint] spec/discount/plan.md:10\n[phase-without-checkpoint] spec/discount/plan.md:12' ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = $'[bad-checkpoint] spec/discount/plan.md:10\n[phase-without-checkpoint] spec/discount/plan.md:12' ]]
 }
 
 @test "a CHECKPOINT box with more text is flagged" {
@@ -382,8 +382,8 @@ MD
     write_plan
     sed -i 's/^- \[ \] CHECKPOINT$/- [ ] CHECKPOINT: run the suite/' spec/discount/plan.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[bad-checkpoint] spec/discount/plan.md:13" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[bad-checkpoint] spec/discount/plan.md:13" ]]
 }
 
 @test "a fifth phase is flagged" {
@@ -398,14 +398,14 @@ MD
     } >spec/discount/plan.md
     sed -i 's/(AC-1)/(AC-1, AC-2)/' spec/discount/plan.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
-    [ "$output" = "[too-many-phases] spec/discount/plan.md:$(grep -n '^### Phase 5' spec/discount/plan.md | cut -d: -f1)" ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = "[too-many-phases] spec/discount/plan.md:$(grep -n '^### Phase 5' spec/discount/plan.md | cut -d: -f1)" ]]
 }
 
 @test "findings name the location, never the text" {
     write_spec
     sed -i 's/^  - Verify: `python3 -m unittest tests.test_discount.DiscountTest.test_above`/  - Verify: hunter2/' spec/discount/spec.md
     run --separate-stderr "$SCRIPT" check
-    [ "$status" -eq 1 ]
+    [[ "$status" -eq 1 ]]
     [[ "$output$stderr" != *hunter2* ]]
 }

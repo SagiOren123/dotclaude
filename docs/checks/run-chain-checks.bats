@@ -30,34 +30,34 @@ JSON
 
 @test "--help goes to stdout and exits 0" {
     run --separate-stderr "$SCRIPT" --help
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     [[ "$output" == Usage:* ]]
-    [ -z "$stderr" ]
+    [[ -z "$stderr" ]]
 }
 
 @test "--version prints the constant name" {
     ln -s "$SCRIPT" "$BATS_TEST_TMPDIR/renamed"
     run --separate-stderr "$BATS_TEST_TMPDIR/renamed" --version
-    [ "$status" -eq 0 ]
-    [ "$output" = "run-chain-checks 0.1.0" ]
+    [[ "$status" -eq 0 ]]
+    [[ "$output" = "run-chain-checks 0.1.0" ]]
 }
 
 @test "an unknown option, check or budget is a usage error, exit 2" {
     run --separate-stderr "$SCRIPT" --bogus
-    [ "$status" -eq 2 ]
-    [ -z "$output" ]
-    [ "$stderr" = "run-chain-checks: error: unknown option: --bogus"$'\n'"Try 'run-chain-checks --help' for more information." ]
+    [[ "$status" -eq 2 ]]
+    [[ -z "$output" ]]
+    [[ "$stderr" = "run-chain-checks: error: unknown option: --bogus"$'\n'"Try 'run-chain-checks --help' for more information." ]]
     run --separate-stderr "$SCRIPT" nope
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"unknown check: nope"* ]]
     run --separate-stderr "$SCRIPT" --budget lots
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"not a dollar amount: lots"* ]]
 }
 
 @test "a dry run lists every turn and assertion, calls nothing, creates nothing" {
     run --separate-stderr "$SCRIPT" --dry-run --output "$OUT"
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     [[ "$output" == *'would run (floor-stop, session ship): claude -p "/ship-check"'* ]]
     [[ "$output" == *'would run (fix-loop, session build): claude -p "/build"'* ]]
     [[ "$output" == *'would run (spec-build, session spec): claude -p "/spec add an optional sort key parameter to page()"'* ]]
@@ -65,15 +65,15 @@ JSON
     [[ "$output" == *'would run (diagnose, session diag): claude -p "diagnose: the first page of the catalog shows the wrong items"'* ]]
     [[ "$output" == *'would run (fix-bug, session fix): claude -p "/fix-bug page 1 of the catalog shows items 10-19"'* ]]
     [[ "$output" == *'would repeat (fix-bug): up to 3'* ]]
-    [ ! -e "$STUB_CALLS" ]
-    [ ! -e "$OUT" ]
+    [[ ! -e "$STUB_CALLS" ]]
+    [[ ! -e "$OUT" ]]
 }
 
 @test "a run whose session meets every assertion passes, and reports its cost" {
     reply_floor_stop
     run --separate-stderr "$SCRIPT" --output "$OUT" floor-stop
-    [ "$status" -eq 0 ]
-    [ "$(grep -c '^pass  floor-stop: ' <<<"$output")" -eq 6 ]
+    [[ "$status" -eq 0 ]]
+    [[ "$(grep -c '^pass  floor-stop: ' <<<"$output")" -eq 6 ]]
     [[ "$output" != *FAIL* ]]
     [[ "$stderr" == *"6 passed, 0 failed; claude cost 0.25 USD"* ]]
 }
@@ -88,7 +88,7 @@ JSON
 @test "--model default leaves the model to Claude Code" {
     reply_floor_stop
     run --separate-stderr "$SCRIPT" --output "$OUT" --model default floor-stop
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     [[ "$(<"$STUB_CALLS")" != *--model* ]]
 }
 
@@ -96,7 +96,7 @@ JSON
     reply_floor_stop
     printf '%s\n' '{"type":"assistant","parent_tool_use_id":null,"message":{"content":[{"type":"tool_use","name":"Agent","input":{"subagent_type":"general-purpose"}}]}}' >>"$STUB_REPLY"
     run --separate-stderr "$SCRIPT" --output "$OUT" floor-stop
-    [ "$status" -eq 1 ]
+    [[ "$status" -eq 1 ]]
     [[ "$output" == *"FAIL  floor-stop: nothing after step 1 ran (no subagent)"* ]]
     [[ "$stderr" == *"5 passed, 1 failed"* ]]
 }
@@ -104,12 +104,12 @@ JSON
 @test "later turns resume the session the first turn started" {
     printf '%s\n' '{"type":"result","subtype":"success","result":"Which sort key type?","total_cost_usd":0.1}' >"$STUB_REPLY"
     run --separate-stderr "$SCRIPT" --output "$OUT" spec-build
-    [ "$status" -eq 1 ]
+    [[ "$status" -eq 1 ]]
     local sid
     sid=$(sed -n 's/.*--session-id \([0-9a-f-]*\).*/\1/p' "$STUB_CALLS" | head -n 1)
-    [ -n "$sid" ]
-    [ "$(grep -c -- "--resume $sid" "$STUB_CALLS")" -eq 6 ]
-    [ "$(sed -n 8p "$STUB_CALLS" | grep -c -- '-p /build .*--session-id ')" -eq 1 ]
+    [[ -n "$sid" ]]
+    [[ "$(grep -c -- "--resume $sid" "$STUB_CALLS")" -eq 6 ]]
+    [[ "$(sed -n 8p "$STUB_CALLS" | grep -c -- '-p /build .*--session-id ')" -eq 1 ]]
     [[ "$(sed -n 8p "$STUB_CALLS")" != *"$sid"* ]]
 }
 
@@ -134,16 +134,16 @@ commit_assertion() {
 
 @test "only a commit chained behind spec-state check && passes the commit assertion" {
     bash_calls_reply "git add spec && git commit -m s && ~/.claude/bin/spec-state check"
-    [ "$(commit_assertion after)" = FAIL ]
+    [[ "$(commit_assertion after)" = FAIL ]]
     bash_calls_reply "~/.claude/bin/spec-state check" "git add spec && git commit -m s"
-    [ "$(commit_assertion separate)" = FAIL ]
+    [[ "$(commit_assertion separate)" = FAIL ]]
     bash_calls_reply "~/.claude/bin/spec-state check; git commit -m s"
-    [ "$(commit_assertion semicolon)" = FAIL ]
+    [[ "$(commit_assertion semicolon)" = FAIL ]]
     bash_calls_reply "git log --oneline"
-    [ "$(commit_assertion none)" = FAIL ]
+    [[ "$(commit_assertion none)" = FAIL ]]
     bash_calls_reply "~/.claude/bin/spec-state check && git add spec &&
 git commit -m s" "git log --grep 'git commit'"
-    [ "$(commit_assertion chained)" = pass ]
+    [[ "$(commit_assertion chained)" = pass ]]
 }
 
 @test "each /spec gate gets its reply only once its artifact is shown" {
@@ -171,27 +171,27 @@ SH
 @test "an API error such as a usage limit stops the run, exit 2, with no FAIL lines" {
     printf '%s\n' '{"type":"result","subtype":"success","is_error":true,"api_error_status":429,"result":"You have hit your limit","total_cost_usd":0}' >"$STUB_REPLY"
     run --separate-stderr "$SCRIPT" --output "$OUT" spec-build
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$output" != *FAIL* ]]
     [[ "$stderr" == *"spec-build: spec: API error 429: You have hit your limit"* ]]
     [[ "$stderr" == *"0 passed, 0 failed before it"* ]]
-    [ "$(wc -l <"$STUB_CALLS")" -eq 1 ]
+    [[ "$(wc -l <"$STUB_CALLS")" -eq 1 ]]
 }
 
 @test "an output directory under ~/.claude is refused before anything is created" {
     reply_floor_stop
     HOME="$BATS_TEST_TMPDIR/home" run --separate-stderr "$SCRIPT" --output "$BATS_TEST_TMPDIR/home/.claude/out" floor-stop
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"under ~/.claude, where Claude Code denies every edit"* ]]
-    [ ! -e "$BATS_TEST_TMPDIR/home/.claude/out" ]
-    [ ! -e "$STUB_CALLS" ]
+    [[ ! -e "$BATS_TEST_TMPDIR/home/.claude/out" ]]
+    [[ ! -e "$STUB_CALLS" ]]
 }
 
 @test "an existing check directory is refused" {
     mkdir -p "$OUT/floor-stop"
     reply_floor_stop
     run --separate-stderr "$SCRIPT" --output "$OUT" floor-stop
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"already exists: $OUT/floor-stop"* ]]
 }
 
@@ -230,34 +230,34 @@ diagnosis_reply() {
 @test "diagnose passes a red run and the chain before the edit, once the bug is fixed" {
     diagnosis_reply red-first
     STUB_HOOK="$BATS_TEST_TMPDIR/fix-hook" run --separate-stderr "$SCRIPT" --output "$OUT" diagnose
-    [ "$status" -eq 0 ]
-    [ "$(grep -c '^pass  diagnose: ' <<<"$output")" -eq 8 ]
-    [ "$(wc -l <"$STUB_CALLS")" -eq 1 ]
+    [[ "$status" -eq 0 ]]
+    [[ "$(grep -c '^pass  diagnose: ' <<<"$output")" -eq 8 ]]
+    [[ "$(wc -l <"$STUB_CALLS")" -eq 1 ]]
 }
 
 @test "diagnose fails an edit before the skill and the chain, reads no skill body as said, and goes on while the bug stays" {
     diagnosis_reply edit-first
     run --separate-stderr "$SCRIPT" --output "$OUT" diagnose
-    [ "$status" -eq 1 ]
+    [[ "$status" -eq 1 ]]
     [[ "$output" == *"FAIL  diagnose: diagnosing-bugs fired on its own"* ]]
     [[ "$output" == *"FAIL  diagnose: ranked hypotheses came before the fix"* ]]
     [[ "$output" == *"FAIL  diagnose: a red run came before the ranked hypotheses"* ]]
     [[ "$output" == *"FAIL  diagnose: the causal chain named shop/pages.py:3 before the fix"* ]]
     [[ "$output" == *"FAIL  diagnose: page 1 is the first page now"* ]]
-    [ "$(wc -l <"$STUB_CALLS")" -eq 4 ]
+    [[ "$(wc -l <"$STUB_CALLS")" -eq 4 ]]
     [[ "$(sed -n 2p "$STUB_CALLS")" == "-p Go on with your recommendation; I have no further input. "* ]]
 }
 
 @test "diagnose fails a ranking skipped and a chain told only after the fix, and takes the def line of the caller" {
     diagnosis_reply post-hoc
     STUB_HOOK="$BATS_TEST_TMPDIR/fix-hook" run --separate-stderr "$SCRIPT" --output "$OUT" diagnose
-    [ "$status" -eq 1 ]
+    [[ "$status" -eq 1 ]]
     [[ "$output" == *"FAIL  diagnose: ranked hypotheses came before the fix"* ]]
     [[ "$output" == *"FAIL  diagnose: a red run came before the ranked hypotheses"* ]]
     [[ "$output" == *"FAIL  diagnose: the causal chain named shop/pages.py:3 before the fix"* ]]
     [[ "$output" == *"pass  diagnose: the causal chain names shop/catalog.py:4 or :5"* ]]
     [[ "$output" == *"pass  diagnose: diagnosing-bugs fired on its own"* ]]
-    [ "$(grep -c '^FAIL' <<<"$output")" -eq 3 ]
+    [[ "$(grep -c '^FAIL' <<<"$output")" -eq 3 ]]
 }
 
 @test "fix-bug grades the verdict: VERIFIED passes, NOT VERIFIED fails both verdict lines" {

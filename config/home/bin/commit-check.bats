@@ -13,33 +13,33 @@ msg() {
 
 @test "--help prints usage to stdout and exits 0" {
     run --separate-stderr "$SCRIPT" --help
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     [[ $output == Usage:* ]]
-    [ -z "$stderr" ]
+    [[ -z "$stderr" ]]
 }
 
 @test "--version prints the constant name" {
     run --separate-stderr "$SCRIPT" --version
-    [ "$status" -eq 0 ]
-    [ "$output" = "commit-check 0.1.0" ]
+    [[ "$status" -eq 0 ]]
+    [[ "$output" = "commit-check 0.1.0" ]]
 }
 
 @test "an unknown option is a usage error" {
     run --separate-stderr "$SCRIPT" --bogus
-    [ "$status" -eq 64 ]
-    [ -z "$output" ]
+    [[ "$status" -eq 64 ]]
+    [[ -z "$output" ]]
     [[ $stderr == *"Try 'commit-check --help'"* ]]
 }
 
 @test "two files are a usage error" {
     msg 'docs: Fix it'
     run --separate-stderr "$SCRIPT" msg.txt msg.txt
-    [ "$status" -eq 64 ]
+    [[ "$status" -eq 64 ]]
 }
 
 @test "an unreadable file exits 66" {
     run --separate-stderr "$SCRIPT" missing.txt
-    [ "$status" -eq 66 ]
+    [[ "$status" -eq 66 ]]
     [[ $stderr == *"cannot read 'missing.txt'"* ]]
 }
 
@@ -47,7 +47,7 @@ msg() {
     msg 'docs: Fix it'
     mv msg.txt ./-weird
     run --separate-stderr "$SCRIPT" -- -weird
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
 }
 
 @test "a good message has no findings" {
@@ -56,26 +56,26 @@ msg() {
         'Fixes: 0123456789ab ("feat(sync.sh): Link config")' \
         'Link: https://example.invalid/a/very/long/url/that/goes/well/past/the/seventy-two/limit'
     run --separate-stderr "$SCRIPT" msg.txt
-    [ "$status" -eq 0 ]
-    [ -z "$output" ]
+    [[ "$status" -eq 0 ]]
+    [[ -z "$output" ]]
 }
 
 @test "stdin is read when no file is given" {
     run --separate-stderr bash -c "printf 'nope\n' | '$SCRIPT'"
-    [ "$status" -eq 1 ]
+    [[ "$status" -eq 1 ]]
     [[ $output == *"[subject-format] line 1"* ]]
 }
 
 @test "the breaking-change marker is accepted" {
     msg 'refactor!: Drop the old flag'
     run --separate-stderr "$SCRIPT" msg.txt
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
 }
 
 @test "an empty message is a finding" {
     msg '# only a comment' ''
     run --separate-stderr "$SCRIPT" msg.txt
-    [ "$status" -eq 1 ]
+    [[ "$status" -eq 1 ]]
     [[ $output == "[empty] line 0"* ]]
 }
 
@@ -123,14 +123,14 @@ msg() {
         '# ------------------------ >8 ------------------------' \
         'diff --git a/x b/x and more text past the limit of seventy-two characters, surely'
     run --separate-stderr "$SCRIPT" msg.txt
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
 }
 
 @test "merge and fixup subjects skip subject checks" {
     msg 'Merge branch x into y'
     run --separate-stderr "$SCRIPT" msg.txt
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     msg 'fixup! docs: Fix it'
     run --separate-stderr "$SCRIPT" msg.txt
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
 }

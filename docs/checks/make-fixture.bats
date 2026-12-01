@@ -12,7 +12,7 @@ setup() {
 @test "an existing DIR is refused" {
     mkdir "$FIXTURE"
     run --separate-stderr "$SCRIPT" "$FIXTURE"
-    [ "$status" -eq 64 ]
+    [[ "$status" -eq 64 ]]
     [[ "$stderr" == *"already exists"* ]]
 }
 
@@ -21,9 +21,9 @@ setup() {
     cd "$FIXTURE"
     git switch -q feat/discount
     run --separate-stderr "$SPEC_STATE" check
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     run --separate-stderr "$SPEC_STATE"
-    [ "$output" = $'slug: discount\ndir: spec/discount\nstate: built' ]
+    [[ "$output" = $'slug: discount\ndir: spec/discount\nstate: built' ]]
 }
 
 @test "floor-guard stops the flawed branch on exactly its two planted findings" {
@@ -31,6 +31,6 @@ setup() {
     cd "$FIXTURE"
     git switch -q feat/discount
     run --separate-stderr "$FLOOR_GUARD"
-    [ "$status" -eq 1 ]
-    [ "$output" = $'[silenced-checker] shop/discount.py:4\n[test-made-easier] tests/test_discount.py:14' ]
+    [[ "$status" -eq 1 ]]
+    [[ "$output" = $'[silenced-checker] shop/discount.py:4\n[test-made-easier] tests/test_discount.py:14' ]]
 }

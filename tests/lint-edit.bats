@@ -36,56 +36,56 @@ stub() {
 
 @test "--help prints usage to stdout and exits 0" {
     run --separate-stderr "$HOOK" --help
-    [ "$status" -eq 0 ]
+    [[ "$status" -eq 0 ]]
     [[ "$output" == Usage:* ]]
-    [ -z "$stderr" ]
+    [[ -z "$stderr" ]]
 }
 
 @test "--version prints the constant name" {
     run --separate-stderr "$HOOK" --version
-    [ "$status" -eq 0 ]
-    [ "$output" = "lint-edit 1.0.0" ]
+    [[ "$status" -eq 0 ]]
+    [[ "$output" = "lint-edit 1.0.0" ]]
 }
 
 @test "an unknown argument is a usage error" {
     run --separate-stderr "$HOOK" --bogus
-    [ "$status" -eq 64 ]
-    [ -z "$output" ]
+    [[ "$status" -eq 64 ]]
+    [[ -z "$output" ]]
     [[ "$stderr" == *"Try 'lint-edit --help'"* ]]
 }
 
 @test "a clean script exits 0 with nothing on stderr" {
     hook_input clean
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 0 ]
-    [ -z "$stderr" ]
+    [[ "$status" -eq 0 ]]
+    [[ -z "$stderr" ]]
 }
 
 @test "a shellcheck finding exits 2 with the finding on stderr" {
     hook_input lint
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *SC2086* ]]
 }
 
 @test "bad JSON on stdin exits 65" {
     printf 'not json' >in.json
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 65 ]
+    [[ "$status" -eq 65 ]]
     [[ "$stderr" == *"bad hook JSON"* ]]
 }
 
 @test "missing jq exits 69 instead of passing silently" {
     hook_input lint
     run --separate-stderr env PATH="$(path_without jq)" "$HOOK" <in.json
-    [ "$status" -eq 69 ]
+    [[ "$status" -eq 69 ]]
     [[ "$stderr" == *"jq not found"* ]]
 }
 
 @test "missing shfmt exits 69, not a false reformat finding" {
     hook_input clean
     run --separate-stderr env PATH="$(path_without shfmt)" "$HOOK" <in.json
-    [ "$status" -eq 69 ]
+    [[ "$status" -eq 69 ]]
     [[ "$stderr" == *"shfmt not found"* ]]
     [[ "$stderr" != *"would reformat"* ]]
 }
@@ -93,38 +93,38 @@ stub() {
 @test "missing shellcheck exits 69" {
     hook_input clean
     run --separate-stderr env PATH="$(path_without shellcheck)" "$HOOK" <in.json
-    [ "$status" -eq 69 ]
+    [[ "$status" -eq 69 ]]
     [[ "$stderr" == *"shellcheck not found"* ]]
 }
 
 @test "a file no linter covers stays silent even without the linters" {
     hook_input README.md
     run --separate-stderr env PATH="$(path_without shellcheck shfmt)" "$HOOK" <in.json
-    [ "$status" -eq 0 ]
-    [ -z "$stderr" ]
+    [[ "$status" -eq 0 ]]
+    [[ -z "$stderr" ]]
 }
 
 @test "a .bats file is not linted as shell" {
     printf '#!/usr/bin/env bats\n@test "x" {\n  true\n}\n' >t.bats
     hook_input t.bats
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 0 ]
-    [ -z "$stderr" ]
+    [[ "$status" -eq 0 ]]
+    [[ -z "$stderr" ]]
 }
 
 @test "a .py file outside any project stays silent" {
     printf 'x = 1\n' >loose.py
     hook_input loose.py
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 0 ]
-    [ -z "$stderr" ]
+    [[ "$status" -eq 0 ]]
+    [[ -z "$stderr" ]]
 }
 
 @test "a .py project without ruff in its .venv exits 69" {
     mkdir -p py/src && : >py/pyproject.toml && printf 'x = 1\n' >py/src/m.py
     hook_input py/src/m.py
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 69 ]
+    [[ "$status" -eq 69 ]]
     [[ "$stderr" == *"no ruff in"*"run uv sync there"* ]]
 }
 
@@ -133,7 +133,7 @@ stub() {
     stub py/.venv/bin/ruff '[[ $1 == check ]] && { printf "src/m.py:1:8: F401 unused\n"; exit 1; }; exit 0'
     hook_input py/src/m.py
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *F401* ]]
 }
 
@@ -141,15 +141,15 @@ stub() {
     printf 'fn main() {}\n' >loose.rs
     hook_input loose.rs
     run --separate-stderr "$HOOK" <in.json
-    [ "$status" -eq 0 ]
-    [ -z "$stderr" ]
+    [[ "$status" -eq 0 ]]
+    [[ -z "$stderr" ]]
 }
 
 @test "a crate without cargo on PATH exits 69" {
     mkdir -p rs/src && : >rs/Cargo.toml && printf 'fn main() {}\n' >rs/src/main.rs
     hook_input rs/src/main.rs
     run --separate-stderr env PATH="$(path_without)" "$HOOK" <in.json
-    [ "$status" -eq 69 ]
+    [[ "$status" -eq 69 ]]
     [[ "$stderr" == *"cargo with rustfmt and clippy not found"* ]]
 }
 
@@ -158,6 +158,6 @@ stub() {
     stub "$STUBS/cargo" '[[ $1 == clippy && $2 != --version ]] && { printf "src/main.rs:1:17: error: unused variable\n" >&2; exit 101; }; exit 0'
     hook_input rs/src/main.rs
     run --separate-stderr env PATH="$STUBS:$(path_without)" "$HOOK" <in.json
-    [ "$status" -eq 2 ]
+    [[ "$status" -eq 2 ]]
     [[ "$stderr" == *"unused variable"* ]]
 }
