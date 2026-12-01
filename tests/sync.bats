@@ -171,3 +171,25 @@ sync() {
     sync
     [[ "$stderr" == *"hooks/h1 is linked but not wired"* ]]
 }
+
+@test "a script with no row in config/home/bin/index.md warns" {
+    put "$C/home/bin/tool2" 'x'
+    sync
+    [[ "$status" -eq 0 ]]
+    [[ "$stderr" == *"config/home/bin/tool2 has no row in config/home/bin/index.md"* ]]
+}
+
+@test "a tool with two rows warns" {
+    # shellcheck disable=SC2016 # literal Markdown text, not an expansion
+    printf '%s\n' '| beta | [`skills/beta`](skills/beta) | own | Beta does b. |' >>"$C/index.md"
+    sync
+    [[ "$status" -eq 0 ]]
+    [[ "$stderr" == *"config/skills/beta has 2 rows in config/index.md"* ]]
+}
+
+@test "an entry in config/ that no tool type claims warns" {
+    put "$C/commands/foo.md" 'x'
+    sync
+    [[ "$status" -eq 0 ]]
+    [[ "$stderr" == *"config/commands is not a tool type sync.sh installs"* ]]
+}

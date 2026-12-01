@@ -12,7 +12,7 @@
 set -euo pipefail
 
 readonly PROGNAME="sync.sh"
-readonly VERSION="1.2.0"
+readonly VERSION="1.3.0"
 readonly INVOKED_AS="${0##*/}"
 readonly EX_USAGE=64 EX_DATAERR=65
 
@@ -37,9 +37,10 @@ so its edits land. Marketplace plugins are managed by Claude Code, not here.
 Every run rewrites the Description cell of each skill, agent and plugin row in
 config/index.md from that item's frontmatter (plugin.json for a plugin); with
 --dry-run it only lists the rows that would change. It also warns (and changes
-nothing) when config/index.md is missing a row or points at
-a missing path, or when a hook in config/hooks/ and the hooks in settings.json
-disagree.
+nothing) when a tool has no row or two rows in its index (config/index.md, or
+config/home/bin/index.md for a script), when a row points at a missing path,
+when config/ holds an entry that is not a tool type, or when a hook in
+config/hooks/ and the hooks in settings.json disagree.
 
   config/skills/**/<name>/SKILL.md   ->  skills/<name>
   config/{rules,agents,hooks}/*      ->  {rules,agents,hooks}/*
@@ -110,11 +111,15 @@ done
     exit "$EX_DATAERR"
 }
 
-# --- tool types: where each one links in CLAUDE_HOME ----------------------------
+# --- tool types: where each one links in CLAUDE_HOME and which index lists it -----
 # LINK_DIR: the directory its link goes in ("." = top level, empty = not linked).
-declare -rA LINK_DIR=([skill]=skills [rule]=rules [agent]=agents [hook]=hooks [home]=.)
+# INDEX: its index under config/ (empty = needs no row).
+declare -rA LINK_DIR=([skill]=skills [rule]=rules [agent]=agents [hook]=hooks [home]=. [script]='' [plugin]='')
+declare -rA INDEX=([skill]=index.md [rule]=index.md [agent]=index.md [hook]=index.md [plugin]=index.md [script]=home/bin/index.md [home]='')
+readonly CLAIMED=" skills rules agents hooks plugins home index.md "
 
-# tools — print "<type><TAB><path under config/>" for every tool in config/ that links.
+# tools — print "<type><TAB><path under config/>" for every tool in config/, and
+# "unclaimed<TAB><path>" for each top-level entry no type owns.
 tools() (
     cd "$CONFIG" || exit
     shopt -s nullglob
@@ -125,8 +130,17 @@ tools() (
             printf '%s\t%s\n' "$type" "$entry"
         done
     done
+    for entry in plugins/*/; do
+        printf 'plugin\t%s\n' "${entry%/}"
+    done
     for entry in home/*; do
         printf 'home\t%s\n' "$entry"
+    done
+    for entry in home/bin/*; do
+        [[ $entry == home/bin/index.md || $entry == *.bats ]] || printf 'script\t%s\n' "$entry"
+    done
+    for entry in *; do
+        [[ $CLAIMED == *" $entry "* ]] || printf 'unclaimed\t%s\n' "$entry"
     done
 )
 
@@ -261,28 +275,46 @@ fi
 
 # --- validate (read-only; warns, never blocks the sync) ---------------------------
 
-# index.md: every item in config/ has a row, and every row points at something that exists.
-index="$CONFIG/index.md"
-if [[ ! -f "$index" ]]; then
-    warn "config/index.md is missing"
-else
-    links=$(grep -o '](\(skills\|rules\|agents\|hooks\|plugins\)/[^)]*)' "$index" | sed 's/^](//; s/)$//') || true
-    while IFS= read -r item; do
-        [[ -n "$item" ]] || continue
+# rows_of <index> — print the path each row of config/<index> names, one per line.
+# shellcheck disable=SC2016 # the backticks are Markdown, not a command substitution
+rows_of() {
+    case "$1" in
+        # the row's first link, its Path cell
+        index.md) sed -nE 's/^\|[^]]*\]\(([^)]*)\).*/\1/p' "$CONFIG/$1" ;;
+        # the row's first cell, a script name in backticks
+        home/bin/index.md) sed -nE 's#^\| `([^`]+)` \|.*#home/bin/\1#p' "$CONFIG/$1" ;;
+    esac
+}
+
+# Every tool has exactly one row in its type's index, and every row points at something that exists.
+declare -A rows=()
+mapfile -t indexes < <(printf '%s\n' "${INDEX[@]}" | sort -u)
+for idx in "${indexes[@]}"; do
+    [[ -n "$idx" ]] || continue
+    if [[ ! -f "$CONFIG/$idx" ]]; then
+        warn "config/$idx is missing"
+        continue
+    fi
+    rows[$idx]=$(rows_of "$idx")
+    while IFS= read -r row; do
+        [[ -z "$row" || -e "$CONFIG/$row" ]] || warn "config/$idx row points at missing config/$row"
+    done <<<"${rows[$idx]}"
+done
+while IFS=$'\t' read -r type path; do
+    if [[ $type == unclaimed ]]; then
+        warn "config/$path is not a tool type sync.sh installs"
+        continue
+    fi
+    idx=${INDEX[$type]}
+    [[ -n "$idx" && -n "${rows[$idx]+set}" ]] || continue
+    n=$(grep -cxF -e "$path" <<<"${rows[$idx]}") || true
+    if ((n == 0)); then
         # a parent folder such as rules/ecc is covered by rows for its sub-paths
-        grep -qxF -e "$item" <<<"$links" || grep -q "^$item/" <<<"$links" ||
-            warn "config/$item has no row in config/index.md"
-    done < <(
-        cd "$CONFIG" && {
-            find skills -name SKILL.md -printf '%h\n' 2>/dev/null
-            find rules agents hooks -mindepth 1 -maxdepth 1 2>/dev/null
-            find plugins -mindepth 1 -maxdepth 1 -type d 2>/dev/null
-        } | sort -u
-    )
-    while IFS= read -r link; do
-        [[ -z "$link" || -e "$CONFIG/$link" ]] || warn "config/index.md row points at missing config/$link"
-    done <<<"$links"
-fi
+        [[ $'\n'"${rows[$idx]}" == *$'\n'"$path/"* ]] || warn "config/$path has no row in config/$idx"
+    elif ((n > 1)); then
+        warn "config/$path has $n rows in config/$idx"
+    fi
+done <<<"$inventory"
 
 # hooks: a script in config/hooks/ should be wired in settings.json, and every
 # wired ~/.claude/hooks/ script should exist.
