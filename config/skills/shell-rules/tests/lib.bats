@@ -1,14 +1,18 @@
 #!/usr/bin/env bats
 # Tests for lib/. Run: bats tests/lib.bats
 
-
 bats_require_minimum_version 1.5.0
 setup() {
     LIB="${BATS_TEST_DIRNAME}/../lib"
     # shellcheck source=/dev/null
-    . "$LIB/sysexits.sh"; . "$LIB/color.sh"; . "$LIB/log.sh"
-    . "$LIB/require.sh"; . "$LIB/prompt.sh"; . "$LIB/cleanup.sh"
-    . "$LIB/retry.sh";   . "$LIB/table.sh"
+    . "$LIB/sysexits.sh"
+    . "$LIB/color.sh"
+    . "$LIB/log.sh"
+    . "$LIB/require.sh"
+    . "$LIB/prompt.sh"
+    . "$LIB/cleanup.sh"
+    . "$LIB/retry.sh"
+    . "$LIB/table.sh"
 }
 
 @test "log_info writes to stderr, never stdout" {
@@ -98,7 +102,8 @@ setup() {
 }
 
 @test "acquire_lock is mutually exclusive" {
-    local dir; dir="$(mktemp -d)"
+    local dir
+    dir="$(mktemp -d)"
     run acquire_lock "$dir/lock"
     [[ "$status" -eq 0 ]]
     run acquire_lock "$dir/lock"
@@ -114,7 +119,7 @@ setup() {
 @test "on SIGTERM, cleanup_init keeps the lock until the running child exits" {
     local d=$BATS_TEST_TMPDIR
     # The child records whether the lock still existed when it finished.
-    cat > "$d/s.sh" <<EOF
+    cat >"$d/s.sh" <<EOF
 . $LIB/sysexits.sh; . $LIB/color.sh; . $LIB/log.sh; . $LIB/cleanup.sh
 cleanup_init
 require_lock "$d/lock"
@@ -122,18 +127,24 @@ bash -c 'touch "\$1/started"; sleep 1; if [[ -d \$1/lock ]]; then echo held; els
 EOF
     bash "$d/s.sh" &
     local pid=$! st=0 i
-    for i in {1..50}; do [[ -e "$d/started" ]] && break; sleep 0.1; done
+    for i in {1..50}; do
+        [[ -e "$d/started" ]] && break
+        sleep 0.1
+    done
     kill -TERM "$pid"
     wait "$pid" 2>/dev/null || st=$?
     # Without the TERM trap the script exits at once and the child outlives it.
-    for i in {1..30}; do [[ -e "$d/seen" ]] && break; sleep 0.1; done
+    for i in {1..30}; do
+        [[ -e "$d/seen" ]] && break
+        sleep 0.1
+    done
     [[ "$st" -eq 143 ]]
     [[ "$(cat "$d/seen")" = held ]]
 }
 
 @test "cleanup still runs when the script is signalled" {
     local marker="$BATS_TEST_TMPDIR/marker"
-    cat > "$BATS_TEST_TMPDIR/c.sh" <<EOF
+    cat >"$BATS_TEST_TMPDIR/c.sh" <<EOF
 . $LIB/sysexits.sh; . $LIB/color.sh; . $LIB/log.sh; . $LIB/cleanup.sh
 cleanup_init
 touch "$marker"
@@ -150,7 +161,7 @@ EOF
 
 @test "cleanup_init makes an interrupted script exit 130, not 0" {
     command -v perl >/dev/null || skip 'needs perl to un-ignore SIGINT'
-    cat > "$BATS_TEST_TMPDIR/i.sh" <<EOF
+    cat >"$BATS_TEST_TMPDIR/i.sh" <<EOF
 . $LIB/sysexits.sh; . $LIB/color.sh; . $LIB/log.sh; . $LIB/cleanup.sh
 cleanup_init
 sleep 1
