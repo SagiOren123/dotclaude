@@ -42,3 +42,7 @@ The tag `archive-final` marks the last tree with the old `archive/` folder; `git
 | `repos/` | Gitignored upstream clones that vendored items come from |
 
 Working conventions for agents in this repo are in [`CLAUDE.md`](CLAUDE.md).
+
+## License
+
+MIT: see [`LICENSE`](LICENSE). Parts adapted from other projects keep their own licenses: [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
